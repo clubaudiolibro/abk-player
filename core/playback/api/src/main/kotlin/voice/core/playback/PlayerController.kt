@@ -34,6 +34,9 @@ interface PlayerController {
 
   fun rewind(source: ListeningEvent.Source = ListeningEvent.Source.App)
 
+  /** Skips by the amount of [LongSeekTimeStore]. */
+  fun longSkip(forward: Boolean)
+
   fun previous()
 
   fun next()

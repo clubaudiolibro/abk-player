@@ -57,6 +57,7 @@ internal fun BookPlayContent(
   onPlayClick: () -> Unit,
   onRewindClick: () -> Unit,
   onFastForwardClick: () -> Unit,
+  onLongSkipClick: (forward: Boolean) -> Unit,
   onSeek: (Duration) -> Unit,
   onSkipToNext: () -> Unit,
   onSkipToPrevious: () -> Unit,
@@ -172,9 +173,11 @@ internal fun BookPlayContent(
             bookId = bookId,
             playing = viewState.playing,
             skipAmount = viewState.skipAmount,
+            longSkipAmount = viewState.longSkipAmount,
             onRewindClick = onRewindClick,
             onPlayClick = onPlayClick,
             onFastForwardClick = onFastForwardClick,
+            onLongSkipClick = onLongSkipClick,
             modifier = Modifier.fillMaxWidth(),
           )
         }

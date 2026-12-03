@@ -52,7 +52,9 @@ internal fun SkipButton(
   amount: Duration,
   onClick: () -> Unit,
   modifier: Modifier = Modifier,
+  long: Boolean = false,
 ) {
+  val minutesShort = stringResource(R.string.sleep_timer_dialog_minutes_short)
   val scope = rememberCoroutineScope()
   val animate = animationsEnabled()
   val haptics = LocalHapticFeedback.current
@@ -100,17 +102,32 @@ internal fun SkipButton(
             Modifier.fillMaxHeight(0.5F)
               .aspectRatio(1F, matchHeightConstraintsFirst = true)
               .graphicsLayer {
-                rotationZ = nudge.value * if (forward) 40F else -40F
-                // the same circular arrows media3 uses in the notification, forward is the mirrored
-                // replay symbol
-                scaleX = if (forward) -1F else 1F
+                if (long) {
+                  translationX = nudge.value * size.width * if (forward) 0.25F else -0.25F
+                } else {
+                  rotationZ = nudge.value * if (forward) 40F else -40F
+                  // the same circular arrows media3 uses in the notification, forward is the
+                  // mirrored replay symbol
+                  scaleX = if (forward) -1F else 1F
+                }
               },
-          painter = painterResource(UiR.drawable.ic_replay),
+          painter =
+            painterResource(
+              when {
+                !long -> UiR.drawable.ic_replay
+                forward -> UiR.drawable.ic_fast_forward
+                else -> UiR.drawable.ic_fast_rewind
+              },
+            ),
           contentDescription =
             stringResource(
               id =
-                if (forward) R.string.playback_action_fast_forward
-                else R.string.playback_action_rewind,
+                when {
+                  long && forward -> R.string.playback_action_long_fast_forward
+                  long -> R.string.playback_action_long_rewind
+                  forward -> R.string.playback_action_fast_forward
+                  else -> R.string.playback_action_rewind
+                },
             ),
         )
       }
@@ -118,7 +135,7 @@ internal fun SkipButton(
     bursts.forEach { id ->
       key(id) {
         SkipBurst(
-          text = if (forward) "+${amount.inWholeSeconds}" else "−${amount.inWholeSeconds}",
+          text = (if (forward) "+" else "−") + skipAmountText(amount, minutesShort),
           onFinish = { bursts = bursts - id },
           modifier = Modifier.align(Alignment.TopCenter),
         )
@@ -154,4 +171,12 @@ private fun SkipBurst(
     style = MaterialTheme.typography.titleMediumEmphasized,
     color = MaterialTheme.colorScheme.primary,
   )
+}
+
+private fun skipAmountText(
+  amount: Duration,
+  minutesShort: String,
+): String {
+  val seconds = amount.inWholeSeconds
+  return if (seconds >= 60 && seconds % 60 == 0L) "${seconds / 60} $minutesShort" else "$seconds"
 }

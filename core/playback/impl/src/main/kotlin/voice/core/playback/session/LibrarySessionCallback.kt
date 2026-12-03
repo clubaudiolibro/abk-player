@@ -257,7 +257,9 @@ class LibrarySessionCallback(
       if (controller.packageName == context.packageName) {
         sessionCommandsWithCustomCommand()
       } else {
-        ConnectionResult.DEFAULT_SESSION_AND_LIBRARY_COMMANDS
+        ConnectionResult.DEFAULT_SESSION_AND_LIBRARY_COMMANDS.buildUpon()
+          .add(PlaybackSpeedButton.command)
+          .build()
       }
     return ConnectionResult.accept(sessionCommands, ConnectionResult.DEFAULT_PLAYER_COMMANDS)
   }
@@ -265,6 +267,7 @@ class LibrarySessionCallback(
   private fun sessionCommandsWithCustomCommand(): SessionCommands {
     return ConnectionResult.DEFAULT_SESSION_AND_LIBRARY_COMMANDS.buildUpon()
       .add(SessionCommand(CustomCommand.CUSTOM_COMMAND_ACTION, Bundle.EMPTY))
+      .add(PlaybackSpeedButton.command)
       .build()
   }
 
@@ -316,6 +319,10 @@ class LibrarySessionCallback(
     customCommand: SessionCommand,
     args: Bundle,
   ): ListenableFuture<SessionResult> {
+    if (customCommand == PlaybackSpeedButton.command) {
+      player.setPlaybackSpeed(PlaybackSpeedButton.next(player.playbackParameters.speed))
+      return Futures.immediateFuture(SessionResult(SessionResult.RESULT_SUCCESS))
+    }
     val command =
       CustomCommand.parse(customCommand, args)
         ?: return super.onCustomCommand(session, controller, customCommand, args)
@@ -325,6 +332,9 @@ class LibrarySessionCallback(
       }
       is CustomCommand.SetGain -> {
         player.setGain(command.gain)
+      }
+      is CustomCommand.SkipBy -> {
+        player.skipBy(command.amount, command.forward)
       }
     }
 

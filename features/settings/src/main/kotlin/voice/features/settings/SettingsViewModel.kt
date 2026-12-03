@@ -31,6 +31,7 @@ import voice.core.kioskmode.KioskModeDemoData
 import voice.core.kioskmode.KioskModeFeatureFlag
 import voice.core.playback.AutoRewindAmountStore
 import voice.core.playback.LockScreenSliderStore
+import voice.core.playback.LongSeekTimeStore
 import voice.core.playback.SeekTimeStore
 import voice.core.sleeptimer.SleepTimerPreferenceStore
 import voice.core.ui.CoverColorsStore
@@ -55,6 +56,7 @@ class SettingsViewModel(
   private val coverColorsStore: CoverColorsStore,
   private val autoRewindAmountStore: AutoRewindAmountStore,
   private val seekTimeStore: SeekTimeStore,
+  private val longSeekTimeStore: LongSeekTimeStore,
   private val lockScreenSliderStore: LockScreenSliderStore,
   private val navigator: Navigator,
   private val appInfoProvider: AppInfoProvider,
@@ -98,6 +100,7 @@ class SettingsViewModel(
       .collectAsState(initial = null)
       .value
     val seekTime = remember { seekTimeStore.data }.collectAsState(initial = null).value
+    val longSeekTime = remember { longSeekTimeStore.data }.collectAsState(initial = null).value
     val lockScreenSlider = remember {
       lockScreenSliderStore.data
     }
@@ -150,6 +153,7 @@ class SettingsViewModel(
         coverColors == null ||
         autoRewindAmount == null ||
         seekTime == null ||
+        longSeekTime == null ||
         lockScreenSlider == null ||
         gridMode == null ||
         autoSleepTimer == null ||
@@ -169,6 +173,7 @@ class SettingsViewModel(
       coverColors = coverColors,
       dynamicColorAvailable = dynamicColorAvailable,
       seekTime = seekTime,
+      longSeekTime = longSeekTime,
       autoRewind = autoRewindAmount,
       lockScreenSlider = lockScreenSlider,
       appVersion = appInfoProvider.versionName,
@@ -268,6 +273,12 @@ class SettingsViewModel(
     mainScope.launch {
       // relative to the stored amount, so quick taps add up before the screen catches up
       seekTimeStore.updateData { (it + step).coerceIn(SEEK_TIME_RANGE) }
+    }
+  }
+
+  override fun longSeekAmountChanged(amount: Duration) {
+    mainScope.launch {
+      longSeekTimeStore.updateData { amount }
     }
   }
 

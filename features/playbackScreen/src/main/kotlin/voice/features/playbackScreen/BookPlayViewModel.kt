@@ -48,6 +48,7 @@ import voice.core.kioskmode.KioskModeDemoData
 import voice.core.kioskmode.KioskModeFeatureFlag
 import voice.core.playback.CurrentBookResolver
 import voice.core.playback.LastPlaybackSpeedStore
+import voice.core.playback.LongSeekTimeStore
 import voice.core.playback.PlayerController
 import voice.core.playback.SeekTimeStore
 import voice.core.playback.history.Jump
@@ -81,6 +82,7 @@ class BookPlayViewModel(
   private val dispatcherProvider: DispatcherProvider,
   private val sleepTimerPreferenceStore: SleepTimerPreferenceStore,
   private val seekTimeStore: SeekTimeStore,
+  private val longSeekTimeStore: LongSeekTimeStore,
   private val kioskModeFeatureFlag: KioskModeFeatureFlag,
   private val historyRecorder: ListeningHistoryRecorder,
   private val clock: Clock,
@@ -148,6 +150,9 @@ class BookPlayViewModel(
     val sleepTime = remember { sleepTimer.state }.collectAsState().value
     val skipAmount =
       remember { seekTimeStore.data }.collectAsState(initial = null).value ?: DEFAULT_SKIP_AMOUNT
+    val longSkipAmount =
+      remember { longSeekTimeStore.data }.collectAsState(initial = null).value
+        ?: DEFAULT_LONG_SKIP_AMOUNT
     val chapterCount = book.chapters.sumOf { it.chapterMarks.count() }
     val hasMoreThanOneChapter = chapterCount > 1
     val chapterNumber =
@@ -194,6 +199,7 @@ class BookPlayViewModel(
       bookDuration = book.duration.milliseconds,
       chapterSegments = book.chapterSegments(),
       skipAmount = skipAmount,
+      longSkipAmount = longSkipAmount,
       jumpBack = lastJump?.let { jumpBackViewState(book, it, chapterNumber) },
       unavailable = book.id in unavailableBooks,
       upNext =
@@ -362,6 +368,10 @@ class BookPlayViewModel(
 
   fun fastForward() {
     withSelectedBook { player.fastForward() }
+  }
+
+  fun longSkip(forward: Boolean) {
+    withSelectedBook { player.longSkip(forward) }
   }
 
   fun onCloseClick() {
@@ -551,6 +561,7 @@ class BookPlayViewModel(
 }
 
 private val DEFAULT_SKIP_AMOUNT = 20.seconds
+private val DEFAULT_LONG_SKIP_AMOUNT = 1.minutes
 
 private val MAX_VOLUME_GAIN = Decibel(9F)
 

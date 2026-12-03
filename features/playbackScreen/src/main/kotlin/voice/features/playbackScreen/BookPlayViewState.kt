@@ -2,6 +2,7 @@ package voice.features.playbackScreen
 
 import androidx.compose.runtime.Immutable
 import kotlin.time.Duration
+import kotlin.time.Duration.Companion.minutes
 import voice.core.data.BookId
 import voice.core.playback.misc.Decibel
 
@@ -25,6 +26,7 @@ data class BookPlayViewState(
   val bookDuration: Duration,
   val chapterSegments: List<Float>,
   val skipAmount: Duration,
+  val longSkipAmount: Duration = 1.minutes,
   val jumpBack: JumpBackViewState?,
   /** A server book that isn't downloaded while the server can't be reached. */
   val unavailable: Boolean = false,

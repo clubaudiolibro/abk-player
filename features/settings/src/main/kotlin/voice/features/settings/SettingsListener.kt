@@ -22,6 +22,8 @@ interface SettingsListener {
 
   fun seekAmountStepped(step: Duration)
 
+  fun longSeekAmountChanged(amount: Duration)
+
   fun autoRewindAmountChanged(amount: Duration)
 
   fun autoRewindAmountStepped(step: Duration)
@@ -72,6 +74,8 @@ interface SettingsListener {
         override fun seekAmountChanged(amount: Duration) {}
 
         override fun seekAmountStepped(step: Duration) {}
+
+        override fun longSeekAmountChanged(amount: Duration) {}
 
         override fun autoRewindAmountChanged(amount: Duration) {}
 

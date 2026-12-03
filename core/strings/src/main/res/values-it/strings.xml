@@ -459,6 +459,8 @@
     <string name="onboarding.welcome.subtitle">ABK Player riproduce gli audiolibri sul tuo telefono e tiene il segno in ognuno. Gratis, senza pubblicità e senza account.</string>
     <string name="onboarding.welcome.title">Pensato per i tuoi audiolibri</string>
     <string name="playback.action.fast_forward">Avanti veloce</string>
+    <string name="playback.action.long_fast_forward">Avanti lungo</string>
+    <string name="playback.action.long_rewind">Indietro lungo</string>
     <string name="playback.action.pause">Pausa</string>
     <string name="playback.action.play">Riproduci</string>
     <string name="playback.action.rewind">Riavvolgi</string>
@@ -564,6 +566,8 @@
     <string name="settings.playback.auto_rewind.title">Riavvolgimento automatico</string>
     <string name="settings.playback.lock_screen_slider.summary">Scorri il capitolo dalla schermata di blocco e dalla notifica. Disattivalo perché un tocco accidentale non ti faccia perdere il segno.</string>
     <string name="settings.playback.lock_screen_slider.title">Cursore nella schermata di blocco</string>
+    <string name="settings.playback.long_seek_time.summary">Di quanto saltano i tasti esterni di riavvolgimento e avanzamento</string>
+    <string name="settings.playback.long_seek_time.title">Durata del salto lungo</string>
     <string name="settings.playback.seek_time.summary">Di quanto saltano il riavvolgimento e l\'avanzamento veloce</string>
     <string name="settings.playback.seek_time.title">Durata del salto</string>
     <string name="settings.subtitle">Rendi ABK Player tuo</string>
