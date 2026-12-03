@@ -470,7 +470,7 @@
     <string name="settings.appearance.color_scheme.title">配色</string>
     <string name="settings.appearance.color_scheme.dynamic">動態色彩</string>
     <string name="settings.appearance.color_scheme.dynamic.summary">使用桌布和系統主題的顏色。</string>
-    <string name="settings.appearance.color_scheme.voice_blue">ABK Player 藍</string>
+    <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
     <string name="settings.appearance.color_scheme.lagoon">潟湖</string>
     <string name="settings.appearance.color_scheme.forest">森林</string>
     <string name="settings.appearance.color_scheme.sunset">夕陽</string>

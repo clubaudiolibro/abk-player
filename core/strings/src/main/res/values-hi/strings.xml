@@ -502,7 +502,7 @@
     <string name="settings.appearance.color_scheme.title">कलर स्कीम</string>
     <string name="settings.appearance.color_scheme.dynamic">डाइनैमिक कलर</string>
     <string name="settings.appearance.color_scheme.dynamic.summary">आपके वॉलपेपर और सिस्टम थीम के रंगों का इस्तेमाल करता है।</string>
-    <string name="settings.appearance.color_scheme.voice_blue">ABK Player नीला</string>
+    <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
     <string name="settings.appearance.color_scheme.lagoon">लैगून</string>
     <string name="settings.appearance.color_scheme.forest">जंगल</string>
     <string name="settings.appearance.color_scheme.sunset">सूर्यास्त</string>

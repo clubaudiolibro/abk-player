@@ -470,7 +470,7 @@
     <string name="settings.appearance.color_scheme.title">配色方案</string>
     <string name="settings.appearance.color_scheme.dynamic">动态配色</string>
     <string name="settings.appearance.color_scheme.dynamic.summary">使用壁纸和系统主题中的颜色。</string>
-    <string name="settings.appearance.color_scheme.voice_blue">ABK Player 蓝</string>
+    <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
     <string name="settings.appearance.color_scheme.berry">莓果</string>
     <string name="settings.appearance.color_scheme.forest">森林</string>
     <string name="settings.appearance.color_scheme.lagoon">泻湖</string>

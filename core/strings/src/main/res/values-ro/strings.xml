@@ -534,7 +534,7 @@
     <string name="settings.appearance.color_scheme.title">Schemă de culori</string>
     <string name="settings.appearance.color_scheme.dynamic">Culori dinamice</string>
     <string name="settings.appearance.color_scheme.dynamic.summary">Folosește culorile din imaginea de fundal și din tema sistemului.</string>
-    <string name="settings.appearance.color_scheme.voice_blue">Albastru ABK Player</string>
+    <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
     <string name="settings.appearance.color_scheme.berry">Fructe de pădure</string>
     <string name="settings.appearance.color_scheme.forest">Pădure</string>
     <string name="settings.appearance.color_scheme.lagoon">Lagună</string>

@@ -865,7 +865,7 @@
     <!-- Description for Android dynamic color. -->
     <string name="settings.appearance.color_scheme.dynamic.summary">Uses colors from your wallpaper and system theme.</string>
     <!-- Label for selecting ABK Player blue as app color scheme. -->
-    <string name="settings.appearance.color_scheme.voice_blue">ABK Player blue</string>
+    <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
     <!-- Label for selecting a teal, sea inspired app color scheme. -->
     <string name="settings.appearance.color_scheme.lagoon">Lagoon</string>
     <!-- Label for selecting a green, forest inspired app color scheme. -->

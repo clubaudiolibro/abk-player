@@ -573,7 +573,7 @@
     <string name="settings.appearance.color_scheme.title">Schemat kolorów</string>
     <string name="settings.appearance.color_scheme.dynamic">Kolor dynamiczny</string>
     <string name="settings.appearance.color_scheme.dynamic.summary">Używa kolorów z tapety i motywu systemowego.</string>
-    <string name="settings.appearance.color_scheme.voice_blue">Niebieski ABK Player</string>
+    <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
     <string name="settings.appearance.pure_black.summary">Oszczędza baterię na ekranach OLED w ciemnym motywie.</string>
     <string name="settings.appearance.pure_black.title">Czysta czerń</string>
     <string name="settings.appearance.theme.dark">Ciemny</string>

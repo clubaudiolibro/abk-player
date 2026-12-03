@@ -502,7 +502,7 @@
     <string name="settings.appearance.color_scheme.title">Шема на бои</string>
     <string name="settings.appearance.color_scheme.dynamic">Динамична боја</string>
     <string name="settings.appearance.color_scheme.dynamic.summary">Користи бои од вашата позадина и системска тема.</string>
-    <string name="settings.appearance.color_scheme.voice_blue">ABK Player сина</string>
+    <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
     <string name="settings.appearance.color_scheme.lagoon">Лагуна</string>
     <string name="settings.appearance.color_scheme.forest">Шума</string>
     <string name="settings.appearance.color_scheme.sunset">Зајдисонце</string>

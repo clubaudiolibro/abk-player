@@ -502,7 +502,7 @@
     <string name="settings.appearance.color_scheme.title">Συνδυασμός χρωμάτων</string>
     <string name="settings.appearance.color_scheme.dynamic">Δυναμικό χρώμα</string>
     <string name="settings.appearance.color_scheme.dynamic.summary">Χρησιμοποιεί τα χρώματα της ταπετσαρίας και του θέματος του συστήματος.</string>
-    <string name="settings.appearance.color_scheme.voice_blue">Μπλε του ABK Player</string>
+    <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
     <string name="settings.appearance.color_scheme.lagoon">Λιμνοθάλασσα</string>
     <string name="settings.appearance.color_scheme.forest">Δάσος</string>
     <string name="settings.appearance.color_scheme.sunset">Ηλιοβασίλεμα</string>

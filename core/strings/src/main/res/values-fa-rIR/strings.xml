@@ -509,7 +509,7 @@
     <string name="settings.appearance.color_scheme.title">طرح رنگ</string>
     <string name="settings.appearance.color_scheme.dynamic">رنگ پویا</string>
     <string name="settings.appearance.color_scheme.dynamic.summary">از رنگ‌های تصویر زمینه و تم سیستم شما استفاده می‌کند.</string>
-    <string name="settings.appearance.color_scheme.voice_blue">آبی ABK Player</string>
+    <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
     <string name="settings.appearance.pure_black.summary">در تم تیره، مصرف باتری را در صفحه‌نمایش‌های OLED کاهش می‌دهد.</string>
     <string name="settings.appearance.pure_black.title">سیاه خالص</string>
     <string name="settings.appearance.theme.dark">تیره</string>

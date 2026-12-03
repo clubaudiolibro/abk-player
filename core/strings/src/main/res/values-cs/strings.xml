@@ -573,7 +573,7 @@
     <string name="settings.appearance.color_scheme.title">Barevné schéma</string>
     <string name="settings.appearance.color_scheme.dynamic">Dynamická barva</string>
     <string name="settings.appearance.color_scheme.dynamic.summary">Používá barvy z tapety a systémového motivu.</string>
-    <string name="settings.appearance.color_scheme.voice_blue">Modrá ABK Player</string>
+    <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
     <string name="settings.appearance.pure_black.summary">Šetří baterii na displejích OLED v tmavém motivu.</string>
     <string name="settings.appearance.pure_black.title">Čistě černá</string>
     <string name="settings.appearance.theme.dark">Tmavý</string>

@@ -541,7 +541,7 @@
     <string name="settings.appearance.color_scheme.title">Esquema de cores</string>
     <string name="settings.appearance.color_scheme.dynamic">Cor dinâmica</string>
     <string name="settings.appearance.color_scheme.dynamic.summary">Usa as cores do seu papel de parede e do tema do sistema.</string>
-    <string name="settings.appearance.color_scheme.voice_blue">Azul ABK Player</string>
+    <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
     <string name="settings.appearance.pure_black.summary">Poupa bateria em ecrãs OLED no tema escuro.</string>
     <string name="settings.appearance.pure_black.title">Preto puro</string>
     <string name="settings.appearance.theme.dark">Escuro</string>

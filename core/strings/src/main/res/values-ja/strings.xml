@@ -477,7 +477,7 @@
     <string name="settings.appearance.color_scheme.title">カラースキーム</string>
     <string name="settings.appearance.color_scheme.dynamic">ダイナミックカラー</string>
     <string name="settings.appearance.color_scheme.dynamic.summary">壁紙とシステムテーマの色を使用します。</string>
-    <string name="settings.appearance.color_scheme.voice_blue">ABK Player ブルー</string>
+    <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
     <string name="settings.appearance.pure_black.summary">ダークテーマで OLED 画面のバッテリーを節約します。</string>
     <string name="settings.appearance.pure_black.title">ピュアブラック</string>
     <string name="settings.appearance.theme.dark">ダーク</string>

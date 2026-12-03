@@ -534,7 +534,7 @@
     <string name="settings.appearance.color_scheme.title">Esquema de colors</string>
     <string name="settings.appearance.color_scheme.dynamic">Color dinàmic</string>
     <string name="settings.appearance.color_scheme.dynamic.summary">Fa servir els colors del fons de pantalla i del tema del sistema.</string>
-    <string name="settings.appearance.color_scheme.voice_blue">Blau ABK Player</string>
+    <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
     <string name="settings.appearance.color_scheme.lagoon">Llacuna</string>
     <string name="settings.appearance.color_scheme.forest">Bosc</string>
     <string name="settings.appearance.color_scheme.sunset">Posta de sol</string>

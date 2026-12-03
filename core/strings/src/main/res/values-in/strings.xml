@@ -477,7 +477,7 @@
     <string name="settings.appearance.color_scheme.title">Skema warna</string>
     <string name="settings.appearance.color_scheme.dynamic">Warna dinamis</string>
     <string name="settings.appearance.color_scheme.dynamic.summary">Menggunakan warna dari wallpaper dan tema sistem Anda.</string>
-    <string name="settings.appearance.color_scheme.voice_blue">Biru ABK Player</string>
+    <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
     <string name="settings.appearance.pure_black.summary">Menghemat baterai di layar OLED pada tema gelap.</string>
     <string name="settings.appearance.pure_black.title">Hitam pekat</string>
     <string name="settings.appearance.theme.dark">Gelap</string>

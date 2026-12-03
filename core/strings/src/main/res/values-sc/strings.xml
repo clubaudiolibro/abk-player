@@ -502,7 +502,7 @@
     <string name="settings.appearance.color_scheme.title">Ischema de colores</string>
     <string name="settings.appearance.color_scheme.dynamic">Colore dinàmicu</string>
     <string name="settings.appearance.color_scheme.dynamic.summary">Impreat colores dae s\'isfundu e dae su tema de sistema.</string>
-    <string name="settings.appearance.color_scheme.voice_blue">Biaitu ABK Player</string>
+    <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
     <string name="settings.appearance.color_scheme.lagoon">Laguna</string>
     <string name="settings.appearance.color_scheme.forest">Padente</string>
     <string name="settings.appearance.color_scheme.sunset">Intrinada</string>

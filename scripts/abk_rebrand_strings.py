@@ -26,6 +26,12 @@ for path in sorted(ROOT.glob("values*/strings.xml")):
         for old, replacement in FINNISH.items():
             new = re.sub(rf"(?<![A-Za-z]){old}(?![A-Za-z])", replacement, new)
     new = re.sub(r"(?<![A-Za-z])Voice(?![A-Za-z])", "ABK Player", new)
+    # The default color scheme is the teal of the ABK Player logo, named after the app.
+    new = re.sub(
+        r'(<string name="settings.appearance.color_scheme.voice_blue">)[^<]*(</string>)',
+        r"\1ABK Player\2",
+        new,
+    )
     if path.parent.name == "values-it":
         # "a ABK" reads as "ad ABK" in Italian.
         new = re.sub(r"\ba ABK Player", "ad ABK Player", new)

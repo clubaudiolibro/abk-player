@@ -509,7 +509,7 @@
     <string name="settings.appearance.color_scheme.title">Väriteema</string>
     <string name="settings.appearance.color_scheme.dynamic">Dynaaminen väri</string>
     <string name="settings.appearance.color_scheme.dynamic.summary">Käyttää taustakuvan ja järjestelmän teeman värejä.</string>
-    <string name="settings.appearance.color_scheme.voice_blue">ABK Player-sininen</string>
+    <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
     <string name="settings.appearance.pure_black.summary">Säästää akkua OLED-näytöillä tummassa teemassa.</string>
     <string name="settings.appearance.pure_black.title">Puhdas musta</string>
     <string name="settings.appearance.theme.dark">Tumma</string>

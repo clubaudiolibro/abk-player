@@ -630,7 +630,7 @@
     <string name="settings.appearance.color_scheme.title">نظام الألوان</string>
     <string name="settings.appearance.color_scheme.dynamic">ألوان ديناميكية</string>
     <string name="settings.appearance.color_scheme.dynamic.summary">يستخدم ألوان خلفية الشاشة ومظهر النظام.</string>
-    <string name="settings.appearance.color_scheme.voice_blue">أزرق ABK Player</string>
+    <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
     <string name="settings.appearance.color_scheme.lagoon">بحيرة</string>
     <string name="settings.appearance.color_scheme.forest">غابة</string>
     <string name="settings.appearance.color_scheme.sunset">غروب</string>

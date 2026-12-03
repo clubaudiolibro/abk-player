@@ -502,7 +502,7 @@
     <string name="settings.appearance.color_scheme.title">Farveskema</string>
     <string name="settings.appearance.color_scheme.dynamic">Dynamiske farver</string>
     <string name="settings.appearance.color_scheme.dynamic.summary">Bruger farver fra din baggrund og dit systemtema.</string>
-    <string name="settings.appearance.color_scheme.voice_blue">ABK Player-blå</string>
+    <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
     <string name="settings.appearance.color_scheme.lagoon">Lagune</string>
     <string name="settings.appearance.color_scheme.forest">Skov</string>
     <string name="settings.appearance.color_scheme.sunset">Solnedgang</string>

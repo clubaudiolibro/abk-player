@@ -18,7 +18,8 @@ import com.materialkolor.dynamicColorScheme
 import com.materialkolor.dynamiccolor.ColorSpec
 import com.materialkolor.ktx.animateColorScheme
 
-val VoiceBlue = Color(0xFF003b7f)
+// ABK Player: the dark teal of the Club dell'Audiolibro logo.
+val VoiceBlue = Color(0xFF009786)
 
 /**
  * The app theme. Switching the [themeColorScheme] (or the mode, where that doesn't recreate the
