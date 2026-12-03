@@ -320,7 +320,7 @@ class LibrarySessionCallback(
     args: Bundle,
   ): ListenableFuture<SessionResult> {
     if (customCommand == PlaybackSpeedButton.command) {
-      player.setPlaybackSpeed(PlaybackSpeedButton.next(player.playbackParameters.speed))
+      player.setPlaybackSpeed(nextSpeedStep(player.playbackParameters.speed))
       return Futures.immediateFuture(SessionResult(SessionResult.RESULT_SUCCESS))
     }
     val command =

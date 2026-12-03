@@ -10,23 +10,23 @@ import kotlin.math.abs
 import voice.core.playback.impl.R
 import voice.core.strings.R as StringsR
 
+// Android Auto shows no speed controls of its own, so a button steps through these speeds.
+private val speeds =
+  listOf(
+    1.0F to R.drawable.ic_speed_1_0,
+    1.1F to R.drawable.ic_speed_1_1,
+    1.25F to R.drawable.ic_speed_1_25,
+    1.5F to R.drawable.ic_speed_1_5,
+    1.75F to R.drawable.ic_speed_1_75,
+    2.0F to R.drawable.ic_speed_2_0,
+  )
+
+internal fun nextSpeedStep(current: Float): Float =
+  speeds.firstOrNull { (speed, _) -> speed > current + 0.01F }?.first ?: speeds.first().first
+
 internal object PlaybackSpeedButton {
 
-  // Android Auto shows no speed controls of its own, so a button steps through these speeds.
-  private val speeds =
-    listOf(
-      1.0F to R.drawable.ic_speed_1_0,
-      1.1F to R.drawable.ic_speed_1_1,
-      1.25F to R.drawable.ic_speed_1_25,
-      1.5F to R.drawable.ic_speed_1_5,
-      1.75F to R.drawable.ic_speed_1_75,
-      2.0F to R.drawable.ic_speed_2_0,
-    )
-
   val command = SessionCommand("voiceCycleSpeed", Bundle.EMPTY)
-
-  fun next(current: Float): Float =
-    speeds.firstOrNull { (speed, _) -> speed > current + 0.01F }?.first ?: speeds.first().first
 
   fun button(
     context: Context,
