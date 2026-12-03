@@ -1,0 +1,58 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+concurrency:
+  group: build-apk
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/build_setup
+
+      - name: Set up signing key
+        env:
+          SIGNING_KEYSTORE: ${{ secrets.SIGNING_KEYSTORE }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          if [ -z "$SIGNING_KEYSTORE" ] || [ -z "$SIGNING_PASSWORD" ]; then
+            echo "Missing secrets SIGNING_KEYSTORE or SIGNING_PASSWORD. Add them in Settings > Secrets and variables > Actions." >&2
+            exit 1
+          fi
+          echo "$SIGNING_KEYSTORE" | base64 -d > "$RUNNER_TEMP/abk-player.p12"
+
+      - name: Build signed APK
+        env:
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          ./gradlew :app:assembleFossRelease \
+            -Pvoice.versionName="1.0.${{ github.run_number }}" \
+            -Pvoice.versionCode="$((1000 + ${{ github.run_number }}))" \
+            -Pandroid.injected.signing.store.file="$RUNNER_TEMP/abk-player.p12" \
+            -Pandroid.injected.signing.store.password="$SIGNING_PASSWORD" \
+            -Pandroid.injected.signing.key.alias="abkplayer" \
+            -Pandroid.injected.signing.key.password="$SIGNING_PASSWORD"
+          mkdir -p artifacts
+          cp app/build/outputs/apk/foss/release/app-foss-release.apk artifacts/abk-player.apk
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git log -1 --pretty=%B > notes.md
+          gh release create "v1.0.${{ github.run_number }}" \
+            artifacts/abk-player.apk \
+            --title "ABK Player 1.0.${{ github.run_number }}" \
+            --notes-file notes.md \
+            --target "$GITHUB_SHA"
