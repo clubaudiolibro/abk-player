@@ -86,6 +86,7 @@ import kotlin.time.Duration
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 import kotlinx.coroutines.delay
+import voice.core.common.FeedbackLinks
 import voice.core.common.rootGraphAs
 import voice.core.data.BookId
 import voice.core.data.supporter.SupporterBadge
@@ -174,7 +175,9 @@ internal fun ListeningStatsScreen(
           viewState.wideFact?.let { WideFactTile(it, onBookClick) }
           SmallFactTiles(viewState.smallFacts, viewState.period.kind, viewState.current)
           Shelf(viewState.finished, viewState.period.kind, onBookClick)
-          SupportLine(viewState.supporterBadge, onSupportClick)
+          if (FeedbackLinks.showSupport) {
+            SupportLine(viewState.supporterBadge, onSupportClick)
+          }
         }
         Spacer(Modifier.height(16.dp))
       }

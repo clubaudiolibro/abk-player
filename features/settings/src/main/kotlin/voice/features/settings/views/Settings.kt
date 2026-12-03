@@ -44,6 +44,7 @@ import dev.zacsweers.metro.BindingContainer
 import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.IntoSet
 import dev.zacsweers.metro.Provides
+import voice.core.common.FeedbackLinks
 import voice.core.common.rootGraphAs
 import voice.core.strings.R as StringsR
 import voice.core.ui.AuroraBackground
@@ -155,13 +156,15 @@ private fun LazyListScope.sections(
       onUseGridChange = listener::setUseGrid,
     )
   }
-  section("support") { modifier ->
-    SupportCard(
-      modifier = modifier,
-      badge = viewState.supporterBadge,
-      supporterSince = viewState.supporterSince,
-      onClick = listener::openSupportVoice,
-    )
+  if (FeedbackLinks.showSupport) {
+    section("support") { modifier ->
+      SupportCard(
+        modifier = modifier,
+        badge = viewState.supporterBadge,
+        supporterSince = viewState.supporterSince,
+        onClick = listener::openSupportVoice,
+      )
+    }
   }
   section("appearance") { modifier ->
     AppearanceSection(

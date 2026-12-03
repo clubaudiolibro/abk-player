@@ -6,6 +6,7 @@ import voice.core.analytics.api.Analytics
 import voice.core.analytics.api.AnalyticsConsentStore
 import voice.core.common.AppInfoProvider
 import voice.core.common.DispatcherProvider
+import voice.core.common.FeedbackLinks
 import voice.core.common.MainScope
 import voice.navigation.Destination
 import voice.navigation.Navigator
@@ -36,7 +37,7 @@ class OnboardingWelcomeViewModel(
   }
 
   fun onPrivacyPolicyClick() {
-    navigator.goTo(Destination.Website("https://voice.woitaschek.de/privacy-policy"))
+    navigator.goTo(Destination.Website(FeedbackLinks.PRIVACY_POLICY))
   }
 
   private fun start(analyticsConsent: Boolean) {

@@ -17,7 +17,7 @@ object HttpModule {
   @SingleIn(AppScope::class)
   fun okHttpClient(appInfoProvider: AppInfoProvider): OkHttpClient {
     // Wikimedia blocks the default user agent of OkHttp and asks for a version and a contact
-    val userAgent = "Voice/${appInfoProvider.versionName} (https://github.com/PaulWoitaschek/Voice)"
+    val userAgent = "ABKPlayer/${appInfoProvider.versionName} (${FeedbackLinks.HOME})"
     return OkHttpClient.Builder()
       .addInterceptor { chain ->
         chain.proceed(chain.request().newBuilder().header("User-Agent", userAgent).build())
