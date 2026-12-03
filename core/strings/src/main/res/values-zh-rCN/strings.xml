@@ -403,6 +403,8 @@
     <string name="onboarding.welcome.subtitle">ABK Player 播放您手机上的有声书，并记住每本书的收听位置。免费、无广告、无需注册账号。</string>
     <string name="onboarding.welcome.title">专为您的有声书打造</string>
     <string name="playback.action.fast_forward">快进</string>
+    <string name="playback.action.long_fast_forward">长距离快进</string>
+    <string name="playback.action.long_rewind">长距离快退</string>
     <string name="playback.action.pause">暂停</string>
     <string name="playback.action.play">播放</string>
     <string name="playback.action.rewind">快退</string>
@@ -500,6 +502,8 @@
     <string name="settings.playback.auto_rewind.title">自动回退</string>
     <string name="settings.playback.lock_screen_slider.summary">可在锁屏和通知中拖动进度条，在本章内跳转。关闭后，误触也不会让您找不到听到哪儿了。</string>
     <string name="settings.playback.lock_screen_slider.title">锁屏进度条</string>
+    <string name="settings.playback.long_seek_time.summary">外侧快退和快进按钮跳转的时长</string>
+    <string name="settings.playback.long_seek_time.title">长跳过时间</string>
     <string name="settings.playback.seek_time.summary">快退和快进跳转的时长</string>
     <string name="settings.playback.seek_time.title">跳过时间</string>
     <string name="settings.subtitle">打造专属于您的 ABK Player</string>

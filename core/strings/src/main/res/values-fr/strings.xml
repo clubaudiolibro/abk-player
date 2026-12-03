@@ -459,6 +459,8 @@
     <string name="onboarding.welcome.subtitle">ABK Player lit les livres audio de votre téléphone et retient où vous en êtes dans chacun d\'eux. Gratuit, sans publicité et sans compte.</string>
     <string name="onboarding.welcome.title">Conçu pour vos livres audio</string>
     <string name="playback.action.fast_forward">Avance rapide</string>
+    <string name="playback.action.long_fast_forward">Grande avance</string>
+    <string name="playback.action.long_rewind">Grand retour en arrière</string>
     <string name="playback.action.pause">Pause</string>
     <string name="playback.action.play">Lecture</string>
     <string name="playback.action.rewind">Revenir en arrière</string>
@@ -564,6 +566,8 @@
     <string name="settings.playback.auto_rewind.title">Rembobinage automatique</string>
     <string name="settings.playback.lock_screen_slider.summary">Parcourez le chapitre depuis l\'écran de verrouillage et la notification. Désactivez-le pour qu\'un effleurement accidentel ne vous éloigne pas de là où vous en étiez.</string>
     <string name="settings.playback.lock_screen_slider.title">Curseur sur l\'écran de verrouillage</string>
+    <string name="settings.playback.long_seek_time.summary">De combien sautent les boutons extérieurs de retour et d\'avance</string>
+    <string name="settings.playback.long_seek_time.title">Durée du grand saut</string>
     <string name="settings.playback.seek_time.summary">De combien le retour et l\'avance rapide sautent</string>
     <string name="settings.playback.seek_time.title">Durée du saut</string>
     <string name="settings.subtitle">Faites de ABK Player le vôtre</string>

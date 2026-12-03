@@ -431,6 +431,8 @@
     <string name="onboarding.welcome.subtitle">Το ABK Player παίζει τα ηχητικά βιβλία στο τηλέφωνό σας και θυμάται πού μείνατε στο καθένα. Δωρεάν, χωρίς διαφημίσεις και χωρίς λογαριασμό.</string>
     <string name="onboarding.welcome.title">Φτιαγμένο για τα ηχητικά σας βιβλία</string>
     <string name="playback.action.fast_forward">Γρήγορη προώθηση</string>
+    <string name="playback.action.long_fast_forward">Μεγάλη προώθηση</string>
+    <string name="playback.action.long_rewind">Μεγάλη επαναφορά</string>
     <string name="playback.action.pause">Παύση</string>
     <string name="playback.action.play">Αναπαραγωγή</string>
     <string name="playback.action.rewind">Επαναφορά</string>
@@ -532,6 +534,8 @@
     <string name="settings.playback.auto_rewind.title">Αυτόματο γύρισμα πίσω</string>
     <string name="settings.playback.lock_screen_slider.summary">Σύρετε μέσα στο κεφάλαιο από την οθόνη κλειδώματος και την ειδοποίηση. Απενεργοποιήστε το για να μη χάνετε το σημείο σας από ένα τυχαίο άγγιγμα.</string>
     <string name="settings.playback.lock_screen_slider.title">Ρυθμιστικό οθόνης κλειδώματος</string>
+    <string name="settings.playback.long_seek_time.summary">Πόσο μακριά πηγαίνουν τα εξωτερικά κουμπιά επαναφοράς και προώθησης</string>
+    <string name="settings.playback.long_seek_time.title">Μεγάλη χρονική μετακίνηση</string>
     <string name="settings.playback.seek_time.summary">Πόσο μακριά πηγαίνουν η επαναφορά και η γρήγορη προώθηση</string>
     <string name="settings.playback.seek_time.title">Χρονική μετακίνηση</string>
     <string name="settings.subtitle">Κάντε το ABK Player δικό σας</string>

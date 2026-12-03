@@ -487,6 +487,8 @@
     <string name="onboarding.welcome.subtitle">ABK Player odtwarza audiobooki z twojego telefonu i pamięta, gdzie jesteś w każdym z nich. Za darmo, bez reklam i bez konta.</string>
     <string name="onboarding.welcome.title">Z myślą o twoich audiobookach</string>
     <string name="playback.action.fast_forward">Przewiń do przodu</string>
+    <string name="playback.action.long_fast_forward">Długie przewijanie do przodu</string>
+    <string name="playback.action.long_rewind">Długie przewijanie do tyłu</string>
     <string name="playback.action.pause">Wstrzymaj</string>
     <string name="playback.action.play">Odtwarzaj</string>
     <string name="playback.action.rewind">Przewiń do tyłu</string>
@@ -596,6 +598,8 @@
     <string name="settings.playback.auto_rewind.title">Automatyczne cofnięcie</string>
     <string name="settings.playback.lock_screen_slider.summary">Przewijaj rozdział z ekranu blokady i powiadomienia. Wyłącz go, żeby przypadkowy dotyk nie przesunął odtwarzania w inne miejsce.</string>
     <string name="settings.playback.lock_screen_slider.title">Suwak na ekranie blokady</string>
+    <string name="settings.playback.long_seek_time.summary">O ile przewijają zewnętrzne przyciski do tyłu i do przodu</string>
+    <string name="settings.playback.long_seek_time.title">Długie przewijanie o</string>
     <string name="settings.playback.seek_time.summary">O ile przewijają przyciski do tyłu i do przodu</string>
     <string name="settings.playback.seek_time.title">Przewiń o</string>
     <string name="settings.subtitle">ABK Player na twoją modłę</string>

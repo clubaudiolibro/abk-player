@@ -459,6 +459,8 @@
     <string name="onboarding.welcome.subtitle">ABK Player reproduce los audiolibros de tu teléfono y recuerda por dónde vas en cada uno. Gratis, sin anuncios y sin cuenta.</string>
     <string name="onboarding.welcome.title">Hecho para tus audiolibros</string>
     <string name="playback.action.fast_forward">Avanzar</string>
+    <string name="playback.action.long_fast_forward">Avance largo</string>
+    <string name="playback.action.long_rewind">Retroceso largo</string>
     <string name="playback.action.pause">Pausar</string>
     <string name="playback.action.play">Reproducir</string>
     <string name="playback.action.rewind">Retroceder</string>
@@ -564,6 +566,8 @@
     <string name="settings.playback.auto_rewind.title">Retroceso automático</string>
     <string name="settings.playback.lock_screen_slider.summary">Recorre el capítulo desde la pantalla de bloqueo y la notificación. Desactívala para que un toque sin querer no te haga perder por dónde ibas.</string>
     <string name="settings.playback.lock_screen_slider.title">Barra en la pantalla de bloqueo</string>
+    <string name="settings.playback.long_seek_time.summary">Cuánto saltan los botones exteriores de retroceso y avance</string>
+    <string name="settings.playback.long_seek_time.title">Salto largo</string>
     <string name="settings.playback.seek_time.summary">Cuánto saltan el retroceso y el avance rápido</string>
     <string name="settings.playback.seek_time.title">Segundos de avance/retroceso</string>
     <string name="settings.subtitle">Haz ABK Player a tu medida</string>

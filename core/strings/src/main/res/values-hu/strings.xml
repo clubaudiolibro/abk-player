@@ -431,6 +431,8 @@
     <string name="onboarding.welcome.subtitle">A ABK Player lejátssza a telefonján lévő hangoskönyveket, és mindegyiknél megjegyzi, hol tartott. Ingyenes, reklámok és fiók nélkül.</string>
     <string name="onboarding.welcome.title">Az Ön hangoskönyveihez készült</string>
     <string name="playback.action.fast_forward">Előretekerés</string>
+    <string name="playback.action.long_fast_forward">Hosszú előretekerés</string>
+    <string name="playback.action.long_rewind">Hosszú visszatekerés</string>
     <string name="playback.action.pause">Szünet</string>
     <string name="playback.action.play">Lejátszás</string>
     <string name="playback.action.rewind">Visszatekerés</string>
@@ -532,6 +534,8 @@
     <string name="settings.playback.auto_rewind.title">Automatikus visszatekerés</string>
     <string name="settings.playback.lock_screen_slider.summary">Tekerjen a fejezetben a lezárási képernyőről és az értesítésből. Kapcsolja ki, hogy egy véletlen érintés ne vigye el onnan, ahol tartott.</string>
     <string name="settings.playback.lock_screen_slider.title">Csúszka a lezárási képernyőn</string>
+    <string name="settings.playback.long_seek_time.summary">Mennyit ugranak a külső tekerőgombok</string>
+    <string name="settings.playback.long_seek_time.title">Hosszú kihagyás mértéke</string>
     <string name="settings.playback.seek_time.summary">Mennyit ugrik a visszatekerés és az előretekerés</string>
     <string name="settings.playback.seek_time.title">Kihagyás mértéke</string>
     <string name="settings.subtitle">Tegye a ABK Player-t a sajátjává</string>

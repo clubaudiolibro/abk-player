@@ -431,6 +431,8 @@
     <string name="onboarding.welcome.subtitle">ABK Player spielt die Hörbücher auf Deinem Handy ab und merkt sich bei jedem, wo Du stehen geblieben bist. Kostenlos, ohne Werbung und ohne Konto.</string>
     <string name="onboarding.welcome.title">Für Deine Hörbücher gemacht</string>
     <string name="playback.action.fast_forward">Vorspulen</string>
+    <string name="playback.action.long_fast_forward">Weit vorspulen</string>
+    <string name="playback.action.long_rewind">Weit zurückspulen</string>
     <string name="playback.action.pause">Pause</string>
     <string name="playback.action.play">Abspielen</string>
     <string name="playback.action.rewind">Zurückspulen</string>
@@ -532,6 +534,8 @@
     <string name="settings.playback.auto_rewind.title">Automatisch zurückspulen</string>
     <string name="settings.playback.lock_screen_slider.summary">Spult auf dem Sperrbildschirm und in der Benachrichtigung durchs Kapitel. Schalte ihn aus, damit eine versehentliche Berührung Dich nicht Deine Stelle kostet.</string>
     <string name="settings.playback.lock_screen_slider.title">Regler auf dem Sperrbildschirm</string>
+    <string name="settings.playback.long_seek_time.summary">Wie weit die äußeren Spul-Tasten springen</string>
+    <string name="settings.playback.long_seek_time.title">Weit vor- und zurückspulen</string>
     <string name="settings.playback.seek_time.summary">Wie weit Zurück- und Vorspulen springen</string>
     <string name="settings.playback.seek_time.title">Vor- und zurückspulen</string>
     <string name="settings.subtitle">Mach ABK Player zu Deinem</string>

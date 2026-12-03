@@ -487,6 +487,8 @@
     <string name="onboarding.welcome.subtitle">ABK Player přehrává audioknihy ve vašem telefonu a u každé si pamatuje, kde jste skončili. Zdarma, bez reklam a bez účtu.</string>
     <string name="onboarding.welcome.title">Stvořeno pro vaše audioknihy</string>
     <string name="playback.action.fast_forward">Posun vpřed</string>
+    <string name="playback.action.long_fast_forward">Dlouhý posun vpřed</string>
+    <string name="playback.action.long_rewind">Dlouhé přetočení zpět</string>
     <string name="playback.action.pause">Pozastavit</string>
     <string name="playback.action.play">Přehrát</string>
     <string name="playback.action.rewind">Přetočit</string>
@@ -596,6 +598,8 @@
     <string name="settings.playback.auto_rewind.title">Automaticky přetočit</string>
     <string name="settings.playback.lock_screen_slider.summary">Posouvejte se v kapitole ze zamykací obrazovky a oznámení. Vypněte ho, aby náhodný dotyk nepřesunul přehrávání jinam.</string>
     <string name="settings.playback.lock_screen_slider.title">Posuvník na zamykací obrazovce</string>
+    <string name="settings.playback.long_seek_time.summary">Jak daleko skáčou vnější tlačítka zpět a vpřed</string>
+    <string name="settings.playback.long_seek_time.title">Dlouhý skok o</string>
     <string name="settings.playback.seek_time.summary">Jak daleko skáče přetočení zpět a vpřed</string>
     <string name="settings.playback.seek_time.title">Přeskočit o</string>
     <string name="settings.subtitle">Udělejte si ABK Player po svém</string>

@@ -487,6 +487,8 @@
     <string name="onboarding.welcome.subtitle">ABK Player воспроизводит аудиокниги на вашем телефоне и помнит, где вы остановились в каждой из них. Бесплатно, без рекламы и регистрации.</string>
     <string name="onboarding.welcome.title">Создано для ваших аудиокниг</string>
     <string name="playback.action.fast_forward">Перемотать вперед</string>
+    <string name="playback.action.long_fast_forward">Длинная перемотка вперед</string>
+    <string name="playback.action.long_rewind">Длинная перемотка назад</string>
     <string name="playback.action.pause">Пауза</string>
     <string name="playback.action.play">Воспроизведение</string>
     <string name="playback.action.rewind">Перемотать назад</string>
@@ -596,6 +598,8 @@
     <string name="settings.playback.auto_rewind.title">Автоперемотка назад</string>
     <string name="settings.playback.lock_screen_slider.summary">Перематывайте главу с экрана блокировки и из уведомления. Отключите, чтобы случайное касание не уводило вас с места, где вы остановились.</string>
     <string name="settings.playback.lock_screen_slider.title">Ползунок на экране блокировки</string>
+    <string name="settings.playback.long_seek_time.summary">Насколько далеко перематывают внешние кнопки назад и вперёд</string>
+    <string name="settings.playback.long_seek_time.title">Интервал длинной перемотки</string>
     <string name="settings.playback.seek_time.summary">Насколько далеко перематывают кнопки назад и вперёд</string>
     <string name="settings.playback.seek_time.title">Интервал перемотки</string>
     <string name="settings.subtitle">Сделайте ABK Player своим</string>

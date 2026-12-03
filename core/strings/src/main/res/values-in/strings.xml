@@ -403,6 +403,8 @@
     <string name="onboarding.welcome.subtitle">ABK Player memutar buku audio di ponsel Anda dan mengingat posisi terakhir Anda di setiap buku. Gratis, tanpa iklan, dan tanpa akun.</string>
     <string name="onboarding.welcome.title">Dibuat untuk buku audio Anda</string>
     <string name="playback.action.fast_forward">Maju cepat</string>
+    <string name="playback.action.long_fast_forward">Maju jauh</string>
+    <string name="playback.action.long_rewind">Mundur jauh</string>
     <string name="playback.action.pause">Jeda</string>
     <string name="playback.action.play">Putar</string>
     <string name="playback.action.rewind">Mundur</string>
@@ -500,6 +502,8 @@
     <string name="settings.playback.auto_rewind.title">Mundur otomatis</string>
     <string name="settings.playback.lock_screen_slider.summary">Geser maju-mundur dalam bab dari layar kunci dan notifikasi. Matikan agar sentuhan tak sengaja tidak membuat Anda kehilangan posisi terakhir.</string>
     <string name="settings.playback.lock_screen_slider.title">Penggeser di layar kunci</string>
+    <string name="settings.playback.long_seek_time.summary">Seberapa jauh tombol mundur dan maju di luar melompat</string>
+    <string name="settings.playback.long_seek_time.title">Durasi lompatan panjang</string>
     <string name="settings.playback.seek_time.summary">Seberapa jauh mundur dan maju cepat melompat</string>
     <string name="settings.playback.seek_time.title">Durasi lompatan</string>
     <string name="settings.subtitle">Jadikan ABK Player milik Anda</string>

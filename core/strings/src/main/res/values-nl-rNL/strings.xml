@@ -431,6 +431,8 @@
     <string name="onboarding.welcome.subtitle">ABK Player speelt de luisterboeken op je telefoon af en onthoudt bij elk boek waar je was gebleven. Gratis, zonder reclame en zonder account.</string>
     <string name="onboarding.welcome.title">Gemaakt voor jouw luisterboeken</string>
     <string name="playback.action.fast_forward">Vooruitspoelen</string>
+    <string name="playback.action.long_fast_forward">Ver vooruitspoelen</string>
+    <string name="playback.action.long_rewind">Ver terugspoelen</string>
     <string name="playback.action.pause">Pauzeer</string>
     <string name="playback.action.play">Speel af</string>
     <string name="playback.action.rewind">Terugspoelen</string>
@@ -532,6 +534,8 @@
     <string name="settings.playback.auto_rewind.title">Automatisch terugspoelen</string>
     <string name="settings.playback.lock_screen_slider.summary">Spoel door het hoofdstuk vanaf het vergrendelscherm en de melding. Zet hem uit, zodat je door een onbedoelde aanraking niet je plek kwijtraakt.</string>
     <string name="settings.playback.lock_screen_slider.title">Schuifbalk op het vergrendelscherm</string>
+    <string name="settings.playback.long_seek_time.summary">Hoe ver de buitenste spoelknoppen springen</string>
+    <string name="settings.playback.long_seek_time.title">Lange spoelafstand</string>
     <string name="settings.playback.seek_time.summary">Hoe ver terugspoelen en vooruitspoelen springen</string>
     <string name="settings.playback.seek_time.title">Spoelafstand</string>
     <string name="settings.subtitle">Maak ABK Player helemaal van jou</string>

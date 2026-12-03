@@ -459,6 +459,8 @@
     <string name="onboarding.welcome.subtitle">ABK Player reprodueix els audiollibres del vostre telèfon i recorda per on aneu en cadascun. De franc, sense anuncis i sense cap compte.</string>
     <string name="onboarding.welcome.title">A la mida dels vostres audiollibres</string>
     <string name="playback.action.fast_forward">Avança ràpidament</string>
+    <string name="playback.action.long_fast_forward">Avançament llarg</string>
+    <string name="playback.action.long_rewind">Rebobinat llarg</string>
     <string name="playback.action.pause">Pausa</string>
     <string name="playback.action.play">Reprodueix</string>
     <string name="playback.action.rewind">Rebobina</string>
@@ -564,6 +566,8 @@
     <string name="settings.playback.auto_rewind.title">Rebobina automàticament</string>
     <string name="settings.playback.lock_screen_slider.summary">Moveu-vos pel capítol des de la pantalla de bloqueig i la notificació. Desactiveu-ho perquè un toc sense voler no us faci perdre per on anàveu.</string>
     <string name="settings.playback.lock_screen_slider.title">Barra a la pantalla de bloqueig</string>
+    <string name="settings.playback.long_seek_time.summary">Quant salten els botons exteriors de rebobinar i avançar</string>
+    <string name="settings.playback.long_seek_time.title">Durada del salt llarg</string>
     <string name="settings.playback.seek_time.summary">Quant salten el rebobinat i l\'avançament ràpid</string>
     <string name="settings.playback.seek_time.title">Durada del salt</string>
     <string name="settings.subtitle">Deixeu ABK Player al vostre gust</string>

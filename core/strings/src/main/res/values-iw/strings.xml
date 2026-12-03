@@ -459,6 +459,8 @@
     <string name="onboarding.welcome.subtitle">עם ABK Player אפשר להאזין לקולספרים שבטלפון, וכל ספר ממשיך מהמקום שבו עצרתם. חינם, ללא פרסומות וללא חשבון.</string>
     <string name="onboarding.welcome.title">במיוחד לקולספרים שלכם</string>
     <string name="playback.action.fast_forward">הרצה קדימה</string>
+    <string name="playback.action.long_fast_forward">הרצה ארוכה קדימה</string>
+    <string name="playback.action.long_rewind">הרצה ארוכה אחורה</string>
     <string name="playback.action.pause">השהיה</string>
     <string name="playback.action.play">הפעלה</string>
     <string name="playback.action.rewind">הרצה אחורה</string>
@@ -564,6 +566,8 @@
     <string name="settings.playback.auto_rewind.title">הרצה אחורה אוטומטית</string>
     <string name="settings.playback.lock_screen_slider.summary">אפשר לנוע בפרק ממסך הנעילה ומההתראה. כבו את האפשרות כדי שנגיעה בטעות לא תזיז אתכם מהמקום שבו הייתם.</string>
     <string name="settings.playback.lock_screen_slider.title">פס ההתקדמות במסך הנעילה</string>
+    <string name="settings.playback.long_seek_time.summary">כמה רחוק מדלגים הכפתורים החיצוניים אחורה וקדימה</string>
+    <string name="settings.playback.long_seek_time.title">משך הדילוג הארוך</string>
     <string name="settings.playback.seek_time.summary">כמה רחוק מדלגים בהרצה אחורה וקדימה</string>
     <string name="settings.playback.seek_time.title">משך הדילוג</string>
     <string name="settings.subtitle">הפכו את ABK Player לשלכם</string>

@@ -431,6 +431,8 @@
     <string name="onboarding.welcome.subtitle">ABK Player esitab sinu telefonis olevaid heliraamatuid ja jätab iga raamatu puhul meelde, kus sa pooleli jäid. Tasuta, reklaamivaba ja ilma kontota.</string>
     <string name="onboarding.welcome.title">Loodud sinu heliraamatute jaoks</string>
     <string name="playback.action.fast_forward">Keri edasi</string>
+    <string name="playback.action.long_fast_forward">Pikk edasikerimine</string>
+    <string name="playback.action.long_rewind">Pikk tagasikerimine</string>
     <string name="playback.action.pause">Peata esitus</string>
     <string name="playback.action.play">Esita</string>
     <string name="playback.action.rewind">Keri tagasi</string>
@@ -532,6 +534,8 @@
     <string name="settings.playback.auto_rewind.title">Automaatne tagasikerimine</string>
     <string name="settings.playback.lock_screen_slider.summary">Keri peatükis lukustuskuvalt ja teavitusest. Lülita see välja, et juhuslik puudutus sind järjest välja ei viiks.</string>
     <string name="settings.playback.lock_screen_slider.title">Liugur lukustuskuval</string>
+    <string name="settings.playback.long_seek_time.summary">Kui kaugele välimised kerimisnupud hüppavad</string>
+    <string name="settings.playback.long_seek_time.title">Pikk kerimise samm</string>
     <string name="settings.playback.seek_time.summary">Kui kaugele tagasi- ja edasikerimine hüppavad</string>
     <string name="settings.playback.seek_time.title">Kerimise samm</string>
     <string name="settings.subtitle">Tee ABK Player enda omaks</string>
