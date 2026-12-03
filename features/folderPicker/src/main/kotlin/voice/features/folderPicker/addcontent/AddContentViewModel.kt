@@ -8,6 +8,7 @@ import kotlinx.coroutines.launch
 import voice.core.analytics.api.Analytics
 import voice.core.audiobookshelf.ServerAccount
 import voice.core.common.DispatcherProvider
+import voice.core.common.FeedbackLinks
 import voice.core.common.MainScope
 import voice.core.data.folders.AudiobookFolders
 import voice.core.data.folders.FolderType
@@ -18,7 +19,7 @@ import voice.navigation.Destination.SelectFolderType
 import voice.navigation.Navigator
 import voice.navigation.Origin
 
-internal const val HELP_SURVEY_URL = "https://tally.so/r/Ge6Nqj"
+internal const val HELP_SURVEY_URL = FeedbackLinks.QUESTIONS
 
 @AssistedInject
 class AddContentViewModel(

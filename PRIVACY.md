@@ -1,81 +1,47 @@
-# Privacy Policy
+# Informativa sulla privacy
 
-Voice is an audiobook player made by Paul Woitaschek. Your audiobooks, your progress, your bookmarks and your listening
-history stay on your device and in your own folders. I run no server for Voice. This page describes what leaves your
-device, who gets it and why.
+ABK Player è un lettore di audiolibri per il Club dell'Audiolibro, basato su
+[Voice](https://github.com/PaulWoitaschek/Voice) di Paul Woitaschek. I tuoi audiolibri, i tuoi progressi, i segnalibri
+e la cronologia di ascolto restano sul tuo dispositivo e nelle tue cartelle. ABK Player non ha un server proprio, non
+contiene pubblicità, non raccoglie statistiche d'uso e non invia rapporti sugli arresti anomali. Questa pagina descrive
+cosa esce dal tuo dispositivo, chi lo riceve e perché.
 
-## Features that use the internet
+## Funzioni che usano internet
 
-Some features need the internet, like the cover search, Audiobookshelf, or a link to help or a survey. Voice then
-sends the service behind the feature only what the feature needs. For example, that is your search for a cover, or
-your login and progress for your Audiobookshelf server. A link can add your app version and how and when you installed
-Voice. Like every website, the service sees your IP address, and its own privacy policy applies.
+Alcune funzioni hanno bisogno di internet, come la ricerca delle copertine, Audiobookshelf o un link di aiuto. In quel
+caso ABK Player invia al servizio solo ciò che serve alla funzione: per esempio la tua ricerca di una copertina, oppure
+l'accesso e i progressi per il tuo server Audiobookshelf. Un link per segnalare un problema può aggiungere la versione
+dell'app, la versione di Android e il modello del telefono. Come ogni sito web, il servizio vede il tuo indirizzo IP e
+si applica la sua informativa sulla privacy.
 
-These are the services:
+I servizi sono:
 
-- Audiobookshelf: only the server you connect Voice to.
-- Authors: Wikipedia and Wikidata, from the Wikimedia Foundation.
-- Cover search: DuckDuckGo, and the website of the cover you pick.
-- Links: the website that opens in your browser.
+- Audiobookshelf: solo il server a cui colleghi ABK Player.
+- Autori: Wikipedia e Wikidata, della Wikimedia Foundation.
+- Ricerca delle copertine: DuckDuckGo e il sito della copertina che scegli.
+- Link: il sito che si apre nel browser, per esempio GitHub per l'aiuto e le segnalazioni.
 
-## Backups
+## Backup
 
-If backups are on on your phone, Android backs up Voice's data, like your library, progress and bookmarks, to your
-backup account, on most phones your Google account. The login to an Audiobookshelf server isn't backed up.
+Se sul telefono i backup sono attivi, Android salva i dati di ABK Player, come la libreria, i progressi e i segnalibri,
+nel tuo account di backup, sulla maggior parte dei telefoni l'account Google. L'accesso a un server Audiobookshelf non
+viene salvato.
 
-## Google Play build
+## Librerie di Google
 
-The Google Play build includes Firebase from Google. On GitHub, it is the APK voice-release.apk. The F-Droid build, the
-IzzyOnDroid build and voice-foss-release.apk from GitHub contain no Google libraries, and nothing in this section applies
-to them.
+ABK Player viene distribuito solo come APK dalle Release di GitHub, compilato nella variante senza librerie di Google
+(niente Firebase, Crashlytics, Analytics o Google Play Billing).
 
-### Crash reports
+## I tuoi diritti
 
-When Voice crashes or runs into an error, it sends a report to Firebase Crashlytics, so I can fix it. A report contains
-what went wrong, your device model, your Android and app version, a random ID for this installation, and the last lines
-of Voice's log, like when a scan started or playback paused. Voice keeps the names of your books and files out of
-its log, but an error from Android itself can name the file it happened with.
+Disinstallando ABK Player si ferma tutto. Poiché nessun dato arriva al Club dell'Audiolibro, non ci sono dati personali
+da consultare, correggere o cancellare. Per domande puoi scriverci tramite le
+[segnalazioni del progetto su GitHub](https://github.com/clubaudiolibro/abk-player/issues).
 
-Crash reports are always on in the Google Play build. Crashlytics deletes them after 90 days.
+## Contatti
 
-### Usage analytics, only if you agree
+Club dell'Audiolibro, [github.com/clubaudiolibro/abk-player](https://github.com/clubaudiolibro/abk-player)
 
-When you set up Voice, it asks if it may collect anonymous usage data. Analytics stays off until you agree, and you can
-turn it off anytime in the settings.
+Se ABK Player inizierà a inviare un nuovo tipo di dati, questa pagina cambierà con quella versione.
 
-With analytics on, Voice sends Google Analytics for Firebase which screens you open and which features you use, like
-play and pause, the sleep timer or adding a folder. It never sends the names of your books or files. Google adds your
-device model, your Android and app version, your language and an approximate location, like your country, taken from
-your IP address. Google keeps this data for at most 14 months.
-
-### Remote settings
-
-When Voice starts, it asks Firebase Remote Config for settings, like whether a new feature is turned on. The request
-includes a random ID for this installation and the app version.
-
-### Support and ratings
-
-Supporting Voice runs through Google Play's billing, and the rating prompt opens Google Play's review dialog. Google
-handles both under its own privacy policy.
-
-## Who sees the data
-
-Only I see the crash reports and analytics, in the Firebase console. I use them to fix bugs and to decide what to work
-on next. I don't sell data, show ads or use data for marketing. Google stores the data for me and may process it
-outside the EU. See [Firebase's privacy information](https://firebase.google.com/support/privacy).
-
-Analytics runs on your consent (Art. 6(1)(a) GDPR). Crash reports and remote settings rely on my legitimate interest in
-keeping Voice working (Art. 6(1)(f) GDPR).
-
-## Your rights
-
-You can turn analytics off anytime, and uninstalling Voice stops everything. You can ask me what data I have about you,
-and have it corrected or deleted. You can also object to its use and complain to a data protection authority.
-
-## Contact
-
-Paul Woitaschek, [woitaschek@gmail.com](mailto:woitaschek@gmail.com)
-
-When Voice starts sending a new kind of data, this page changes with that release.
-
-Last updated: 2026-11-18
+Ultimo aggiornamento: 2026-12-03

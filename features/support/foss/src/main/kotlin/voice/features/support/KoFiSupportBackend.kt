@@ -37,6 +37,6 @@ class KoFiSupportBackend(private val navigator: Navigator) : SupportBackend {
   override fun manageSubscription() {}
 
   private companion object {
-    const val KO_FI_URL = "https://ko-fi.com/paul_voice"
+    const val KO_FI_URL = "https://github.com/clubaudiolibro/abk-player"
   }
 }

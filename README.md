@@ -1,6 +1,6 @@
 # ABK Player
 
-Versione personale di [Voice](https://github.com/PaulWoitaschek/Voice) di Paul Woitaschek, modificata per il Club dell'Audiolibro. Distribuita con la stessa licenza GNU GPLv3. Rispetto all'originale cambiano nome, identificativo dell'app e compilazione automatica (`.github/workflows/build-apk.yml`). Ogni push su `main` pubblica un APK firmato tra le Release.
+Versione personale di [Voice](https://github.com/PaulWoitaschek/Voice) di Paul Woitaschek, modificata per il Club dell'Audiolibro. Distribuita con la stessa licenza GNU GPLv3. Rispetto all'originale cambiano nome, icona, testi, link di aiuto e informativa sulla privacy ([PRIVACY.md](PRIVACY.md)), identificativo dell'app e compilazione automatica (`.github/workflows/build-apk.yml`). Dopo un merge da Voice, `python3 scripts/abk_rebrand_strings.py` rimette il nome ABK Player nelle traduzioni. Ogni push su `main` pubblica un APK firmato tra le Release.
 
 ---
 

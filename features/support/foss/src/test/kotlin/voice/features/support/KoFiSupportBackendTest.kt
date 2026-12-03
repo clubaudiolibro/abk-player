@@ -34,7 +34,7 @@ class KoFiSupportBackendTest {
     backend.openKoFi()
 
     verify(exactly = 1) {
-      navigator.goTo(Destination.Website("https://ko-fi.com/paul_voice"))
+      navigator.goTo(Destination.Website("https://github.com/clubaudiolibro/abk-player"))
     }
   }
 

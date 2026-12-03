@@ -6,14 +6,19 @@ import androidx.core.net.toUri
 /** Where listeners can get help and tell about their ideas and problems. */
 object FeedbackLinks {
 
-  const val QUESTIONS = "https://github.com/PaulWoitaschek/Voice/discussions/categories/q-a"
-  const val IDEAS = "https://github.com/PaulWoitaschek/Voice/discussions/categories/ideas"
-  const val FAQ = "https://voice.woitaschek.de/faq/"
+  const val HOME = "https://github.com/clubaudiolibro/abk-player"
+  const val QUESTIONS = "$HOME/issues"
+  const val IDEAS = "$HOME/issues"
+  const val FAQ = "$HOME#readme"
+  const val PRIVACY_POLICY = "$HOME/blob/main/PRIVACY.md"
   const val EMAIL = "audiobook@posteo.de"
+
+  /** ABK Player asks for no donations: the support screen is for Voice's developer. */
+  val showSupport: Boolean = false
 
   /** A new bug report, filled in with the app version and the device. */
   fun bugReport(versionName: String): String {
-    return "https://github.com/PaulWoitaschek/Voice/issues/new"
+    return "$HOME/issues/new"
       .toUri()
       .buildUpon()
       .appendQueryParameter("template", "bug.yml")
