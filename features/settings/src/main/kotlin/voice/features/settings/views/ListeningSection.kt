@@ -79,6 +79,7 @@ import java.text.NumberFormat
 import kotlin.math.PI
 import kotlin.math.sin
 import kotlin.time.Duration
+import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 import voice.core.strings.R as StringsR
 import voice.core.ui.R as UiR
@@ -88,6 +89,7 @@ import voice.features.settings.AUTO_REWIND_RANGE
 import voice.features.settings.SEEK_TIME_RANGE
 
 private val SEEK_TIME_PRESETS = listOf(10, 15, 20, 30, 60).map { it.seconds }
+private val LONG_SEEK_TIME_PRESETS = listOf(15.seconds, 30.seconds, 1.minutes, 2.minutes)
 private val AUTO_REWIND_PRESETS = listOf(0, 2, 5, 10, 20).map { it.seconds }
 private val STEP = 1.seconds
 
@@ -97,6 +99,8 @@ internal fun ListeningSection(
   autoRewind: Duration,
   onSeekTimeChange: (Duration) -> Unit,
   onSeekTimeStep: (Duration) -> Unit,
+  longSeekTime: Duration,
+  onLongSeekTimeChange: (Duration) -> Unit,
   onAutoRewindChange: (Duration) -> Unit,
   onAutoRewindStep: (Duration) -> Unit,
   lockScreenSlider: Boolean,
@@ -117,6 +121,11 @@ internal fun ListeningSection(
       onValueChange = onSeekTimeChange,
       onStep = onSeekTimeStep,
       illustration = { SkipIllustration(seekTime) },
+    )
+    Spacer(Modifier.height(28.dp))
+    LongSeekTimeSetting(
+      value = longSeekTime,
+      onValueChange = onLongSeekTimeChange,
     )
     Spacer(Modifier.height(28.dp))
     SecondsSetting(
@@ -210,6 +219,72 @@ private fun SecondsSetting(
       presets = presets,
       onValueChange = onValueChange,
     )
+  }
+}
+
+@Composable
+private fun LongSeekTimeSetting(
+  value: Duration,
+  onValueChange: (Duration) -> Unit,
+) {
+  Column {
+    Text(
+      modifier = Modifier.padding(horizontal = IslandContentPadding).semantics { heading() },
+      text = stringResource(StringsR.string.settings_playback_long_seek_time_title),
+      style = MaterialTheme.typography.titleMedium,
+    )
+    Spacer(Modifier.height(2.dp))
+    Text(
+      modifier = Modifier.padding(horizontal = IslandContentPadding),
+      text = stringResource(StringsR.string.settings_playback_long_seek_time_summary),
+      style = MaterialTheme.typography.bodyMedium,
+      color = LocalContentColor.current.copy(alpha = 0.8F),
+    )
+    Spacer(Modifier.height(12.dp))
+    val minutesShort = stringResource(StringsR.string.sleep_timer_dialog_minutes_short)
+    Row(
+      modifier =
+        Modifier.fillMaxWidth().padding(horizontal = IslandContentPadding).selectableGroup(),
+      horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+    ) {
+      LONG_SEEK_TIME_PRESETS.forEachIndexed { index, preset ->
+        val minutes = preset.inWholeMinutes.toInt()
+        val description =
+          if (minutes == 0) secondsText(preset)
+          else pluralStringResource(StringsR.plurals.duration_minutes, minutes, minutes)
+        ToggleButton(
+          checked = value == preset,
+          onCheckedChange = { onValueChange(preset) },
+          modifier =
+            Modifier.weight(1F).semantics {
+              role = Role.RadioButton
+              contentDescription = description
+            },
+          shapes =
+            when (index) {
+              0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+              LONG_SEEK_TIME_PRESETS.lastIndex ->
+                ButtonGroupDefaults.connectedTrailingButtonShapes()
+              else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+            },
+          colors =
+            ToggleButtonDefaults.colors(
+              containerColor = MaterialTheme.colorScheme.surfaceBright,
+              contentColor = MaterialTheme.colorScheme.onSurface,
+              checkedContainerColor = MaterialTheme.colorScheme.secondary,
+              checkedContentColor = MaterialTheme.colorScheme.onSecondary,
+            ),
+          contentPadding = PaddingValues(horizontal = 4.dp),
+        ) {
+          Text(
+            text = if (minutes == 0) "${preset.inWholeSeconds} s" else "$minutes $minutesShort",
+            style = MaterialTheme.typography.labelLarge,
+            maxLines = 1,
+            softWrap = false,
+          )
+        }
+      }
+    }
   }
 }
 

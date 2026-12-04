@@ -433,6 +433,8 @@
     <string name="onboarding.welcome.subtitle">ABK Player afspiller lydbøgerne på din telefon og husker, hvor du er nået til i hver enkelt. Gratis, uden reklamer og uden konto.</string>
     <string name="onboarding.welcome.title">Lavet til dine lydbøger</string>
     <string name="playback.action.fast_forward">Spol fremad</string>
+    <string name="playback.action.long_fast_forward">Langt spol fremad</string>
+    <string name="playback.action.long_rewind">Langt spol tilbage</string>
     <string name="playback.action.pause">Pause</string>
     <string name="playback.action.play">Afspil</string>
     <string name="playback.action.rewind">Spol tilbage</string>
@@ -534,6 +536,8 @@
     <string name="settings.playback.auto_rewind.title">Automatisk tilbagespoling</string>
     <string name="settings.playback.lock_screen_slider.summary">Spol gennem kapitlet fra låseskærmen og notifikationen. Slå den fra, så du ikke kommer til at spole ved et uheld.</string>
     <string name="settings.playback.lock_screen_slider.title">Skyder på låseskærmen</string>
+    <string name="settings.playback.long_seek_time.summary">Hvor langt de yderste knapper springer tilbage og frem</string>
+    <string name="settings.playback.long_seek_time.title">Langt springinterval</string>
     <string name="settings.playback.seek_time.summary">Hvor langt der springes tilbage og frem</string>
     <string name="settings.playback.seek_time.title">Springinterval</string>
     <string name="settings.subtitle">Gør ABK Player til din egen</string>

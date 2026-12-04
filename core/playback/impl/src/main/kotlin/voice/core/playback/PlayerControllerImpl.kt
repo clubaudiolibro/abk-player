@@ -61,6 +61,7 @@ class PlayerControllerImpl(
   private val bookRepository: BookRepository,
   private val mediaItemProvider: MediaItemProvider,
   private val historyRecorder: ListeningHistoryRecorder,
+  private val longSeekTimeStore: LongSeekTimeStore,
 ) : PlayerController {
 
   private val connection = MediaControllerConnection {
@@ -124,10 +125,25 @@ class PlayerControllerImpl(
   override fun rewind(source: ListeningEvent.Source) =
     skip(Player.COMMAND_SEEK_BACK, ListeningEvent.Type.SkipBack, source) { it.seekBack() }
 
+  override fun longSkip(forward: Boolean) {
+    scope.launch {
+      val command = CustomCommand.SkipBy(longSeekTimeStore.data.first(), forward)
+      if (forward) {
+        skip(Player.COMMAND_SEEK_FORWARD, ListeningEvent.Type.SkipForward) {
+          it.sendCustomCommand(command)
+        }
+      } else {
+        skip(Player.COMMAND_SEEK_BACK, ListeningEvent.Type.SkipBack) {
+          it.sendCustomCommand(command)
+        }
+      }
+    }
+  }
+
   private fun skip(
     command: Int,
     type: ListeningEvent.Type,
-    source: ListeningEvent.Source,
+    source: ListeningEvent.Source = ListeningEvent.Source.App,
     seek: (MediaController) -> Unit,
   ) {
     scope.launch {

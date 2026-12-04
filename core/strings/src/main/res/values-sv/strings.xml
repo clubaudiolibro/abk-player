@@ -433,6 +433,8 @@
     <string name="onboarding.welcome.subtitle">ABK Player spelar upp ljudböckerna på din telefon och kommer ihåg var du slutade i varje bok. Gratis, utan reklam och utan konto.</string>
     <string name="onboarding.welcome.title">Gjord för dina ljudböcker</string>
     <string name="playback.action.fast_forward">Snabbspola framåt</string>
+    <string name="playback.action.long_fast_forward">Lång snabbspolning framåt</string>
+    <string name="playback.action.long_rewind">Lång spolning bakåt</string>
     <string name="playback.action.pause">Pausa</string>
     <string name="playback.action.play">Spela</string>
     <string name="playback.action.rewind">Spola bakåt</string>
@@ -534,6 +536,8 @@
     <string name="settings.playback.auto_rewind.title">Automatisk bakåtspolning</string>
     <string name="settings.playback.lock_screen_slider.summary">Spola genom kapitlet från låsskärmen och aviseringen. Stäng av det, så att en oavsiktlig beröring inte får dig att tappa bort var du var.</string>
     <string name="settings.playback.lock_screen_slider.title">Reglage på låsskärmen</string>
+    <string name="settings.playback.long_seek_time.summary">Hur långt de yttre spolknapparna hoppar</string>
+    <string name="settings.playback.long_seek_time.title">Lång hopplängd</string>
     <string name="settings.playback.seek_time.summary">Hur långt bakåt- och framåtspolning hoppar</string>
     <string name="settings.playback.seek_time.title">Hopplängd</string>
     <string name="settings.subtitle">Gör ABK Player till ditt eget</string>

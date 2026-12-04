@@ -18,6 +18,7 @@ import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
 import kotlinx.coroutines.delay
@@ -47,6 +48,7 @@ import voice.core.kioskmode.KioskModeDemoData
 import voice.core.kioskmode.KioskModeFeatureFlag
 import voice.core.playback.AutoRewindAmountStore
 import voice.core.playback.LockScreenSliderStore
+import voice.core.playback.LongSeekTimeStore
 import voice.core.playback.SeekTimeStore
 import voice.core.sleeptimer.SleepTimerPreference
 import voice.core.sleeptimer.SleepTimerPreferenceStore
@@ -117,6 +119,7 @@ class SettingsViewModelTest {
       coverColorsStore = CoverColorsStore(coverColorsStore),
       autoRewindAmountStore = AutoRewindAmountStore(autoRewindAmountStore),
       seekTimeStore = SeekTimeStore(seekTimeStore),
+      longSeekTimeStore = LongSeekTimeStore(MemoryDataStore(1.minutes)),
       lockScreenSliderStore = LockScreenSliderStore(lockScreenSliderStore),
       navigator = navigator,
       appInfoProvider = appInfoProvider,

@@ -433,6 +433,8 @@
     <string name="onboarding.welcome.subtitle">ABK Player ги пушта аудио книгите на вашиот телефон и памети каде застанавте во секоја од нив. Бесплатно, без реклами и без сметка.</string>
     <string name="onboarding.welcome.title">Создадено за вашите аудио книги</string>
     <string name="playback.action.fast_forward">Премотај напред</string>
+    <string name="playback.action.long_fast_forward">Долго премотување напред</string>
+    <string name="playback.action.long_rewind">Долго враќање назад</string>
     <string name="playback.action.pause">Пауза</string>
     <string name="playback.action.play">Пушти</string>
     <string name="playback.action.rewind">Врати назад</string>
@@ -534,6 +536,8 @@
     <string name="settings.playback.auto_rewind.title">Автоматско враќање назад</string>
     <string name="settings.playback.lock_screen_slider.summary">Премотувајте низ поглавјето од заклучениот екран и известувањето. Исклучете го за да не го изгубите местото со случаен допир.</string>
     <string name="settings.playback.lock_screen_slider.title">Лизгач на заклучениот екран</string>
+    <string name="settings.playback.long_seek_time.summary">Колку далеку скокаат надворешните копчиња за премотување</string>
+    <string name="settings.playback.long_seek_time.title">Долг чекор на премотување</string>
     <string name="settings.playback.seek_time.summary">Колку далеку скокаат враќањето и брзото премотување</string>
     <string name="settings.playback.seek_time.title">Чекор на премотување</string>
     <string name="settings.subtitle">Направете го ABK Player свој</string>

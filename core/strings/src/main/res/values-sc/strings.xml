@@ -433,6 +433,8 @@
     <string name="onboarding.welcome.subtitle">ABK Player ti faghet ascurtare sos audiolibros de su telèfonu tuo e tenet a mente in ue fias in cadaunu. De badas, chene publitzidade e chene contu.</string>
     <string name="onboarding.welcome.title">Fatu pro sos audiolibros tuos</string>
     <string name="playback.action.fast_forward">In antis lestru</string>
+    <string name="playback.action.long_fast_forward">In antis meda</string>
+    <string name="playback.action.long_rewind">In segus meda</string>
     <string name="playback.action.pause">Pàusa</string>
     <string name="playback.action.play">Reprodue</string>
     <string name="playback.action.rewind">Torra in segus</string>
@@ -534,6 +536,8 @@
     <string name="settings.playback.auto_rewind.title">Torra in segus in automàticu</string>
     <string name="settings.playback.lock_screen_slider.summary">Trìsina in su capìtulu dae s\'ischermu de blocu e dae sa notìfica. Disativa·lu pro chi unu tocu pro isbàlliu non ti fatzat pèrdere in ue fias.</string>
     <string name="settings.playback.lock_screen_slider.title">Cursore in s\'ischermu de blocu</string>
+    <string name="settings.playback.long_seek_time.summary">Cantu brincant is butones de foras pro torrare in segus e andare a in antis</string>
+    <string name="settings.playback.long_seek_time.title">Tempus de brincu longu</string>
     <string name="settings.playback.seek_time.summary">Cantu brincant su torrare in segus e s\'andare a in antis</string>
     <string name="settings.playback.seek_time.title">Tempus de brincare</string>
     <string name="settings.subtitle">Cunfigura ABK Player a gèniu tuo</string>

@@ -405,6 +405,8 @@
     <string name="onboarding.welcome.subtitle">ABK Player はスマートフォンに入っているオーディオブックを再生し、どこまで聴いたかを本ごとに覚えておきます。無料で広告なし、アカウントも不要です。</string>
     <string name="onboarding.welcome.title">オーディオブック専用アプリ</string>
     <string name="playback.action.fast_forward">早送り</string>
+    <string name="playback.action.long_fast_forward">長めの早送り</string>
+    <string name="playback.action.long_rewind">長めの巻き戻し</string>
     <string name="playback.action.pause">一時停止</string>
     <string name="playback.action.play">再生</string>
     <string name="playback.action.rewind">巻き戻し</string>
@@ -502,6 +504,8 @@
     <string name="settings.playback.auto_rewind.title">自動巻き戻し</string>
     <string name="settings.playback.lock_screen_slider.summary">ロック画面や通知から、チャプター内を移動できます。オフにすると、うっかり触れても再生位置がずれません。</string>
     <string name="settings.playback.lock_screen_slider.title">ロック画面のシークバー</string>
+    <string name="settings.playback.long_seek_time.summary">外側の巻き戻し・早送りボタンでスキップする長さ</string>
+    <string name="settings.playback.long_seek_time.title">長めのスキップ量</string>
     <string name="settings.playback.seek_time.summary">巻き戻しと早送りでスキップする長さ</string>
     <string name="settings.playback.seek_time.title">スキップ量</string>
     <string name="settings.subtitle">ABK Player を自分好みに</string>

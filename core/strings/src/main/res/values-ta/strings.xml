@@ -433,6 +433,8 @@
     <string name="onboarding.welcome.subtitle">ABK Player உங்கள் போனில் உள்ள ஆடியோபுக்குகளை இயக்கி, ஒவ்வொரு புத்தகத்திலும் நீங்கள் நிறுத்திய இடத்தை நினைவில் வைத்திருக்கும். இலவசம், விளம்பரங்கள் இல்லை, கணக்கும் தேவையில்லை.</string>
     <string name="onboarding.welcome.title">உங்கள் ஆடியோபுக்குகளுக்காக உருவானது</string>
     <string name="playback.action.fast_forward">வேகமாக முன்னோக்கி</string>
+    <string name="playback.action.long_fast_forward">நீண்ட முன்னோக்கி</string>
+    <string name="playback.action.long_rewind">நீண்ட பின்னோக்கி</string>
     <string name="playback.action.pause">இடைநிறுத்து</string>
     <string name="playback.action.play">இயக்கு</string>
     <string name="playback.action.rewind">பின்னோக்கி</string>
@@ -534,6 +536,8 @@
     <string name="settings.playback.auto_rewind.title">தானாகப் பின்னோக்கி</string>
     <string name="settings.playback.lock_screen_slider.summary">பூட்டுத் திரையிலும் அறிவிப்பிலும் அத்தியாயத்தில் முன்னும் பின்னும் செல்லலாம். தவறுதலாகத் தொட்டாலும் நீங்கள் கேட்ட இடம் மாறாமல் இருக்க இதை முடக்கவும்.</string>
     <string name="settings.playback.lock_screen_slider.title">பூட்டுத் திரை ஸ்லைடர்</string>
+    <string name="settings.playback.long_seek_time.summary">வெளிப் பின்னோக்கி, முன்னோக்கி பொத்தான்கள் எவ்வளவு தாவும்</string>
+    <string name="settings.playback.long_seek_time.title">நீண்ட தாவும் நேரம்</string>
     <string name="settings.playback.seek_time.summary">பின்னோக்கியும் முன்னோக்கியும் எவ்வளவு தாவும்</string>
     <string name="settings.playback.seek_time.title">தாவும் நேரம்</string>
     <string name="settings.subtitle">ABK Player-ஐ உங்களுடையதாக்குங்கள்</string>

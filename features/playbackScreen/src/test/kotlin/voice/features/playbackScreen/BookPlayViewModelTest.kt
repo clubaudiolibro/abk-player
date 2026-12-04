@@ -54,6 +54,7 @@ import voice.core.kioskmode.KioskModeFeatureFlag
 import voice.core.playback.CurrentBookResolver
 import voice.core.playback.LastPlaybackSpeedStore
 import voice.core.playback.LivePlaybackState
+import voice.core.playback.LongSeekTimeStore
 import voice.core.playback.PlayerController
 import voice.core.playback.SeekTimeStore
 import voice.core.playback.history.ListeningHistoryRecorder
@@ -168,6 +169,7 @@ class BookPlayViewModelTest {
       batteryOptimization = mockk(),
       sleepTimerPreferenceStore = SleepTimerPreferenceStore(sleepTimerDataStore),
       seekTimeStore = SeekTimeStore(MemoryDataStore(20.seconds)),
+      longSeekTimeStore = LongSeekTimeStore(MemoryDataStore(1.minutes)),
       bookId = book.id,
       dispatcherProvider =
         DispatcherProvider(scope.coroutineContext, scope.coroutineContext, scope.coroutineContext),
@@ -1084,6 +1086,7 @@ class BookPlayViewModelTest {
       batteryOptimization = mockk { coEvery { shouldRequest() } returns false },
       sleepTimerPreferenceStore = SleepTimerPreferenceStore(sleepTimerDataStore),
       seekTimeStore = SeekTimeStore(MemoryDataStore(20.seconds)),
+      longSeekTimeStore = LongSeekTimeStore(MemoryDataStore(1.minutes)),
       bookId = book.id,
       dispatcherProvider =
         DispatcherProvider(

@@ -545,6 +545,8 @@
     <string name="onboarding.welcome.subtitle">يشغّل ABK Player الكتب الصوتية الموجودة على هاتفك ويتذكّر موضع استماعك في كل كتاب. مجاني، بلا إعلانات ودون حساب.</string>
     <string name="onboarding.welcome.title">مصمّم لكتبك الصوتية</string>
     <string name="playback.action.fast_forward">تقديم سريع</string>
+    <string name="playback.action.long_fast_forward">تقديم طويل</string>
+    <string name="playback.action.long_rewind">إرجاع طويل</string>
     <string name="playback.action.pause">إيقاف مؤقت</string>
     <string name="playback.action.play">تشغيل</string>
     <string name="playback.action.rewind">إرجاع</string>
@@ -662,6 +664,8 @@
     <string name="settings.playback.auto_rewind.title">إرجاع آلي</string>
     <string name="settings.playback.lock_screen_slider.summary">يتيح التنقل داخل الفصل بالسحب من شاشة القفل والإشعار. عند إيقافه، لن تُضيّع لمسة عابرة موضعك.</string>
     <string name="settings.playback.lock_screen_slider.title">شريط التقدم في شاشة القفل</string>
+    <string name="settings.playback.long_seek_time.summary">مقدار القفز عند أزرار الإرجاع والتقديم الخارجية</string>
+    <string name="settings.playback.long_seek_time.title">مقدار القفز الطويل</string>
     <string name="settings.playback.seek_time.summary">مقدار القفز عند الإرجاع والتقديم السريع</string>
     <string name="settings.playback.seek_time.title">مقدار القفز</string>
     <string name="settings.subtitle">تطبيق ABK Player على طريقتك</string>

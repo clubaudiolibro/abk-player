@@ -433,6 +433,8 @@
     <string name="onboarding.welcome.subtitle">با ABK Player به کتاب‌های صوتی روی گوشی‌تان گوش دهید و هر کتاب را از همان جایی که مانده بودید ادامه دهید. رایگان، بدون تبلیغات و بدون نیاز به حساب کاربری.</string>
     <string name="onboarding.welcome.title">مخصوص کتاب‌های صوتی شما</string>
     <string name="playback.action.fast_forward">جلو بردن سریع</string>
+    <string name="playback.action.long_fast_forward">جلو بردن طولانی</string>
+    <string name="playback.action.long_rewind">عقب بردن طولانی</string>
     <string name="playback.action.pause">توقف</string>
     <string name="playback.action.play">پخش</string>
     <string name="playback.action.rewind">عقب بردن</string>
@@ -534,6 +536,8 @@
     <string name="settings.playback.auto_rewind.title">عقب بردن خودکار</string>
     <string name="settings.playback.lock_screen_slider.summary">از صفحه قفل و اعلان، در فصل جلو و عقب بروید. خاموشش کنید تا یک لمس ناخواسته جایی را که بودید از دستتان نگیرد.</string>
     <string name="settings.playback.lock_screen_slider.title">نوار پیشرفت در صفحه قفل</string>
+    <string name="settings.playback.long_seek_time.summary">میزان پرش دکمه‌های بیرونی عقب و جلو بردن</string>
+    <string name="settings.playback.long_seek_time.title">میزان پرش طولانی</string>
     <string name="settings.playback.seek_time.summary">میزان پرش عقب و جلو بردن سریع</string>
     <string name="settings.playback.seek_time.title">میزان پرش</string>
     <string name="settings.subtitle">ABK Player را مال خودتان کنید</string>

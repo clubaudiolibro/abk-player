@@ -433,6 +433,8 @@
     <string name="onboarding.welcome.subtitle">ABK Player आपके फ़ोन पर मौजूद ऑडियोबुक चलाती है और हर पुस्तक में आपकी जगह याद रखती है। मुफ़्त, बिना विज्ञापन और बिना खाते के।</string>
     <string name="onboarding.welcome.title">खास आपकी ऑडियोबुक के लिए</string>
     <string name="playback.action.fast_forward">फ़ास्ट फ़ॉरवर्ड</string>
+    <string name="playback.action.long_fast_forward">लंबा फ़ास्ट फ़ॉरवर्ड</string>
+    <string name="playback.action.long_rewind">लंबा रिवाइंड</string>
     <string name="playback.action.pause">रोकें</string>
     <string name="playback.action.play">चलाएँ</string>
     <string name="playback.action.rewind">रिवाइंड</string>
@@ -534,6 +536,8 @@
     <string name="settings.playback.auto_rewind.title">ऑटो रिवाइंड</string>
     <string name="settings.playback.lock_screen_slider.summary">लॉक स्क्रीन और सूचना से खींचकर अध्याय में आगे-पीछे जाएँ। बंद करने पर गलती से छूने से आपकी जगह नहीं खोएगी।</string>
     <string name="settings.playback.lock_screen_slider.title">लॉक स्क्रीन स्लाइडर</string>
+    <string name="settings.playback.long_seek_time.summary">बाहरी रिवाइंड और फ़ास्ट फ़ॉरवर्ड बटन कितनी दूर जाते हैं</string>
+    <string name="settings.playback.long_seek_time.title">लंबे जंप की अवधि</string>
     <string name="settings.playback.seek_time.summary">रिवाइंड और फ़ास्ट फ़ॉरवर्ड कितनी दूर जाते हैं</string>
     <string name="settings.playback.seek_time.title">जंप की अवधि</string>
     <string name="settings.subtitle">ABK Player को अपना बनाएँ</string>

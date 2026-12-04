@@ -7,6 +7,7 @@ import androidx.media3.common.Player
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
 import kotlin.time.Clock
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.ZERO
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.CoroutineScope
@@ -180,26 +181,40 @@ class VoicePlayer(
     scope.launch {
       val skipAmount = seekTimeStore.data.first()
       recordExternalCommand(source, ListeningEvent.Type.SkipForward, position)
+      seekForwardBy(skipAmount)
+    }
+  }
 
-      val currentPosition =
-        player.currentPosition.takeUnless { it == C.TIME_UNSET }?.milliseconds?.coerceAtLeast(ZERO)
-          ?: return@launch
-      val newPosition = currentPosition + skipAmount
+  /** The app records the skip itself, so this doesn't. */
+  fun skipBy(
+    amount: Duration,
+    forward: Boolean,
+  ) {
+    if (forward) {
+      seekForwardBy(amount)
+    } else {
+      player.seekBackBy(amount, crossMediaItems = true)
+    }
+  }
 
-      val duration =
-        player.duration.takeUnless { it == C.TIME_UNSET }?.milliseconds ?: return@launch
+  private fun seekForwardBy(skipAmount: Duration) {
+    val currentPosition =
+      player.currentPosition.takeUnless { it == C.TIME_UNSET }?.milliseconds?.coerceAtLeast(ZERO)
+        ?: return
+    val newPosition = currentPosition + skipAmount
 
-      if (newPosition > duration) {
-        if (nextMediaItemIndex == C.INDEX_UNSET) {
-          val (index, endMs) = player.nextChapterTarget() ?: return@launch
-          player.seekTo(index, endMs)
-        } else {
-          // The listener should hear the first words of the new chapter.
-          player.seekTo(nextMediaItemIndex, 0)
-        }
+    val duration = player.duration.takeUnless { it == C.TIME_UNSET }?.milliseconds ?: return
+
+    if (newPosition > duration) {
+      if (nextMediaItemIndex == C.INDEX_UNSET) {
+        val (index, endMs) = player.nextChapterTarget() ?: return
+        player.seekTo(index, endMs)
       } else {
-        player.seekTo(newPosition.inWholeMilliseconds)
+        // The listener should hear the first words of the new chapter.
+        player.seekTo(nextMediaItemIndex, 0)
       }
+    } else {
+      player.seekTo(newPosition.inWholeMilliseconds)
     }
   }
 

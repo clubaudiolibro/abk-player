@@ -489,6 +489,8 @@
     <string name="onboarding.welcome.subtitle">ABK Player prehráva zvukové knihy vo vašom telefóne a pri každej si pamätá, kde ste skončili. Zadarmo, bez reklám a bez účtu.</string>
     <string name="onboarding.welcome.title">Stvorené pre vaše zvukové knihy</string>
     <string name="playback.action.fast_forward">Dopredu</string>
+    <string name="playback.action.long_fast_forward">Ďaleko dopredu</string>
+    <string name="playback.action.long_rewind">Ďaleko dozadu</string>
     <string name="playback.action.pause">Pozastaviť</string>
     <string name="playback.action.play">Prehrať</string>
     <string name="playback.action.rewind">Dozadu</string>
@@ -598,6 +600,8 @@
     <string name="settings.playback.auto_rewind.title">Automaticky pretočiť dozadu</string>
     <string name="settings.playback.lock_screen_slider.summary">Posúvajte sa v kapitole z uzamknutej obrazovky a upozornenia. Vypnite ho, aby náhodný dotyk nepresunul prehrávanie inam.</string>
     <string name="settings.playback.lock_screen_slider.title">Posúvač na uzamknutej obrazovke</string>
+    <string name="settings.playback.long_seek_time.summary">Ako ďaleko skáču vonkajšie tlačidlá dozadu a dopredu</string>
+    <string name="settings.playback.long_seek_time.title">Dlhý skok o</string>
     <string name="settings.playback.seek_time.summary">Ako ďaleko skáče pretáčanie dozadu a dopredu</string>
     <string name="settings.playback.seek_time.title">Preskočiť o</string>
     <string name="settings.subtitle">Prispôsobte si ABK Player</string>

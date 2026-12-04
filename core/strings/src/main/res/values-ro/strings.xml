@@ -461,6 +461,8 @@
     <string name="onboarding.welcome.subtitle">ABK Player redă cărțile audio de pe telefonul tău și ține minte unde ai rămas în fiecare. Gratuit, fără reclame și fără cont.</string>
     <string name="onboarding.welcome.title">Creat pentru cărțile tale audio</string>
     <string name="playback.action.fast_forward">Derulare rapidă înainte</string>
+    <string name="playback.action.long_fast_forward">Derulare lungă înainte</string>
+    <string name="playback.action.long_rewind">Derulare lungă înapoi</string>
     <string name="playback.action.pause">Pauză</string>
     <string name="playback.action.play">Redare</string>
     <string name="playback.action.rewind">Derulare înapoi</string>
@@ -566,6 +568,8 @@
     <string name="settings.playback.auto_rewind.title">Derulare înapoi automată</string>
     <string name="settings.playback.lock_screen_slider.summary">Derulează prin capitol de pe ecranul de blocare și din notificare. Dezactiveaz-o, ca o atingere din greșeală să nu te mute de unde ai rămas.</string>
     <string name="settings.playback.lock_screen_slider.title">Bara de pe ecranul de blocare</string>
+    <string name="settings.playback.long_seek_time.summary">Cât de mult sar butoanele exterioare de derulare</string>
+    <string name="settings.playback.long_seek_time.title">Pas lung de derulare</string>
     <string name="settings.playback.seek_time.summary">Cât de mult sar derularea înapoi și înainte</string>
     <string name="settings.playback.seek_time.title">Pas derulare</string>
     <string name="settings.subtitle">Fă ABK Player al tău</string>

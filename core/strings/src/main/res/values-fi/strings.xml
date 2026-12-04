@@ -433,6 +433,8 @@
     <string name="onboarding.welcome.subtitle">ABK Player toistaa puhelimesi äänikirjat ja muistaa jokaisesta, mihin jäit. Ilmainen, ei mainoksia eikä tiliä.</string>
     <string name="onboarding.welcome.title">Tehty äänikirjoillesi</string>
     <string name="playback.action.fast_forward">Pikakelaus</string>
+    <string name="playback.action.long_fast_forward">Pitkä pikakelaus</string>
+    <string name="playback.action.long_rewind">Pitkä takaisinkelaus</string>
     <string name="playback.action.pause">Tauko</string>
     <string name="playback.action.play">Toisto</string>
     <string name="playback.action.rewind">Takaisinkelaus</string>
@@ -534,6 +536,8 @@
     <string name="settings.playback.auto_rewind.title">Automaattinen takaisinkelaus</string>
     <string name="settings.playback.lock_screen_slider.summary">Kelaa lukua lukitusnäytöltä ja ilmoituksesta. Poista se käytöstä, jotta vahingossa osunut kosketus ei siirrä sinua pois kohdastasi.</string>
     <string name="settings.playback.lock_screen_slider.title">Lukitusnäytön liukusäädin</string>
+    <string name="settings.playback.long_seek_time.summary">Kuinka pitkälle uloimmat kelauspainikkeet hyppäävät</string>
+    <string name="settings.playback.long_seek_time.title">Pitkän siirtymän pituus</string>
     <string name="settings.playback.seek_time.summary">Kuinka pitkälle taakse- ja eteenpäinkelaus hyppäävät</string>
     <string name="settings.playback.seek_time.title">Siirtymän pituus</string>
     <string name="settings.subtitle">Tee ABK Playerista omasi</string>

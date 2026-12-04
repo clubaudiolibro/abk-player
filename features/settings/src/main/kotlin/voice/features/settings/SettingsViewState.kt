@@ -3,6 +3,7 @@ package voice.features.settings
 import java.time.LocalTime
 import java.time.YearMonth
 import kotlin.time.Duration
+import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 import voice.core.data.supporter.SupporterBadge
 import voice.core.ui.ThemeColorScheme
@@ -15,6 +16,7 @@ data class SettingsViewState(
   val coverColors: Boolean,
   val dynamicColorAvailable: Boolean,
   val seekTime: Duration,
+  val longSeekTime: Duration,
   val autoRewind: Duration,
   val lockScreenSlider: Boolean,
   val appVersion: String,
@@ -40,6 +42,7 @@ data class SettingsViewState(
         coverColors = true,
         dynamicColorAvailable = true,
         seekTime = 20.seconds,
+        longSeekTime = 1.minutes,
         autoRewind = 2.seconds,
         lockScreenSlider = true,
         appVersion = "1.2.3",

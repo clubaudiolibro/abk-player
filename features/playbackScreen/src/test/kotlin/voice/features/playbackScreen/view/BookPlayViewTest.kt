@@ -183,6 +183,7 @@ class BookPlayViewTest {
               onPlayClick = {},
               onRewindClick = {},
               onFastForwardClick = {},
+              onLongSkipClick = {},
               onSeek = {},
               onSleepTimerClick = {},
               onBookmarkClick = {},
