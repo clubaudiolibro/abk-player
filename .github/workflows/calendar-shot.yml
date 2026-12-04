@@ -1,0 +1,20 @@
+name: Calendar shot
+on:
+  push:
+    branches: [claude/calendar-preview-shot]
+permissions:
+  contents: write
+jobs:
+  shot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/build_setup
+      - run: ./gradlew :features:bookOverview:testDebugUnitTest --tests "voice.features.bookOverview.stats.CalendarShotTest"
+      - if: always()
+        run: |
+          ls -la shots || true
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -f shots || true
+          git commit -m "Add calendar shots" && git push || true
