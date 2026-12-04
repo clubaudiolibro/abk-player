@@ -329,6 +329,12 @@
     <string name="library.survey.open">सर्वे में हिस्सा लें</string>
     <string name="library.survey.title">ABK Player को आकार देने में मदद करें</string>
     <string name="listening_stats.all_time">अब तक</string>
+    <string name="listening_stats.backup_export">आँकड़े निर्यात करें</string>
+    <string name="listening_stats.backup_export_failed">आँकड़े निर्यात नहीं हो सके</string>
+    <string name="listening_stats.backup_exported">आँकड़े निर्यात हो गए</string>
+    <string name="listening_stats.backup_import">आँकड़े आयात करें</string>
+    <string name="listening_stats.backup_import_failed">इस फ़ाइल में आयात करने के लिए कोई आँकड़े नहीं हैं</string>
+    <string name="listening_stats.backup_imported">आँकड़े आयात हो गए। नए सत्र: %d</string>
     <string name="listening_stats.books_finished">पूरी की गई पुस्तकें</string>
     <string name="listening_stats.calendar">कैलेंडर</string>
     <string name="listening_stats.calendar_empty">इस दिन कुछ नहीं सुना गया</string>

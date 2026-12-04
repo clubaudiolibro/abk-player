@@ -375,6 +375,12 @@
     <string name="library.survey.open">Пройти опитування</string>
     <string name="library.survey.title">Допоможіть розвивати ABK Player</string>
     <string name="listening_stats.all_time">Весь час</string>
+    <string name="listening_stats.backup_export">Експортувати статистику</string>
+    <string name="listening_stats.backup_export_failed">Не вдалося експортувати статистику</string>
+    <string name="listening_stats.backup_exported">Статистику експортовано</string>
+    <string name="listening_stats.backup_import">Імпортувати статистику</string>
+    <string name="listening_stats.backup_import_failed">У цьому файлі немає статистики для імпорту</string>
+    <string name="listening_stats.backup_imported">Статистику імпортовано. Нових сеансів: %d</string>
     <string name="listening_stats.books_finished">Прослухано книг</string>
     <string name="listening_stats.calendar">Календар</string>
     <string name="listening_stats.calendar_empty">Цього дня слухання не було</string>

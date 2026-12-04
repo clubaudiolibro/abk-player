@@ -329,6 +329,12 @@
     <string name="library.survey.open">கருத்துக்கணிப்பில் பங்கேற்கவும்</string>
     <string name="library.survey.title">ABK Player-ஐ வடிவமைக்க உதவுங்கள்</string>
     <string name="listening_stats.all_time">இதுவரை</string>
+    <string name="listening_stats.backup_export">புள்ளிவிவரங்களை ஏற்றுமதி செய்</string>
+    <string name="listening_stats.backup_export_failed">புள்ளிவிவரங்களை ஏற்றுமதி செய்ய முடியவில்லை</string>
+    <string name="listening_stats.backup_exported">புள்ளிவிவரங்கள் ஏற்றுமதி செய்யப்பட்டன</string>
+    <string name="listening_stats.backup_import">புள்ளிவிவரங்களை இறக்குமதி செய்</string>
+    <string name="listening_stats.backup_import_failed">இந்தக் கோப்பில் இறக்குமதி செய்ய புள்ளிவிவரங்கள் இல்லை</string>
+    <string name="listening_stats.backup_imported">புள்ளிவிவரங்கள் இறக்குமதி செய்யப்பட்டன. புதிய அமர்வுகள்: %d</string>
     <string name="listening_stats.books_finished">முடித்த புத்தகங்கள்</string>
     <string name="listening_stats.calendar">நாள்காட்டி</string>
     <string name="listening_stats.calendar_empty">இந்த நாளில் எதுவும் கேட்கப்படவில்லை</string>

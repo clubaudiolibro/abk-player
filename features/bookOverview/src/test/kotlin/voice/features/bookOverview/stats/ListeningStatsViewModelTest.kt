@@ -36,8 +36,10 @@ import voice.core.data.Book
 import voice.core.data.BookContent
 import voice.core.data.BookId
 import voice.core.data.ListeningSession
+import voice.core.data.StatsBook
 import voice.core.data.repo.BookContentRepo
 import voice.core.data.repo.BookRepository
+import voice.core.data.repo.ListeningArchive
 import voice.core.data.repo.ListeningStatsRepo
 import voice.core.data.supporter.SupporterBadge
 import voice.core.data.supporter.SupporterStatus
@@ -57,6 +59,7 @@ class ListeningStatsViewModelTest {
   private val today = LocalDate.of(2026, 11, 20)
 
   private val sessions = MutableStateFlow<List<ListeningSession>>(emptyList())
+  private val kept = MutableStateFlow<List<StatsBook>>(emptyList())
   private val books = MutableStateFlow<List<Book>>(emptyList())
   private val contents = MutableStateFlow<List<BookContent>>(emptyList())
   private val supporterStatus = MemoryDataStore(SupporterStatus())
@@ -92,6 +95,10 @@ class ListeningStatsViewModelTest {
       zone = { ZoneOffset.UTC },
       navigator = navigator,
       analytics = analytics,
+      archive =
+        mockk<ListeningArchive>(relaxed = true) {
+          every { books() } returns kept
+        },
     )
   }
 
@@ -520,6 +527,35 @@ class ListeningStatsViewModelTest {
 
     assertEquals(expected = LocalDate.of(2026, 10, 21), actual = state().calendar!!.selected)
   }
+
+  @Test
+  fun `a finished book, its files and its content gone, open the screen, the kept name and cover`() =
+    runTest {
+      val id = BookId("gone")
+      val cover = byteArrayOf(1, 2, 3)
+      kept.value = listOf(StatsBook(id, "Dune", cover))
+      sessions.value = listOf(session(today.atHour(8), 1.hours, bookId = id, reachedEnd = true))
+
+      val finished = state().finished.single().book
+      assertEquals(expected = "Dune", actual = finished.name)
+      assertFalse(finished.inLibrary)
+      assertTrue(cover.contentEquals(finished.thumbnail))
+    }
+
+  @Test
+  fun `a finished book, its files gone, open the screen, the kept cover with the content name`() =
+    runTest {
+      val book = book(name = "Dune")
+      val cover = byteArrayOf(4, 5)
+      contents.value = listOf(book.content.copy(isActive = false))
+      kept.value = listOf(StatsBook(book.id, "Old name", cover))
+      sessions.value =
+        listOf(session(today.atHour(8), 1.hours, bookId = book.id, reachedEnd = true))
+
+      val finished = state().finished.single().book
+      assertEquals(expected = "Dune", actual = finished.name)
+      assertTrue(cover.contentEquals(finished.thumbnail))
+    }
 
   @Test
   fun `a finished book, tap it, the book opens`() = runTest {

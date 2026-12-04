@@ -329,6 +329,12 @@
     <string name="library.survey.open">شرکت در نظرسنجی</string>
     <string name="library.survey.title">به ساختن آیندهٔ ABK Player کمک کنید</string>
     <string name="listening_stats.all_time">از ابتدا</string>
+    <string name="listening_stats.backup_export">صدور آمار</string>
+    <string name="listening_stats.backup_export_failed">صدور آمار ممکن نشد</string>
+    <string name="listening_stats.backup_exported">آمار صادر شد</string>
+    <string name="listening_stats.backup_import">ورود آمار</string>
+    <string name="listening_stats.backup_import_failed">این فایل آماری برای وارد کردن ندارد</string>
+    <string name="listening_stats.backup_imported">آمار وارد شد. جلسه‌های جدید: %d</string>
     <string name="listening_stats.books_finished">کتاب‌های تمام‌شده</string>
     <string name="listening_stats.calendar">تقویم</string>
     <string name="listening_stats.calendar_empty">در این روز چیزی گوش داده نشد</string>

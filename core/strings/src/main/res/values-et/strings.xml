@@ -329,6 +329,12 @@
     <string name="library.survey.open">Vasta küsitlusele</string>
     <string name="library.survey.title">Aita ABK Player\'i kujundada</string>
     <string name="listening_stats.all_time">Kogu aeg</string>
+    <string name="listening_stats.backup_export">Ekspordi statistika</string>
+    <string name="listening_stats.backup_export_failed">Statistikat ei õnnestunud eksportida</string>
+    <string name="listening_stats.backup_exported">Statistika eksporditud</string>
+    <string name="listening_stats.backup_import">Impordi statistika</string>
+    <string name="listening_stats.backup_import_failed">Selles failis pole imporditavat statistikat</string>
+    <string name="listening_stats.backup_imported">Statistika imporditud. Uusi seansse: %d</string>
     <string name="listening_stats.books_finished">Kuulatud raamatud</string>
     <string name="listening_stats.calendar">Kalender</string>
     <string name="listening_stats.calendar_empty">Sel päeval kuulamist polnud</string>

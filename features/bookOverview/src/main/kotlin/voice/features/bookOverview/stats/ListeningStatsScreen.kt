@@ -516,6 +516,15 @@ internal fun BookCover(
       contentDescription = null,
       modifier = modifier.clip(CoverShape),
     )
+  } else if (book.thumbnail != null) {
+    AsyncImage(
+      model = book.thumbnail,
+      placeholder = ColorPainter(MaterialTheme.colorScheme.surfaceContainerHighest),
+      error = ColorPainter(MaterialTheme.colorScheme.outlineVariant),
+      contentScale = ContentScale.Crop,
+      contentDescription = null,
+      modifier = modifier.clip(CoverShape),
+    )
   } else {
     Box(modifier.clip(CoverShape).background(MaterialTheme.colorScheme.outlineVariant))
   }

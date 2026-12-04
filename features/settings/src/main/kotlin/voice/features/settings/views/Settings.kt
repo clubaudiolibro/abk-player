@@ -62,6 +62,7 @@ import voice.features.settings.SettingsListener
 import voice.features.settings.SettingsViewEffect
 import voice.features.settings.SettingsViewModel
 import voice.features.settings.SettingsViewState
+import voice.features.settings.backup.StatsBackup
 import voice.features.settings.views.sleeptimer.AutoSleepTimerSection
 import voice.navigation.Destination
 import voice.navigation.NavEntryProvider
@@ -83,6 +84,7 @@ private fun Settings(
   listener: SettingsListener,
   confetti: ConfettiState = rememberConfettiState(),
   snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
+  statsBackup: StatsBackup? = null,
 ) {
   val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
   val clock = rememberAnimationClock(running = true)
@@ -118,7 +120,7 @@ private fun Settings(
         horizontalAlignment = Alignment.CenterHorizontally,
       ) {
         if (viewState != null && entrance != null) {
-          sections(viewState, listener, confetti, entrance)
+          sections(viewState, listener, confetti, entrance, statsBackup, snackbarHostState)
         }
       }
     }
@@ -130,6 +132,8 @@ private fun LazyListScope.sections(
   listener: SettingsListener,
   confetti: ConfettiState,
   entrance: EntranceState,
+  statsBackup: StatsBackup?,
+  snackbarHostState: SnackbarHostState,
 ) {
   var index = 0
   fun section(
@@ -207,18 +211,28 @@ private fun LazyListScope.sections(
       onEndChange = listener::setAutoSleepTimerEnd,
     )
   }
-  section("help") { modifier ->
-    HelpSection(
-      modifier = modifier,
-      showAnalytics = viewState.showAnalyticSetting,
-      analyticsEnabled = viewState.analyticsEnabled,
-      onFaqClick = listener::openFaq,
-      onGetHelpClick = listener::getSupport,
-      onReportClick = listener::openBugReport,
-      onSuggestClick = listener::suggestIdea,
-      onAnalyticsToggle = listener::toggleAnalytics,
-    )
+  if (statsBackup != null) {
+    section("statsBackup") { modifier ->
+      StatsBackupSection(
+        backup = statsBackup,
+        snackbarHostState = snackbarHostState,
+        modifier = modifier,
+      )
+    }
   }
+  if (FeedbackLinks.showHelp)
+    section("help") { modifier ->
+      HelpSection(
+        modifier = modifier,
+        showAnalytics = viewState.showAnalyticSetting,
+        analyticsEnabled = viewState.analyticsEnabled,
+        onFaqClick = listener::openFaq,
+        onGetHelpClick = listener::getSupport,
+        onReportClick = listener::openBugReport,
+        onSuggestClick = listener::suggestIdea,
+        onAnalyticsToggle = listener::toggleAnalytics,
+      )
+    }
   section("about") { modifier ->
     AboutFooter(
       modifier = modifier,
@@ -269,6 +283,7 @@ private fun SettingsTopBar(
 @ContributesTo(AppScope::class)
 interface SettingsGraph {
   val settingsViewModel: SettingsViewModel
+  val statsBackup: StatsBackup
 }
 
 @BindingContainer
@@ -302,5 +317,6 @@ fun Settings() {
       }
     }
   }
-  Settings(viewState, viewModel, confetti, snackbarHostState)
+  val statsBackup = retain { rootGraphAs<SettingsGraph>().statsBackup }
+  Settings(viewState, viewModel, confetti, snackbarHostState, statsBackup)
 }

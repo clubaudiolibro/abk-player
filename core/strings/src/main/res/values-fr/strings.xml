@@ -352,6 +352,12 @@
     <string name="library.survey.open">Répondre au sondage</string>
     <string name="library.survey.title">Aidez à façonner ABK Player</string>
     <string name="listening_stats.all_time">Total</string>
+    <string name="listening_stats.backup_export">Exporter les statistiques</string>
+    <string name="listening_stats.backup_export_failed">Impossible d\'exporter les statistiques</string>
+    <string name="listening_stats.backup_exported">Statistiques exportées</string>
+    <string name="listening_stats.backup_import">Importer les statistiques</string>
+    <string name="listening_stats.backup_import_failed">Ce fichier ne contient aucune statistique à importer</string>
+    <string name="listening_stats.backup_imported">Statistiques importées. Nouvelles sessions : %d</string>
     <string name="listening_stats.books_finished">Livres terminés</string>
     <string name="listening_stats.calendar">Calendrier</string>
     <string name="listening_stats.calendar_empty">Aucune écoute ce jour-là</string>

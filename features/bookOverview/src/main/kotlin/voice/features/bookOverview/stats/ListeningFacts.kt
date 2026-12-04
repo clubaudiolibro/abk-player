@@ -22,6 +22,7 @@ internal data class StatsBookViewState(
   val name: String,
   val cover: String?,
   val inLibrary: Boolean,
+  val thumbnail: ByteArray? = null,
 )
 
 internal fun Book.toStatsBook() = StatsBookViewState(id, name, coverUrl, inLibrary = true)
