@@ -6,6 +6,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import voice.core.data.BookId
+import voice.core.data.booksInLibraryFolder
 import voice.core.data.fitIntoOneBook
 import voice.core.data.folders.FolderType
 import voice.core.data.isAudioFile
@@ -34,17 +35,15 @@ internal class MediaScanner(
           files
         }
         FolderType.Root -> {
-          files.flatMap { file ->
-            file.children
-          }
+          files.flatMap { folder -> folder.booksInLibraryFolder() }
         }
         FolderType.Author -> {
           files.flatMap { folder ->
-            folder.children.flatMap { author ->
-              if (author.isFile) {
+            folder.booksInLibraryFolder().flatMap { author ->
+              if (author.isFile || author == folder) {
                 listOf(author)
               } else {
-                author.children
+                author.booksInLibraryFolder()
               }
             }
           }
