@@ -425,6 +425,8 @@
     <string name="listening_stats.your_day">är din dag</string>
     <string name="media_session.library.recent">Senast spelade</string>
     <string name="media_session.library.root">Alla ljudböcker</string>
+    <string name="notes.hint">Skriv vad du vill här</string>
+    <string name="notes.title">Mina anteckningar</string>
     <string name="onboarding.action.next">Nästa</string>
     <string name="onboarding.analytics_consent.action.disable">Fortsätt utan användningsdata</string>
     <string name="onboarding.analytics_consent.action.enable">Fortsätt med användningsdata</string>
@@ -628,6 +630,7 @@
     <string name="widget.no_book.action">Öppna biblioteket</string>
     <string name="widget.no_book.message">Välj vad du vill lyssna på</string>
     <string name="widget.no_book.title">Välj en bok</string>
+    <string name="widget.notes.description">Öppna dina anteckningar med ett tryck</string>
     <string name="widget.now_playing.description">Spela, pausa och se hur långt du har kommit</string>
     <string name="widget.now_playing.label">Spelas nu</string>
     <string name="widget.shelf.description">Hoppa tillbaka in i böckerna du lyssnar på</string>

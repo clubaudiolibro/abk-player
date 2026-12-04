@@ -76,6 +76,12 @@ sealed interface Destination {
   }
 
   @Serializable
+  data object Notes : Compose {
+    override val trackingName: String
+      get() = "Notes"
+  }
+
+  @Serializable
   data object DeveloperSettings : Compose {
     override val trackingName: String
       get() = "DeveloperSettings"

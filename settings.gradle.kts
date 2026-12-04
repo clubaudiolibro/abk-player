@@ -113,6 +113,8 @@ include(":features:cover")
 
 include(":features:folderPicker")
 
+include(":features:notes")
+
 include(":features:onboarding")
 
 include(":features:playbackScreen")

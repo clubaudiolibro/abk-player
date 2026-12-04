@@ -19,12 +19,14 @@ import voice.core.data.ListeningTally
 import voice.core.data.StatsBook
 import voice.core.data.repo.ListeningArchive
 import voice.core.data.repo.ListeningStatsRepo
+import voice.core.data.store.NotesStore
 
 @Inject
 class StatsBackup(
   private val application: Application,
   private val statsRepo: ListeningStatsRepo,
   private val archive: ListeningArchive,
+  private val notesStore: NotesStore,
   private val dispatcherProvider: DispatcherProvider,
 ) {
 
@@ -39,6 +41,7 @@ class StatsBackup(
         sessions = sessions.map { it.toEntry() },
         tallies = archive.tallies().map { it.toEntry() },
         books = archive.books().first().filter { it.bookId in bookIds }.map { it.toEntry() },
+        notes = notesStore.data.first().ifBlank { null },
       )
     return withContext(dispatcherProvider.io) {
       try {
@@ -74,6 +77,9 @@ class StatsBackup(
           null
         }
       } ?: return null
+    file.notes?.let { imported ->
+      notesStore.updateData { current -> mergeNotes(current, imported) }
+    }
     return try {
       archive.merge(
         sessions = file.sessions.map { it.toSession() },
@@ -94,7 +100,19 @@ internal data class StatsBackupFile(
   val sessions: List<SessionEntry>,
   val tallies: List<TallyEntry>,
   val books: List<BookEntry>,
+  val notes: String? = null,
 )
+
+// adds the imported notes below the current ones, so that importing never loses what is written
+internal fun mergeNotes(
+  current: String,
+  imported: String,
+): String =
+  when {
+    imported in current -> current
+    current.isBlank() -> imported
+    else -> current.trimEnd() + "\n\n" + imported
+  }
 
 @Serializable
 internal data class SessionEntry(

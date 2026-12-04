@@ -84,6 +84,7 @@ internal fun ActionToolbar(
   onBookmarkLongClick: () -> Unit,
   onSkipSilenceClick: () -> Unit,
   onVolumeBoostClick: () -> Unit,
+  onNotesClick: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
   val speedFormat = remember { DecimalFormat("0.0#") }
@@ -134,6 +135,14 @@ internal fun ActionToolbar(
         icon = UiR.drawable.ic_volume_up,
         contentDescription = stringResource(R.string.playback_option_volume_boost),
         onClick = onVolumeBoostClick,
+      )
+      ToolbarAction(
+        active = false,
+        icon = UiR.drawable.ic_edit_note,
+        contentDescription = stringResource(R.string.notes_title),
+        onClick = onNotesClick,
+        selectable = false,
+        modifier = Modifier.testTag("notes"),
       )
     }
   }

@@ -537,6 +537,8 @@
     <string name="listening_stats.your_day">هو يومك</string>
     <string name="media_session.library.recent">الحديثة</string>
     <string name="media_session.library.root">كل الكتب الصوتية</string>
+    <string name="notes.hint">مساحة لكتابة أي شيء</string>
+    <string name="notes.title">ملاحظاتي</string>
     <string name="onboarding.action.next">التالي</string>
     <string name="onboarding.analytics_consent.action.disable">المتابعة بدون تحليلات</string>
     <string name="onboarding.analytics_consent.action.enable">المتابعة مع التحليلات</string>
@@ -756,6 +758,7 @@
     <string name="widget.no_book.action">فتح المكتبة</string>
     <string name="widget.no_book.message">ما الذي سنستمع إليه؟</string>
     <string name="widget.no_book.title">اختيار كتاب</string>
+    <string name="widget.notes.description">فتح ملاحظاتك بلمسة واحدة</string>
     <string name="widget.now_playing.description">التشغيل والإيقاف المؤقت ومتابعة تقدّمك</string>
     <string name="widget.now_playing.label">قيد التشغيل الآن</string>
     <string name="widget.shelf.description">العودة سريعًا إلى الكتب قيد الاستماع</string>

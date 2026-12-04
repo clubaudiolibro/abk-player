@@ -30,9 +30,7 @@ import voice.core.ui.R as UiR
 
 @Composable
 internal fun PlaybackTopBar(
-  showChapters: Boolean,
   onCloseClick: () -> Unit,
-  onChaptersClick: () -> Unit,
   onBookActionsClick: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
@@ -48,9 +46,6 @@ internal fun PlaybackTopBar(
   ) {
     CloseButton(onClick = onCloseClick)
     Spacer(Modifier.weight(1F))
-    if (showChapters) {
-      ChaptersButton(onClick = onChaptersClick)
-    }
     BookActionsButton(onClick = onBookActionsClick)
   }
 }

@@ -397,6 +397,8 @@
     <string name="listening_stats.your_day">是您的收听日</string>
     <string name="media_session.library.recent">最近</string>
     <string name="media_session.library.root">所有有声书</string>
+    <string name="notes.hint">在这里随意书写</string>
+    <string name="notes.title">我的笔记</string>
     <string name="onboarding.action.next">下一步</string>
     <string name="onboarding.analytics_consent.action.disable">继续，不启用分析</string>
     <string name="onboarding.analytics_consent.action.enable">继续并启用分析</string>
@@ -596,6 +598,7 @@
     <string name="widget.no_book.action">打开书库</string>
     <string name="widget.no_book.message">选择您想听的书</string>
     <string name="widget.no_book.title">选一本书</string>
+    <string name="widget.notes.description">轻点一下即可打开笔记</string>
     <string name="widget.now_playing.description">播放、暂停，进度一目了然</string>
     <string name="widget.now_playing.label">正在播放</string>
     <string name="widget.shelf.description">快速回到您正在听的书</string>

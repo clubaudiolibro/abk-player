@@ -397,6 +397,8 @@
     <string name="listening_stats.your_day">によく聴いています</string>
     <string name="media_session.library.recent">最近</string>
     <string name="media_session.library.root">すべてのオーディオブック</string>
+    <string name="notes.hint">ここに自由に書けます</string>
+    <string name="notes.title">マイメモ</string>
     <string name="onboarding.action.next">次へ</string>
     <string name="onboarding.analytics_consent.action.disable">分析なしで続行</string>
     <string name="onboarding.analytics_consent.action.enable">分析を有効にして続行</string>
@@ -596,6 +598,7 @@
     <string name="widget.no_book.action">ライブラリを開く</string>
     <string name="widget.no_book.message">聴きたい本を選びましょう</string>
     <string name="widget.no_book.title">本を選ぶ</string>
+    <string name="widget.notes.description">タップひとつでメモを開きます</string>
     <string name="widget.now_playing.description">再生・一時停止と進み具合をひと目で確認</string>
     <string name="widget.now_playing.label">再生中</string>
     <string name="widget.shelf.description">聴いている本にすぐ戻れます</string>

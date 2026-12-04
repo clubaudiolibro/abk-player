@@ -60,7 +60,7 @@ internal fun StatsBackupSection(
   ) {
     IslandRow(
       title = stringResource(StringsR.string.listening_stats_backup_export),
-      onClick = { exportLauncher.launch("abk-player-statistiche-${LocalDate.now()}.json") },
+      onClick = { exportLauncher.launch("abk-player-backup-${LocalDate.now()}.json") },
       leading = {
         ShapedIcon(
           icon = UiR.drawable.ic_upload,

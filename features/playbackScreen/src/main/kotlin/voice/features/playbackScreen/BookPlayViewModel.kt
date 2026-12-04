@@ -461,6 +461,10 @@ class BookPlayViewModel(
     navigator.goTo(Destination.Bookmarks(bookId))
   }
 
+  fun onNotesClick() {
+    navigator.goTo(Destination.Notes)
+  }
+
   fun onBookmarkLongClick() {
     scope.launch {
       val book = currentBook() ?: return@launch

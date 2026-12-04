@@ -425,6 +425,8 @@
     <string name="listening_stats.your_day">உங்கள் நாள்</string>
     <string name="media_session.library.recent">அண்மையவை</string>
     <string name="media_session.library.root">அனைத்து ஆடியோபுக்குகள்</string>
+    <string name="notes.hint">இங்கே நீங்கள் விரும்பியதை எழுதுங்கள்</string>
+    <string name="notes.title">என் குறிப்புகள்</string>
     <string name="onboarding.action.next">அடுத்து</string>
     <string name="onboarding.analytics_consent.action.disable">பகுப்பாய்வு இல்லாமல் தொடரவும்</string>
     <string name="onboarding.analytics_consent.action.enable">பகுப்பாய்வுடன் தொடரவும்</string>
@@ -628,6 +630,7 @@
     <string name="widget.no_book.action">நூலகத்தைத் திற</string>
     <string name="widget.no_book.message">எதைக் கேட்பது எனத் தேர்ந்தெடுக்கவும்</string>
     <string name="widget.no_book.title">ஒரு புத்தகத்தைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="widget.notes.description">ஒரே தட்டலில் உங்கள் குறிப்புகளைத் திறக்கவும்</string>
     <string name="widget.now_playing.description">இயக்கவும், இடைநிறுத்தவும், எவ்வளவு கேட்டீர்கள் எனப் பார்க்கவும்</string>
     <string name="widget.now_playing.label">இப்போது இயங்குகிறது</string>
     <string name="widget.shelf.description">நீங்கள் கேட்கும் புத்தகங்களுக்குத் திரும்புங்கள்</string>

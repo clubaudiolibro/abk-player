@@ -425,6 +425,8 @@
     <string name="listening_stats.your_day">sizin gününüz</string>
     <string name="media_session.library.recent">Son açılanlar</string>
     <string name="media_session.library.root">Tüm sesli kitaplar</string>
+    <string name="notes.hint">Buraya istediğinizi yazın</string>
+    <string name="notes.title">Notlarım</string>
     <string name="onboarding.action.next">Sonraki</string>
     <string name="onboarding.analytics_consent.action.disable">Analitiksiz devam et</string>
     <string name="onboarding.analytics_consent.action.enable">Analitiğe izin ver</string>
@@ -628,6 +630,7 @@
     <string name="widget.no_book.action">Kitaplığı aç</string>
     <string name="widget.no_book.message">Ne dinleyeceğinizi seçin</string>
     <string name="widget.no_book.title">Bir kitap seçin</string>
+    <string name="widget.notes.description">Notlarınızı tek dokunuşla açın</string>
     <string name="widget.now_playing.description">Oynatın, duraklatın ve ne kadar ilerlediğinizi görün</string>
     <string name="widget.now_playing.label">Şimdi çalıyor</string>
     <string name="widget.shelf.description">Dinlediğiniz kitaplara hemen geri dönün</string>

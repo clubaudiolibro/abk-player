@@ -453,6 +453,8 @@
     <string name="listening_stats.your_day">es tu día</string>
     <string name="media_session.library.recent">Recientes</string>
     <string name="media_session.library.root">Todos los audiolibros</string>
+    <string name="notes.hint">Escribe aquí lo que quieras</string>
+    <string name="notes.title">Mis notas</string>
     <string name="onboarding.action.next">Siguiente</string>
     <string name="onboarding.analytics_consent.action.disable">Continuar sin compartir estadísticas</string>
     <string name="onboarding.analytics_consent.action.enable">Continuar compartiendo estadísticas</string>
@@ -660,6 +662,7 @@
     <string name="widget.no_book.action">Abrir biblioteca</string>
     <string name="widget.no_book.message">Elige qué escuchar</string>
     <string name="widget.no_book.title">Elige un libro</string>
+    <string name="widget.notes.description">Abre tus notas con un toque</string>
     <string name="widget.now_playing.description">Reproduce, pausa y mira cuánto llevas</string>
     <string name="widget.now_playing.label">Reproduciendo ahora</string>
     <string name="widget.shelf.description">Vuelve a los libros que estás escuchando</string>

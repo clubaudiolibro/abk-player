@@ -481,6 +481,8 @@
     <string name="listening_stats.your_day">— ваш день</string>
     <string name="media_session.library.recent">Недавние</string>
     <string name="media_session.library.root">Все аудиокниги</string>
+    <string name="notes.hint">Пишите здесь что угодно</string>
+    <string name="notes.title">Мои заметки</string>
     <string name="onboarding.action.next">Далее</string>
     <string name="onboarding.analytics_consent.action.disable">Продолжить без отправки аналитики</string>
     <string name="onboarding.analytics_consent.action.enable">Продолжить с отправкой аналитики</string>
@@ -692,6 +694,7 @@
     <string name="widget.no_book.action">В библиотеку</string>
     <string name="widget.no_book.message">Выберите, что послушать</string>
     <string name="widget.no_book.title">Выберите книгу</string>
+    <string name="widget.notes.description">Открывайте заметки одним касанием</string>
     <string name="widget.now_playing.description">Слушайте, ставьте на паузу и следите за прогрессом</string>
     <string name="widget.now_playing.label">Сейчас играет</string>
     <string name="widget.shelf.description">Возвращайтесь к книгам, которые вы слушаете</string>

@@ -32,7 +32,7 @@ trail:
         - tapOnElementBySelector:
             nodeSelector:
               androidAccessibility:
-                resourceIdRegex: chapters
+                resourceIdRegex: chapter_counter
         - tapOnElementBySelector:
             nodeSelector:
               androidAccessibility:
