@@ -3,6 +3,7 @@ package voice.core.data.repo
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Build
+import androidx.core.graphics.scale
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import java.io.ByteArrayOutputStream
@@ -71,11 +72,9 @@ private fun thumbnail(file: File): ByteArray? {
   val scale = THUMBNAIL_SIZE.toFloat() / max(bitmap.width, bitmap.height)
   val scaled =
     if (scale < 1F) {
-      Bitmap.createScaledBitmap(
-        bitmap,
+      bitmap.scale(
         (bitmap.width * scale).roundToInt().coerceAtLeast(1),
         (bitmap.height * scale).roundToInt().coerceAtLeast(1),
-        true,
       )
     } else {
       bitmap
