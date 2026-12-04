@@ -47,6 +47,7 @@ import voice.core.featureflag.MemoryFeatureFlag
 import voice.core.kioskmode.KioskModeDemoData
 import voice.core.kioskmode.KioskModeFeatureFlag
 import voice.core.playback.AutoRewindAmountStore
+import voice.core.playback.ChapterRemainingAtSpeedStore
 import voice.core.playback.LockScreenSliderStore
 import voice.core.playback.LongSeekTimeStore
 import voice.core.playback.SeekTimeStore
@@ -75,6 +76,7 @@ class SettingsViewModelTest {
   private val autoRewindAmountStore = MemoryDataStore(10.seconds)
   private val seekTimeStore = MemoryDataStore(30.seconds)
   private val lockScreenSliderStore = MemoryDataStore(true)
+  private val chapterRemainingAtSpeedStore = MemoryDataStore(true)
   private val gridModeStore = MemoryDataStore(GridMode.GRID)
   private val sleepTimerPreferenceStore = MemoryDataStore(SleepTimerPreference.Default)
   private val analyticsConsentStore = MemoryDataStore(false)
@@ -121,6 +123,7 @@ class SettingsViewModelTest {
       seekTimeStore = SeekTimeStore(seekTimeStore),
       longSeekTimeStore = LongSeekTimeStore(MemoryDataStore(1.minutes)),
       lockScreenSliderStore = LockScreenSliderStore(lockScreenSliderStore),
+      chapterRemainingAtSpeedStore = ChapterRemainingAtSpeedStore(chapterRemainingAtSpeedStore),
       navigator = navigator,
       appInfoProvider = appInfoProvider,
       gridModeStore = GridModeStore(gridModeStore),
@@ -473,6 +476,25 @@ class SettingsViewModelTest {
     viewModel.autoRewindAmountChanged(25.seconds)
     runCurrent()
     assertEquals(expected = 20.seconds, actual = autoRewindAmountStore.data.first())
+  }
+
+  @Test
+  fun `the chapter time left at your speed can be turned off and on again`() = scope.runTest {
+    backgroundScope
+      .launchMolecule(RecompositionMode.Immediate) {
+        viewModel.viewState()
+      }
+      .filterNotNull()
+      .test {
+        assertTrue(awaitItem().chapterRemainingAtSpeed)
+
+        viewModel.toggleChapterRemainingAtSpeed()
+        assertFalse(awaitItem().chapterRemainingAtSpeed)
+        assertFalse(chapterRemainingAtSpeedStore.data.first())
+
+        viewModel.toggleChapterRemainingAtSpeed()
+        assertTrue(awaitItem().chapterRemainingAtSpeed)
+      }
   }
 
   @Test

@@ -566,6 +566,8 @@
     <string name="settings.playback.auto_rewind.off">Disattivato</string>
     <string name="settings.playback.auto_rewind.summary">Torna un po\' indietro quando riprendi, così non perdi il filo</string>
     <string name="settings.playback.auto_rewind.title">Riavvolgimento automatico</string>
+    <string name="settings.playback.chapter_remaining_at_speed.summary">Mostra quanto dura davvero il resto del capitolo alla velocità di riproduzione. Disattivalo per vedere il tempo a velocità normale.</string>
+    <string name="settings.playback.chapter_remaining_at_speed.title">Tempo mancante del capitolo alla tua velocità</string>
     <string name="settings.playback.lock_screen_slider.summary">Scorri il capitolo dalla schermata di blocco e dalla notifica. Disattivalo perché un tocco accidentale non ti faccia perdere il segno.</string>
     <string name="settings.playback.lock_screen_slider.title">Cursore nella schermata di blocco</string>
     <string name="settings.playback.long_seek_time.summary">Di quanto saltano i tasti esterni di riavvolgimento e avanzamento</string>

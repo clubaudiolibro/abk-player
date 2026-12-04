@@ -534,6 +534,8 @@
     <string name="settings.playback.auto_rewind.off">Ανενεργό</string>
     <string name="settings.playback.auto_rewind.summary">Γυρίζει λίγο πίσω όταν συνεχίζετε, για να μη χάνετε τον ειρμό</string>
     <string name="settings.playback.auto_rewind.title">Αυτόματο γύρισμα πίσω</string>
+    <string name="settings.playback.chapter_remaining_at_speed.summary">Δείχνει πόσο διαρκεί πραγματικά το υπόλοιπο του κεφαλαίου στην ταχύτητα αναπαραγωγής σου. Απενεργοποίησέ το για να βλέπεις τον χρόνο σε κανονική ταχύτητα.</string>
+    <string name="settings.playback.chapter_remaining_at_speed.title">Υπόλοιπος χρόνος στην ταχύτητά σου</string>
     <string name="settings.playback.lock_screen_slider.summary">Σύρετε μέσα στο κεφάλαιο από την οθόνη κλειδώματος και την ειδοποίηση. Απενεργοποιήστε το για να μη χάνετε το σημείο σας από ένα τυχαίο άγγιγμα.</string>
     <string name="settings.playback.lock_screen_slider.title">Ρυθμιστικό οθόνης κλειδώματος</string>
     <string name="settings.playback.long_seek_time.summary">Πόσο μακριά πηγαίνουν τα εξωτερικά κουμπιά επαναφοράς και προώθησης</string>

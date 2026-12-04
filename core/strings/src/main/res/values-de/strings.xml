@@ -534,6 +534,8 @@
     <string name="settings.playback.auto_rewind.off">Aus</string>
     <string name="settings.playback.auto_rewind.summary">Springt beim Fortsetzen ein Stück zurück, damit Du den Faden nicht verlierst</string>
     <string name="settings.playback.auto_rewind.title">Automatisch zurückspulen</string>
+    <string name="settings.playback.chapter_remaining_at_speed.summary">Zeigt, wie lange der Rest des Kapitels bei deinem Wiedergabetempo wirklich dauert. Schalte es aus, um die Zeit bei normalem Tempo zu sehen.</string>
+    <string name="settings.playback.chapter_remaining_at_speed.title">Restzeit im Kapitel nach Tempo</string>
     <string name="settings.playback.lock_screen_slider.summary">Spult auf dem Sperrbildschirm und in der Benachrichtigung durchs Kapitel. Schalte ihn aus, damit eine versehentliche Berührung Dich nicht Deine Stelle kostet.</string>
     <string name="settings.playback.lock_screen_slider.title">Regler auf dem Sperrbildschirm</string>
     <string name="settings.playback.long_seek_time.summary">Wie weit die äußeren Spul-Tasten springen</string>

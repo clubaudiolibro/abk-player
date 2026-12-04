@@ -566,6 +566,8 @@
     <string name="settings.playback.auto_rewind.off">Desactivado</string>
     <string name="settings.playback.auto_rewind.summary">Retrocede un poco al reanudar para que no pierdas el hilo</string>
     <string name="settings.playback.auto_rewind.title">Retroceso automático</string>
+    <string name="settings.playback.chapter_remaining_at_speed.summary">Muestra cuánto dura de verdad el resto del capítulo a tu velocidad de reproducción. Desactívalo para ver el tiempo a velocidad normal.</string>
+    <string name="settings.playback.chapter_remaining_at_speed.title">Tiempo restante a tu velocidad</string>
     <string name="settings.playback.lock_screen_slider.summary">Recorre el capítulo desde la pantalla de bloqueo y la notificación. Desactívala para que un toque sin querer no te haga perder por dónde ibas.</string>
     <string name="settings.playback.lock_screen_slider.title">Barra en la pantalla de bloqueo</string>
     <string name="settings.playback.long_seek_time.summary">Cuánto saltan los botones exteriores de retroceso y avance</string>

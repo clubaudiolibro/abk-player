@@ -662,6 +662,8 @@
     <string name="settings.playback.auto_rewind.off">إيقاف</string>
     <string name="settings.playback.auto_rewind.summary">يرجع قليلًا عند الاستئناف كي لا يضيع منك خيط القصة</string>
     <string name="settings.playback.auto_rewind.title">إرجاع آلي</string>
+    <string name="settings.playback.chapter_remaining_at_speed.summary">يعرض المدة الفعلية لبقية الفصل بسرعة التشغيل لديك. أوقفه لرؤية الوقت بالسرعة العادية.</string>
+    <string name="settings.playback.chapter_remaining_at_speed.title">الوقت المتبقي بسرعتك</string>
     <string name="settings.playback.lock_screen_slider.summary">يتيح التنقل داخل الفصل بالسحب من شاشة القفل والإشعار. عند إيقافه، لن تُضيّع لمسة عابرة موضعك.</string>
     <string name="settings.playback.lock_screen_slider.title">شريط التقدم في شاشة القفل</string>
     <string name="settings.playback.long_seek_time.summary">مقدار القفز عند أزرار الإرجاع والتقديم الخارجية</string>

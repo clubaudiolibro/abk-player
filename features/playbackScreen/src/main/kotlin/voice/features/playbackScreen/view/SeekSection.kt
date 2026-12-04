@@ -90,6 +90,8 @@ private val AccessibilitySeekStep = 30.seconds
  * Seek bar for the current chapter: a wave that ripples while audio plays and flattens when paused
  * or grabbed. Dragging pops up a bubble with the target time. Tap the right label to toggle between
  * remaining and total time. After a big jump, a pill between the labels offers the way back.
+ *
+ * @param remainingSpeed the remaining time is divided by it, so at 1.5× it shows the real time left
  */
 @Composable
 internal fun SeekSection(
@@ -104,6 +106,7 @@ internal fun SeekSection(
   modifier: Modifier = Modifier,
   unavailable: Boolean = false,
   bookPercent: String? = null,
+  remainingSpeed: Float = 1F,
 ) {
   var dragFraction by remember { mutableStateOf<Float?>(null) }
   var pendingFraction by remember { mutableStateOf<Float?>(null) }
@@ -122,6 +125,7 @@ internal fun SeekSection(
   }
   val shownFraction = dragFraction ?: pendingFraction ?: progress
   val shownTime = duration * shownFraction.toDouble()
+  val remainingTime = (duration - shownTime) / remainingSpeed.coerceAtLeast(0.1F).toDouble()
   val dragging = dragFraction != null
   var showRemaining by rememberSaveable { mutableStateOf(true) }
   val shownTimeText = formatTime(shownTime.inWholeMilliseconds, duration.inWholeMilliseconds)
@@ -221,7 +225,7 @@ internal fun SeekSection(
                 if (showRemaining) {
                   "−" +
                     formatTime(
-                      (duration - shownTime).inWholeMilliseconds,
+                      remainingTime.inWholeMilliseconds,
                       duration.inWholeMilliseconds,
                     )
                 } else {

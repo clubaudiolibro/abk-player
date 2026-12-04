@@ -566,6 +566,8 @@
     <string name="settings.playback.auto_rewind.off">כבוי</string>
     <string name="settings.playback.auto_rewind.summary">חוזר מעט אחורה כשממשיכים, כדי שלא תאבדו את החוט</string>
     <string name="settings.playback.auto_rewind.title">הרצה אחורה אוטומטית</string>
+    <string name="settings.playback.chapter_remaining_at_speed.summary">מראה כמה זמן באמת ייקח שאר הפרק במהירות ההשמעה שלך. כבה כדי לראות את הזמן במהירות רגילה.</string>
+    <string name="settings.playback.chapter_remaining_at_speed.title">הזמן שנותר במהירות שלך</string>
     <string name="settings.playback.lock_screen_slider.summary">אפשר לנוע בפרק ממסך הנעילה ומההתראה. כבו את האפשרות כדי שנגיעה בטעות לא תזיז אתכם מהמקום שבו הייתם.</string>
     <string name="settings.playback.lock_screen_slider.title">פס ההתקדמות במסך הנעילה</string>
     <string name="settings.playback.long_seek_time.summary">כמה רחוק מדלגים הכפתורים החיצוניים אחורה וקדימה</string>

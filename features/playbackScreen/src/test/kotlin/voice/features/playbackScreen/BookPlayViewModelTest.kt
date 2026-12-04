@@ -52,6 +52,7 @@ import voice.core.featureflag.MemoryFeatureFlag
 import voice.core.kioskmode.KioskModeDemoData
 import voice.core.kioskmode.KioskModeFeatureFlag
 import voice.core.playback.CurrentBookResolver
+import voice.core.playback.ChapterRemainingAtSpeedStore
 import voice.core.playback.LastPlaybackSpeedStore
 import voice.core.playback.LivePlaybackState
 import voice.core.playback.LongSeekTimeStore
@@ -170,6 +171,7 @@ class BookPlayViewModelTest {
       sleepTimerPreferenceStore = SleepTimerPreferenceStore(sleepTimerDataStore),
       seekTimeStore = SeekTimeStore(MemoryDataStore(20.seconds)),
       longSeekTimeStore = LongSeekTimeStore(MemoryDataStore(1.minutes)),
+      chapterRemainingAtSpeedStore = ChapterRemainingAtSpeedStore(MemoryDataStore(true)),
       bookId = book.id,
       dispatcherProvider =
         DispatcherProvider(scope.coroutineContext, scope.coroutineContext, scope.coroutineContext),
@@ -536,6 +538,34 @@ class BookPlayViewModelTest {
       expected = BookPlayDialogViewState.SpeedDialog(1.5F),
       actual = viewModel.dialogState.value,
     )
+  }
+
+  @Test
+  fun `at 1_5x the time left in the chapter counts in the speed`() = scope.runTest {
+    val viewModel = viewModel(lastPlaybackSpeed = 1.5F)
+
+    backgroundScope
+      .launchStartedMolecule {
+        viewModel.viewState()
+      }
+      .test {
+        assertEquals(expected = null, actual = awaitItem())
+        assertEquals(expected = 1.5F, actual = awaitItem()!!.chapterRemainingSpeed)
+      }
+  }
+
+  @Test
+  fun `with the setting off the time left in the chapter ignores the speed`() = scope.runTest {
+    val viewModel = viewModel(lastPlaybackSpeed = 1.5F, chapterRemainingAtSpeed = false)
+
+    backgroundScope
+      .launchStartedMolecule {
+        viewModel.viewState()
+      }
+      .test {
+        runCurrent()
+        assertEquals(expected = 1F, actual = expectMostRecentItem()!!.chapterRemainingSpeed)
+      }
   }
 
   @Test
@@ -1059,6 +1089,7 @@ class BookPlayViewModelTest {
     library: List<Book> = listOf(book),
     navigator: Navigator = mockk(),
     unavailableBooks: Set<BookId> = emptySet(),
+    chapterRemainingAtSpeed: Boolean = true,
   ): BookPlayViewModel {
     return BookPlayViewModel(
       bookRepository =
@@ -1087,6 +1118,8 @@ class BookPlayViewModelTest {
       sleepTimerPreferenceStore = SleepTimerPreferenceStore(sleepTimerDataStore),
       seekTimeStore = SeekTimeStore(MemoryDataStore(20.seconds)),
       longSeekTimeStore = LongSeekTimeStore(MemoryDataStore(1.minutes)),
+      chapterRemainingAtSpeedStore =
+        ChapterRemainingAtSpeedStore(MemoryDataStore(chapterRemainingAtSpeed)),
       bookId = book.id,
       dispatcherProvider =
         DispatcherProvider(

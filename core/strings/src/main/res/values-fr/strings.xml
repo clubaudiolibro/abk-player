@@ -566,6 +566,8 @@
     <string name="settings.playback.auto_rewind.off">Désactivé</string>
     <string name="settings.playback.auto_rewind.summary">Revient un peu en arrière à la reprise pour que vous ne perdiez pas le fil</string>
     <string name="settings.playback.auto_rewind.title">Rembobinage automatique</string>
+    <string name="settings.playback.chapter_remaining_at_speed.summary">Indique combien de temps le reste du chapitre dure vraiment à ta vitesse de lecture. Désactive-le pour voir le temps à vitesse normale.</string>
+    <string name="settings.playback.chapter_remaining_at_speed.title">Temps restant à ta vitesse</string>
     <string name="settings.playback.lock_screen_slider.summary">Parcourez le chapitre depuis l\'écran de verrouillage et la notification. Désactivez-le pour qu\'un effleurement accidentel ne vous éloigne pas de là où vous en étiez.</string>
     <string name="settings.playback.lock_screen_slider.title">Curseur sur l\'écran de verrouillage</string>
     <string name="settings.playback.long_seek_time.summary">De combien sautent les boutons extérieurs de retour et d\'avance</string>

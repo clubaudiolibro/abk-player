@@ -534,6 +534,8 @@
     <string name="settings.playback.auto_rewind.off">Väljas</string>
     <string name="settings.playback.auto_rewind.summary">Jätkamisel kerib veidi tagasi, et sa järge ei kaotaks</string>
     <string name="settings.playback.auto_rewind.title">Automaatne tagasikerimine</string>
+    <string name="settings.playback.chapter_remaining_at_speed.summary">Näitab, kui kaua peatüki ülejäänud osa sinu esituskiirusel tegelikult kestab. Lülita välja, et näha aega tavakiirusel.</string>
+    <string name="settings.playback.chapter_remaining_at_speed.title">Järelejäänud aeg sinu kiirusel</string>
     <string name="settings.playback.lock_screen_slider.summary">Keri peatükis lukustuskuvalt ja teavitusest. Lülita see välja, et juhuslik puudutus sind järjest välja ei viiks.</string>
     <string name="settings.playback.lock_screen_slider.title">Liugur lukustuskuval</string>
     <string name="settings.playback.long_seek_time.summary">Kui kaugele välimised kerimisnupud hüppavad</string>

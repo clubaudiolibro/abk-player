@@ -534,6 +534,8 @@
     <string name="settings.playback.auto_rewind.off">बंद</string>
     <string name="settings.playback.auto_rewind.summary">फिर से शुरू करने पर थोड़ा पीछे जाता है, ताकि आप कहानी का सिरा न खोएँ</string>
     <string name="settings.playback.auto_rewind.title">ऑटो रिवाइंड</string>
+    <string name="settings.playback.chapter_remaining_at_speed.summary">दिखाता है कि आपकी प्लेबैक गति पर अध्याय का बाकी हिस्सा वास्तव में कितना समय लेगा। सामान्य गति पर समय देखने के लिए इसे बंद करें।</string>
+    <string name="settings.playback.chapter_remaining_at_speed.title">आपकी गति पर बचा समय</string>
     <string name="settings.playback.lock_screen_slider.summary">लॉक स्क्रीन और सूचना से खींचकर अध्याय में आगे-पीछे जाएँ। बंद करने पर गलती से छूने से आपकी जगह नहीं खोएगी।</string>
     <string name="settings.playback.lock_screen_slider.title">लॉक स्क्रीन स्लाइडर</string>
     <string name="settings.playback.long_seek_time.summary">बाहरी रिवाइंड और फ़ास्ट फ़ॉरवर्ड बटन कितनी दूर जाते हैं</string>

@@ -30,6 +30,8 @@ interface SettingsListener {
 
   fun toggleLockScreenSlider()
 
+  fun toggleChapterRemainingAtSpeed()
+
   fun getSupport()
 
   fun suggestIdea()
@@ -82,6 +84,8 @@ interface SettingsListener {
         override fun autoRewindAmountStepped(step: Duration) {}
 
         override fun toggleLockScreenSlider() {}
+
+        override fun toggleChapterRemainingAtSpeed() {}
 
         override fun getSupport() {}
 

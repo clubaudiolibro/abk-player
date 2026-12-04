@@ -598,6 +598,8 @@
     <string name="settings.playback.auto_rewind.off">Выкл.</string>
     <string name="settings.playback.auto_rewind.summary">При возобновлении немного отматывает назад, чтобы вы не потеряли нить</string>
     <string name="settings.playback.auto_rewind.title">Автоперемотка назад</string>
+    <string name="settings.playback.chapter_remaining_at_speed.summary">Показывает, сколько на самом деле продлится остаток главы при вашей скорости воспроизведения. Выключите, чтобы видеть время при обычной скорости.</string>
+    <string name="settings.playback.chapter_remaining_at_speed.title">Оставшееся время с учётом скорости</string>
     <string name="settings.playback.lock_screen_slider.summary">Перематывайте главу с экрана блокировки и из уведомления. Отключите, чтобы случайное касание не уводило вас с места, где вы остановились.</string>
     <string name="settings.playback.lock_screen_slider.title">Ползунок на экране блокировки</string>
     <string name="settings.playback.long_seek_time.summary">Насколько далеко перематывают внешние кнопки назад и вперёд</string>

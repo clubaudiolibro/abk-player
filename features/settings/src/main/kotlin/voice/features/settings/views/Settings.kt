@@ -193,6 +193,8 @@ private fun LazyListScope.sections(
       onAutoRewindStep = listener::autoRewindAmountStepped,
       lockScreenSlider = viewState.lockScreenSlider,
       onLockScreenSliderToggle = listener::toggleLockScreenSlider,
+      chapterRemainingAtSpeed = viewState.chapterRemainingAtSpeed,
+      onChapterRemainingAtSpeedToggle = listener::toggleChapterRemainingAtSpeed,
     )
   }
   section("sleepTimer") { modifier ->

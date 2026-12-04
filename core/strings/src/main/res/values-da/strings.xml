@@ -534,6 +534,8 @@
     <string name="settings.playback.auto_rewind.off">Fra</string>
     <string name="settings.playback.auto_rewind.summary">Springer lidt tilbage, når du genoptager, så du ikke mister tråden</string>
     <string name="settings.playback.auto_rewind.title">Automatisk tilbagespoling</string>
+    <string name="settings.playback.chapter_remaining_at_speed.summary">Viser, hvor længe resten af kapitlet reelt varer ved din afspilningshastighed. Slå det fra for at se tiden ved normal hastighed.</string>
+    <string name="settings.playback.chapter_remaining_at_speed.title">Resterende tid i din hastighed</string>
     <string name="settings.playback.lock_screen_slider.summary">Spol gennem kapitlet fra låseskærmen og notifikationen. Slå den fra, så du ikke kommer til at spole ved et uheld.</string>
     <string name="settings.playback.lock_screen_slider.title">Skyder på låseskærmen</string>
     <string name="settings.playback.long_seek_time.summary">Hvor langt de yderste knapper springer tilbage og frem</string>
