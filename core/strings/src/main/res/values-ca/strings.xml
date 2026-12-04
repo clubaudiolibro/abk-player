@@ -453,6 +453,8 @@
     <string name="listening_stats.your_day">és el vostre dia</string>
     <string name="media_session.library.recent">Recents</string>
     <string name="media_session.library.root">Tots els audiollibres</string>
+    <string name="notes.hint">Escriviu aquí el que vulgueu</string>
+    <string name="notes.title">Les meves notes</string>
     <string name="onboarding.action.next">Següent</string>
     <string name="onboarding.analytics_consent.action.disable">Continua sense estadístiques</string>
     <string name="onboarding.analytics_consent.action.enable">Continua amb estadístiques</string>
@@ -580,6 +582,8 @@
     <string name="settings.playback.long_seek_time.title">Durada del salt llarg</string>
     <string name="settings.playback.seek_time.summary">Quant salten el rebobinat i l\'avançament ràpid</string>
     <string name="settings.playback.seek_time.title">Durada del salt</string>
+    <string name="settings.player_toolbar.summary">Trieu quins botons es mostren sota el reproductor</string>
+    <string name="settings.player_toolbar.title">Botons del reproductor</string>
     <string name="settings.subtitle">Deixeu ABK Player al vostre gust</string>
     <string name="settings.support.faq.title">Preguntes freqüents</string>
     <string name="settings.support.get_support.title">Obtén ajuda</string>
@@ -660,6 +664,7 @@
     <string name="widget.no_book.action">Obre la biblioteca</string>
     <string name="widget.no_book.message">Trieu què voleu escoltar</string>
     <string name="widget.no_book.title">Trieu un llibre</string>
+    <string name="widget.notes.description">Obriu les vostres notes amb un toc</string>
     <string name="widget.now_playing.description">Reproduïu, poseu en pausa i vegeu per on aneu</string>
     <string name="widget.now_playing.label">Ara sona</string>
     <string name="widget.shelf.description">Torneu als llibres que esteu escoltant</string>

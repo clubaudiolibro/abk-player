@@ -2,6 +2,7 @@ package voice.features.settings
 
 import java.time.LocalTime
 import kotlin.time.Duration
+import voice.core.playback.PlayerToolbarAction
 import voice.core.ui.ThemeColorScheme
 import voice.core.ui.ThemeMode
 
@@ -31,6 +32,8 @@ interface SettingsListener {
   fun toggleLockScreenSlider()
 
   fun toggleChapterRemainingAtSpeed()
+
+  fun toggleToolbarAction(action: PlayerToolbarAction)
 
   fun getSupport()
 
@@ -86,6 +89,8 @@ interface SettingsListener {
         override fun toggleLockScreenSlider() {}
 
         override fun toggleChapterRemainingAtSpeed() {}
+
+        override fun toggleToolbarAction(action: PlayerToolbarAction) {}
 
         override fun getSupport() {}
 

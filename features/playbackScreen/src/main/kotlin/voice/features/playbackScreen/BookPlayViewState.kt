@@ -4,6 +4,7 @@ import androidx.compose.runtime.Immutable
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
 import voice.core.data.BookId
+import voice.core.playback.PlayerToolbarAction
 import voice.core.playback.misc.Decibel
 
 @Immutable
@@ -29,6 +30,7 @@ data class BookPlayViewState(
   val longSkipAmount: Duration = 1.minutes,
   /** The time left in the chapter passes this much faster, 1 to show it at normal speed. */
   val chapterRemainingSpeed: Float = 1F,
+  val hiddenToolbarActions: Set<PlayerToolbarAction> = emptySet(),
   val jumpBack: JumpBackViewState?,
   /** A server book that isn't downloaded while the server can't be reached. */
   val unavailable: Boolean = false,

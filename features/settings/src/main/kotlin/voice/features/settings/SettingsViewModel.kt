@@ -31,8 +31,10 @@ import voice.core.kioskmode.KioskModeDemoData
 import voice.core.kioskmode.KioskModeFeatureFlag
 import voice.core.playback.AutoRewindAmountStore
 import voice.core.playback.ChapterRemainingAtSpeedStore
+import voice.core.playback.HiddenToolbarActionsStore
 import voice.core.playback.LockScreenSliderStore
 import voice.core.playback.LongSeekTimeStore
+import voice.core.playback.PlayerToolbarAction
 import voice.core.playback.SeekTimeStore
 import voice.core.sleeptimer.SleepTimerPreferenceStore
 import voice.core.ui.CoverColorsStore
@@ -60,6 +62,7 @@ class SettingsViewModel(
   private val longSeekTimeStore: LongSeekTimeStore,
   private val lockScreenSliderStore: LockScreenSliderStore,
   private val chapterRemainingAtSpeedStore: ChapterRemainingAtSpeedStore,
+  private val hiddenToolbarActionsStore: HiddenToolbarActionsStore,
   private val navigator: Navigator,
   private val appInfoProvider: AppInfoProvider,
   private val gridModeStore: GridModeStore,
@@ -113,6 +116,11 @@ class SettingsViewModel(
     }
       .collectAsState(initial = null)
       .value
+    val hiddenToolbarActions = remember {
+      hiddenToolbarActionsStore.data
+    }
+      .collectAsState(initial = null)
+      .value
     val gridMode = remember { gridModeStore.data }.collectAsState(initial = null).value
     val autoSleepTimer = remember {
       sleepTimerPreferenceStore.data
@@ -163,6 +171,7 @@ class SettingsViewModel(
         longSeekTime == null ||
         lockScreenSlider == null ||
         chapterRemainingAtSpeed == null ||
+        hiddenToolbarActions == null ||
         gridMode == null ||
         autoSleepTimer == null ||
         analyticsEnabled == null ||
@@ -185,6 +194,7 @@ class SettingsViewModel(
       autoRewind = autoRewindAmount,
       lockScreenSlider = lockScreenSlider,
       chapterRemainingAtSpeed = chapterRemainingAtSpeed,
+      hiddenToolbarActions = hiddenToolbarActions,
       appVersion = appInfoProvider.versionName,
       useGrid =
         when (gridMode) {
@@ -312,6 +322,12 @@ class SettingsViewModel(
   override fun toggleChapterRemainingAtSpeed() {
     mainScope.launch {
       chapterRemainingAtSpeedStore.updateData { !it }
+    }
+  }
+
+  override fun toggleToolbarAction(action: PlayerToolbarAction) {
+    mainScope.launch {
+      hiddenToolbarActionsStore.updateData { if (action in it) it - action else it + action }
     }
   }
 

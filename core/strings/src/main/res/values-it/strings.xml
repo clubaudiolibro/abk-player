@@ -453,6 +453,8 @@
     <string name="listening_stats.your_day">è il tuo giorno</string>
     <string name="media_session.library.recent">Recenti</string>
     <string name="media_session.library.root">Tutti gli audiolibri</string>
+    <string name="notes.hint">Scrivi qui quello che vuoi</string>
+    <string name="notes.title">I miei appunti</string>
     <string name="onboarding.action.next">Avanti</string>
     <string name="onboarding.analytics_consent.action.disable">Continua senza statistiche</string>
     <string name="onboarding.analytics_consent.action.enable">Continua con statistiche</string>
@@ -580,6 +582,8 @@
     <string name="settings.playback.long_seek_time.title">Durata del salto lungo</string>
     <string name="settings.playback.seek_time.summary">Di quanto saltano il riavvolgimento e l\'avanzamento veloce</string>
     <string name="settings.playback.seek_time.title">Durata del salto</string>
+    <string name="settings.player_toolbar.summary">Scegli quali comandi mostrare sotto il player</string>
+    <string name="settings.player_toolbar.title">Comandi del player</string>
     <string name="settings.subtitle">Rendi ABK Player tuo</string>
     <string name="settings.support.faq.title">Domande frequenti</string>
     <string name="settings.support.get_support.title">Chiedi aiuto</string>
@@ -660,6 +664,7 @@
     <string name="widget.no_book.action">Apri la libreria</string>
     <string name="widget.no_book.message">Scegli cosa ascoltare</string>
     <string name="widget.no_book.title">Scegli un libro</string>
+    <string name="widget.notes.description">Apri i tuoi appunti con un tocco</string>
     <string name="widget.now_playing.description">Riproduci, metti in pausa e vedi a che punto sei</string>
     <string name="widget.now_playing.label">In riproduzione</string>
     <string name="widget.shelf.description">Riprendi i libri che stai ascoltando</string>

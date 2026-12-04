@@ -425,6 +425,8 @@
     <string name="listening_stats.your_day">on sinu päev</string>
     <string name="media_session.library.recent">Viimati kuulatud</string>
     <string name="media_session.library.root">Kõik heliraamatud</string>
+    <string name="notes.hint">Kirjuta siia, mida soovid</string>
+    <string name="notes.title">Minu märkmed</string>
     <string name="onboarding.action.next">Edasi</string>
     <string name="onboarding.analytics_consent.action.disable">Jätka ilma analüütikata</string>
     <string name="onboarding.analytics_consent.action.enable">Jätka analüütikaga</string>
@@ -548,6 +550,8 @@
     <string name="settings.playback.long_seek_time.title">Pikk kerimise samm</string>
     <string name="settings.playback.seek_time.summary">Kui kaugele tagasi- ja edasikerimine hüppavad</string>
     <string name="settings.playback.seek_time.title">Kerimise samm</string>
+    <string name="settings.player_toolbar.summary">Vali, millised nupud mängija all näha on</string>
+    <string name="settings.player_toolbar.title">Mängija nupud</string>
     <string name="settings.subtitle">Tee ABK Player enda omaks</string>
     <string name="settings.support.faq.title">KKK</string>
     <string name="settings.support.get_support.title">Küsi abi</string>
@@ -628,6 +632,7 @@
     <string name="widget.no_book.action">Ava raamatukogu</string>
     <string name="widget.no_book.message">Vali, mida kuulata</string>
     <string name="widget.no_book.title">Vali raamat</string>
+    <string name="widget.notes.description">Ava oma märkmed ühe puudutusega</string>
     <string name="widget.now_playing.description">Esita, peata ja vaata, kui kaugel oled</string>
     <string name="widget.now_playing.label">Praegu mängib</string>
     <string name="widget.shelf.description">Jätka raamatuid, mida praegu kuulad</string>

@@ -425,6 +425,8 @@
     <string name="listening_stats.your_day">روز شماست</string>
     <string name="media_session.library.recent">اخیراً پخش‌شده</string>
     <string name="media_session.library.root">همه کتاب های صوتی</string>
+    <string name="notes.hint">هر چه می‌خواهید اینجا بنویسید</string>
+    <string name="notes.title">یادداشت‌های من</string>
     <string name="onboarding.action.next">بعدی</string>
     <string name="onboarding.analytics_consent.action.disable">قبول نکردن تجزیه‌وتحلیل آماری</string>
     <string name="onboarding.analytics_consent.action.enable">قبول کردن تجزیه‌وتحلیل آماری</string>
@@ -548,6 +550,8 @@
     <string name="settings.playback.long_seek_time.title">میزان پرش طولانی</string>
     <string name="settings.playback.seek_time.summary">میزان پرش عقب و جلو بردن سریع</string>
     <string name="settings.playback.seek_time.title">میزان پرش</string>
+    <string name="settings.player_toolbar.summary">انتخاب کنید کدام دکمه‌ها زیر پخش‌کننده نشان داده شوند</string>
+    <string name="settings.player_toolbar.title">دکمه‌های پخش‌کننده</string>
     <string name="settings.subtitle">ABK Player را مال خودتان کنید</string>
     <string name="settings.support.faq.title">سوالات متداول</string>
     <string name="settings.support.get_support.title">دریافت پشتیبانی</string>
@@ -628,6 +632,7 @@
     <string name="widget.no_book.action">باز کردن کتابخانه</string>
     <string name="widget.no_book.message">انتخاب کنید به چه گوش بدهید</string>
     <string name="widget.no_book.title">یک کتاب انتخاب کنید</string>
+    <string name="widget.notes.description">یادداشت‌هایتان را با یک لمس باز کنید</string>
     <string name="widget.now_playing.description">پخش، توقف و دیدن میزان پیشرفت</string>
     <string name="widget.now_playing.label">در حال پخش</string>
     <string name="widget.shelf.description">به کتاب‌هایی که گوش می‌دهید برگردید</string>

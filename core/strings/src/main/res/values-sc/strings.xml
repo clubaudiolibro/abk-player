@@ -425,6 +425,8 @@
     <string name="listening_stats.your_day">est sa die tua</string>
     <string name="media_session.library.recent">Reghentes</string>
     <string name="media_session.library.root">Totu sos audiolibros</string>
+    <string name="notes.hint">Iscrie inoghe su chi cheres</string>
+    <string name="notes.title">Sos apuntos meos</string>
     <string name="onboarding.action.next">Sighi</string>
     <string name="onboarding.analytics_consent.action.disable">Sighi chene analìtica</string>
     <string name="onboarding.analytics_consent.action.enable">Sighi cun analìtica</string>
@@ -548,6 +550,8 @@
     <string name="settings.playback.long_seek_time.title">Tempus de brincu longu</string>
     <string name="settings.playback.seek_time.summary">Cantu brincant su torrare in segus e s\'andare a in antis</string>
     <string name="settings.playback.seek_time.title">Tempus de brincare</string>
+    <string name="settings.player_toolbar.summary">Sèbera cales butones ammustrare suta de su riproduidore</string>
+    <string name="settings.player_toolbar.title">Butones de su riproduidore</string>
     <string name="settings.subtitle">Cunfigura ABK Player a gèniu tuo</string>
     <string name="settings.support.faq.title">Preguntas fitianas</string>
     <string name="settings.support.get_support.title">Pedi agiudu</string>
@@ -628,6 +632,7 @@
     <string name="widget.no_book.action">Aberi sa biblioteca</string>
     <string name="widget.no_book.message">Issèbera ite ascurtare</string>
     <string name="widget.no_book.title">Issèbera unu libru</string>
+    <string name="widget.notes.description">Aberi sos apuntos tuos cun unu tocu</string>
     <string name="widget.now_playing.description">Reprodue, pone in pàusa e bide in ue ses</string>
     <string name="widget.now_playing.label">In riprodutzione</string>
     <string name="widget.shelf.description">Torra a sos libros chi ses ascurtende</string>

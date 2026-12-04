@@ -195,6 +195,7 @@ dependencies {
   implementation(projects.core.sleeptimer.impl)
   implementation(projects.features.settings)
   implementation(projects.features.folderPicker)
+  implementation(projects.features.notes)
   implementation(projects.features.bookOverview)
   implementation(projects.core.search)
   implementation(projects.features.cover)

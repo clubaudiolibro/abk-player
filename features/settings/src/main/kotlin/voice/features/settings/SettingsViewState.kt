@@ -6,6 +6,7 @@ import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 import voice.core.data.supporter.SupporterBadge
+import voice.core.playback.PlayerToolbarAction
 import voice.core.ui.ThemeColorScheme
 import voice.core.ui.ThemeMode
 
@@ -20,6 +21,7 @@ data class SettingsViewState(
   val autoRewind: Duration,
   val lockScreenSlider: Boolean,
   val chapterRemainingAtSpeed: Boolean,
+  val hiddenToolbarActions: Set<PlayerToolbarAction>,
   val appVersion: String,
   val useGrid: Boolean,
   val autoSleepTimer: AutoSleepTimerViewState,
@@ -47,6 +49,7 @@ data class SettingsViewState(
         autoRewind = 2.seconds,
         lockScreenSlider = true,
         chapterRemainingAtSpeed = true,
+        hiddenToolbarActions = setOf(PlayerToolbarAction.SkipSilence),
         appVersion = "1.2.3",
         useGrid = true,
         autoSleepTimer = AutoSleepTimerViewState.preview(),

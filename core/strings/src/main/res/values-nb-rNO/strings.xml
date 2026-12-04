@@ -425,6 +425,8 @@
     <string name="listening_stats.your_day">er dagen din</string>
     <string name="media_session.library.recent">Nylig</string>
     <string name="media_session.library.root">Alle lydbøker</string>
+    <string name="notes.hint">Skriv hva du vil her</string>
+    <string name="notes.title">Mine notater</string>
     <string name="onboarding.action.next">Neste</string>
     <string name="onboarding.analytics_consent.action.disable">Fortsett uten analyse</string>
     <string name="onboarding.analytics_consent.action.enable">Fortsett med analyse</string>
@@ -548,6 +550,8 @@
     <string name="settings.playback.long_seek_time.title">Langt hoppintervall</string>
     <string name="settings.playback.seek_time.summary">Hvor langt tilbake- og fremoverspoling hopper</string>
     <string name="settings.playback.seek_time.title">Hoppintervall</string>
+    <string name="settings.player_toolbar.summary">Velg hvilke knapper som vises under spilleren</string>
+    <string name="settings.player_toolbar.title">Spillerknapper</string>
     <string name="settings.subtitle">Gjør ABK Player til din egen</string>
     <string name="settings.support.faq.title">Ofte stilte spørsmål</string>
     <string name="settings.support.get_support.title">Få støtte</string>
@@ -628,6 +632,7 @@
     <string name="widget.no_book.action">Åpne biblioteket</string>
     <string name="widget.no_book.message">Velg hva du vil lytte til</string>
     <string name="widget.no_book.title">Velg en bok</string>
+    <string name="widget.notes.description">Åpne notatene dine med ett trykk</string>
     <string name="widget.now_playing.description">Spill av, sett på pause og se hvor langt du har kommet</string>
     <string name="widget.now_playing.label">Spilles nå</string>
     <string name="widget.shelf.description">Hopp tilbake til bøkene du lytter til</string>

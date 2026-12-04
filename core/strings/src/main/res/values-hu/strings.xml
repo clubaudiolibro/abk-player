@@ -425,6 +425,8 @@
     <string name="listening_stats.your_day">az Ön napja</string>
     <string name="media_session.library.recent">Legutóbbiak</string>
     <string name="media_session.library.root">Összes hangoskönyv</string>
+    <string name="notes.hint">Írjon ide bármit</string>
+    <string name="notes.title">Jegyzeteim</string>
     <string name="onboarding.action.next">Tovább</string>
     <string name="onboarding.analytics_consent.action.disable">Folytatás analitika nélkül</string>
     <string name="onboarding.analytics_consent.action.enable">Folytatás analitikával</string>
@@ -548,6 +550,8 @@
     <string name="settings.playback.long_seek_time.title">Hosszú kihagyás mértéke</string>
     <string name="settings.playback.seek_time.summary">Mennyit ugrik a visszatekerés és az előretekerés</string>
     <string name="settings.playback.seek_time.title">Kihagyás mértéke</string>
+    <string name="settings.player_toolbar.summary">Válassza ki, mely gombok jelenjenek meg a lejátszó alatt</string>
+    <string name="settings.player_toolbar.title">Lejátszó gombjai</string>
     <string name="settings.subtitle">Tegye a ABK Player-t a sajátjává</string>
     <string name="settings.support.faq.title">GYIK</string>
     <string name="settings.support.get_support.title">Segítségkérés</string>
@@ -628,6 +632,7 @@
     <string name="widget.no_book.action">Könyvtár</string>
     <string name="widget.no_book.message">Válassza ki, mit hallgatna</string>
     <string name="widget.no_book.title">Válasszon egy könyvet</string>
+    <string name="widget.notes.description">Jegyzetei megnyitása egy koppintással</string>
     <string name="widget.now_playing.description">Lejátszás, szüneteltetés és az előrehaladás egy pillantással</string>
     <string name="widget.now_playing.label">Most szól</string>
     <string name="widget.shelf.description">Térjen vissza az éppen hallgatott könyvekhez</string>

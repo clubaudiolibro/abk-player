@@ -397,6 +397,8 @@
     <string name="listening_stats.your_day">adalah hari Anda</string>
     <string name="media_session.library.recent">Terbaru</string>
     <string name="media_session.library.root">Semua buku audio</string>
+    <string name="notes.hint">Tulis apa saja di sini</string>
+    <string name="notes.title">Catatan saya</string>
     <string name="onboarding.action.next">Berikutnya</string>
     <string name="onboarding.analytics_consent.action.disable">Lanjutkan tanpa analitik</string>
     <string name="onboarding.analytics_consent.action.enable">Lanjutkan dengan analitik</string>
@@ -516,6 +518,8 @@
     <string name="settings.playback.long_seek_time.title">Durasi lompatan panjang</string>
     <string name="settings.playback.seek_time.summary">Seberapa jauh mundur dan maju cepat melompat</string>
     <string name="settings.playback.seek_time.title">Durasi lompatan</string>
+    <string name="settings.player_toolbar.summary">Pilih tombol yang tampil di bawah pemutar</string>
+    <string name="settings.player_toolbar.title">Tombol pemutar</string>
     <string name="settings.subtitle">Jadikan ABK Player milik Anda</string>
     <string name="settings.support.faq.title">FAQ</string>
     <string name="settings.support.get_support.title">Dapatkan bantuan</string>
@@ -596,6 +600,7 @@
     <string name="widget.no_book.action">Buka pustaka</string>
     <string name="widget.no_book.message">Pilih yang ingin didengarkan</string>
     <string name="widget.no_book.title">Pilih buku</string>
+    <string name="widget.notes.description">Buka catatan Anda dengan sekali ketuk</string>
     <string name="widget.now_playing.description">Putar, jeda, dan lihat sejauh mana Anda mendengarkan</string>
     <string name="widget.now_playing.label">Sedang diputar</string>
     <string name="widget.shelf.description">Kembali ke buku yang sedang Anda dengarkan</string>

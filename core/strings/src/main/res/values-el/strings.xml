@@ -425,6 +425,8 @@
     <string name="listening_stats.your_day">είναι η μέρα σας</string>
     <string name="media_session.library.recent">Πρόσφατα</string>
     <string name="media_session.library.root">Όλα τα ηχητικά βιβλία</string>
+    <string name="notes.hint">Γράψτε εδώ ό,τι θέλετε</string>
+    <string name="notes.title">Οι σημειώσεις μου</string>
     <string name="onboarding.action.next">Επόμενο</string>
     <string name="onboarding.analytics_consent.action.disable">Συνέχεια χωρίς στατιστικά</string>
     <string name="onboarding.analytics_consent.action.enable">Συνέχεια με στατιστικά</string>
@@ -548,6 +550,8 @@
     <string name="settings.playback.long_seek_time.title">Μεγάλη χρονική μετακίνηση</string>
     <string name="settings.playback.seek_time.summary">Πόσο μακριά πηγαίνουν η επαναφορά και η γρήγορη προώθηση</string>
     <string name="settings.playback.seek_time.title">Χρονική μετακίνηση</string>
+    <string name="settings.player_toolbar.summary">Επιλέξτε ποια κουμπιά εμφανίζονται κάτω από την αναπαραγωγή</string>
+    <string name="settings.player_toolbar.title">Κουμπιά αναπαραγωγής</string>
     <string name="settings.subtitle">Κάντε το ABK Player δικό σας</string>
     <string name="settings.support.faq.title">Συχνές ερωτήσεις</string>
     <string name="settings.support.get_support.title">Βοήθεια</string>
@@ -628,6 +632,7 @@
     <string name="widget.no_book.action">Άνοιγμα βιβλιοθήκης</string>
     <string name="widget.no_book.message">Διαλέξτε τι θα ακούσετε</string>
     <string name="widget.no_book.title">Επιλέξτε βιβλίο</string>
+    <string name="widget.notes.description">Ανοίξτε τις σημειώσεις σας με ένα πάτημα</string>
     <string name="widget.now_playing.description">Παίξτε, κάντε παύση και δείτε πόσο έχετε προχωρήσει</string>
     <string name="widget.now_playing.label">Παίζει τώρα</string>
     <string name="widget.shelf.description">Επιστρέψτε γρήγορα στα βιβλία που ακούτε</string>

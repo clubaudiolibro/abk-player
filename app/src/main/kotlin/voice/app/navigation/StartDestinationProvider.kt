@@ -42,6 +42,10 @@ class StartDestinationProvider(
       }
     }
 
+    if (intent.action == MainActivity.ACTION_OPEN_NOTES) {
+      return listOf(Destination.BookOverview, Destination.Notes)
+    }
+
     if (intent.action == "playCurrent") {
       val bookId = runBlocking { currentBookStore.data.first() }
       if (bookId != null) {

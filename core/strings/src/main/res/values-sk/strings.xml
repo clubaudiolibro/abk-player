@@ -481,6 +481,8 @@
     <string name="listening_stats.your_day">je váš deň</string>
     <string name="media_session.library.recent">Nedávne</string>
     <string name="media_session.library.root">Všetky zvukové knihy</string>
+    <string name="notes.hint">Napíšte sem, čo chcete</string>
+    <string name="notes.title">Moje poznámky</string>
     <string name="onboarding.action.next">Ďalej</string>
     <string name="onboarding.analytics_consent.action.disable">Pokračovať bez analytických údajov</string>
     <string name="onboarding.analytics_consent.action.enable">Pokračovať s analytickými údajmi</string>
@@ -612,6 +614,8 @@
     <string name="settings.playback.long_seek_time.title">Dlhý skok o</string>
     <string name="settings.playback.seek_time.summary">Ako ďaleko skáče pretáčanie dozadu a dopredu</string>
     <string name="settings.playback.seek_time.title">Preskočiť o</string>
+    <string name="settings.player_toolbar.summary">Vyberte, ktoré tlačidlá sa zobrazia pod prehrávačom</string>
+    <string name="settings.player_toolbar.title">Tlačidlá prehrávača</string>
     <string name="settings.subtitle">Prispôsobte si ABK Player</string>
     <string name="settings.support.faq.title">Často kladené otázky</string>
     <string name="settings.support.get_support.title">Podpora</string>
@@ -692,6 +696,7 @@
     <string name="widget.no_book.action">Do knižnice</string>
     <string name="widget.no_book.message">Vyberte, čo chcete počúvať</string>
     <string name="widget.no_book.title">Vyberte knihu</string>
+    <string name="widget.notes.description">Otvorte svoje poznámky jedným ťuknutím</string>
     <string name="widget.now_playing.description">Prehrávajte, pozastavujte a sledujte svoj postup</string>
     <string name="widget.now_playing.label">Práve hrá</string>
     <string name="widget.shelf.description">Vráťte sa ku knihám, ktoré počúvate</string>

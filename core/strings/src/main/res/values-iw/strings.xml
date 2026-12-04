@@ -453,6 +453,8 @@
     <string name="listening_stats.your_day">הוא היום שלכם</string>
     <string name="media_session.library.recent">אחרונים</string>
     <string name="media_session.library.root">כל הקולספרים</string>
+    <string name="notes.hint">כאן אפשר לכתוב כל דבר</string>
+    <string name="notes.title">ההערות שלי</string>
     <string name="onboarding.action.next">הבא</string>
     <string name="onboarding.analytics_consent.action.disable">המשך ללא ניתוח נתונים</string>
     <string name="onboarding.analytics_consent.action.enable">המשך עם ניתוח נתונים</string>
@@ -580,6 +582,8 @@
     <string name="settings.playback.long_seek_time.title">משך הדילוג הארוך</string>
     <string name="settings.playback.seek_time.summary">כמה רחוק מדלגים בהרצה אחורה וקדימה</string>
     <string name="settings.playback.seek_time.title">משך הדילוג</string>
+    <string name="settings.player_toolbar.summary">בחירת הכפתורים שמופיעים מתחת לנגן</string>
+    <string name="settings.player_toolbar.title">כפתורי הנגן</string>
     <string name="settings.subtitle">הפכו את ABK Player לשלכם</string>
     <string name="settings.support.faq.title">שאלות נפוצות</string>
     <string name="settings.support.get_support.title">תמיכה</string>
@@ -660,6 +664,7 @@
     <string name="widget.no_book.action">פתיחת הספרייה</string>
     <string name="widget.no_book.message">בחרו מה לשמוע</string>
     <string name="widget.no_book.title">בחרו ספר</string>
+    <string name="widget.notes.description">פתיחת ההערות בהקשה אחת</string>
     <string name="widget.now_playing.description">הפעלה, השהיה ומעקב אחר ההתקדמות</string>
     <string name="widget.now_playing.label">מתנגן עכשיו</string>
     <string name="widget.shelf.description">חזרה לספרים שאתם מאזינים להם</string>

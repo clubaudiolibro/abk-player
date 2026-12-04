@@ -42,6 +42,7 @@ internal fun BookPlayView(
   onSpeedChangeClick: () -> Unit,
   onSkipSilenceClick: () -> Unit,
   onVolumeBoostClick: () -> Unit,
+  onNotesClick: () -> Unit,
   onSkipToNext: () -> Unit,
   onSkipToPrevious: () -> Unit,
   onCloseClick: () -> Unit,
@@ -73,9 +74,7 @@ internal fun BookPlayView(
       topBar = {
         if (!sideBySide) {
           PlaybackTopBar(
-            showChapters = viewState.showPreviousNextButtons,
             onCloseClick = onCloseClick,
-            onChaptersClick = onCurrentChapterClick,
             onBookActionsClick = onBookActionsClick,
           )
         }
@@ -106,6 +105,7 @@ internal fun BookPlayView(
             onBookmarkLongClick = onBookmarkLongClick,
             onSkipSilenceClick = onSkipSilenceClick,
             onVolumeBoostClick = onVolumeBoostClick,
+            onNotesClick = onNotesClick,
             onCloseClick = onCloseClick,
             onBookActionsClick = onBookActionsClick,
             onAuthorClick = onAuthorClick,
@@ -140,6 +140,7 @@ private fun BookPlayPreview(
         onSpeedChangeClick = {},
         onSkipSilenceClick = {},
         onVolumeBoostClick = {},
+        onNotesClick = {},
         onSkipToNext = {},
         onSkipToPrevious = {},
         onCloseClick = {},

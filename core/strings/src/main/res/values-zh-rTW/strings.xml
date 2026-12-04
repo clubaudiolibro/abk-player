@@ -397,6 +397,8 @@
     <string name="listening_stats.your_day">是你的收聽日</string>
     <string name="media_session.library.recent">最近播放</string>
     <string name="media_session.library.root">所有有聲書</string>
+    <string name="notes.hint">在這裡隨意寫下任何內容</string>
+    <string name="notes.title">我的筆記</string>
     <string name="onboarding.action.next">下一步</string>
     <string name="onboarding.analytics_consent.action.disable">繼續，不啟用分析</string>
     <string name="onboarding.analytics_consent.action.enable">啟用分析並繼續</string>
@@ -516,6 +518,8 @@
     <string name="settings.playback.long_seek_time.title">長跳轉時間</string>
     <string name="settings.playback.seek_time.summary">倒轉和快轉一次跳多遠</string>
     <string name="settings.playback.seek_time.title">跳轉秒數</string>
+    <string name="settings.player_toolbar.summary">選擇要在播放器下方顯示哪些按鈕</string>
+    <string name="settings.player_toolbar.title">播放器按鈕</string>
     <string name="settings.subtitle">打造屬於你的 ABK Player</string>
     <string name="settings.support.faq.title">常見問題</string>
     <string name="settings.support.get_support.title">取得協助</string>
@@ -596,6 +600,7 @@
     <string name="widget.no_book.action">開啟書庫</string>
     <string name="widget.no_book.message">選擇要聽的書</string>
     <string name="widget.no_book.title">選一本書</string>
+    <string name="widget.notes.description">輕觸一下即可開啟筆記</string>
     <string name="widget.now_playing.description">播放、暫停，進度一目了然</string>
     <string name="widget.now_playing.label">正在播放</string>
     <string name="widget.shelf.description">快速回到你正在聽的書</string>

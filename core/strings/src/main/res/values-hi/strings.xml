@@ -425,6 +425,8 @@
     <string name="listening_stats.your_day">आपका दिन है</string>
     <string name="media_session.library.recent">हालिया</string>
     <string name="media_session.library.root">सभी ऑडियोबुक</string>
+    <string name="notes.hint">यहाँ जो चाहें लिखें</string>
+    <string name="notes.title">मेरे नोट्स</string>
     <string name="onboarding.action.next">अगला</string>
     <string name="onboarding.analytics_consent.action.disable">एनालिटिक्स के बिना जारी रखें</string>
     <string name="onboarding.analytics_consent.action.enable">एनालिटिक्स के साथ जारी रखें</string>
@@ -548,6 +550,8 @@
     <string name="settings.playback.long_seek_time.title">लंबे जंप की अवधि</string>
     <string name="settings.playback.seek_time.summary">रिवाइंड और फ़ास्ट फ़ॉरवर्ड कितनी दूर जाते हैं</string>
     <string name="settings.playback.seek_time.title">जंप की अवधि</string>
+    <string name="settings.player_toolbar.summary">चुनें कि प्लेयर के नीचे कौन-से बटन दिखें</string>
+    <string name="settings.player_toolbar.title">प्लेयर बटन</string>
     <string name="settings.subtitle">ABK Player को अपना बनाएँ</string>
     <string name="settings.support.faq.title">आम सवाल</string>
     <string name="settings.support.get_support.title">सहायता प्राप्त करें</string>
@@ -628,6 +632,7 @@
     <string name="widget.no_book.action">लाइब्रेरी खोलें</string>
     <string name="widget.no_book.message">चुनें कि क्या सुनना है</string>
     <string name="widget.no_book.title">कोई पुस्तक चुनें</string>
+    <string name="widget.notes.description">एक टैप में अपने नोट्स खोलें</string>
     <string name="widget.now_playing.description">चलाएँ, रोकें और अपनी प्रगति देखें</string>
     <string name="widget.now_playing.label">अभी चल रहा है</string>
     <string name="widget.shelf.description">अपनी जारी पुस्तकों पर तुरंत लौटें</string>

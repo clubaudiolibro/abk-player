@@ -425,6 +425,8 @@
     <string name="listening_stats.your_day">е вашиот ден</string>
     <string name="media_session.library.recent">Скорешни</string>
     <string name="media_session.library.root">Сите аудио книги</string>
+    <string name="notes.hint">Напишете тука што сакате</string>
+    <string name="notes.title">Мои белешки</string>
     <string name="onboarding.action.next">Следно</string>
     <string name="onboarding.analytics_consent.action.disable">Продолжи без аналитика</string>
     <string name="onboarding.analytics_consent.action.enable">Продолжи со аналитика</string>
@@ -548,6 +550,8 @@
     <string name="settings.playback.long_seek_time.title">Долг чекор на премотување</string>
     <string name="settings.playback.seek_time.summary">Колку далеку скокаат враќањето и брзото премотување</string>
     <string name="settings.playback.seek_time.title">Чекор на премотување</string>
+    <string name="settings.player_toolbar.summary">Изберете кои копчиња се прикажуваат под плеерот</string>
+    <string name="settings.player_toolbar.title">Копчиња на плеерот</string>
     <string name="settings.subtitle">Направете го ABK Player свој</string>
     <string name="settings.support.faq.title">ЧПП</string>
     <string name="settings.support.get_support.title">Побарај поддршка</string>
@@ -628,6 +632,7 @@
     <string name="widget.no_book.action">Отвори библиотека</string>
     <string name="widget.no_book.message">Изберете што ќе слушате</string>
     <string name="widget.no_book.title">Изберете книга</string>
+    <string name="widget.notes.description">Отворете ги вашите белешки со еден допир</string>
     <string name="widget.now_playing.description">Пуштете, паузирајте и видете докаде сте стигнале</string>
     <string name="widget.now_playing.label">Сега се пушта</string>
     <string name="widget.shelf.description">Вратете се на книгите што ги слушате</string>
