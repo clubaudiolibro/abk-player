@@ -89,7 +89,7 @@ import voice.features.settings.AUTO_REWIND_RANGE
 import voice.features.settings.SEEK_TIME_RANGE
 
 private val SEEK_TIME_PRESETS = listOf(10, 15, 20, 30, 60).map { it.seconds }
-private val LONG_SEEK_TIME_PRESETS = listOf(30.seconds, 1.minutes, 2.minutes, 5.minutes)
+private val LONG_SEEK_TIME_PRESETS = listOf(15.seconds, 30.seconds, 1.minutes, 2.minutes)
 private val AUTO_REWIND_PRESETS = listOf(0, 2, 5, 10, 20).map { it.seconds }
 private val STEP = 1.seconds
 
