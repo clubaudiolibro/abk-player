@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
@@ -161,6 +162,28 @@ internal fun IslandSwitchRow(
         },
       )
     },
+  )
+}
+
+@Composable
+internal fun IslandCheckboxRow(
+  title: String,
+  checked: Boolean,
+  onCheckedChange: (Boolean) -> Unit,
+  leading: @Composable () -> Unit,
+  modifier: Modifier = Modifier,
+) {
+  IslandRowLayout(
+    modifier =
+      modifier
+        .padding(horizontal = 12.dp)
+        .clip(MaterialTheme.shapes.largeIncreased)
+        .toggleable(value = checked, role = Role.Checkbox, onValueChange = onCheckedChange),
+    title = title,
+    titleStyle = MaterialTheme.typography.titleMedium,
+    leading = leading,
+    summary = null,
+    trailing = { Checkbox(checked = checked, onCheckedChange = null) },
   )
 }
 

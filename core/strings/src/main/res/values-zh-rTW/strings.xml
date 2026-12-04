@@ -518,6 +518,8 @@
     <string name="settings.playback.long_seek_time.title">長跳轉時間</string>
     <string name="settings.playback.seek_time.summary">倒轉和快轉一次跳多遠</string>
     <string name="settings.playback.seek_time.title">跳轉秒數</string>
+    <string name="settings.player_toolbar.summary">選擇要在播放器下方顯示哪些按鈕</string>
+    <string name="settings.player_toolbar.title">播放器按鈕</string>
     <string name="settings.subtitle">打造屬於你的 ABK Player</string>
     <string name="settings.support.faq.title">常見問題</string>
     <string name="settings.support.get_support.title">取得協助</string>

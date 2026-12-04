@@ -53,6 +53,7 @@ import voice.core.kioskmode.KioskModeDemoData
 import voice.core.kioskmode.KioskModeFeatureFlag
 import voice.core.playback.ChapterRemainingAtSpeedStore
 import voice.core.playback.CurrentBookResolver
+import voice.core.playback.HiddenToolbarActionsStore
 import voice.core.playback.LastPlaybackSpeedStore
 import voice.core.playback.LivePlaybackState
 import voice.core.playback.LongSeekTimeStore
@@ -172,6 +173,7 @@ class BookPlayViewModelTest {
       seekTimeStore = SeekTimeStore(MemoryDataStore(20.seconds)),
       longSeekTimeStore = LongSeekTimeStore(MemoryDataStore(1.minutes)),
       chapterRemainingAtSpeedStore = ChapterRemainingAtSpeedStore(MemoryDataStore(true)),
+      hiddenToolbarActionsStore = HiddenToolbarActionsStore(MemoryDataStore(emptySet())),
       bookId = book.id,
       dispatcherProvider =
         DispatcherProvider(scope.coroutineContext, scope.coroutineContext, scope.coroutineContext),
@@ -1120,6 +1122,7 @@ class BookPlayViewModelTest {
       longSeekTimeStore = LongSeekTimeStore(MemoryDataStore(1.minutes)),
       chapterRemainingAtSpeedStore =
         ChapterRemainingAtSpeedStore(MemoryDataStore(chapterRemainingAtSpeed)),
+      hiddenToolbarActionsStore = HiddenToolbarActionsStore(MemoryDataStore(emptySet())),
       bookId = book.id,
       dispatcherProvider =
         DispatcherProvider(

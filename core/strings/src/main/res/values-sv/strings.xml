@@ -550,6 +550,8 @@
     <string name="settings.playback.long_seek_time.title">Lång hopplängd</string>
     <string name="settings.playback.seek_time.summary">Hur långt bakåt- och framåtspolning hoppar</string>
     <string name="settings.playback.seek_time.title">Hopplängd</string>
+    <string name="settings.player_toolbar.summary">Välj vilka knappar som visas under spelaren</string>
+    <string name="settings.player_toolbar.title">Spelarknappar</string>
     <string name="settings.subtitle">Gör ABK Player till ditt eget</string>
     <string name="settings.support.faq.title">Vanliga frågor</string>
     <string name="settings.support.get_support.title">Få hjälp</string>

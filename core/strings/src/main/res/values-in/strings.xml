@@ -518,6 +518,8 @@
     <string name="settings.playback.long_seek_time.title">Durasi lompatan panjang</string>
     <string name="settings.playback.seek_time.summary">Seberapa jauh mundur dan maju cepat melompat</string>
     <string name="settings.playback.seek_time.title">Durasi lompatan</string>
+    <string name="settings.player_toolbar.summary">Pilih tombol yang tampil di bawah pemutar</string>
+    <string name="settings.player_toolbar.title">Tombol pemutar</string>
     <string name="settings.subtitle">Jadikan ABK Player milik Anda</string>
     <string name="settings.support.faq.title">FAQ</string>
     <string name="settings.support.get_support.title">Dapatkan bantuan</string>

@@ -582,6 +582,8 @@
     <string name="settings.playback.long_seek_time.title">Duração do pulo longo</string>
     <string name="settings.playback.seek_time.summary">Quanto tempo pular ao retroceder e avançar</string>
     <string name="settings.playback.seek_time.title">Duração do pulo</string>
+    <string name="settings.player_toolbar.summary">Escolha quais botões aparecem abaixo do player</string>
+    <string name="settings.player_toolbar.title">Botões do player</string>
     <string name="settings.subtitle">Deixe o ABK Player do seu jeito</string>
     <string name="settings.support.faq.title">Perguntas frequentes</string>
     <string name="settings.support.get_support.title">Obter ajuda</string>

@@ -550,6 +550,8 @@
     <string name="settings.playback.long_seek_time.title">Μεγάλη χρονική μετακίνηση</string>
     <string name="settings.playback.seek_time.summary">Πόσο μακριά πηγαίνουν η επαναφορά και η γρήγορη προώθηση</string>
     <string name="settings.playback.seek_time.title">Χρονική μετακίνηση</string>
+    <string name="settings.player_toolbar.summary">Επιλέξτε ποια κουμπιά εμφανίζονται κάτω από την αναπαραγωγή</string>
+    <string name="settings.player_toolbar.title">Κουμπιά αναπαραγωγής</string>
     <string name="settings.subtitle">Κάντε το ABK Player δικό σας</string>
     <string name="settings.support.faq.title">Συχνές ερωτήσεις</string>
     <string name="settings.support.get_support.title">Βοήθεια</string>

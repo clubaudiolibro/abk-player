@@ -614,6 +614,8 @@
     <string name="settings.playback.long_seek_time.title">Długie przewijanie o</string>
     <string name="settings.playback.seek_time.summary">O ile przewijają przyciski do tyłu i do przodu</string>
     <string name="settings.playback.seek_time.title">Przewiń o</string>
+    <string name="settings.player_toolbar.summary">Wybierz, które przyciski pokazać pod odtwarzaczem</string>
+    <string name="settings.player_toolbar.title">Przyciski odtwarzacza</string>
     <string name="settings.subtitle">ABK Player na twoją modłę</string>
     <string name="settings.support.faq.title">Najczęściej zadawane pytania (FAQ)</string>
     <string name="settings.support.get_support.title">Uzyskaj pomoc</string>

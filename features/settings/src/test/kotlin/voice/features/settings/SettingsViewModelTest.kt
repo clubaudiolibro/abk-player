@@ -48,8 +48,10 @@ import voice.core.kioskmode.KioskModeDemoData
 import voice.core.kioskmode.KioskModeFeatureFlag
 import voice.core.playback.AutoRewindAmountStore
 import voice.core.playback.ChapterRemainingAtSpeedStore
+import voice.core.playback.HiddenToolbarActionsStore
 import voice.core.playback.LockScreenSliderStore
 import voice.core.playback.LongSeekTimeStore
+import voice.core.playback.PlayerToolbarAction
 import voice.core.playback.SeekTimeStore
 import voice.core.sleeptimer.SleepTimerPreference
 import voice.core.sleeptimer.SleepTimerPreferenceStore
@@ -77,6 +79,7 @@ class SettingsViewModelTest {
   private val seekTimeStore = MemoryDataStore(30.seconds)
   private val lockScreenSliderStore = MemoryDataStore(true)
   private val chapterRemainingAtSpeedStore = MemoryDataStore(true)
+  private val hiddenToolbarActionsStore = MemoryDataStore(emptySet<PlayerToolbarAction>())
   private val gridModeStore = MemoryDataStore(GridMode.GRID)
   private val sleepTimerPreferenceStore = MemoryDataStore(SleepTimerPreference.Default)
   private val analyticsConsentStore = MemoryDataStore(false)
@@ -124,6 +127,7 @@ class SettingsViewModelTest {
       longSeekTimeStore = LongSeekTimeStore(MemoryDataStore(1.minutes)),
       lockScreenSliderStore = LockScreenSliderStore(lockScreenSliderStore),
       chapterRemainingAtSpeedStore = ChapterRemainingAtSpeedStore(chapterRemainingAtSpeedStore),
+      hiddenToolbarActionsStore = HiddenToolbarActionsStore(hiddenToolbarActionsStore),
       navigator = navigator,
       appInfoProvider = appInfoProvider,
       gridModeStore = GridModeStore(gridModeStore),
@@ -494,6 +498,25 @@ class SettingsViewModelTest {
 
         viewModel.toggleChapterRemainingAtSpeed()
         assertTrue(awaitItem().chapterRemainingAtSpeed)
+      }
+  }
+
+  @Test
+  fun `a toolbar action can be hidden and shown again`() = scope.runTest {
+    backgroundScope
+      .launchMolecule(RecompositionMode.Immediate) {
+        viewModel.viewState()
+      }
+      .filterNotNull()
+      .test {
+        assertEquals(emptySet(), awaitItem().hiddenToolbarActions)
+
+        viewModel.toggleToolbarAction(PlayerToolbarAction.Notes)
+        assertEquals(setOf(PlayerToolbarAction.Notes), awaitItem().hiddenToolbarActions)
+        assertEquals(setOf(PlayerToolbarAction.Notes), hiddenToolbarActionsStore.data.first())
+
+        viewModel.toggleToolbarAction(PlayerToolbarAction.Notes)
+        assertEquals(emptySet(), awaitItem().hiddenToolbarActions)
       }
   }
 

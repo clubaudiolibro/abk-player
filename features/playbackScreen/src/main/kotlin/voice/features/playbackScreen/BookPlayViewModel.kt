@@ -48,6 +48,7 @@ import voice.core.kioskmode.KioskModeDemoData
 import voice.core.kioskmode.KioskModeFeatureFlag
 import voice.core.playback.ChapterRemainingAtSpeedStore
 import voice.core.playback.CurrentBookResolver
+import voice.core.playback.HiddenToolbarActionsStore
 import voice.core.playback.LastPlaybackSpeedStore
 import voice.core.playback.LongSeekTimeStore
 import voice.core.playback.PlayerController
@@ -85,6 +86,7 @@ class BookPlayViewModel(
   private val seekTimeStore: SeekTimeStore,
   private val longSeekTimeStore: LongSeekTimeStore,
   private val chapterRemainingAtSpeedStore: ChapterRemainingAtSpeedStore,
+  private val hiddenToolbarActionsStore: HiddenToolbarActionsStore,
   private val kioskModeFeatureFlag: KioskModeFeatureFlag,
   private val historyRecorder: ListeningHistoryRecorder,
   private val clock: Clock,
@@ -157,6 +159,8 @@ class BookPlayViewModel(
         ?: DEFAULT_LONG_SKIP_AMOUNT
     val chapterRemainingAtSpeed =
       remember { chapterRemainingAtSpeedStore.data }.collectAsState(initial = null).value ?: true
+    val hiddenToolbarActions =
+      remember { hiddenToolbarActionsStore.data }.collectAsState(initial = null).value ?: emptySet()
     val chapterCount = book.chapters.sumOf { it.chapterMarks.count() }
     val hasMoreThanOneChapter = chapterCount > 1
     val chapterNumber =
@@ -205,6 +209,7 @@ class BookPlayViewModel(
       skipAmount = skipAmount,
       longSkipAmount = longSkipAmount,
       chapterRemainingSpeed = if (chapterRemainingAtSpeed) book.content.playbackSpeed else 1F,
+      hiddenToolbarActions = hiddenToolbarActions,
       jumpBack = lastJump?.let { jumpBackViewState(book, it, chapterNumber) },
       unavailable = book.id in unavailableBooks,
       upNext =

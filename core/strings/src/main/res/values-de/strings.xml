@@ -550,6 +550,8 @@
     <string name="settings.playback.long_seek_time.title">Weit vor- und zurückspulen</string>
     <string name="settings.playback.seek_time.summary">Wie weit Zurück- und Vorspulen springen</string>
     <string name="settings.playback.seek_time.title">Vor- und zurückspulen</string>
+    <string name="settings.player_toolbar.summary">Wähle, welche Tasten unter dem Player erscheinen</string>
+    <string name="settings.player_toolbar.title">Player-Tasten</string>
     <string name="settings.subtitle">Mach ABK Player zu Deinem</string>
     <string name="settings.support.faq.title">Häufige Fragen</string>
     <string name="settings.support.get_support.title">Hilfe erhalten</string>

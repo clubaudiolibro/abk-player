@@ -201,6 +201,13 @@ private fun LazyListScope.sections(
       onChapterRemainingAtSpeedToggle = listener::toggleChapterRemainingAtSpeed,
     )
   }
+  section("playerToolbar") { modifier ->
+    PlayerToolbarSection(
+      modifier = modifier,
+      hiddenActions = viewState.hiddenToolbarActions,
+      onToggle = listener::toggleToolbarAction,
+    )
+  }
   section("sleepTimer") { modifier ->
     AutoSleepTimerSection(
       modifier = modifier,

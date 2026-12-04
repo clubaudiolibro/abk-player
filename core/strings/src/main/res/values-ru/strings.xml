@@ -614,6 +614,8 @@
     <string name="settings.playback.long_seek_time.title">Интервал длинной перемотки</string>
     <string name="settings.playback.seek_time.summary">Насколько далеко перематывают кнопки назад и вперёд</string>
     <string name="settings.playback.seek_time.title">Интервал перемотки</string>
+    <string name="settings.player_toolbar.summary">Выберите, какие кнопки показывать под плеером</string>
+    <string name="settings.player_toolbar.title">Кнопки плеера</string>
     <string name="settings.subtitle">Сделайте ABK Player своим</string>
     <string name="settings.support.faq.title">Частые вопросы</string>
     <string name="settings.support.get_support.title">Поддержка</string>

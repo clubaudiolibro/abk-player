@@ -550,6 +550,8 @@
     <string name="settings.playback.long_seek_time.title">लंबे जंप की अवधि</string>
     <string name="settings.playback.seek_time.summary">रिवाइंड और फ़ास्ट फ़ॉरवर्ड कितनी दूर जाते हैं</string>
     <string name="settings.playback.seek_time.title">जंप की अवधि</string>
+    <string name="settings.player_toolbar.summary">चुनें कि प्लेयर के नीचे कौन-से बटन दिखें</string>
+    <string name="settings.player_toolbar.title">प्लेयर बटन</string>
     <string name="settings.subtitle">ABK Player को अपना बनाएँ</string>
     <string name="settings.support.faq.title">आम सवाल</string>
     <string name="settings.support.get_support.title">सहायता प्राप्त करें</string>

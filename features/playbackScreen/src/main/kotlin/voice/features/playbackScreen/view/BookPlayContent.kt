@@ -189,6 +189,7 @@ internal fun BookPlayContent(
           playbackSpeed = viewState.playbackSpeed,
           skipSilence = viewState.skipSilence,
           volumeBoostActive = viewState.volumeBoostActive,
+          hiddenActions = viewState.hiddenToolbarActions,
           onSleepTimerClick = onSleepTimerClick,
           onSpeedClick = onSpeedChangeClick,
           onBookmarkClick = onBookmarkClick,

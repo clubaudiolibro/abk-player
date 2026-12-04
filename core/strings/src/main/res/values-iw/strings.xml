@@ -582,6 +582,8 @@
     <string name="settings.playback.long_seek_time.title">משך הדילוג הארוך</string>
     <string name="settings.playback.seek_time.summary">כמה רחוק מדלגים בהרצה אחורה וקדימה</string>
     <string name="settings.playback.seek_time.title">משך הדילוג</string>
+    <string name="settings.player_toolbar.summary">בחירת הכפתורים שמופיעים מתחת לנגן</string>
+    <string name="settings.player_toolbar.title">כפתורי הנגן</string>
     <string name="settings.subtitle">הפכו את ABK Player לשלכם</string>
     <string name="settings.support.faq.title">שאלות נפוצות</string>
     <string name="settings.support.get_support.title">תמיכה</string>

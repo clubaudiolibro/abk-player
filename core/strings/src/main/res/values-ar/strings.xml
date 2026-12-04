@@ -678,6 +678,8 @@
     <string name="settings.playback.long_seek_time.title">مقدار القفز الطويل</string>
     <string name="settings.playback.seek_time.summary">مقدار القفز عند الإرجاع والتقديم السريع</string>
     <string name="settings.playback.seek_time.title">مقدار القفز</string>
+    <string name="settings.player_toolbar.summary">اختيار الأزرار التي تظهر أسفل المشغّل</string>
+    <string name="settings.player_toolbar.title">أزرار المشغّل</string>
     <string name="settings.subtitle">تطبيق ABK Player على طريقتك</string>
     <string name="settings.support.faq.title">الأسئلة الشائعة</string>
     <string name="settings.support.get_support.title">الحصول على مساعدة</string>

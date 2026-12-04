@@ -550,6 +550,8 @@
     <string name="settings.playback.long_seek_time.title">میزان پرش طولانی</string>
     <string name="settings.playback.seek_time.summary">میزان پرش عقب و جلو بردن سریع</string>
     <string name="settings.playback.seek_time.title">میزان پرش</string>
+    <string name="settings.player_toolbar.summary">انتخاب کنید کدام دکمه‌ها زیر پخش‌کننده نشان داده شوند</string>
+    <string name="settings.player_toolbar.title">دکمه‌های پخش‌کننده</string>
     <string name="settings.subtitle">ABK Player را مال خودتان کنید</string>
     <string name="settings.support.faq.title">سوالات متداول</string>
     <string name="settings.support.get_support.title">دریافت پشتیبانی</string>

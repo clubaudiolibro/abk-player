@@ -582,6 +582,8 @@
     <string name="settings.playback.long_seek_time.title">Salto largo</string>
     <string name="settings.playback.seek_time.summary">Cuánto saltan el retroceso y el avance rápido</string>
     <string name="settings.playback.seek_time.title">Segundos de avance/retroceso</string>
+    <string name="settings.player_toolbar.summary">Elige qué botones aparecen bajo el reproductor</string>
+    <string name="settings.player_toolbar.title">Botones del reproductor</string>
     <string name="settings.subtitle">Haz ABK Player a tu medida</string>
     <string name="settings.support.faq.title">Preguntas frecuentes</string>
     <string name="settings.support.get_support.title">Obtener ayuda</string>

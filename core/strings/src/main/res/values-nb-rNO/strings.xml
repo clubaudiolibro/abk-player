@@ -550,6 +550,8 @@
     <string name="settings.playback.long_seek_time.title">Langt hoppintervall</string>
     <string name="settings.playback.seek_time.summary">Hvor langt tilbake- og fremoverspoling hopper</string>
     <string name="settings.playback.seek_time.title">Hoppintervall</string>
+    <string name="settings.player_toolbar.summary">Velg hvilke knapper som vises under spilleren</string>
+    <string name="settings.player_toolbar.title">Spillerknapper</string>
     <string name="settings.subtitle">Gjør ABK Player til din egen</string>
     <string name="settings.support.faq.title">Ofte stilte spørsmål</string>
     <string name="settings.support.get_support.title">Få støtte</string>

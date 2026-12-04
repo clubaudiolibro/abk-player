@@ -518,6 +518,8 @@
     <string name="settings.playback.long_seek_time.title">長めのスキップ量</string>
     <string name="settings.playback.seek_time.summary">巻き戻しと早送りでスキップする長さ</string>
     <string name="settings.playback.seek_time.title">スキップ量</string>
+    <string name="settings.player_toolbar.summary">プレーヤーの下に表示するボタンを選びます</string>
+    <string name="settings.player_toolbar.title">プレーヤーのボタン</string>
     <string name="settings.subtitle">ABK Player を自分好みに</string>
     <string name="settings.support.faq.title">よくある質問</string>
     <string name="settings.support.get_support.title">サポート</string>

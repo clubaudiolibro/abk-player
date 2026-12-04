@@ -960,6 +960,10 @@
     <string name="settings.playback.seek_time.summary">How far rewind and fast forward jump</string>
     <!-- Title for the setting that controls skip-forward and rewind duration. -->
     <string name="settings.playback.seek_time.title">Skip amount</string>
+    <!-- Settings: explains the checklist of buttons for the toolbar below the player. -->
+    <string name="settings.player_toolbar.summary">Pick which buttons show below the player</string>
+    <!-- Settings: title of the checklist that picks the buttons in the toolbar below the player. -->
+    <string name="settings.player_toolbar.title">Player buttons</string>
     <!-- Playful subtitle below the settings title. -->
     <string name="settings.subtitle">Make ABK Player yours</string>
     <!-- Settings support row for opening the FAQ. -->
