@@ -109,6 +109,34 @@ class FolderStructureTest {
   }
 
   @Test
+  fun `numbered parts loose in a library are one book`() {
+    val folder =
+      folder("Betty-Part01.mp3", "Betty-Part02.mp3", "Betty-Part10.mp3", folderName = "Betty")
+
+    assertEquals(
+      expected = listOf("Betty" to 3),
+      actual = folder.books(FolderMode.Audiobooks).map { it.book.name to it.book.fileCount },
+    )
+  }
+
+  @Test
+  fun `audiobook files loose in a library stay separate books`() {
+    val folder = folder("Dune 1.m4b", "Dune 2.m4b")
+
+    assertEquals(expected = 2, actual = folder.books(FolderMode.Audiobooks).size)
+  }
+
+  @Test
+  fun `an author folder with the parts of one book is that book`() {
+    val folder = folder("Betty/capitolo1.mp3", "Betty/capitolo2.mp3")
+
+    assertEquals(
+      expected = listOf("Betty" to null),
+      actual = folder.books(FolderMode.Authors).map { it.book.name to it.book.author },
+    )
+  }
+
+  @Test
   fun `folders without audio are no books`() {
     val folder = folder("Dune/01.mp3", "Covers/dune.jpg")
 

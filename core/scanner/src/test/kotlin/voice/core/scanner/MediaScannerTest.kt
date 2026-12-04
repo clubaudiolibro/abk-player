@@ -280,6 +280,46 @@ class MediaScannerTest {
   }
 
   @Test
+  fun `the numbered parts of one book loose in a library are that book`() = test {
+    val betty = folder("Betty")
+    val parts =
+      listOf(
+        audioFile(betty, "Betty-Part1.mp3"),
+        audioFile(betty, "Betty-Part2.mp3"),
+        audioFile(betty, "Betty-Part10.mp3"),
+      )
+
+    scan(FolderType.Root, betty)
+
+    assertBookContents(BookContentView(betty, chapters = parts))
+  }
+
+  @Test
+  fun `an author folder holding the parts of one book is that book`() = test {
+    val audiobooks = folder("audiobooks")
+    val betty = File(audiobooks, "Betty")
+    val parts = listOf(audioFile(betty, "Betty_parte1.mp3"), audioFile(betty, "Betty_parte2.mp3"))
+
+    scan(FolderType.Author, audiobooks)
+
+    assertBookContents(BookContentView(betty, chapters = parts))
+  }
+
+  @Test
+  fun `differently named files loose in a library stay books of their own`() = test {
+    val audiobooks = folder("audiobooks")
+    val nineteen = audioFile(audiobooks, "1984.mp3")
+    val fahrenheit = audioFile(audiobooks, "Fahrenheit 451.mp3")
+
+    scan(FolderType.Root, audiobooks)
+
+    assertBookContents(
+      BookContentView(nineteen, chapters = listOf(nineteen)),
+      BookContentView(fahrenheit, chapters = listOf(fahrenheit)),
+    )
+  }
+
+  @Test
   fun scanSingleFile() = test {
     val book = audioFile(parent = folder("audiobooks1"), "test.mp3")
     scan(FolderType.SingleFile, book)

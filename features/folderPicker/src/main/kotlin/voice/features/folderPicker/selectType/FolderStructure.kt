@@ -1,7 +1,9 @@
 package voice.features.folderPicker.selectType
 
 import voice.core.data.audioFileCount
+import voice.core.data.booksInLibraryFolder
 import voice.core.data.isAudioFile
+import voice.core.data.looksLikeWholeBook
 import voice.core.documentfile.CachedDocumentFile
 import voice.core.documentfile.nameWithoutExtension
 
@@ -29,14 +31,17 @@ internal fun CachedDocumentFile.guessFolderMode(): FolderMode {
 internal fun CachedDocumentFile.books(mode: FolderMode): List<FolderBook> {
   return when (mode) {
     FolderMode.SingleBook -> listOf(toFolderBook(author = null))
-    FolderMode.Audiobooks -> children.map { it.toFolderBook(author = null) }
+    FolderMode.Audiobooks -> booksInLibraryFolder().map { it.toFolderBook(author = null) }
     FolderMode.Authors ->
-      children.flatMap { author ->
-        if (author.isFile) {
+      booksInLibraryFolder().flatMap { author ->
+        if (author.isFile || author == this) {
           listOf(author.toFolderBook(author = null))
         } else {
           val authorName = author.nameWithoutExtension()
-          author.children.map { it.toFolderBook(author = authorName) }
+          author.booksInLibraryFolder().map { book ->
+            // an author folder that holds the parts of one book is that book
+            book.toFolderBook(author = authorName.takeIf { book != author })
+          }
         }
       }
   }.filter { it.book.fileCount > 0 }
@@ -73,10 +78,6 @@ private fun CachedDocumentFile.looksLikeAuthor(): Boolean {
   return children.none { it.isAudioFile() } && audioFolders().any { !it.isPartFolder() }
 }
 
-private fun CachedDocumentFile.looksLikeWholeBook(): Boolean {
-  return name.orEmpty().endsWith(".m4b", ignoreCase = true) || length > WHOLE_BOOK_MIN_BYTES
-}
-
 private fun CachedDocumentFile.isPartFolder(): Boolean =
   partFolderName.matches(name.orEmpty().trim())
 
@@ -85,5 +86,3 @@ private val partFolderName =
   Regex(
     """(?i)^((.*[\s._-])?(cd|disc|disk|tape|side)|part|teil|vol\.?|volume)?[\s._-]*\d{1,3}$""",
   )
-
-private const val WHOLE_BOOK_MIN_BYTES = 200_000_000L
