@@ -30,6 +30,7 @@ import java.time.LocalDate
 import java.time.Month
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
@@ -332,7 +333,7 @@ class ListeningStatsScreenTest {
   private fun scrollToEnd() {
     compose.onAllNodes(hasScrollAction() and hasAnyDescendant(hasText("Books finished")))
       .onFirst()
-      .performSemanticsAction(SemanticsActions.ScrollBy) { it(0F, 100_000F) }
+      .performSemanticsAction(SemanticsActions.ScrollBy) { scrollBy -> assertTrue(scrollBy(0F, 100_000F)) }
   }
 
   private fun setContent(
