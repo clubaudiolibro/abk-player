@@ -51,8 +51,8 @@ import voice.core.data.store.CurrentBookStore
 import voice.core.featureflag.MemoryFeatureFlag
 import voice.core.kioskmode.KioskModeDemoData
 import voice.core.kioskmode.KioskModeFeatureFlag
-import voice.core.playback.CurrentBookResolver
 import voice.core.playback.ChapterRemainingAtSpeedStore
+import voice.core.playback.CurrentBookResolver
 import voice.core.playback.LastPlaybackSpeedStore
 import voice.core.playback.LivePlaybackState
 import voice.core.playback.LongSeekTimeStore
