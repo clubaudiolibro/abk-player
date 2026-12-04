@@ -331,9 +331,12 @@ class ListeningStatsScreenTest {
   }
 
   private fun scrollToEnd() {
-    compose.onAllNodes(hasScrollAction() and hasAnyDescendant(hasText("Books finished")))
+    compose
+      .onAllNodes(hasScrollAction() and hasAnyDescendant(hasText("Books finished")))
       .onFirst()
-      .performSemanticsAction(SemanticsActions.ScrollBy) { scrollBy -> assertTrue(scrollBy(0F, 100_000F)) }
+      .performSemanticsAction(SemanticsActions.ScrollBy) { scrollBy ->
+        assertTrue(scrollBy(0F, 100_000F))
+      }
   }
 
   private fun setContent(
