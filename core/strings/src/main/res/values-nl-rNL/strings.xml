@@ -534,6 +534,8 @@
     <string name="settings.playback.auto_rewind.off">Uit</string>
     <string name="settings.playback.auto_rewind.summary">Springt een stukje terug als je verdergaat, zodat je de draad niet kwijtraakt</string>
     <string name="settings.playback.auto_rewind.title">Automatisch terugspoelen</string>
+    <string name="settings.playback.chapter_remaining_at_speed.summary">Laat zien hoe lang de rest van het hoofdstuk echt duurt op je afspeelsnelheid. Zet het uit om de tijd op normale snelheid te zien.</string>
+    <string name="settings.playback.chapter_remaining_at_speed.title">Resterende tijd op jouw snelheid</string>
     <string name="settings.playback.lock_screen_slider.summary">Spoel door het hoofdstuk vanaf het vergrendelscherm en de melding. Zet hem uit, zodat je door een onbedoelde aanraking niet je plek kwijtraakt.</string>
     <string name="settings.playback.lock_screen_slider.title">Schuifbalk op het vergrendelscherm</string>
     <string name="settings.playback.long_seek_time.summary">Hoe ver de buitenste spoelknoppen springen</string>

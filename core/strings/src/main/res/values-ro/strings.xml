@@ -566,6 +566,8 @@
     <string name="settings.playback.auto_rewind.off">Dezactivat</string>
     <string name="settings.playback.auto_rewind.summary">Sare puțin înapoi la reluare, ca să nu pierzi firul</string>
     <string name="settings.playback.auto_rewind.title">Derulare înapoi automată</string>
+    <string name="settings.playback.chapter_remaining_at_speed.summary">Arată cât durează de fapt restul capitolului la viteza ta de redare. Dezactivează pentru a vedea timpul la viteză normală.</string>
+    <string name="settings.playback.chapter_remaining_at_speed.title">Timp rămas la viteza ta</string>
     <string name="settings.playback.lock_screen_slider.summary">Derulează prin capitol de pe ecranul de blocare și din notificare. Dezactiveaz-o, ca o atingere din greșeală să nu te mute de unde ai rămas.</string>
     <string name="settings.playback.lock_screen_slider.title">Bara de pe ecranul de blocare</string>
     <string name="settings.playback.long_seek_time.summary">Cât de mult sar butoanele exterioare de derulare</string>

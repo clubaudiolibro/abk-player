@@ -30,6 +30,7 @@ import voice.core.documentfile.nameWithoutExtension
 import voice.core.kioskmode.KioskModeDemoData
 import voice.core.kioskmode.KioskModeFeatureFlag
 import voice.core.playback.AutoRewindAmountStore
+import voice.core.playback.ChapterRemainingAtSpeedStore
 import voice.core.playback.LockScreenSliderStore
 import voice.core.playback.LongSeekTimeStore
 import voice.core.playback.SeekTimeStore
@@ -58,6 +59,7 @@ class SettingsViewModel(
   private val seekTimeStore: SeekTimeStore,
   private val longSeekTimeStore: LongSeekTimeStore,
   private val lockScreenSliderStore: LockScreenSliderStore,
+  private val chapterRemainingAtSpeedStore: ChapterRemainingAtSpeedStore,
   private val navigator: Navigator,
   private val appInfoProvider: AppInfoProvider,
   private val gridModeStore: GridModeStore,
@@ -103,6 +105,11 @@ class SettingsViewModel(
     val longSeekTime = remember { longSeekTimeStore.data }.collectAsState(initial = null).value
     val lockScreenSlider = remember {
       lockScreenSliderStore.data
+    }
+      .collectAsState(initial = null)
+      .value
+    val chapterRemainingAtSpeed = remember {
+      chapterRemainingAtSpeedStore.data
     }
       .collectAsState(initial = null)
       .value
@@ -155,6 +162,7 @@ class SettingsViewModel(
         seekTime == null ||
         longSeekTime == null ||
         lockScreenSlider == null ||
+        chapterRemainingAtSpeed == null ||
         gridMode == null ||
         autoSleepTimer == null ||
         analyticsEnabled == null ||
@@ -176,6 +184,7 @@ class SettingsViewModel(
       longSeekTime = longSeekTime,
       autoRewind = autoRewindAmount,
       lockScreenSlider = lockScreenSlider,
+      chapterRemainingAtSpeed = chapterRemainingAtSpeed,
       appVersion = appInfoProvider.versionName,
       useGrid =
         when (gridMode) {
@@ -297,6 +306,12 @@ class SettingsViewModel(
   override fun toggleLockScreenSlider() {
     mainScope.launch {
       lockScreenSliderStore.updateData { !it }
+    }
+  }
+
+  override fun toggleChapterRemainingAtSpeed() {
+    mainScope.launch {
+      chapterRemainingAtSpeedStore.updateData { !it }
     }
   }
 

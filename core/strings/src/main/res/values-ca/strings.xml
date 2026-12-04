@@ -566,6 +566,8 @@
     <string name="settings.playback.auto_rewind.off">Desactivat</string>
     <string name="settings.playback.auto_rewind.summary">Torna una mica enrere en reprendre, perquè no perdeu el fil</string>
     <string name="settings.playback.auto_rewind.title">Rebobina automàticament</string>
+    <string name="settings.playback.chapter_remaining_at_speed.summary">Mostra quant dura de debò la resta del capítol a la teva velocitat de reproducció. Desactiva-ho per veure el temps a velocitat normal.</string>
+    <string name="settings.playback.chapter_remaining_at_speed.title">Temps restant a la teva velocitat</string>
     <string name="settings.playback.lock_screen_slider.summary">Moveu-vos pel capítol des de la pantalla de bloqueig i la notificació. Desactiveu-ho perquè un toc sense voler no us faci perdre per on anàveu.</string>
     <string name="settings.playback.lock_screen_slider.title">Barra a la pantalla de bloqueig</string>
     <string name="settings.playback.long_seek_time.summary">Quant salten els botons exteriors de rebobinar i avançar</string>

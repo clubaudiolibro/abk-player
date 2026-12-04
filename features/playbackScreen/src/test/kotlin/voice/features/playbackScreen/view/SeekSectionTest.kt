@@ -8,6 +8,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
 import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.accessibility.AccessibilityNodeProviderCompat
@@ -112,6 +113,20 @@ class SeekSectionTest {
     assertEquals("6 minutes of 9:56", seekBarState().first)
   }
 
+  @Test
+  fun `15 minutes left in the chapter at 1_5x show as 10 minutes`() {
+    setContent(playedTime = 5.minutes, duration = 20.minutes, remainingSpeed = 1.5F)
+
+    compose.onNodeWithText("−10:00").assertExists()
+  }
+
+  @Test
+  fun `15 minutes left in the chapter at normal speed show as 15 minutes`() {
+    setContent(playedTime = 5.minutes, duration = 20.minutes)
+
+    compose.onNodeWithText("−15:00").assertExists()
+  }
+
   private fun seekBarState(): Pair<CharSequence?, Float> {
     val info = provider().createAccessibilityNodeInfo(seekBarId())!!
     return info.stateDescription to info.rangeInfo!!.current
@@ -121,6 +136,7 @@ class SeekSectionTest {
     playedTime: Duration,
     duration: Duration,
     playing: Boolean = false,
+    remainingSpeed: Float = 1F,
   ) {
     this.playedTime = playedTime
     compose.setContent {
@@ -138,6 +154,7 @@ class SeekSectionTest {
           jumpBack = null,
           onJumpBack = {},
           onJumpBackExpire = {},
+          remainingSpeed = remainingSpeed,
         )
       }
     }

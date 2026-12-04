@@ -534,6 +534,8 @@
     <string name="settings.playback.auto_rewind.off">ஆஃப்</string>
     <string name="settings.playback.auto_rewind.summary">மீண்டும் தொடங்கும்போது சற்று பின்னோக்கிச் செல்லும், அதனால் நீங்கள் கதையின் இழையை இழக்க மாட்டீர்கள்</string>
     <string name="settings.playback.auto_rewind.title">தானாகப் பின்னோக்கி</string>
+    <string name="settings.playback.chapter_remaining_at_speed.summary">உங்கள் இயக்க வேகத்தில் அத்தியாயத்தின் மீதி உண்மையில் எவ்வளவு நேரம் ஆகும் என்பதைக் காட்டுகிறது. சாதாரண வேகத்தில் நேரத்தைப் பார்க்க இதை முடக்கவும்.</string>
+    <string name="settings.playback.chapter_remaining_at_speed.title">உங்கள் வேகத்தில் மீதமுள்ள நேரம்</string>
     <string name="settings.playback.lock_screen_slider.summary">பூட்டுத் திரையிலும் அறிவிப்பிலும் அத்தியாயத்தில் முன்னும் பின்னும் செல்லலாம். தவறுதலாகத் தொட்டாலும் நீங்கள் கேட்ட இடம் மாறாமல் இருக்க இதை முடக்கவும்.</string>
     <string name="settings.playback.lock_screen_slider.title">பூட்டுத் திரை ஸ்லைடர்</string>
     <string name="settings.playback.long_seek_time.summary">வெளிப் பின்னோக்கி, முன்னோக்கி பொத்தான்கள் எவ்வளவு தாவும்</string>

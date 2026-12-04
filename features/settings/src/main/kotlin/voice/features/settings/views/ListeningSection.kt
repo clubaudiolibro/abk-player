@@ -105,6 +105,8 @@ internal fun ListeningSection(
   onAutoRewindStep: (Duration) -> Unit,
   lockScreenSlider: Boolean,
   onLockScreenSliderToggle: () -> Unit,
+  chapterRemainingAtSpeed: Boolean,
+  onChapterRemainingAtSpeedToggle: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
   SettingsIsland(
@@ -153,6 +155,23 @@ internal fun ListeningSection(
       },
       summary = {
         Text(stringResource(StringsR.string.settings_playback_lock_screen_slider_summary))
+      },
+    )
+    Spacer(Modifier.height(16.dp))
+    IslandSwitchRow(
+      title = stringResource(StringsR.string.settings_playback_chapter_remaining_at_speed_title),
+      checked = chapterRemainingAtSpeed,
+      onCheckedChange = { onChapterRemainingAtSpeedToggle() },
+      leading = {
+        ShapedIcon(
+          icon = UiR.drawable.ic_speed,
+          shape = MaterialShapes.Cookie9Sided,
+          containerColor = MaterialTheme.colorScheme.secondary,
+          contentColor = MaterialTheme.colorScheme.onSecondary,
+        )
+      },
+      summary = {
+        Text(stringResource(StringsR.string.settings_playback_chapter_remaining_at_speed_summary))
       },
     )
   }

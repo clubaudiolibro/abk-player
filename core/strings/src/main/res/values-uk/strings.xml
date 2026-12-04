@@ -598,6 +598,8 @@
     <string name="settings.playback.auto_rewind.off">Вимкнено</string>
     <string name="settings.playback.auto_rewind.summary">Під час відновлення трохи відмотує назад, щоб ви не втратили нитку</string>
     <string name="settings.playback.auto_rewind.title">Автовідмотування назад</string>
+    <string name="settings.playback.chapter_remaining_at_speed.summary">Показує, скільки насправді триватиме решта розділу за вашої швидкості відтворення. Вимкніть, щоб бачити час за звичайної швидкості.</string>
+    <string name="settings.playback.chapter_remaining_at_speed.title">Залишок часу з урахуванням швидкості</string>
     <string name="settings.playback.lock_screen_slider.summary">Перемотуйте розділ з екрана блокування та сповіщення. Вимкніть, щоб випадковий дотик не відвів вас від місця, де ви зупинилися.</string>
     <string name="settings.playback.lock_screen_slider.title">Повзунок на екрані блокування</string>
     <string name="settings.playback.long_seek_time.summary">Наскільки далеко перемотують зовнішні кнопки назад і вперед</string>

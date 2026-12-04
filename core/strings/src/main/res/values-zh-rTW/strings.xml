@@ -502,6 +502,8 @@
     <string name="settings.playback.auto_rewind.off">關閉</string>
     <string name="settings.playback.auto_rewind.summary">繼續播放時稍微倒回一點，免得你跟不上劇情</string>
     <string name="settings.playback.auto_rewind.title">自動倒轉</string>
+    <string name="settings.playback.chapter_remaining_at_speed.summary">顯示以你的播放速度，本章剩餘部分實際需要多久。關閉後顯示正常速度下的時間。</string>
+    <string name="settings.playback.chapter_remaining_at_speed.title">依播放速度顯示剩餘時間</string>
     <string name="settings.playback.lock_screen_slider.summary">可在鎖定畫面和通知中拖曳進度列，在章節內跳轉。關閉後，就不怕誤觸讓進度跑掉。</string>
     <string name="settings.playback.lock_screen_slider.title">鎖定畫面進度列</string>
     <string name="settings.playback.long_seek_time.summary">外側倒轉和快轉按鈕一次跳多遠</string>

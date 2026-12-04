@@ -133,6 +133,7 @@ internal fun BookPlayContent(
           SeekSection(
             playedTime = viewState.playedTime,
             duration = viewState.duration,
+            remainingSpeed = viewState.chapterRemainingSpeed,
             playing = viewState.playing,
             clock = clock,
             onSeek = onSeek,

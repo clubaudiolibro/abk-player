@@ -534,6 +534,8 @@
     <string name="settings.playback.auto_rewind.off">Исклучено</string>
     <string name="settings.playback.auto_rewind.summary">При продолжување се враќа малку назад, за да не ја изгубите нишката</string>
     <string name="settings.playback.auto_rewind.title">Автоматско враќање назад</string>
+    <string name="settings.playback.chapter_remaining_at_speed.summary">Покажува колку навистина ќе трае остатокот од поглавјето со твојата брзина на репродукција. Исклучи го за да го гледаш времето со нормална брзина.</string>
+    <string name="settings.playback.chapter_remaining_at_speed.title">Преостанато време според брзината</string>
     <string name="settings.playback.lock_screen_slider.summary">Премотувајте низ поглавјето од заклучениот екран и известувањето. Исклучете го за да не го изгубите местото со случаен допир.</string>
     <string name="settings.playback.lock_screen_slider.title">Лизгач на заклучениот екран</string>
     <string name="settings.playback.long_seek_time.summary">Колку далеку скокаат надворешните копчиња за премотување</string>
