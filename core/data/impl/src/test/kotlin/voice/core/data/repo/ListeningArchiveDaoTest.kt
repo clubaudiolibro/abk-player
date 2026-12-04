@@ -50,8 +50,8 @@ class ListeningArchiveDaoTest {
     val tallies = listOf(ListeningTally(LocalDate.parse("2026-12-01"), dune, "skip", 3))
     val books = listOf(StatsBook(dune, "Dune", byteArrayOf(1)))
 
-    assertEquals(expected = 2, actual = dao.import(sessions, tallies, books))
-    assertEquals(expected = 0, actual = dao.import(sessions, tallies, books))
+    assertEquals(expected = 2, actual = dao.merge(sessions, tallies, books))
+    assertEquals(expected = 0, actual = dao.merge(sessions, tallies, books))
 
     assertEquals(expected = 2, actual = db.listeningSessionDao().all().first().size)
     assertEquals(expected = 3, actual = dao.tallies().single().number)
@@ -63,7 +63,7 @@ class ListeningArchiveDaoTest {
     runTest {
       dao.save(StatsBook(dune, "Dune", null))
 
-      val _ = dao.import(emptyList(), emptyList(), listOf(StatsBook(dune, "Other", byteArrayOf(9))))
+      val _ = dao.merge(emptyList(), emptyList(), listOf(StatsBook(dune, "Other", byteArrayOf(9))))
 
       val book = dao.allBooks().single()
       assertEquals(expected = "Dune", actual = book.name)
@@ -72,7 +72,7 @@ class ListeningArchiveDaoTest {
 
   @Test
   fun `sessions of two books, the listened book ids, each once`() = runTest {
-    val _ = dao.import(listOf(session(1_000), session(2_000)), emptyList(), emptyList())
+    val _ = dao.merge(listOf(session(1_000), session(2_000)), emptyList(), emptyList())
 
     assertEquals(expected = listOf(dune), actual = dao.listenedBookIds())
   }

@@ -75,7 +75,7 @@ class StatsBackup(
         }
       } ?: return null
     return try {
-      archive.import(
+      archive.merge(
         sessions = file.sessions.map { it.toSession() },
         tallies = file.tallies.map { it.toTally() },
         books = file.books.map { it.toBook() },

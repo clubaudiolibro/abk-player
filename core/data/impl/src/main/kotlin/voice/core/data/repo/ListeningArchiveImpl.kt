@@ -48,11 +48,11 @@ internal constructor(
 
   override suspend fun tallies(): List<ListeningTally> = dao.tallies()
 
-  override suspend fun import(
+  override suspend fun merge(
     sessions: List<ListeningSession>,
     tallies: List<ListeningTally>,
     books: List<StatsBook>,
-  ): Int = dao.import(sessions, tallies, books)
+  ): Int = dao.merge(sessions, tallies, books)
 }
 
 private fun thumbnail(file: File): ByteArray? {

@@ -50,7 +50,7 @@ public abstract class ListeningArchiveDao {
   )
 
   @Transaction
-  public open suspend fun import(
+  public open suspend fun merge(
     sessions: List<ListeningSession>,
     tallies: List<ListeningTally>,
     books: List<StatsBook>,

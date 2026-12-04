@@ -15,7 +15,7 @@ public interface ListeningArchive {
   public suspend fun tallies(): List<ListeningTally>
 
   // keeps what is there and adds the rest. Returns the number of new sessions.
-  public suspend fun import(
+  public suspend fun merge(
     sessions: List<ListeningSession>,
     tallies: List<ListeningTally>,
     books: List<StatsBook>,
