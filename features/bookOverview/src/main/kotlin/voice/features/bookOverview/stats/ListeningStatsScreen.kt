@@ -131,6 +131,7 @@ fun ListeningStatsScreen() {
     onLaterClick = viewModel::onLaterClick,
     onBookClick = viewModel::onBookClick,
     onSupportClick = viewModel::onSupportClick,
+    onDayClick = viewModel::onDayClick,
   )
 }
 
@@ -143,6 +144,7 @@ internal fun ListeningStatsScreen(
   onLaterClick: () -> Unit,
   onBookClick: (BookId) -> Unit,
   onSupportClick: () -> Unit,
+  onDayClick: (LocalDate) -> Unit,
 ) {
   Scaffold(
     topBar = {
@@ -171,6 +173,7 @@ internal fun ListeningStatsScreen(
         KindChips(viewState.period.kind, onKindClick)
         Hero(viewState, onEarlierClick, onLaterClick)
         if (!viewState.empty) {
+          viewState.calendar?.let { CalendarTile(it, onDayClick, onBookClick) }
           viewState.name?.let { NameTile(it) }
           viewState.wideFact?.let { WideFactTile(it, onBookClick) }
           SmallFactTiles(viewState.smallFacts, viewState.period.kind, viewState.current)
@@ -291,7 +294,7 @@ private fun Hero(
               color = quiet,
             )
           }
-          if (viewState.bars.isNotEmpty()) {
+          if (viewState.bars.isNotEmpty() && viewState.calendar == null) {
             Spacer(Modifier.height(20.dp))
             Bars(
               bars = viewState.bars,
@@ -631,7 +634,7 @@ private fun ListeningStatsWeekPreview() {
 }
 
 @Composable
-@Preview(heightDp = 1150)
+@Preview(heightDp = 1700)
 private fun ListeningStatsMonthPreview() {
   StatsPreview(
     previewWeek.copy(
@@ -658,6 +661,19 @@ private fun ListeningStatsMonthPreview() {
           SmallFact.YourDay(DayOfWeek.WEDNESDAY),
         ),
       finished = previewWeek.finished.take(1),
+      calendar =
+        CalendarViewState(
+          month = LocalDate.of(2026, 10, 1),
+          days = List(31) { (it * 37 % 190).minutes },
+          weekStart = DayOfWeek.MONDAY,
+          today = previewToday,
+          selected = LocalDate.of(2026, 10, 14),
+          books =
+            listOf(
+              DayBookViewState(previewWeek.finished[1].book, 3.hours + 5.minutes),
+              DayBookViewState(previewWeek.finished[0].book, 2.hours + 5.minutes),
+            ),
+        ),
     ),
   )
 }
@@ -740,6 +756,7 @@ private fun StatsPreview(viewState: ListeningStatsViewState) {
       onLaterClick = {},
       onBookClick = {},
       onSupportClick = {},
+      onDayClick = {},
     )
   }
 }

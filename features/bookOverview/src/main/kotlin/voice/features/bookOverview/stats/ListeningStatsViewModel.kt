@@ -39,6 +39,7 @@ class ListeningStatsViewModel(
 
   private var kind by mutableStateOf(PeriodKind.Week)
   private var back by mutableIntStateOf(0)
+  private var selectedDay by mutableStateOf<LocalDate?>(null)
 
   init {
     reportPeriod()
@@ -135,6 +136,12 @@ class ListeningStatsViewModel(
           book(finish.bookId)?.let { FinishedBookViewState(it, finish.day) }
         },
       supporterBadge = supporter.badge,
+      calendar =
+        if (kind == PeriodKind.Month) {
+          calendar(period, stats.bars, sessions, selectedDay, today, weekStart, ::book)
+        } else {
+          null
+        },
     )
   }
 
@@ -142,15 +149,22 @@ class ListeningStatsViewModel(
     if (kind == this.kind) return
     this.kind = kind
     back = 0
+    selectedDay = null
     reportPeriod()
   }
 
   internal fun onEarlierClick() {
     back++
+    selectedDay = null
   }
 
   internal fun onLaterClick() {
     back--
+    selectedDay = null
+  }
+
+  internal fun onDayClick(day: LocalDate) {
+    selectedDay = day
   }
 
   internal fun onBookClick(id: BookId) {
@@ -191,6 +205,7 @@ internal data class ListeningStatsViewState(
   val smallFacts: List<SmallFact>,
   val finished: List<FinishedBookViewState>,
   val supporterBadge: SupporterBadge?,
+  val calendar: CalendarViewState? = null,
 ) {
   val empty: Boolean
     get() = listened.inWholeMinutes == 0L && finished.isEmpty()

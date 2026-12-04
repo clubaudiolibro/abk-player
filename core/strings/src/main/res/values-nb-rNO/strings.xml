@@ -330,6 +330,8 @@
     <string name="library.survey.title">Vær med på å forme ABK Player</string>
     <string name="listening_stats.all_time">Totalt</string>
     <string name="listening_stats.books_finished">Fullførte bøker</string>
+    <string name="listening_stats.calendar">Kalender</string>
+    <string name="listening_stats.calendar_empty">Ingen lytting denne dagen</string>
     <string name="listening_stats.change.less_month">mindre enn forrige måned</string>
     <string name="listening_stats.change.less_month_before">mindre enn måneden før</string>
     <string name="listening_stats.change.less_week">mindre enn forrige uke</string>

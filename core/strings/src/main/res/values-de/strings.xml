@@ -330,6 +330,8 @@
     <string name="library.survey.title">Gestalte ABK Player mit</string>
     <string name="listening_stats.all_time">Gesamt</string>
     <string name="listening_stats.books_finished">Bücher beendet</string>
+    <string name="listening_stats.calendar">Kalender</string>
+    <string name="listening_stats.calendar_empty">An diesem Tag nichts gehört</string>
     <string name="listening_stats.change.less_month">weniger als letzten Monat</string>
     <string name="listening_stats.change.less_month_before">weniger als im Monat davor</string>
     <string name="listening_stats.change.less_week">weniger als letzte Woche</string>

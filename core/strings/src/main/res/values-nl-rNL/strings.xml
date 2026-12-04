@@ -330,6 +330,8 @@
     <string name="library.survey.title">Denk mee over ABK Player</string>
     <string name="listening_stats.all_time">Totaal</string>
     <string name="listening_stats.books_finished">Boeken uitgeluisterd</string>
+    <string name="listening_stats.calendar">Kalender</string>
+    <string name="listening_stats.calendar_empty">Op deze dag niets geluisterd</string>
     <string name="listening_stats.change.less_month">minder dan vorige maand</string>
     <string name="listening_stats.change.less_month_before">minder dan de maand ervoor</string>
     <string name="listening_stats.change.less_week">minder dan vorige week</string>

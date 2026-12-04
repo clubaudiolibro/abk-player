@@ -330,6 +330,8 @@
     <string name="library.survey.title">Βοηθήστε να διαμορφωθεί το ABK Player</string>
     <string name="listening_stats.all_time">Συνολικά</string>
     <string name="listening_stats.books_finished">Ολοκληρωμένα βιβλία</string>
+    <string name="listening_stats.calendar">Ημερολόγιο</string>
+    <string name="listening_stats.calendar_empty">Καμία ακρόαση αυτή τη μέρα</string>
     <string name="listening_stats.change.less_month">λιγότερο από τον προηγούμενο μήνα</string>
     <string name="listening_stats.change.less_month_before">λιγότερο από τον μήνα πριν</string>
     <string name="listening_stats.change.less_week">λιγότερο από την προηγούμενη εβδομάδα</string>
