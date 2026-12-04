@@ -445,6 +445,83 @@ class ListeningStatsViewModelTest {
     }
 
   @Test
+  fun `the week, open it, no calendar`() = runTest {
+    sessions.value = listOf(session(today.atHour(8), 1.hours))
+
+    assertNull(state().calendar)
+  }
+
+  @Test
+  fun `a month with listening today, open the month, a calendar with today and its books`() =
+    runTest {
+      val dune = book(name = "Dune")
+      books.value = listOf(dune)
+      contents.value = listOf(dune.content)
+      sessions.value =
+        listOf(
+          session(monday.atHour(9), 2.hours),
+          session(today.atHour(8), 30.minutes, bookId = dune.id),
+          session(today.atHour(20), 15.minutes, bookId = dune.id),
+        )
+      viewModel.onKindClick(PeriodKind.Month)
+
+      val calendar = state().calendar!!
+
+      assertEquals(expected = LocalDate.of(2026, 11, 1), actual = calendar.month)
+      assertEquals(expected = 30, actual = calendar.days.size)
+      assertEquals(expected = 2.hours, actual = calendar.days[monday.dayOfMonth - 1])
+      assertEquals(expected = today, actual = calendar.selected)
+      assertEquals(
+        expected = listOf(DayBookViewState(dune.toStatsBook(), 45.minutes)),
+        actual = calendar.books,
+      )
+    }
+
+  @Test
+  fun `a month with 2 books on Monday, tap Monday, the books with the most listened first`() =
+    runTest {
+      val dune = book(name = "Dune")
+      val emma = book(name = "Emma")
+      books.value = listOf(dune, emma)
+      contents.value = listOf(dune.content, emma.content)
+      sessions.value =
+        listOf(
+          session(monday.atHour(9), 20.minutes, bookId = dune.id),
+          session(monday.atHour(10), 1.hours, bookId = emma.id),
+          session(monday.atHour(11), 30.seconds, bookId = dune.id),
+          session(today.atHour(8), 1.hours, bookId = dune.id),
+        )
+      viewModel.onKindClick(PeriodKind.Month)
+      viewModel.onDayClick(monday)
+
+      val calendar = state().calendar!!
+
+      assertEquals(expected = monday, actual = calendar.selected)
+      assertEquals(
+        expected =
+          listOf(
+            DayBookViewState(emma.toStatsBook(), 1.hours),
+            DayBookViewState(dune.toStatsBook(), 20.minutes + 30.seconds),
+          ),
+        actual = calendar.books,
+      )
+    }
+
+  @Test
+  fun `the month before, open it, the last day with listening`() = runTest {
+    sessions.value =
+      listOf(
+        session(LocalDate.of(2026, 10, 3).atHour(9), 1.hours),
+        session(LocalDate.of(2026, 10, 21).atHour(9), 1.hours),
+        session(today.atHour(8), 1.hours),
+      )
+    viewModel.onKindClick(PeriodKind.Month)
+    viewModel.onEarlierClick()
+
+    assertEquals(expected = LocalDate.of(2026, 10, 21), actual = state().calendar!!.selected)
+  }
+
+  @Test
   fun `a finished book, tap it, the book opens`() = runTest {
     val id = BookId("dune")
 

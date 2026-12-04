@@ -353,6 +353,8 @@
     <string name="library.survey.title">Ayuda a dar forma a ABK Player</string>
     <string name="listening_stats.all_time">Total</string>
     <string name="listening_stats.books_finished">Libros terminados</string>
+    <string name="listening_stats.calendar">Calendario</string>
+    <string name="listening_stats.calendar_empty">Sin escuchas este día</string>
     <string name="listening_stats.change.less_month">menos que el mes pasado</string>
     <string name="listening_stats.change.less_month_before">menos que el mes anterior</string>
     <string name="listening_stats.change.less_week">menos que la semana pasada</string>

@@ -367,6 +367,7 @@ class ListeningStatsScreenTest {
             onLaterClick = onLaterClick,
             onBookClick = onBookClick,
             onSupportClick = {},
+            onDayClick = {},
           )
         }
       }

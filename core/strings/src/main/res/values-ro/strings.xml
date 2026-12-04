@@ -353,6 +353,8 @@
     <string name="library.survey.title">Ajută-ne să îmbunătățim ABK Player</string>
     <string name="listening_stats.all_time">Total</string>
     <string name="listening_stats.books_finished">Cărți terminate</string>
+    <string name="listening_stats.calendar">Calendar</string>
+    <string name="listening_stats.calendar_empty">Nicio ascultare în această zi</string>
     <string name="listening_stats.change.less_month">mai puțin decât luna trecută</string>
     <string name="listening_stats.change.less_month_before">mai puțin decât luna dinainte</string>
     <string name="listening_stats.change.less_week">mai puțin decât săptămâna trecută</string>

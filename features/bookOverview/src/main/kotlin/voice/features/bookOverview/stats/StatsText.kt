@@ -17,6 +17,7 @@ import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
 import java.text.FieldPosition
 import java.text.NumberFormat
+import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneOffset
@@ -337,3 +338,20 @@ private fun bestPattern(
   DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, skeleton), locale)
 
 private fun LocalDate.epochMillis(): Long = atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli()
+
+@Composable
+internal fun calendarDayText(day: LocalDate): String = dayText(day, skeleton = "EEEEdMMMM")
+
+@Composable
+internal fun weekdayLabels(weekStart: DayOfWeek): List<String> {
+  val locale = locale()
+  return remember(weekStart, locale) {
+    List(7) { weekStart.plus(it.toLong()).getDisplayName(TextStyle.NARROW_STANDALONE, locale) }
+  }
+}
+
+@Composable
+internal fun dayNumberText(day: LocalDate): String {
+  val locale = locale()
+  return remember(day, locale) { String.format(locale, "%d", day.dayOfMonth) }
+}
