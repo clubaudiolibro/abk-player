@@ -6,16 +6,20 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ComposeUiTestConfig
 import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
@@ -26,7 +30,6 @@ import java.time.LocalDate
 import java.time.Month
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
@@ -308,7 +311,8 @@ class ListeningStatsScreenTest {
       ),
     )
 
-    compose.onNodeWithText("Books finished").performScrollTo().assertIsDisplayed()
+    scrollToEnd()
+    compose.onNodeWithText("Books finished").assertIsDisplayed()
     compose.onNodeWithText("3").assertIsDisplayed()
     listOf("Dune", "Emma", "Ulysses").forEach {
       compose.onNodeWithText(it).performScrollTo().assertIsDisplayed()
@@ -319,9 +323,16 @@ class ListeningStatsScreenTest {
   fun `a week with listening, scroll to the end, no support line`() {
     setContent(week.copy(supporterBadge = SupporterBadge.ThreeMonths))
 
-    compose.onNodeWithText("Dune").performScrollTo().assertIsDisplayed()
+    scrollToEnd()
+    compose.onNodeWithText("Dune").assertIsDisplayed()
     compose.onNodeWithText("Support development").assertDoesNotExist()
     compose.onNodeWithText("Thanks for supporting ABK Player").assertDoesNotExist()
+  }
+
+  private fun scrollToEnd() {
+    compose.onAllNodes(hasScrollAction() and hasAnyDescendant(hasText("Books finished")))
+      .onFirst()
+      .performSemanticsAction(SemanticsActions.ScrollBy) { it(0F, 100_000F) }
   }
 
   private fun setContent(
