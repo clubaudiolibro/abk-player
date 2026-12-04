@@ -12,6 +12,7 @@ import voice.core.data.repo.internals.dao.BookContentDao
 import voice.core.data.repo.internals.dao.BookmarkDao
 import voice.core.data.repo.internals.dao.ChapterDao
 import voice.core.data.repo.internals.dao.CustomMetadataDao
+import voice.core.data.repo.internals.dao.ListeningArchiveDao
 import voice.core.data.repo.internals.dao.ListeningEventDao
 import voice.core.data.repo.internals.dao.ListeningSessionDao
 import voice.core.data.repo.internals.dao.ListeningTallyDao
@@ -41,6 +42,9 @@ public object PersistenceModule {
 
   @Provides
   private fun listeningTallyDao(appDb: AppDb): ListeningTallyDao = appDb.listeningTallyDao()
+
+  @Provides
+  private fun listeningArchiveDao(appDb: AppDb): ListeningArchiveDao = appDb.listeningArchiveDao()
 
   @Provides
   @SingleIn(AppScope::class)

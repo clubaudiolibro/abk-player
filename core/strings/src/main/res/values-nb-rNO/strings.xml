@@ -329,6 +329,12 @@
     <string name="library.survey.open">Delta i undersøkelsen</string>
     <string name="library.survey.title">Vær med på å forme ABK Player</string>
     <string name="listening_stats.all_time">Totalt</string>
+    <string name="listening_stats.backup_export">Eksporter statistikk</string>
+    <string name="listening_stats.backup_export_failed">Kunne ikke eksportere statistikken</string>
+    <string name="listening_stats.backup_exported">Statistikken er eksportert</string>
+    <string name="listening_stats.backup_import">Importer statistikk</string>
+    <string name="listening_stats.backup_import_failed">Denne filen har ingen statistikk å importere</string>
+    <string name="listening_stats.backup_imported">Statistikken er importert. Nye økter: %d</string>
     <string name="listening_stats.books_finished">Fullførte bøker</string>
     <string name="listening_stats.calendar">Kalender</string>
     <string name="listening_stats.calendar_empty">Ingen lytting denne dagen</string>

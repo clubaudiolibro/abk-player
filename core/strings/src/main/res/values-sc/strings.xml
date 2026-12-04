@@ -329,9 +329,15 @@
     <string name="library.survey.open">Faghe su sondàgiu</string>
     <string name="library.survey.title">Agiuda a dare forma a ABK Player</string>
     <string name="listening_stats.all_time">Totale</string>
+    <string name="listening_stats.backup_export">Esporta sas istatìsticas</string>
+    <string name="listening_stats.backup_export_failed">No est istadu possìbile esportare sas istatìsticas</string>
+    <string name="listening_stats.backup_exported">Istatìsticas esportadas</string>
+    <string name="listening_stats.backup_import">Importa sas istatìsticas</string>
+    <string name="listening_stats.backup_import_failed">Custu archìviu no tenet istatìsticas de importare</string>
+    <string name="listening_stats.backup_imported">Istatìsticas importadas. Sessiones noas: %d</string>
     <string name="listening_stats.books_finished">Libros acabbados</string>
     <string name="listening_stats.calendar">Calendàriu</string>
-    <string name="listening_stats.calendar_empty">Nissunu ascurtu in custa die</string>
+    <string name="listening_stats.calendar_empty">Perunu ascurtu in custa die</string>
     <string name="listening_stats.change.less_month">prus pagu de su mese coladu</string>
     <string name="listening_stats.change.less_month_before">prus pagu de su mese in antis</string>
     <string name="listening_stats.change.less_week">prus pagu de sa chida colada</string>

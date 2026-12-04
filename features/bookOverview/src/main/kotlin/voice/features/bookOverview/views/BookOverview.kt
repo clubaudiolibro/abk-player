@@ -273,6 +273,7 @@ internal fun BookOverview(
             scrollBehavior = scrollBehavior,
             onSearchClick = onSearchClick,
             onFilterClick = { showFilterSheet = true },
+            onStatsClick = onListeningClick,
             onSettingsClick = onSettingsClick,
           )
         } else {

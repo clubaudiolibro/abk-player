@@ -329,6 +329,12 @@
     <string name="library.survey.open">Ankete katıl</string>
     <string name="library.survey.title">ABK Player\'u birlikte şekillendirelim</string>
     <string name="listening_stats.all_time">Tüm zamanlar</string>
+    <string name="listening_stats.backup_export">İstatistikleri dışa aktar</string>
+    <string name="listening_stats.backup_export_failed">İstatistikler dışa aktarılamadı</string>
+    <string name="listening_stats.backup_exported">İstatistikler dışa aktarıldı</string>
+    <string name="listening_stats.backup_import">İstatistikleri içe aktar</string>
+    <string name="listening_stats.backup_import_failed">Bu dosyada içe aktarılacak istatistik yok</string>
+    <string name="listening_stats.backup_imported">İstatistikler içe aktarıldı. Yeni oturumlar: %d</string>
     <string name="listening_stats.books_finished">Biten kitaplar</string>
     <string name="listening_stats.calendar">Takvim</string>
     <string name="listening_stats.calendar_empty">Bu gün dinleme yok</string>

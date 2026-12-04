@@ -375,6 +375,12 @@
     <string name="library.survey.open">Vyplnit dotazník</string>
     <string name="library.survey.title">Pomozte utvářet ABK Player</string>
     <string name="listening_stats.all_time">Celkem</string>
+    <string name="listening_stats.backup_export">Exportovat statistiky</string>
+    <string name="listening_stats.backup_export_failed">Statistiky se nepodařilo exportovat</string>
+    <string name="listening_stats.backup_exported">Statistiky byly exportovány</string>
+    <string name="listening_stats.backup_import">Importovat statistiky</string>
+    <string name="listening_stats.backup_import_failed">Tento soubor neobsahuje statistiky k importu</string>
+    <string name="listening_stats.backup_imported">Statistiky byly importovány. Nové relace: %d</string>
     <string name="listening_stats.books_finished">Dokončené knihy</string>
     <string name="listening_stats.calendar">Kalendář</string>
     <string name="listening_stats.calendar_empty">V tento den žádný poslech</string>

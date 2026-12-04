@@ -12,10 +12,12 @@ import voice.core.data.ListeningEvent
 import voice.core.data.ListeningSession
 import voice.core.data.ListeningTally
 import voice.core.data.RecentBookSearch
+import voice.core.data.StatsBook
 import voice.core.data.repo.internals.dao.BookContentDao
 import voice.core.data.repo.internals.dao.BookmarkDao
 import voice.core.data.repo.internals.dao.ChapterDao
 import voice.core.data.repo.internals.dao.CustomMetadataDao
+import voice.core.data.repo.internals.dao.ListeningArchiveDao
 import voice.core.data.repo.internals.dao.ListeningEventDao
 import voice.core.data.repo.internals.dao.ListeningSessionDao
 import voice.core.data.repo.internals.dao.ListeningTallyDao
@@ -36,6 +38,7 @@ import voice.core.data.repo.internals.migrations.Migration66
       ListeningSession::class,
       ListeningTally::class,
       CustomMetadata::class,
+      StatsBook::class,
     ],
   version = AppDb.VERSION,
   autoMigrations =
@@ -51,6 +54,7 @@ import voice.core.data.repo.internals.migrations.Migration66
       AutoMigration(from = 68, to = 69),
       AutoMigration(from = 69, to = 70),
       AutoMigration(from = 70, to = 71),
+      AutoMigration(from = 71, to = 72),
     ],
 )
 @TypeConverters(Converters::class)
@@ -72,8 +76,10 @@ public abstract class AppDb : RoomDatabase() {
 
   public abstract fun listeningTallyDao(): ListeningTallyDao
 
+  public abstract fun listeningArchiveDao(): ListeningArchiveDao
+
   internal companion object {
-    const val VERSION = 71
+    const val VERSION = 72
     const val DATABASE_NAME = "autoBookDB"
 
     // the last app with an older database shipped in September 2022

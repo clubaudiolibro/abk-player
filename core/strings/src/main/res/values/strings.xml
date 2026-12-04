@@ -546,6 +546,18 @@
     <string name="library.survey.title">Help shape ABK Player</string>
     <!-- Listening stats: chip for all the listening ABK Player counted. -->
     <string name="listening_stats.all_time">All time</string>
+    <!-- Listening stats: menu item that saves all the listening stats to a file the listener picks. -->
+    <string name="listening_stats.backup_export">Export stats</string>
+    <!-- Listening stats: message when the stats file could not be written. -->
+    <string name="listening_stats.backup_export_failed">Couldn\'t export the stats</string>
+    <!-- Listening stats: message after the stats were saved to a file. -->
+    <string name="listening_stats.backup_exported">Stats exported</string>
+    <!-- Listening stats: menu item that adds the listening stats from a file made with Export stats. -->
+    <string name="listening_stats.backup_import">Import stats</string>
+    <!-- Listening stats: message when the picked file is no stats file. -->
+    <string name="listening_stats.backup_import_failed">This file holds no stats to import</string>
+    <!-- Listening stats: message after an import. %d is the number of listening sessions that were new on this phone. -->
+    <string name="listening_stats.backup_imported">Stats imported. New sessions: %d</string>
     <!-- Listening stats: title of the shelf with the covers of the books finished in the period, next to their number. -->
     <string name="listening_stats.books_finished">Books finished</string>
     <!-- Listening stats: title of the tile with a calendar of the month. A day there shows the books listened to on it. -->

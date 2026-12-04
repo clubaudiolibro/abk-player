@@ -16,6 +16,9 @@ object FeedbackLinks {
   /** ABK Player asks for no donations: the support screen is for Voice's developer. */
   val showSupport: Boolean = false
 
+  /** ABK Player has a single listener for now, so the help and feedback links lead nowhere. */
+  val showHelp: Boolean = false
+
   /** A new bug report, filled in with the app version and the device. */
   fun bugReport(versionName: String): String {
     return "$HOME/issues/new"

@@ -2,6 +2,7 @@ package voice.features.bookOverview.stats
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -19,6 +20,7 @@ import voice.core.analytics.api.Analytics
 import voice.core.data.BookId
 import voice.core.data.repo.BookContentRepo
 import voice.core.data.repo.BookRepository
+import voice.core.data.repo.ListeningArchive
 import voice.core.data.repo.ListeningStatsRepo
 import voice.core.data.supporter.SupporterBadge
 import voice.core.data.supporter.SupporterStatusStore
@@ -35,6 +37,7 @@ class ListeningStatsViewModel(
   private val zone: () -> ZoneId,
   private val navigator: Navigator,
   private val analytics: Analytics,
+  private val archive: ListeningArchive,
 ) {
 
   private var kind by mutableStateOf(PeriodKind.Week)
@@ -52,11 +55,18 @@ class ListeningStatsViewModel(
     val books = remember { bookRepo.flow() }.collectAsState(initial = null).value
     val supporter = remember { supporterStatusStore.data }.collectAsState(initial = null).value
     val today = remember { weekListening.days() }.collectAsState(initial = null).value
+    val kept = remember { archive.books() }.collectAsState(initial = null).value
     if (
-      sessions == null || contents == null || books == null || supporter == null || today == null
+      sessions == null ||
+        contents == null ||
+        books == null ||
+        supporter == null ||
+        today == null ||
+        kept == null
     ) {
       return null
     }
+    LaunchedEffect(sessions, books) { archive.keepBooks() }
 
     val zone = zone()
     val firstDay = remember(sessions) { sessions.minOfOrNull { it.day() } }
@@ -66,10 +76,20 @@ class ListeningStatsViewModel(
     val stats = remember(period, sessions, finishes) { period.stats(sessions, finishes) }
     val booksById = remember(books) { books.associateBy { it.id } }
     val contentsById = remember(contents) { contents.associateBy { it.id } }
+    val keptById = remember(kept) { kept.associateBy { it.bookId } }
     fun book(id: BookId): StatsBookViewState? =
       booksById[id]?.toStatsBook()
         ?: contentsById[id]?.let {
-          StatsBookViewState(it.id, it.metadata.name, cover = null, inLibrary = false)
+          StatsBookViewState(
+            it.id,
+            it.metadata.name,
+            cover = null,
+            inLibrary = false,
+            thumbnail = keptById[id]?.cover,
+          )
+        }
+        ?: keptById[id]?.let {
+          StatsBookViewState(id, it.name, cover = null, inLibrary = false, thumbnail = it.cover)
         }
     val listening = firstDay != null && stats.listened >= 1.minutes
     val current = back == 0
