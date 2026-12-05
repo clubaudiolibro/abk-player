@@ -59,6 +59,15 @@
     <string name="audiobookshelf.status.offline">Server pole praegu kättesaadav. Allalaaditud raamatuid saad ikka kuulata.</string>
     <string name="audiobookshelf.status.syncing">Sünkroonimine…</string>
     <string name="author.wikipedia">Loe edasi Vikipeediast</string>
+    <string name="auto_backup.done">Varukoopia salvestatud</string>
+    <string name="auto_backup.failed">Varukoopiat ei õnnestunud salvestada</string>
+    <string name="auto_backup.folder">Iganädalane varukoopia</string>
+    <string name="auto_backup.folder_summary">Vali kaust, kuhu sinu statistika ja märkmed igal nädalal salvestatakse</string>
+    <string name="auto_backup.last">Viimane varukoopia: %s</string>
+    <string name="auto_backup.notice_message">Sinu statistika ja märkmed on salvestatud varukoopiate kausta.</string>
+    <string name="auto_backup.notice_ok">OK</string>
+    <string name="auto_backup.notice_title">Uus varukoopia loodud</string>
+    <string name="auto_backup.now">Tee varukoopia kohe</string>
     <string name="book.category.action.mark_completed">Märgi kuulatuks</string>
     <string name="book.category.action.mark_current">Märgi kuulamisel olevaks</string>
     <string name="book.category.action.mark_not_started">Märgi ootel olevaks</string>

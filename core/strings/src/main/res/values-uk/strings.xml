@@ -65,6 +65,15 @@
     <string name="audiobookshelf.status.offline">Сервер зараз недоступний. Завантажені книги можна слухати й далі.</string>
     <string name="audiobookshelf.status.syncing">Синхронізація…</string>
     <string name="author.wikipedia">Докладніше у Вікіпедії</string>
+    <string name="auto_backup.done">Резервну копію збережено</string>
+    <string name="auto_backup.failed">Не вдалося зберегти резервну копію</string>
+    <string name="auto_backup.folder">Щотижнева резервна копія</string>
+    <string name="auto_backup.folder_summary">Виберіть папку, куди щотижня зберігатимуться ваша статистика й нотатки</string>
+    <string name="auto_backup.last">Остання копія: %s</string>
+    <string name="auto_backup.notice_message">Ваша статистика й нотатки збережені в папці резервних копій.</string>
+    <string name="auto_backup.notice_ok">OK</string>
+    <string name="auto_backup.notice_title">Створено нову резервну копію</string>
+    <string name="auto_backup.now">Створити копію зараз</string>
     <string name="book.category.action.mark_completed">Позначити як завершене</string>
     <string name="book.category.action.mark_current">Позначити як поточне</string>
     <string name="book.category.action.mark_not_started">Позначити як ще не почате</string>

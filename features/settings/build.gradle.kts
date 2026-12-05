@@ -14,4 +14,7 @@ dependencies {
   implementation(projects.core.initializer)
   implementation(projects.core.documentfile)
   implementation(projects.core.audiobookshelf.api)
+
+  implementation(libs.documentFile)
+  implementation(libs.workManager)
 }

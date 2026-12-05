@@ -65,6 +65,15 @@
     <string name="audiobookshelf.status.offline">Сервер сейчас недоступен. Скачанные книги по-прежнему можно слушать.</string>
     <string name="audiobookshelf.status.syncing">Синхронизация…</string>
     <string name="author.wikipedia">Подробнее в Википедии</string>
+    <string name="auto_backup.done">Резервная копия сохранена</string>
+    <string name="auto_backup.failed">Не удалось сохранить резервную копию</string>
+    <string name="auto_backup.folder">Еженедельная резервная копия</string>
+    <string name="auto_backup.folder_summary">Выберите папку, куда каждую неделю будут сохраняться ваша статистика и заметки</string>
+    <string name="auto_backup.last">Последняя копия: %s</string>
+    <string name="auto_backup.notice_message">Ваша статистика и заметки сохранены в папке резервных копий.</string>
+    <string name="auto_backup.notice_ok">ОК</string>
+    <string name="auto_backup.notice_title">Создана новая резервная копия</string>
+    <string name="auto_backup.now">Создать копию сейчас</string>
     <string name="book.category.action.mark_completed">Пометить как прослушанную</string>
     <string name="book.category.action.mark_current">Пометить как «Слушаю»</string>
     <string name="book.category.action.mark_not_started">Пометить как непрослушанную</string>

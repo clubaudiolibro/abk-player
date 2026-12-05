@@ -3,6 +3,7 @@ package voice.features.bookOverview.di
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.GraphExtension
+import voice.core.data.store.AutoBackupStore
 import voice.features.bookOverview.overview.BookOverviewViewModel
 import voice.features.bookOverview.search.BookSearchViewModel
 
@@ -12,6 +13,7 @@ abstract class BookOverviewScope private constructor()
 interface BookOverviewGraph {
   val bookOverviewViewModel: BookOverviewViewModel
   val bookSearchViewModel: BookSearchViewModel
+  val autoBackupStore: AutoBackupStore
 
   @GraphExtension.Factory
   @ContributesTo(AppScope::class)

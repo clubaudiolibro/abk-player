@@ -59,6 +59,15 @@
     <string name="audiobookshelf.status.offline">अभी सर्वर से संपर्क नहीं हो पा रहा है। डाउनलोड की गई पुस्तकें फिर भी चलती हैं।</string>
     <string name="audiobookshelf.status.syncing">सिंक हो रहा है…</string>
     <string name="author.wikipedia">विकिपीडिया पर और पढ़ें</string>
+    <string name="auto_backup.done">बैकअप सहेजा गया</string>
+    <string name="auto_backup.failed">बैकअप सहेजा नहीं जा सका</string>
+    <string name="auto_backup.folder">साप्ताहिक बैकअप</string>
+    <string name="auto_backup.folder_summary">एक फ़ोल्डर चुनें, जिसमें हर हफ़्ते आपके आँकड़े और नोट्स सहेजे जाएँ</string>
+    <string name="auto_backup.last">पिछला बैकअप: %s</string>
+    <string name="auto_backup.notice_message">आपके आँकड़े और नोट्स बैकअप फ़ोल्डर में सहेजे गए हैं।</string>
+    <string name="auto_backup.notice_ok">ठीक है</string>
+    <string name="auto_backup.notice_title">नया बैकअप बनाया गया</string>
+    <string name="auto_backup.now">अभी बैकअप लें</string>
     <string name="book.category.action.mark_completed">पूर्ण चिह्नित करें</string>
     <string name="book.category.action.mark_current">जारी चिह्नित करें</string>
     <string name="book.category.action.mark_not_started">शुरू नहीं हुई के रूप में चिह्नित करें</string>

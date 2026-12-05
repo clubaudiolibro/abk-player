@@ -59,6 +59,15 @@
     <string name="audiobookshelf.status.offline">Sunucuya şu anda ulaşılamıyor. İndirilen kitaplar yine de oynatılabilir.</string>
     <string name="audiobookshelf.status.syncing">Eşitleniyor…</string>
     <string name="author.wikipedia">Vikipedi\'de devamını oku</string>
+    <string name="auto_backup.done">Yedek kaydedildi</string>
+    <string name="auto_backup.failed">Yedek kaydedilemedi</string>
+    <string name="auto_backup.folder">Haftalık yedek</string>
+    <string name="auto_backup.folder_summary">İstatistiklerinizin ve notlarınızın her hafta kaydedileceği bir klasör seçin</string>
+    <string name="auto_backup.last">Son yedek: %s</string>
+    <string name="auto_backup.notice_message">İstatistikleriniz ve notlarınız yedek klasörünüzde kayıtlı.</string>
+    <string name="auto_backup.notice_ok">Tamam</string>
+    <string name="auto_backup.notice_title">Yeni yedek oluşturuldu</string>
+    <string name="auto_backup.now">Şimdi yedekle</string>
     <string name="book.category.action.mark_completed">Tamamlandı olarak işaretle</string>
     <string name="book.category.action.mark_current">Dinleniyor olarak işaretle</string>
     <string name="book.category.action.mark_not_started">Henüz başlanmadı olarak işaretle</string>

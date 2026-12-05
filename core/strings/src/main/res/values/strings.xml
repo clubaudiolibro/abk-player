@@ -113,6 +113,24 @@
     <string name="audiobookshelf.title" translatable="false">Audiobookshelf</string>
     <!-- Button below the short text about an author on the author's screen. Opens the author's Wikipedia article in the browser. Write Wikipedia the way the language does, e.g. Википедия in Russian. -->
     <string name="author.wikipedia">Read more on Wikipedia</string>
+    <!-- Auto backup: message after a backup was saved to the backup folder. -->
+    <string name="auto_backup.done">Backup saved</string>
+    <!-- Auto backup: message when the backup could not be written to the backup folder. -->
+    <string name="auto_backup.failed">Couldn\'t save the backup</string>
+    <!-- Auto backup: settings row that picks the folder where the app saves a backup of the stats and notes every week. -->
+    <string name="auto_backup.folder">Weekly backup</string>
+    <!-- Auto backup: text under the folder row before the listener picked a folder. -->
+    <string name="auto_backup.folder_summary">Pick a folder to save your stats and notes there every week</string>
+    <!-- Auto backup: text under the Back up now row. %s is the date and time of the last backup. -->
+    <string name="auto_backup.last">Last backup: %s</string>
+    <!-- Auto backup: text of the dialog on the library screen after an automatic backup. -->
+    <string name="auto_backup.notice_message">Your stats and notes are saved in your backup folder.</string>
+    <!-- Auto backup: button that closes the dialog on the library screen. -->
+    <string name="auto_backup.notice_ok">OK</string>
+    <!-- Auto backup: title of the dialog on the library screen after an automatic backup. -->
+    <string name="auto_backup.notice_title">New backup created</string>
+    <!-- Auto backup: settings row that saves a backup to the backup folder right away. -->
+    <string name="auto_backup.now">Back up now</string>
     <!-- Bottom-sheet action for moving a book to the completed category. -->
     <string name="book.category.action.mark_completed">Mark as Completed</string>
     <!-- Bottom-sheet action for moving a book to the current category. -->

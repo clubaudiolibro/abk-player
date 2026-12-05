@@ -59,6 +59,15 @@
     <string name="audiobookshelf.status.offline">A szerver most nem érhető el. A letöltött könyvek továbbra is lejátszhatók.</string>
     <string name="audiobookshelf.status.syncing">Szinkronizálás…</string>
     <string name="author.wikipedia">Bővebben a Wikipédián</string>
+    <string name="auto_backup.done">Biztonsági mentés elmentve</string>
+    <string name="auto_backup.failed">A biztonsági mentés nem sikerült</string>
+    <string name="auto_backup.folder">Heti biztonsági mentés</string>
+    <string name="auto_backup.folder_summary">Válasszon mappát, ahová hetente mentjük statisztikáit és jegyzeteit</string>
+    <string name="auto_backup.last">Utolsó mentés: %s</string>
+    <string name="auto_backup.notice_message">Statisztikái és jegyzetei a biztonsági mentések mappájában vannak.</string>
+    <string name="auto_backup.notice_ok">OK</string>
+    <string name="auto_backup.notice_title">Új biztonsági mentés készült</string>
+    <string name="auto_backup.now">Mentés most</string>
     <string name="book.category.action.mark_completed">Megjelölés befejezettként</string>
     <string name="book.category.action.mark_current">Megjelölés aktuálisként</string>
     <string name="book.category.action.mark_not_started">Megjelölés még el nem kezdettként</string>

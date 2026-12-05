@@ -62,6 +62,15 @@
     <string name="audiobookshelf.status.offline">Ara no es pot accedir al servidor. Els llibres baixats encara es poden escoltar.</string>
     <string name="audiobookshelf.status.syncing">S\'està sincronitzant…</string>
     <string name="author.wikipedia">Llegeix-ne més a la Viquipèdia</string>
+    <string name="auto_backup.done">Còpia de seguretat desada</string>
+    <string name="auto_backup.failed">No s\'ha pogut desar la còpia de seguretat</string>
+    <string name="auto_backup.folder">Còpia setmanal</string>
+    <string name="auto_backup.folder_summary">Trieu una carpeta on desar cada setmana les vostres estadístiques i notes</string>
+    <string name="auto_backup.last">Darrera còpia: %s</string>
+    <string name="auto_backup.notice_message">Les vostres estadístiques i notes estan desades a la carpeta de còpies.</string>
+    <string name="auto_backup.notice_ok">D\'acord</string>
+    <string name="auto_backup.notice_title">Nova còpia de seguretat creada</string>
+    <string name="auto_backup.now">Fes una còpia ara</string>
     <string name="book.category.action.mark_completed">Marca com a completat</string>
     <string name="book.category.action.mark_current">Marca com en curs</string>
     <string name="book.category.action.mark_not_started">Marca com a no començat</string>

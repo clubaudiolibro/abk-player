@@ -62,6 +62,15 @@
     <string name="audiobookshelf.status.offline">Serverul nu poate fi contactat acum. Poți asculta în continuare cărțile descărcate.</string>
     <string name="audiobookshelf.status.syncing">Se sincronizează…</string>
     <string name="author.wikipedia">Citește mai mult pe Wikipedia</string>
+    <string name="auto_backup.done">Copie de rezervă salvată</string>
+    <string name="auto_backup.failed">Copia de rezervă nu a putut fi salvată</string>
+    <string name="auto_backup.folder">Copie de rezervă săptămânală</string>
+    <string name="auto_backup.folder_summary">Alege un dosar în care să se salveze în fiecare săptămână statisticile și notițele tale</string>
+    <string name="auto_backup.last">Ultima copie: %s</string>
+    <string name="auto_backup.notice_message">Statisticile și notițele tale sunt salvate în dosarul pentru copii de rezervă.</string>
+    <string name="auto_backup.notice_ok">OK</string>
+    <string name="auto_backup.notice_title">Copie de rezervă nouă creată</string>
+    <string name="auto_backup.now">Fă o copie acum</string>
     <string name="book.category.action.mark_completed">Marchează ca terminată</string>
     <string name="book.category.action.mark_current">Marchează ca în curs</string>
     <string name="book.category.action.mark_not_started">Marchează ca neîncepută încă</string>

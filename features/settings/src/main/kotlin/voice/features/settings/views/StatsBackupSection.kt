@@ -2,27 +2,37 @@
 
 package voice.features.settings.views
 
+import android.net.Uri
+import android.provider.DocumentsContract
+import android.text.format.DateUtils
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.core.net.toUri
 import java.time.LocalDate
 import kotlinx.coroutines.launch
 import voice.core.strings.R as StringsR
 import voice.core.ui.R as UiR
 import voice.core.ui.ShapedIcon
+import voice.features.settings.backup.AutoBackups
 import voice.features.settings.backup.StatsBackup
 
 @Composable
 internal fun StatsBackupSection(
   backup: StatsBackup,
+  autoBackups: AutoBackups,
   snackbarHostState: SnackbarHostState,
   modifier: Modifier = Modifier,
 ) {
@@ -49,6 +59,17 @@ internal fun StatsBackupSection(
           snackbarHostState.showSnackbar(
             if (sessions != null) String.format(locale, imported, sessions) else importFailed,
           )
+        }
+      }
+    }
+  val autoBackup by autoBackups.state.collectAsState(initial = null)
+  val backedUp = stringResource(StringsR.string.auto_backup_done)
+  val backupFailed = stringResource(StringsR.string.auto_backup_failed)
+  val folderLauncher =
+    rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+      if (uri != null) {
+        scope.launch {
+          snackbarHostState.showSnackbar(if (autoBackups.setFolder(uri)) backedUp else backupFailed)
         }
       }
     }
@@ -84,5 +105,70 @@ internal fun StatsBackupSection(
         )
       },
     )
+    val folder = autoBackup?.folder?.toUri()
+    IslandRow(
+      title = stringResource(StringsR.string.auto_backup_folder),
+      onClick = { folderLauncher.launch(folder) },
+      summary = {
+        Text(
+          if (folder != null) {
+            folderName(folder)
+          } else {
+            stringResource(StringsR.string.auto_backup_folder_summary)
+          },
+        )
+      },
+      leading = {
+        ShapedIcon(
+          icon = UiR.drawable.ic_folder,
+          shape = MaterialShapes.Pill,
+          containerColor = colors.secondaryContainer,
+          contentColor = colors.onSecondaryContainer,
+        )
+      },
+    )
+    if (folder != null) {
+      val lastBackup = autoBackup?.lastBackupMillis
+      IslandRow(
+        title = stringResource(StringsR.string.auto_backup_now),
+        onClick = {
+          scope.launch {
+            snackbarHostState.showSnackbar(
+              if (autoBackups.backUp(automatic = false)) backedUp else backupFailed,
+            )
+          }
+        },
+        summary =
+          if (lastBackup != null) {
+            {
+              val date =
+                DateUtils.formatDateTime(
+                  LocalContext.current,
+                  lastBackup,
+                  DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME,
+                )
+              Text(stringResource(StringsR.string.auto_backup_last, date))
+            }
+          } else {
+            null
+          },
+        leading = {
+          ShapedIcon(
+            icon = UiR.drawable.ic_history,
+            shape = MaterialShapes.Sunny,
+            containerColor = colors.primaryContainer,
+            contentColor = colors.onPrimaryContainer,
+          )
+        },
+      )
+    }
   }
 }
+
+// "primary:Documents/Backup" reads as "Documents/Backup"
+private fun folderName(folder: Uri): String =
+  try {
+    DocumentsContract.getTreeDocumentId(folder).substringAfter(':').ifEmpty { "/" }
+  } catch (_: IllegalArgumentException) {
+    folder.toString()
+  }

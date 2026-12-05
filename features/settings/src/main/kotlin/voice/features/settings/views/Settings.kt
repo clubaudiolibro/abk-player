@@ -62,6 +62,7 @@ import voice.features.settings.SettingsListener
 import voice.features.settings.SettingsViewEffect
 import voice.features.settings.SettingsViewModel
 import voice.features.settings.SettingsViewState
+import voice.features.settings.backup.AutoBackups
 import voice.features.settings.backup.StatsBackup
 import voice.features.settings.views.sleeptimer.AutoSleepTimerSection
 import voice.navigation.Destination
@@ -85,6 +86,7 @@ private fun Settings(
   confetti: ConfettiState = rememberConfettiState(),
   snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
   statsBackup: StatsBackup? = null,
+  autoBackups: AutoBackups? = null,
 ) {
   val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
   val clock = rememberAnimationClock(running = true)
@@ -120,7 +122,15 @@ private fun Settings(
         horizontalAlignment = Alignment.CenterHorizontally,
       ) {
         if (viewState != null && entrance != null) {
-          sections(viewState, listener, confetti, entrance, statsBackup, snackbarHostState)
+          sections(
+            viewState,
+            listener,
+            confetti,
+            entrance,
+            statsBackup,
+            autoBackups,
+            snackbarHostState,
+          )
         }
       }
     }
@@ -133,6 +143,7 @@ private fun LazyListScope.sections(
   confetti: ConfettiState,
   entrance: EntranceState,
   statsBackup: StatsBackup?,
+  autoBackups: AutoBackups?,
   snackbarHostState: SnackbarHostState,
 ) {
   var index = 0
@@ -218,10 +229,11 @@ private fun LazyListScope.sections(
       onEndChange = listener::setAutoSleepTimerEnd,
     )
   }
-  if (statsBackup != null) {
+  if (statsBackup != null && autoBackups != null) {
     section("statsBackup") { modifier ->
       StatsBackupSection(
         backup = statsBackup,
+        autoBackups = autoBackups,
         snackbarHostState = snackbarHostState,
         modifier = modifier,
       )
@@ -291,6 +303,7 @@ private fun SettingsTopBar(
 interface SettingsGraph {
   val settingsViewModel: SettingsViewModel
   val statsBackup: StatsBackup
+  val autoBackups: AutoBackups
 }
 
 @BindingContainer
@@ -325,5 +338,6 @@ fun Settings() {
     }
   }
   val statsBackup = retain { rootGraphAs<SettingsGraph>().statsBackup }
-  Settings(viewState, viewModel, confetti, snackbarHostState, statsBackup)
+  val autoBackups = retain { rootGraphAs<SettingsGraph>().autoBackups }
+  Settings(viewState, viewModel, confetti, snackbarHostState, statsBackup, autoBackups)
 }
