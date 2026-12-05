@@ -51,7 +51,7 @@ class AutoBackups(
     if (
       last == null || System.currentTimeMillis() - last >= (7.days - 6.hours).inWholeMilliseconds
     ) {
-      backUp(automatic = true)
+      val _ = backUp(automatic = true)
     }
   }
 
