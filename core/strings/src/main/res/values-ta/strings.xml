@@ -59,6 +59,15 @@
     <string name="audiobookshelf.status.offline">இப்போது சர்வரை அணுக முடியவில்லை. பதிவிறக்கிய புத்தகங்கள் தொடர்ந்து இயங்கும்.</string>
     <string name="audiobookshelf.status.syncing">ஒத்திசைக்கிறது…</string>
     <string name="author.wikipedia">விக்கிப்பீடியாவில் மேலும் படிக்கவும்</string>
+    <string name="auto_backup.done">காப்புப்பிரதி சேமிக்கப்பட்டது</string>
+    <string name="auto_backup.failed">காப்புப்பிரதியைச் சேமிக்க முடியவில்லை</string>
+    <string name="auto_backup.folder">வாராந்திர காப்புப்பிரதி</string>
+    <string name="auto_backup.folder_summary">உங்கள் புள்ளிவிவரங்களையும் குறிப்புகளையும் ஒவ்வொரு வாரமும் சேமிக்க ஒரு கோப்புறையைத் தேர்ந்தெடுங்கள்</string>
+    <string name="auto_backup.last">கடைசி காப்புப்பிரதி: %s</string>
+    <string name="auto_backup.notice_message">உங்கள் புள்ளிவிவரங்களும் குறிப்புகளும் காப்புப்பிரதி கோப்புறையில் சேமிக்கப்பட்டுள்ளன.</string>
+    <string name="auto_backup.notice_ok">சரி</string>
+    <string name="auto_backup.notice_title">புதிய காப்புப்பிரதி உருவாக்கப்பட்டது</string>
+    <string name="auto_backup.now">இப்போது காப்புப்பிரதி எடு</string>
     <string name="book.category.action.mark_completed">முடித்ததாகக் குறி</string>
     <string name="book.category.action.mark_current">தற்போது கேட்பதாகக் குறி</string>
     <string name="book.category.action.mark_not_started">தொடங்காததாகக் குறி</string>

@@ -59,6 +59,15 @@
     <string name="audiobookshelf.status.offline">Kan ikke få kontakt til serveren lige nu. Downloadede bøger kan stadig afspilles.</string>
     <string name="audiobookshelf.status.syncing">Synkroniserer…</string>
     <string name="author.wikipedia">Læs mere på Wikipedia</string>
+    <string name="auto_backup.done">Backup gemt</string>
+    <string name="auto_backup.failed">Kunne ikke gemme backuppen</string>
+    <string name="auto_backup.folder">Ugentlig backup</string>
+    <string name="auto_backup.folder_summary">Vælg en mappe, hvor din statistik og dine noter gemmes hver uge</string>
+    <string name="auto_backup.last">Seneste backup: %s</string>
+    <string name="auto_backup.notice_message">Din statistik og dine noter er gemt i din backupmappe.</string>
+    <string name="auto_backup.notice_ok">OK</string>
+    <string name="auto_backup.notice_title">Ny backup oprettet</string>
+    <string name="auto_backup.now">Tag backup nu</string>
     <string name="book.category.action.mark_completed">Markér som afsluttet</string>
     <string name="book.category.action.mark_current">Markér som igangværende</string>
     <string name="book.category.action.mark_not_started">Markér som endnu ikke startet</string>

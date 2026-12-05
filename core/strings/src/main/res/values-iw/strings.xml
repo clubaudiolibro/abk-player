@@ -62,6 +62,15 @@
     <string name="audiobookshelf.status.offline">אין כרגע חיבור לשרת. ספרים שהורדו ממשיכים להתנגן.</string>
     <string name="audiobookshelf.status.syncing">סנכרון…</string>
     <string name="author.wikipedia">קריאה נוספת בוויקיפדיה</string>
+    <string name="auto_backup.done">הגיבוי נשמר</string>
+    <string name="auto_backup.failed">לא ניתן לשמור את הגיבוי</string>
+    <string name="auto_backup.folder">גיבוי שבועי</string>
+    <string name="auto_backup.folder_summary">בחרו תיקייה שבה יישמרו בכל שבוע הסטטיסטיקות וההערות שלכם</string>
+    <string name="auto_backup.last">גיבוי אחרון: %s</string>
+    <string name="auto_backup.notice_message">הסטטיסטיקות וההערות שלכם שמורות בתיקיית הגיבוי.</string>
+    <string name="auto_backup.notice_ok">אישור</string>
+    <string name="auto_backup.notice_title">נוצר גיבוי חדש</string>
+    <string name="auto_backup.now">גיבוי עכשיו</string>
     <string name="book.category.action.mark_completed">סימון כהושלם</string>
     <string name="book.category.action.mark_current">סימון כ\"בהאזנה\"</string>
     <string name="book.category.action.mark_not_started">סימון כ\"טרם הותחל\"</string>

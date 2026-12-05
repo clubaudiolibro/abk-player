@@ -56,6 +56,15 @@
     <string name="audiobookshelf.status.offline">Server tidak dapat dijangkau saat ini. Buku yang sudah diunduh tetap bisa diputar.</string>
     <string name="audiobookshelf.status.syncing">Menyinkronkan…</string>
     <string name="author.wikipedia">Baca selengkapnya di Wikipedia</string>
+    <string name="auto_backup.done">Cadangan disimpan</string>
+    <string name="auto_backup.failed">Tidak dapat menyimpan cadangan</string>
+    <string name="auto_backup.folder">Cadangan mingguan</string>
+    <string name="auto_backup.folder_summary">Pilih folder untuk menyimpan statistik dan catatan Anda setiap minggu</string>
+    <string name="auto_backup.last">Cadangan terakhir: %s</string>
+    <string name="auto_backup.notice_message">Statistik dan catatan Anda tersimpan di folder cadangan.</string>
+    <string name="auto_backup.notice_ok">OK</string>
+    <string name="auto_backup.notice_title">Cadangan baru dibuat</string>
+    <string name="auto_backup.now">Cadangkan sekarang</string>
     <string name="book.category.action.mark_completed">Tandai selesai</string>
     <string name="book.category.action.mark_current">Tandai sedang didengarkan</string>
     <string name="book.category.action.mark_not_started">Tandai belum dimulai</string>

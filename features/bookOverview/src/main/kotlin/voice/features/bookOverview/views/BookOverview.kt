@@ -202,6 +202,7 @@ fun BookOverviewScreen(modifier: Modifier = Modifier) {
     snackbarHostState = snackbarHostState,
     modifier = modifier,
   )
+  BackupNotice(bookGraph.autoBackupStore)
   viewState.selectionEdit?.let { edit ->
     SelectionEditSheet(
       viewState = edit,

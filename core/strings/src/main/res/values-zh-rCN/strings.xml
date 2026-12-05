@@ -56,6 +56,15 @@
     <string name="audiobookshelf.status.offline">暂时无法连接服务器。已下载的书仍可播放。</string>
     <string name="audiobookshelf.status.syncing">正在同步…</string>
     <string name="author.wikipedia">在维基百科上了解更多</string>
+    <string name="auto_backup.done">备份已保存</string>
+    <string name="auto_backup.failed">无法保存备份</string>
+    <string name="auto_backup.folder">每周备份</string>
+    <string name="auto_backup.folder_summary">选择一个文件夹，每周将您的统计和笔记保存在其中</string>
+    <string name="auto_backup.last">上次备份：%s</string>
+    <string name="auto_backup.notice_message">您的统计和笔记已保存在备份文件夹中。</string>
+    <string name="auto_backup.notice_ok">确定</string>
+    <string name="auto_backup.notice_title">已创建新备份</string>
+    <string name="auto_backup.now">立即备份</string>
     <string name="book.category.action.mark_completed">标记为已听完</string>
     <string name="book.category.action.mark_current">标记为在听</string>
     <string name="book.category.action.mark_not_started">标记为未开始</string>

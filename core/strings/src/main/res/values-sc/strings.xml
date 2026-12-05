@@ -59,6 +59,15 @@
     <string name="audiobookshelf.status.offline">Su serbidore como non rispondet. Podes ascurtare su matessi sos libros iscarrigados.</string>
     <string name="audiobookshelf.status.syncing">Sincronizende…</string>
     <string name="author.wikipedia">Leghe de prus in Wikipedia</string>
+    <string name="auto_backup.done">Còpia de seguresa sarvada</string>
+    <string name="auto_backup.failed">Non est istadu possìbile sarvare sa còpia de seguresa</string>
+    <string name="auto_backup.folder">Còpia de cada chida</string>
+    <string name="auto_backup.folder_summary">Sèbera una cartella pro sarvare inie cada chida sas istatìsticas e sos apuntos tuos</string>
+    <string name="auto_backup.last">Ùrtima còpia: %s</string>
+    <string name="auto_backup.notice_message">Sas istatìsticas e sos apuntos tuos sunt sarvados in sa cartella de sas còpias.</string>
+    <string name="auto_backup.notice_ok">Andat bene</string>
+    <string name="auto_backup.notice_title">Còpia de seguresa noa creada</string>
+    <string name="auto_backup.now">Faghe sa còpia como</string>
     <string name="book.category.action.mark_completed">Marca comente acabbadu</string>
     <string name="book.category.action.mark_current">Marca comente in cursu</string>
     <string name="book.category.action.mark_not_started">Marca comente galu no incumintzadu</string>

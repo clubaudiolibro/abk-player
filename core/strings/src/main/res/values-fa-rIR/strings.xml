@@ -59,6 +59,15 @@
     <string name="audiobookshelf.status.offline">فعلاً دسترسی به سرور ممکن نیست. کتاب‌های دانلودشده همچنان پخش می‌شوند.</string>
     <string name="audiobookshelf.status.syncing">در حال همگام‌سازی…</string>
     <string name="author.wikipedia">خواندن بیشتر در ویکی‌پدیا</string>
+    <string name="auto_backup.done">پشتیبان ذخیره شد</string>
+    <string name="auto_backup.failed">ذخیرهٔ پشتیبان ممکن نشد</string>
+    <string name="auto_backup.folder">پشتیبان هفتگی</string>
+    <string name="auto_backup.folder_summary">پوشه‌ای انتخاب کنید تا آمار و یادداشت‌های شما هر هفته در آن ذخیره شود</string>
+    <string name="auto_backup.last">آخرین پشتیبان: %s</string>
+    <string name="auto_backup.notice_message">آمار و یادداشت‌های شما در پوشهٔ پشتیبان ذخیره شده است.</string>
+    <string name="auto_backup.notice_ok">باشه</string>
+    <string name="auto_backup.notice_title">پشتیبان جدید ساخته شد</string>
+    <string name="auto_backup.now">پشتیبان‌گیری اکنون</string>
     <string name="book.category.action.mark_completed">علامت زدن به عنوان تمام‌شده</string>
     <string name="book.category.action.mark_current">علامت زدن به عنوان جاری</string>
     <string name="book.category.action.mark_not_started">علامت زدن به عنوان شروع نشده</string>

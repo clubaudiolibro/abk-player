@@ -71,6 +71,15 @@
     <string name="audiobookshelf.status.offline">يتعذّر الوصول إلى الخادم حاليًا. لا يزال بالإمكان تشغيل الكتب المنزّلة.</string>
     <string name="audiobookshelf.status.syncing">جارٍ المزامنة…</string>
     <string name="author.wikipedia">قراءة المزيد في ويكيبيديا</string>
+    <string name="auto_backup.done">تم حفظ النسخة الاحتياطية</string>
+    <string name="auto_backup.failed">تعذّر حفظ النسخة الاحتياطية</string>
+    <string name="auto_backup.folder">نسخة احتياطية أسبوعية</string>
+    <string name="auto_backup.folder_summary">يمكنك اختيار مجلد لحفظ إحصاءاتك وملاحظاتك فيه كل أسبوع</string>
+    <string name="auto_backup.last">آخر نسخة احتياطية: %s</string>
+    <string name="auto_backup.notice_message">تم حفظ إحصاءاتك وملاحظاتك في مجلد النسخ الاحتياطية.</string>
+    <string name="auto_backup.notice_ok">حسنًا</string>
+    <string name="auto_backup.notice_title">تم إنشاء نسخة احتياطية جديدة</string>
+    <string name="auto_backup.now">نسخ احتياطي الآن</string>
     <string name="book.category.action.mark_completed">وضع علامة «مكتمل»</string>
     <string name="book.category.action.mark_current">وضع علامة «حالي»</string>
     <string name="book.category.action.mark_not_started">وضع علامة «لم يبدأ بعد»</string>

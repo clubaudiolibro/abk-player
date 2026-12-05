@@ -59,6 +59,15 @@
     <string name="audiobookshelf.status.offline">Palvelimeen ei saada nyt yhteyttä. Ladattuja kirjoja voit silti kuunnella.</string>
     <string name="audiobookshelf.status.syncing">Synkronoidaan…</string>
     <string name="author.wikipedia">Lue lisää Wikipediasta</string>
+    <string name="auto_backup.done">Varmuuskopio tallennettu</string>
+    <string name="auto_backup.failed">Varmuuskopion tallennus epäonnistui</string>
+    <string name="auto_backup.folder">Viikoittainen varmuuskopio</string>
+    <string name="auto_backup.folder_summary">Valitse kansio, johon tilastosi ja muistiinpanosi tallennetaan joka viikko</string>
+    <string name="auto_backup.last">Viimeisin varmuuskopio: %s</string>
+    <string name="auto_backup.notice_message">Tilastosi ja muistiinpanosi on tallennettu varmuuskopiokansioon.</string>
+    <string name="auto_backup.notice_ok">OK</string>
+    <string name="auto_backup.notice_title">Uusi varmuuskopio luotu</string>
+    <string name="auto_backup.now">Varmuuskopioi nyt</string>
     <string name="book.category.action.mark_completed">Merkitse kuunnelluksi</string>
     <string name="book.category.action.mark_current">Merkitse nykyiseksi</string>
     <string name="book.category.action.mark_not_started">Merkitse aloittamattomaksi</string>

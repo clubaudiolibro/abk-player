@@ -62,6 +62,15 @@
     <string name="audiobookshelf.status.offline">Não foi possível acessar o servidor agora. Você ainda pode ouvir os livros baixados.</string>
     <string name="audiobookshelf.status.syncing">Sincronizando…</string>
     <string name="author.wikipedia">Leia mais na Wikipédia</string>
+    <string name="auto_backup.done">Backup salvo</string>
+    <string name="auto_backup.failed">Não foi possível salvar o backup</string>
+    <string name="auto_backup.folder">Backup semanal</string>
+    <string name="auto_backup.folder_summary">Escolha uma pasta para salvar suas estatísticas e notas toda semana</string>
+    <string name="auto_backup.last">Último backup: %s</string>
+    <string name="auto_backup.notice_message">Suas estatísticas e notas estão salvas na sua pasta de backup.</string>
+    <string name="auto_backup.notice_ok">OK</string>
+    <string name="auto_backup.notice_title">Novo backup criado</string>
+    <string name="auto_backup.now">Fazer backup agora</string>
     <string name="book.category.action.mark_completed">Marcar como concluído</string>
     <string name="book.category.action.mark_current">Marcar como em andamento</string>
     <string name="book.category.action.mark_not_started">Marcar como não iniciado</string>

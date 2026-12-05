@@ -59,6 +59,15 @@
     <string name="audiobookshelf.status.offline">De server is nu niet bereikbaar. Gedownloade boeken kun je nog steeds afspelen.</string>
     <string name="audiobookshelf.status.syncing">Synchroniseren…</string>
     <string name="author.wikipedia">Lees meer op Wikipedia</string>
+    <string name="auto_backup.done">Back-up opgeslagen</string>
+    <string name="auto_backup.failed">Kan de back-up niet opslaan</string>
+    <string name="auto_backup.folder">Wekelijkse back-up</string>
+    <string name="auto_backup.folder_summary">Kies een map waarin je statistieken en notities elke week worden opgeslagen</string>
+    <string name="auto_backup.last">Laatste back-up: %s</string>
+    <string name="auto_backup.notice_message">Je statistieken en notities staan in je back-upmap.</string>
+    <string name="auto_backup.notice_ok">OK</string>
+    <string name="auto_backup.notice_title">Nieuwe back-up gemaakt</string>
+    <string name="auto_backup.now">Nu back-up maken</string>
     <string name="book.category.action.mark_completed">Markeren als voltooid</string>
     <string name="book.category.action.mark_current">Markeren als huidig boek</string>
     <string name="book.category.action.mark_not_started">Markeren als nog niet begonnen</string>

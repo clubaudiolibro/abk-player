@@ -56,6 +56,15 @@
     <string name="audiobookshelf.status.offline">現在サーバーに接続できません。ダウンロード済みの本は引き続き再生できます。</string>
     <string name="audiobookshelf.status.syncing">同期中…</string>
     <string name="author.wikipedia">ウィキペディアで続きを読む</string>
+    <string name="auto_backup.done">バックアップを保存しました</string>
+    <string name="auto_backup.failed">バックアップを保存できませんでした</string>
+    <string name="auto_backup.folder">毎週のバックアップ</string>
+    <string name="auto_backup.folder_summary">統計とメモを毎週保存するフォルダを選んでください</string>
+    <string name="auto_backup.last">前回のバックアップ：%s</string>
+    <string name="auto_backup.notice_message">統計とメモはバックアップ用フォルダに保存されています。</string>
+    <string name="auto_backup.notice_ok">OK</string>
+    <string name="auto_backup.notice_title">新しいバックアップを作成しました</string>
+    <string name="auto_backup.now">今すぐバックアップ</string>
     <string name="book.category.action.mark_completed">完了としてマーク</string>
     <string name="book.category.action.mark_current">聴きかけとしてマーク</string>
     <string name="book.category.action.mark_not_started">未再生としてマーク</string>

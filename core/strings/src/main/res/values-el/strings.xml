@@ -59,6 +59,15 @@
     <string name="audiobookshelf.status.offline">Ο διακομιστής δεν είναι διαθέσιμος αυτήν τη στιγμή. Τα βιβλία που κατεβάσατε παίζουν κανονικά.</string>
     <string name="audiobookshelf.status.syncing">Συγχρονισμός…</string>
     <string name="author.wikipedia">Περισσότερα στη Βικιπαίδεια</string>
+    <string name="auto_backup.done">Το αντίγραφο ασφαλείας αποθηκεύτηκε</string>
+    <string name="auto_backup.failed">Δεν ήταν δυνατή η αποθήκευση του αντιγράφου ασφαλείας</string>
+    <string name="auto_backup.folder">Εβδομαδιαίο αντίγραφο ασφαλείας</string>
+    <string name="auto_backup.folder_summary">Επιλέξτε έναν φάκελο για να αποθηκεύονται εκεί κάθε εβδομάδα τα στατιστικά και οι σημειώσεις σας</string>
+    <string name="auto_backup.last">Τελευταίο αντίγραφο: %s</string>
+    <string name="auto_backup.notice_message">Τα στατιστικά και οι σημειώσεις σας είναι αποθηκευμένα στον φάκελο αντιγράφων ασφαλείας.</string>
+    <string name="auto_backup.notice_ok">OK</string>
+    <string name="auto_backup.notice_title">Δημιουργήθηκε νέο αντίγραφο ασφαλείας</string>
+    <string name="auto_backup.now">Δημιουργία αντιγράφου τώρα</string>
     <string name="book.category.action.mark_completed">Επισήμανση ως ολοκληρωμένο</string>
     <string name="book.category.action.mark_current">Επισήμανση ως τρέχον</string>
     <string name="book.category.action.mark_not_started">Επισήμανση ως μη διαβασμένο</string>
