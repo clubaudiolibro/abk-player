@@ -83,11 +83,11 @@ private val json = Json {
 
 internal fun SyncFile.encode(): String = json.encodeToString(this)
 
-internal fun SyncFile.toJson(): JsonElement = json.encodeToJsonElement(this)
+internal fun SyncFile.toJson(): JsonElement = json.encodeToJsonElement(SyncFile.serializer(), this)
 
 internal fun parseSyncFile(element: JsonElement): SyncFile? =
   try {
-    json.decodeFromJsonElement<SyncFile>(element)
+    json.decodeFromJsonElement(SyncFile.serializer(), element)
   } catch (_: IllegalArgumentException) {
     null
   }
