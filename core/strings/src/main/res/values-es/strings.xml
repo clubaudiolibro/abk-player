@@ -368,6 +368,9 @@
     <string name="listening_stats.backup_exported">Estadísticas exportadas</string>
     <string name="listening_stats.backup_import">Importar estadísticas</string>
     <string name="listening_stats.backup_import_failed">Este archivo no contiene estadísticas para importar</string>
+    <string name="listening_stats.backup_import_help_action">Elegir archivo</string>
+    <string name="listening_stats.backup_import_help_message">En un móvil nuevo, primero añade tus carpetas de libros y espera a que aparezcan en la biblioteca. Después importa la copia, para que las posiciones y los marcadores encuentren sus libros.</string>
+    <string name="listening_stats.backup_import_help_title">Antes de importar</string>
     <string name="listening_stats.backup_imported">Estadísticas importadas. Sesiones nuevas: %d</string>
     <string name="listening_stats.books_finished">Libros terminados</string>
     <string name="listening_stats.calendar">Calendario</string>

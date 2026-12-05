@@ -368,6 +368,9 @@
     <string name="listening_stats.backup_exported">הסטטיסטיקה יוצאה</string>
     <string name="listening_stats.backup_import">ייבוא סטטיסטיקה</string>
     <string name="listening_stats.backup_import_failed">הקובץ הזה לא מכיל סטטיסטיקה לייבוא</string>
+    <string name="listening_stats.backup_import_help_action">בחירת קובץ</string>
+    <string name="listening_stats.backup_import_help_message">בטלפון חדש, קודם מוסיפים את תיקיות הספרים ומחכים שהספרים יופיעו בספרייה. אחר כך מייבאים את הגיבוי, כדי שהמיקומים והסימניות ימצאו את הספרים שלהם.</string>
+    <string name="listening_stats.backup_import_help_title">לפני הייבוא</string>
     <string name="listening_stats.backup_imported">הסטטיסטיקה יובאה. סשנים חדשים: %d</string>
     <string name="listening_stats.books_finished">ספרים שהסתיימו</string>
     <string name="listening_stats.calendar">לוח שנה</string>

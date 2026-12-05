@@ -578,6 +578,12 @@
     <string name="listening_stats.backup_import">Import stats</string>
     <!-- Listening stats: message when the picked file is no stats file. -->
     <string name="listening_stats.backup_import_failed">This file holds no stats to import</string>
+    <!-- Button in the dialog before importing a backup: opens the file picker. -->
+    <string name="listening_stats.backup_import_help_action">Choose file</string>
+    <!-- Dialog before importing a backup: reminds the listener of the order of steps on a new phone. -->
+    <string name="listening_stats.backup_import_help_message">On a new phone, first add your book folders and wait until your books show up in the library. Then import the backup, so your places and bookmarks find their books.</string>
+    <!-- Title of the dialog shown before the listener picks a backup file to import. -->
+    <string name="listening_stats.backup_import_help_title">Before you import</string>
     <!-- Listening stats: message after an import. %d is the number of listening sessions that were new on this phone. -->
     <string name="listening_stats.backup_imported">Stats imported. New sessions: %d</string>
     <!-- Listening stats: title of the shelf with the covers of the books finished in the period, next to their number. -->

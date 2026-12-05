@@ -345,6 +345,9 @@
     <string name="listening_stats.backup_exported">Statistik exportiert</string>
     <string name="listening_stats.backup_import">Statistik importieren</string>
     <string name="listening_stats.backup_import_failed">Diese Datei enthält keine Statistik zum Importieren</string>
+    <string name="listening_stats.backup_import_help_action">Datei auswählen</string>
+    <string name="listening_stats.backup_import_help_message">Füge auf einem neuen Handy zuerst Deine Buchordner hinzu und warte, bis Deine Bücher in der Bibliothek erscheinen. Importiere dann das Backup, damit Hörstellen und Lesezeichen ihre Bücher finden.</string>
+    <string name="listening_stats.backup_import_help_title">Vor dem Import</string>
     <string name="listening_stats.backup_imported">Statistik importiert. Neue Sitzungen: %d</string>
     <string name="listening_stats.books_finished">Bücher beendet</string>
     <string name="listening_stats.calendar">Kalender</string>

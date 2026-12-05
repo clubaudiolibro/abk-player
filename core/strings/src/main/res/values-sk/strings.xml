@@ -391,6 +391,9 @@
     <string name="listening_stats.backup_exported">Štatistiky boli exportované</string>
     <string name="listening_stats.backup_import">Importovať štatistiky</string>
     <string name="listening_stats.backup_import_failed">Tento súbor neobsahuje štatistiky na import</string>
+    <string name="listening_stats.backup_import_help_action">Vybrať súbor</string>
+    <string name="listening_stats.backup_import_help_message">Na novom telefóne najprv pridajte priečinky s knihami a počkajte, kým sa knihy objavia v knižnici. Potom importujte zálohu, aby pozície a záložky našli svoje knihy.</string>
+    <string name="listening_stats.backup_import_help_title">Pred importom</string>
     <string name="listening_stats.backup_imported">Štatistiky boli importované. Nové relácie: %d</string>
     <string name="listening_stats.books_finished">Dokončené knihy</string>
     <string name="listening_stats.calendar">Kalendár</string>

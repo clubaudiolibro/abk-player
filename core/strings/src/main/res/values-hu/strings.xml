@@ -345,6 +345,9 @@
     <string name="listening_stats.backup_exported">Statisztika exportálva</string>
     <string name="listening_stats.backup_import">Statisztika importálása</string>
     <string name="listening_stats.backup_import_failed">Ez a fájl nem tartalmaz importálható statisztikát</string>
+    <string name="listening_stats.backup_import_help_action">Fájl kiválasztása</string>
+    <string name="listening_stats.backup_import_help_message">Új telefonon először adja hozzá a könyvmappákat, és várja meg, amíg a könyvek megjelennek a könyvtárban. Ezután importálja a mentést, hogy a pozíciók és könyvjelzők megtalálják a könyveiket.</string>
+    <string name="listening_stats.backup_import_help_title">Importálás előtt</string>
     <string name="listening_stats.backup_imported">Statisztika importálva. Új munkamenetek: %d</string>
     <string name="listening_stats.books_finished">Befejezett könyvek</string>
     <string name="listening_stats.calendar">Naptár</string>

@@ -322,6 +322,9 @@
     <string name="listening_stats.backup_exported">统计已导出</string>
     <string name="listening_stats.backup_import">导入统计</string>
     <string name="listening_stats.backup_import_failed">此文件中没有可导入的统计</string>
+    <string name="listening_stats.backup_import_help_action">选择文件</string>
+    <string name="listening_stats.backup_import_help_message">在新手机上，请先添加书籍文件夹，并等待书籍出现在书库中。然后再导入备份，这样播放位置和书签才能找到对应的书。</string>
+    <string name="listening_stats.backup_import_help_title">导入之前</string>
     <string name="listening_stats.backup_imported">统计已导入。新增记录：%d</string>
     <string name="listening_stats.books_finished">听完的书</string>
     <string name="listening_stats.calendar">日历</string>

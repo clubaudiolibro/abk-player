@@ -437,6 +437,9 @@
     <string name="listening_stats.backup_exported">تم تصدير الإحصائيات</string>
     <string name="listening_stats.backup_import">استيراد الإحصائيات</string>
     <string name="listening_stats.backup_import_failed">لا يحتوي هذا الملف على إحصائيات للاستيراد</string>
+    <string name="listening_stats.backup_import_help_action">اختيار ملف</string>
+    <string name="listening_stats.backup_import_help_message">على هاتف جديد، يمكنك أولًا إضافة مجلدات الكتب وانتظار ظهورها في المكتبة. بعد ذلك يمكنك استيراد النسخة الاحتياطية، لتجد مواضع الاستماع والإشارات المرجعية كتبها.</string>
+    <string name="listening_stats.backup_import_help_title">قبل الاستيراد</string>
     <string name="listening_stats.backup_imported">تم استيراد الإحصائيات. الجلسات الجديدة: %d</string>
     <string name="listening_stats.books_finished">كتب مكتملة</string>
     <string name="listening_stats.calendar">التقويم</string>

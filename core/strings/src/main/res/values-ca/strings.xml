@@ -368,6 +368,9 @@
     <string name="listening_stats.backup_exported">S\'han exportat les estadístiques</string>
     <string name="listening_stats.backup_import">Importa les estadístiques</string>
     <string name="listening_stats.backup_import_failed">Aquest fitxer no conté estadístiques per importar</string>
+    <string name="listening_stats.backup_import_help_action">Tria un fitxer</string>
+    <string name="listening_stats.backup_import_help_message">En un telèfon nou, primer afegiu les carpetes dels llibres i espereu que apareguin a la biblioteca. Després importeu la còpia, perquè les posicions i els marcadors trobin els seus llibres.</string>
+    <string name="listening_stats.backup_import_help_title">Abans d\'importar</string>
     <string name="listening_stats.backup_imported">S\'han importat les estadístiques. Sessions noves: %d</string>
     <string name="listening_stats.books_finished">Llibres acabats</string>
     <string name="listening_stats.calendar">Calendari</string>

@@ -345,6 +345,9 @@
     <string name="listening_stats.backup_exported">آمار صادر شد</string>
     <string name="listening_stats.backup_import">ورود آمار</string>
     <string name="listening_stats.backup_import_failed">این فایل آماری برای وارد کردن ندارد</string>
+    <string name="listening_stats.backup_import_help_action">انتخاب فایل</string>
+    <string name="listening_stats.backup_import_help_message">در گوشی جدید، اول پوشه‌های کتاب‌هایتان را اضافه کنید و صبر کنید تا کتاب‌ها در کتابخانه ظاهر شوند. سپس پشتیبان را وارد کنید تا جایگاه‌ها و نشانک‌ها کتاب‌هایشان را پیدا کنند.</string>
+    <string name="listening_stats.backup_import_help_title">پیش از وارد کردن</string>
     <string name="listening_stats.backup_imported">آمار وارد شد. جلسه‌های جدید: %d</string>
     <string name="listening_stats.books_finished">کتاب‌های تمام‌شده</string>
     <string name="listening_stats.calendar">تقویم</string>

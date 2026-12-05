@@ -345,6 +345,9 @@
     <string name="listening_stats.backup_exported">Istatìsticas esportadas</string>
     <string name="listening_stats.backup_import">Importa sas istatìsticas</string>
     <string name="listening_stats.backup_import_failed">Custu archìviu no tenet istatìsticas de importare</string>
+    <string name="listening_stats.backup_import_help_action">Sèbera su file</string>
+    <string name="listening_stats.backup_import_help_message">In unu telèfonu nou, in antis agiunghe sas cartellas de sos libros e iseta chi aparessant in sa biblioteca. A pustis importa sa còpia, gai sas positziones e sos sinnalibros agatant sos libros issoro.</string>
+    <string name="listening_stats.backup_import_help_title">In antis de importare</string>
     <string name="listening_stats.backup_imported">Istatìsticas importadas. Sessiones noas: %d</string>
     <string name="listening_stats.books_finished">Libros acabbados</string>
     <string name="listening_stats.calendar">Calendàriu</string>

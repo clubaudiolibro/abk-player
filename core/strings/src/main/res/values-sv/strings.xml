@@ -345,6 +345,9 @@
     <string name="listening_stats.backup_exported">Statistiken har exporterats</string>
     <string name="listening_stats.backup_import">Importera statistik</string>
     <string name="listening_stats.backup_import_failed">Filen innehåller ingen statistik att importera</string>
+    <string name="listening_stats.backup_import_help_action">Välj fil</string>
+    <string name="listening_stats.backup_import_help_message">På en ny telefon lägger du först till dina bokmappar och väntar tills böckerna syns i biblioteket. Importera sedan säkerhetskopian, så att lyssningsplatser och bokmärken hittar sina böcker.</string>
+    <string name="listening_stats.backup_import_help_title">Innan du importerar</string>
     <string name="listening_stats.backup_imported">Statistiken har importerats. Nya sessioner: %d</string>
     <string name="listening_stats.books_finished">Utlästa böcker</string>
     <string name="listening_stats.calendar">Kalender</string>

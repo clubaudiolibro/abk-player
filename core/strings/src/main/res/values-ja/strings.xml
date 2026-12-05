@@ -322,6 +322,9 @@
     <string name="listening_stats.backup_exported">統計をエクスポートしました</string>
     <string name="listening_stats.backup_import">統計をインポート</string>
     <string name="listening_stats.backup_import_failed">このファイルにはインポートできる統計がありません</string>
+    <string name="listening_stats.backup_import_help_action">ファイルを選ぶ</string>
+    <string name="listening_stats.backup_import_help_message">新しいスマートフォンでは、まず本のフォルダを追加し、ライブラリに本が表示されるまでお待ちください。そのあとバックアップをインポートすると、再生位置とブックマークが本に戻ります。</string>
+    <string name="listening_stats.backup_import_help_title">インポートの前に</string>
     <string name="listening_stats.backup_imported">統計をインポートしました。新しいセッション：%d</string>
     <string name="listening_stats.books_finished">聴き終えた本</string>
     <string name="listening_stats.calendar">カレンダー</string>

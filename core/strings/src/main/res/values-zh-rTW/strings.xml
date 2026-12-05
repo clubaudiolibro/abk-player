@@ -322,6 +322,9 @@
     <string name="listening_stats.backup_exported">統計已匯出</string>
     <string name="listening_stats.backup_import">匯入統計</string>
     <string name="listening_stats.backup_import_failed">這個檔案中沒有可匯入的統計</string>
+    <string name="listening_stats.backup_import_help_action">選擇檔案</string>
+    <string name="listening_stats.backup_import_help_message">在新手機上，請先新增書籍資料夾，並等書籍出現在書庫中。然後再匯入備份，這樣播放位置和書籤才能找到對應的書。</string>
+    <string name="listening_stats.backup_import_help_title">匯入之前</string>
     <string name="listening_stats.backup_imported">統計已匯入。新增紀錄：%d</string>
     <string name="listening_stats.books_finished">聽完的書</string>
     <string name="listening_stats.calendar">日曆</string>

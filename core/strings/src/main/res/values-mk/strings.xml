@@ -345,6 +345,9 @@
     <string name="listening_stats.backup_exported">Статистиката е извезена</string>
     <string name="listening_stats.backup_import">Увези статистика</string>
     <string name="listening_stats.backup_import_failed">Оваа датотека нема статистика за увоз</string>
+    <string name="listening_stats.backup_import_help_action">Избери датотека</string>
+    <string name="listening_stats.backup_import_help_message">На нов телефон, прво додајте ги фолдерите со книги и почекајте да се појават во библиотеката. Потоа увезете ја резервната копија, за позициите и обележувачите да ги најдат своите книги.</string>
+    <string name="listening_stats.backup_import_help_title">Пред увозот</string>
     <string name="listening_stats.backup_imported">Статистиката е увезена. Нови сесии: %d</string>
     <string name="listening_stats.books_finished">Завршени книги</string>
     <string name="listening_stats.calendar">Календар</string>

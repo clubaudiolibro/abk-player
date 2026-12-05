@@ -391,6 +391,9 @@
     <string name="listening_stats.backup_exported">Wyeksportowano statystyki</string>
     <string name="listening_stats.backup_import">Importuj statystyki</string>
     <string name="listening_stats.backup_import_failed">Ten plik nie zawiera statystyk do zaimportowania</string>
+    <string name="listening_stats.backup_import_help_action">Wybierz plik</string>
+    <string name="listening_stats.backup_import_help_message">Na nowym telefonie najpierw dodaj foldery z książkami i poczekaj, aż pojawią się w bibliotece. Potem zaimportuj kopię zapasową, aby miejsca i zakładki znalazły swoje książki.</string>
+    <string name="listening_stats.backup_import_help_title">Przed importem</string>
     <string name="listening_stats.backup_imported">Zaimportowano statystyki. Nowe sesje: %d</string>
     <string name="listening_stats.books_finished">Ukończone książki</string>
     <string name="listening_stats.calendar">Kalendarz</string>

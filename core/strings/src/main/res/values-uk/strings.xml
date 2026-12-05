@@ -391,6 +391,9 @@
     <string name="listening_stats.backup_exported">Статистику експортовано</string>
     <string name="listening_stats.backup_import">Імпортувати статистику</string>
     <string name="listening_stats.backup_import_failed">У цьому файлі немає статистики для імпорту</string>
+    <string name="listening_stats.backup_import_help_action">Вибрати файл</string>
+    <string name="listening_stats.backup_import_help_message">На новому телефоні спершу додайте папки з книгами й зачекайте, доки книги з’являться в бібліотеці. Потім імпортуйте резервну копію, щоб позиції й закладки знайшли свої книги.</string>
+    <string name="listening_stats.backup_import_help_title">Перед імпортом</string>
     <string name="listening_stats.backup_imported">Статистику імпортовано. Нових сеансів: %d</string>
     <string name="listening_stats.books_finished">Прослухано книг</string>
     <string name="listening_stats.calendar">Календар</string>

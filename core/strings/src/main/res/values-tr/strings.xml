@@ -345,6 +345,9 @@
     <string name="listening_stats.backup_exported">İstatistikler dışa aktarıldı</string>
     <string name="listening_stats.backup_import">İstatistikleri içe aktar</string>
     <string name="listening_stats.backup_import_failed">Bu dosyada içe aktarılacak istatistik yok</string>
+    <string name="listening_stats.backup_import_help_action">Dosya seç</string>
+    <string name="listening_stats.backup_import_help_message">Yeni bir telefonda önce kitap klasörlerinizi ekleyin ve kitaplar kitaplıkta görünene kadar bekleyin. Ardından yedeği içe aktarın; böylece konumlar ve yer işaretleri kitaplarını bulur.</string>
+    <string name="listening_stats.backup_import_help_title">İçe aktarmadan önce</string>
     <string name="listening_stats.backup_imported">İstatistikler içe aktarıldı. Yeni oturumlar: %d</string>
     <string name="listening_stats.books_finished">Biten kitaplar</string>
     <string name="listening_stats.calendar">Takvim</string>

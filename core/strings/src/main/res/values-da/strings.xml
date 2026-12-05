@@ -345,6 +345,9 @@
     <string name="listening_stats.backup_exported">Statistik eksporteret</string>
     <string name="listening_stats.backup_import">Importér statistik</string>
     <string name="listening_stats.backup_import_failed">Filen indeholder ingen statistik at importere</string>
+    <string name="listening_stats.backup_import_help_action">Vælg fil</string>
+    <string name="listening_stats.backup_import_help_message">På en ny telefon skal du først tilføje dine bogmapper og vente, til bøgerne vises i biblioteket. Importér derefter backuppen, så lyttepositioner og bogmærker finder deres bøger.</string>
+    <string name="listening_stats.backup_import_help_title">Før du importerer</string>
     <string name="listening_stats.backup_imported">Statistik importeret. Nye sessioner: %d</string>
     <string name="listening_stats.books_finished">Færdige bøger</string>
     <string name="listening_stats.calendar">Kalender</string>

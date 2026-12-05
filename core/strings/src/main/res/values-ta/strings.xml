@@ -345,6 +345,9 @@
     <string name="listening_stats.backup_exported">புள்ளிவிவரங்கள் ஏற்றுமதி செய்யப்பட்டன</string>
     <string name="listening_stats.backup_import">புள்ளிவிவரங்களை இறக்குமதி செய்</string>
     <string name="listening_stats.backup_import_failed">இந்தக் கோப்பில் இறக்குமதி செய்ய புள்ளிவிவரங்கள் இல்லை</string>
+    <string name="listening_stats.backup_import_help_action">கோப்பைத் தேர்ந்தெடு</string>
+    <string name="listening_stats.backup_import_help_message">புதிய ஃபோனில், முதலில் உங்கள் புத்தகக் கோப்புறைகளைச் சேர்த்து, புத்தகங்கள் நூலகத்தில் தோன்றும் வரை காத்திருங்கள். பிறகு காப்புப்பிரதியை இறக்குமதி செய்யுங்கள், அப்போது நிலைகளும் புக்மார்க்குகளும் தங்கள் புத்தகங்களைக் கண்டுபிடிக்கும்.</string>
+    <string name="listening_stats.backup_import_help_title">இறக்குமதி செய்வதற்கு முன்</string>
     <string name="listening_stats.backup_imported">புள்ளிவிவரங்கள் இறக்குமதி செய்யப்பட்டன. புதிய அமர்வுகள்: %d</string>
     <string name="listening_stats.books_finished">முடித்த புத்தகங்கள்</string>
     <string name="listening_stats.calendar">நாள்காட்டி</string>

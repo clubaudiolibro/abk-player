@@ -368,6 +368,9 @@
     <string name="listening_stats.backup_exported">Statisticile au fost exportate</string>
     <string name="listening_stats.backup_import">Importă statisticile</string>
     <string name="listening_stats.backup_import_failed">Acest fișier nu conține statistici de importat</string>
+    <string name="listening_stats.backup_import_help_action">Alege fișierul</string>
+    <string name="listening_stats.backup_import_help_message">Pe un telefon nou, adaugă mai întâi dosarele cu cărți și așteaptă să apară în bibliotecă. Apoi importă copia de rezervă, ca pozițiile și marcajele să-și găsească cărțile.</string>
+    <string name="listening_stats.backup_import_help_title">Înainte de import</string>
     <string name="listening_stats.backup_imported">Statisticile au fost importate. Sesiuni noi: %d</string>
     <string name="listening_stats.books_finished">Cărți terminate</string>
     <string name="listening_stats.calendar">Calendar</string>

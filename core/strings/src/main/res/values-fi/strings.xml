@@ -345,6 +345,9 @@
     <string name="listening_stats.backup_exported">Tilastot viety</string>
     <string name="listening_stats.backup_import">Tuo tilastot</string>
     <string name="listening_stats.backup_import_failed">Tiedostossa ei ole tuotavia tilastoja</string>
+    <string name="listening_stats.backup_import_help_action">Valitse tiedosto</string>
+    <string name="listening_stats.backup_import_help_message">Lisää uudessa puhelimessa ensin kirjakansiosi ja odota, kunnes kirjat näkyvät kirjastossa. Tuo sitten varmuuskopio, jotta kuuntelukohdat ja kirjanmerkit löytävät kirjansa.</string>
+    <string name="listening_stats.backup_import_help_title">Ennen tuontia</string>
     <string name="listening_stats.backup_imported">Tilastot tuotu. Uusia kuuntelukertoja: %d</string>
     <string name="listening_stats.books_finished">Kuunnellut kirjat</string>
     <string name="listening_stats.calendar">Kalenteri</string>

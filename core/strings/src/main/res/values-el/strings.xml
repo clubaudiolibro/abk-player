@@ -345,6 +345,9 @@
     <string name="listening_stats.backup_exported">Τα στατιστικά εξήχθησαν</string>
     <string name="listening_stats.backup_import">Εισαγωγή στατιστικών</string>
     <string name="listening_stats.backup_import_failed">Αυτό το αρχείο δεν περιέχει στατιστικά για εισαγωγή</string>
+    <string name="listening_stats.backup_import_help_action">Επιλογή αρχείου</string>
+    <string name="listening_stats.backup_import_help_message">Σε νέο τηλέφωνο, προσθέστε πρώτα τους φακέλους των βιβλίων σας και περιμένετε να εμφανιστούν στη βιβλιοθήκη. Στη συνέχεια εισαγάγετε το αντίγραφο ασφαλείας, ώστε οι θέσεις και οι σελιδοδείκτες να βρουν τα βιβλία τους.</string>
+    <string name="listening_stats.backup_import_help_title">Πριν από την εισαγωγή</string>
     <string name="listening_stats.backup_imported">Τα στατιστικά εισήχθησαν. Νέες συνεδρίες: %d</string>
     <string name="listening_stats.books_finished">Ολοκληρωμένα βιβλία</string>
     <string name="listening_stats.calendar">Ημερολόγιο</string>

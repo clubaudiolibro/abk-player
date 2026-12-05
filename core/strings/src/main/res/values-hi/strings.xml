@@ -345,6 +345,9 @@
     <string name="listening_stats.backup_exported">आँकड़े निर्यात हो गए</string>
     <string name="listening_stats.backup_import">आँकड़े आयात करें</string>
     <string name="listening_stats.backup_import_failed">इस फ़ाइल में आयात करने के लिए कोई आँकड़े नहीं हैं</string>
+    <string name="listening_stats.backup_import_help_action">फ़ाइल चुनें</string>
+    <string name="listening_stats.backup_import_help_message">नए फ़ोन पर पहले किताबों के फ़ोल्डर जोड़ें और लाइब्रेरी में किताबें दिखने तक रुकें। फिर बैकअप आयात करें, ताकि जगहें और बुकमार्क अपनी किताबें ढूँढ सकें।</string>
+    <string name="listening_stats.backup_import_help_title">आयात करने से पहले</string>
     <string name="listening_stats.backup_imported">आँकड़े आयात हो गए। नए सत्र: %d</string>
     <string name="listening_stats.books_finished">पूरी की गई पुस्तकें</string>
     <string name="listening_stats.calendar">कैलेंडर</string>

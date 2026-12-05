@@ -322,6 +322,9 @@
     <string name="listening_stats.backup_exported">Statistik diekspor</string>
     <string name="listening_stats.backup_import">Impor statistik</string>
     <string name="listening_stats.backup_import_failed">File ini tidak berisi statistik untuk diimpor</string>
+    <string name="listening_stats.backup_import_help_action">Pilih file</string>
+    <string name="listening_stats.backup_import_help_message">Di ponsel baru, tambahkan dulu folder buku Anda dan tunggu hingga buku muncul di pustaka. Lalu impor cadangan, agar posisi dan penanda menemukan bukunya.</string>
+    <string name="listening_stats.backup_import_help_title">Sebelum mengimpor</string>
     <string name="listening_stats.backup_imported">Statistik diimpor. Sesi baru: %d</string>
     <string name="listening_stats.books_finished">Buku yang selesai</string>
     <string name="listening_stats.calendar">Kalender</string>

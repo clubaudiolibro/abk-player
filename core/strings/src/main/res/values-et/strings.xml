@@ -345,6 +345,9 @@
     <string name="listening_stats.backup_exported">Statistika eksporditud</string>
     <string name="listening_stats.backup_import">Impordi statistika</string>
     <string name="listening_stats.backup_import_failed">Selles failis pole imporditavat statistikat</string>
+    <string name="listening_stats.backup_import_help_action">Vali fail</string>
+    <string name="listening_stats.backup_import_help_message">Uues telefonis lisa esmalt oma raamatukaustad ja oota, kuni raamatud ilmuvad raamatukokku. Seejärel impordi varukoopia, et kuulamiskohad ja järjehoidjad leiaksid oma raamatud.</string>
+    <string name="listening_stats.backup_import_help_title">Enne importimist</string>
     <string name="listening_stats.backup_imported">Statistika imporditud. Uusi seansse: %d</string>
     <string name="listening_stats.books_finished">Kuulatud raamatud</string>
     <string name="listening_stats.calendar">Kalender</string>

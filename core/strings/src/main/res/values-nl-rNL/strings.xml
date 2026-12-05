@@ -345,6 +345,9 @@
     <string name="listening_stats.backup_exported">Statistieken geëxporteerd</string>
     <string name="listening_stats.backup_import">Statistieken importeren</string>
     <string name="listening_stats.backup_import_failed">Dit bestand bevat geen statistieken om te importeren</string>
+    <string name="listening_stats.backup_import_help_action">Bestand kiezen</string>
+    <string name="listening_stats.backup_import_help_message">Voeg op een nieuwe telefoon eerst je boekmappen toe en wacht tot je boeken in de bibliotheek staan. Importeer daarna de back-up, zodat posities en bladwijzers hun boeken vinden.</string>
+    <string name="listening_stats.backup_import_help_title">Voor het importeren</string>
     <string name="listening_stats.backup_imported">Statistieken geïmporteerd. Nieuwe sessies: %d</string>
     <string name="listening_stats.books_finished">Boeken uitgeluisterd</string>
     <string name="listening_stats.calendar">Kalender</string>
