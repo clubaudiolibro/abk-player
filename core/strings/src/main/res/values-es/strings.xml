@@ -65,9 +65,9 @@
     <string name="auto_backup.done">Copia de seguridad guardada</string>
     <string name="auto_backup.failed">No se pudo guardar la copia de seguridad</string>
     <string name="auto_backup.folder">Copia semanal</string>
-    <string name="auto_backup.folder_summary">Elige una carpeta para guardar ahí tus estadísticas y notas cada semana</string>
+    <string name="auto_backup.folder_summary">Elige una carpeta para guardar ahí cada semana tus posiciones, marcadores, estadísticas y notas</string>
     <string name="auto_backup.last">Última copia: %s</string>
-    <string name="auto_backup.notice_message">Tus estadísticas y notas están guardadas en tu carpeta de copias.</string>
+    <string name="auto_backup.notice_message">Tus posiciones, marcadores, estadísticas y notas están guardados en tu carpeta de copias.</string>
     <string name="auto_backup.notice_ok">Aceptar</string>
     <string name="auto_backup.notice_title">Nueva copia de seguridad creada</string>
     <string name="auto_backup.now">Hacer copia ahora</string>
@@ -225,6 +225,8 @@
         <item quantity="many">%d archivos de audio</item>
         <item quantity="other">%d archivos de audio</item>
     </plurals>
+    <string name="folder_sync.summary">Mantiene iguales las posiciones y los marcadores en dos dispositivos con un archivo en tus carpetas de libros. Para un móvil nuevo no hace falta: la copia los lleva consigo.</string>
+    <string name="folder_sync.title">Sincronizar con otro dispositivo</string>
     <string name="history.empty.message">Las reproducciones, pausas y saltos aparecen aquí para que siempre puedas volver.</string>
     <string name="history.empty.title">Aún no hay nada</string>
     <string name="history.event.bookmark_jump">Salto a un marcador</string>

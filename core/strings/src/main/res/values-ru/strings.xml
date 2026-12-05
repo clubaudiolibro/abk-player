@@ -68,9 +68,9 @@
     <string name="auto_backup.done">Резервная копия сохранена</string>
     <string name="auto_backup.failed">Не удалось сохранить резервную копию</string>
     <string name="auto_backup.folder">Еженедельная резервная копия</string>
-    <string name="auto_backup.folder_summary">Выберите папку, куда каждую неделю будут сохраняться ваша статистика и заметки</string>
+    <string name="auto_backup.folder_summary">Выберите папку, куда каждую неделю будут сохраняться ваши позиции, закладки, статистика и заметки</string>
     <string name="auto_backup.last">Последняя копия: %s</string>
-    <string name="auto_backup.notice_message">Ваша статистика и заметки сохранены в папке резервных копий.</string>
+    <string name="auto_backup.notice_message">Ваши позиции, закладки, статистика и заметки сохранены в папке резервных копий.</string>
     <string name="auto_backup.notice_ok">ОК</string>
     <string name="auto_backup.notice_title">Создана новая резервная копия</string>
     <string name="auto_backup.now">Создать копию сейчас</string>
@@ -236,6 +236,8 @@
         <item quantity="many">%d аудиофайлов</item>
         <item quantity="other">%d аудиофайлов</item>
     </plurals>
+    <string name="folder_sync.summary">Сохраняет одинаковые позиции и закладки на двух устройствах с помощью файла в папках с книгами. Для нового телефона это не нужно: их перенесёт резервная копия.</string>
+    <string name="folder_sync.title">Синхронизация с другим устройством</string>
     <string name="history.empty.message">Воспроизведения, паузы и переходы хранятся здесь, чтобы вы всегда могли найти, где остановились.</string>
     <string name="history.empty.title">Здесь пока пусто</string>
     <string name="history.event.bookmark_jump">Переход к закладке</string>

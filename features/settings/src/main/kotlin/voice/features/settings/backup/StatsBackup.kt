@@ -12,6 +12,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonElement
 import voice.core.common.DispatcherProvider
 import voice.core.data.BookId
 import voice.core.data.ListeningSession
@@ -20,6 +21,7 @@ import voice.core.data.StatsBook
 import voice.core.data.repo.ListeningArchive
 import voice.core.data.repo.ListeningStatsRepo
 import voice.core.data.store.NotesStore
+import voice.core.foldersync.FolderSync
 
 @Inject
 class StatsBackup(
@@ -27,6 +29,7 @@ class StatsBackup(
   private val statsRepo: ListeningStatsRepo,
   private val archive: ListeningArchive,
   private val notesStore: NotesStore,
+  private val folderSync: FolderSync,
   private val dispatcherProvider: DispatcherProvider,
 ) {
 
@@ -42,6 +45,7 @@ class StatsBackup(
         tallies = archive.tallies().map { it.toEntry() },
         books = archive.books().first().filter { it.bookId in bookIds }.map { it.toEntry() },
         notes = notesStore.data.first().ifBlank { null },
+        library = folderSync.backup(),
       )
     return withContext(dispatcherProvider.io) {
       try {
@@ -77,6 +81,7 @@ class StatsBackup(
           null
         }
       } ?: return null
+    val _ = file.library?.let { folderSync.restore(it) }
     file.notes?.let { imported ->
       notesStore.updateData { current -> mergeNotes(current, imported) }
     }
@@ -101,6 +106,8 @@ internal data class StatsBackupFile(
   val tallies: List<TallyEntry>,
   val books: List<BookEntry>,
   val notes: String? = null,
+  // places, names, hidden books and bookmarks, so a new phone continues where the old one was
+  val library: JsonElement? = null,
 )
 
 // adds the imported notes below the current ones, so that importing never loses what is written

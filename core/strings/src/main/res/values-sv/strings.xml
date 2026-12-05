@@ -62,9 +62,9 @@
     <string name="auto_backup.done">Säkerhetskopia sparad</string>
     <string name="auto_backup.failed">Det gick inte att spara säkerhetskopian</string>
     <string name="auto_backup.folder">Veckovis säkerhetskopia</string>
-    <string name="auto_backup.folder_summary">Välj en mapp där din statistik och dina anteckningar sparas varje vecka</string>
+    <string name="auto_backup.folder_summary">Välj en mapp där dina lyssningsplatser, bokmärken, statistik och anteckningar sparas varje vecka</string>
     <string name="auto_backup.last">Senaste säkerhetskopia: %s</string>
-    <string name="auto_backup.notice_message">Din statistik och dina anteckningar är sparade i mappen för säkerhetskopior.</string>
+    <string name="auto_backup.notice_message">Dina lyssningsplatser, bokmärken, statistik och anteckningar är sparade i mappen för säkerhetskopior.</string>
     <string name="auto_backup.notice_ok">OK</string>
     <string name="auto_backup.notice_title">Ny säkerhetskopia skapad</string>
     <string name="auto_backup.now">Säkerhetskopiera nu</string>
@@ -214,6 +214,8 @@
         <item quantity="one">%d ljudfil</item>
         <item quantity="other">%d ljudfiler</item>
     </plurals>
+    <string name="folder_sync.summary">Håller lyssningsplatser och bokmärken lika på två enheter via en fil i dina bokmappar. En ny telefon behöver inte detta: säkerhetskopian tar med dem.</string>
+    <string name="folder_sync.title">Synkronisera med en annan enhet</string>
     <string name="history.empty.message">Uppspelningar, pauser och hopp visas här, så att du alltid hittar tillbaka.</string>
     <string name="history.empty.title">Inget här än</string>
     <string name="history.event.bookmark_jump">Gick till ett bokmärke</string>

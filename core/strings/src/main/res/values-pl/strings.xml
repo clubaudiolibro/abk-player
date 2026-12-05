@@ -68,9 +68,9 @@
     <string name="auto_backup.done">Kopia zapasowa zapisana</string>
     <string name="auto_backup.failed">Nie udało się zapisać kopii zapasowej</string>
     <string name="auto_backup.folder">Cotygodniowa kopia zapasowa</string>
-    <string name="auto_backup.folder_summary">Wybierz folder, w którym co tydzień zapiszą się Twoje statystyki i notatki</string>
+    <string name="auto_backup.folder_summary">Wybierz folder, w którym co tydzień zapiszą się Twoje miejsca, zakładki, statystyki i notatki</string>
     <string name="auto_backup.last">Ostatnia kopia: %s</string>
-    <string name="auto_backup.notice_message">Twoje statystyki i notatki są zapisane w folderze kopii zapasowych.</string>
+    <string name="auto_backup.notice_message">Twoje miejsca, zakładki, statystyki i notatki są zapisane w folderze kopii zapasowych.</string>
     <string name="auto_backup.notice_ok">OK</string>
     <string name="auto_backup.notice_title">Utworzono nową kopię zapasową</string>
     <string name="auto_backup.now">Utwórz kopię teraz</string>
@@ -236,6 +236,8 @@
         <item quantity="many">%d plików audio</item>
         <item quantity="other">%d plików audio</item>
     </plurals>
+    <string name="folder_sync.summary">Utrzymuje te same miejsca i zakładki na dwóch urządzeniach dzięki plikowi w folderach z książkami. Przy nowym telefonie tego nie potrzebujesz: przeniesie je kopia zapasowa.</string>
+    <string name="folder_sync.title">Synchronizuj z innym urządzeniem</string>
     <string name="history.empty.message">Odtworzenia, pauzy i skoki są tu widoczne, więc zawsze odnajdziesz drogę powrotną.</string>
     <string name="history.empty.title">Na razie nic tu nie ma</string>
     <string name="history.event.bookmark_jump">Przejście do zakładki</string>

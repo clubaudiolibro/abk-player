@@ -59,9 +59,9 @@
     <string name="auto_backup.done">备份已保存</string>
     <string name="auto_backup.failed">无法保存备份</string>
     <string name="auto_backup.folder">每周备份</string>
-    <string name="auto_backup.folder_summary">选择一个文件夹，每周将您的统计和笔记保存在其中</string>
+    <string name="auto_backup.folder_summary">选择一个文件夹，每周将您的播放位置、书签、统计和笔记保存在其中</string>
     <string name="auto_backup.last">上次备份：%s</string>
-    <string name="auto_backup.notice_message">您的统计和笔记已保存在备份文件夹中。</string>
+    <string name="auto_backup.notice_message">您的播放位置、书签、统计和笔记已保存在备份文件夹中。</string>
     <string name="auto_backup.notice_ok">确定</string>
     <string name="auto_backup.notice_title">已创建新备份</string>
     <string name="auto_backup.now">立即备份</string>
@@ -203,6 +203,8 @@
     <plurals name="folder.type.file_count">
         <item quantity="other">%d 个声音文件</item>
     </plurals>
+    <string name="folder_sync.summary">通过书籍文件夹中的一个文件，让两台设备上的播放位置和书签保持一致。换新手机时不需要：备份会带上它们。</string>
+    <string name="folder_sync.title">与其他设备同步</string>
     <string name="history.empty.message">播放、暂停和跳转记录会在这里保留，方便您随时找回原来的位置。</string>
     <string name="history.empty.title">这里还没有内容</string>
     <string name="history.event.bookmark_jump">跳转到书签</string>

@@ -62,9 +62,9 @@
     <string name="auto_backup.done">Back-up opgeslagen</string>
     <string name="auto_backup.failed">Kan de back-up niet opslaan</string>
     <string name="auto_backup.folder">Wekelijkse back-up</string>
-    <string name="auto_backup.folder_summary">Kies een map waarin je statistieken en notities elke week worden opgeslagen</string>
+    <string name="auto_backup.folder_summary">Kies een map waarin je posities, bladwijzers, statistieken en notities elke week worden opgeslagen</string>
     <string name="auto_backup.last">Laatste back-up: %s</string>
-    <string name="auto_backup.notice_message">Je statistieken en notities staan in je back-upmap.</string>
+    <string name="auto_backup.notice_message">Je posities, bladwijzers, statistieken en notities staan in je back-upmap.</string>
     <string name="auto_backup.notice_ok">OK</string>
     <string name="auto_backup.notice_title">Nieuwe back-up gemaakt</string>
     <string name="auto_backup.now">Nu back-up maken</string>
@@ -214,6 +214,8 @@
         <item quantity="one">%d audiobestand</item>
         <item quantity="other">%d audiobestanden</item>
     </plurals>
+    <string name="folder_sync.summary">Houdt posities en bladwijzers gelijk op twee apparaten via een bestand in je boekmappen. Voor een nieuwe telefoon is dit niet nodig: de back-up neemt ze mee.</string>
+    <string name="folder_sync.title">Synchroniseren met een ander apparaat</string>
     <string name="history.empty.message">Afspelen, pauzes en sprongen worden hier getoond, zodat je altijd je weg terugvindt.</string>
     <string name="history.empty.title">Nog niets te zien</string>
     <string name="history.event.bookmark_jump">Naar bladwijzer gegaan</string>

@@ -65,9 +65,9 @@
     <string name="auto_backup.done">Còpia de seguretat desada</string>
     <string name="auto_backup.failed">No s\'ha pogut desar la còpia de seguretat</string>
     <string name="auto_backup.folder">Còpia setmanal</string>
-    <string name="auto_backup.folder_summary">Trieu una carpeta on desar cada setmana les vostres estadístiques i notes</string>
+    <string name="auto_backup.folder_summary">Trieu una carpeta on desar cada setmana les vostres posicions, marcadors, estadístiques i notes</string>
     <string name="auto_backup.last">Darrera còpia: %s</string>
-    <string name="auto_backup.notice_message">Les vostres estadístiques i notes estan desades a la carpeta de còpies.</string>
+    <string name="auto_backup.notice_message">Les vostres posicions, marcadors, estadístiques i notes estan desats a la carpeta de còpies.</string>
     <string name="auto_backup.notice_ok">D\'acord</string>
     <string name="auto_backup.notice_title">Nova còpia de seguretat creada</string>
     <string name="auto_backup.now">Fes una còpia ara</string>
@@ -225,6 +225,8 @@
         <item quantity="many">%d fitxers d\'àudio</item>
         <item quantity="other">%d fitxers d\'àudio</item>
     </plurals>
+    <string name="folder_sync.summary">Manté iguals les posicions i els marcadors en dos dispositius amb un fitxer a les carpetes dels llibres. Per a un telèfon nou no cal: la còpia ja els porta.</string>
+    <string name="folder_sync.title">Sincronitza amb un altre dispositiu</string>
     <string name="history.empty.message">Les reproduccions, pauses i salts apareixen aquí, perquè sempre pugueu tornar on éreu.</string>
     <string name="history.empty.title">Encara no hi ha res</string>
     <string name="history.event.bookmark_jump">Salt a un punt de llibre</string>

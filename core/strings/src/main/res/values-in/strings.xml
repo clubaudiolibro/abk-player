@@ -59,9 +59,9 @@
     <string name="auto_backup.done">Cadangan disimpan</string>
     <string name="auto_backup.failed">Tidak dapat menyimpan cadangan</string>
     <string name="auto_backup.folder">Cadangan mingguan</string>
-    <string name="auto_backup.folder_summary">Pilih folder untuk menyimpan statistik dan catatan Anda setiap minggu</string>
+    <string name="auto_backup.folder_summary">Pilih folder untuk menyimpan posisi, penanda, statistik, dan catatan Anda setiap minggu</string>
     <string name="auto_backup.last">Cadangan terakhir: %s</string>
-    <string name="auto_backup.notice_message">Statistik dan catatan Anda tersimpan di folder cadangan.</string>
+    <string name="auto_backup.notice_message">Posisi, penanda, statistik, dan catatan Anda tersimpan di folder cadangan.</string>
     <string name="auto_backup.notice_ok">OK</string>
     <string name="auto_backup.notice_title">Cadangan baru dibuat</string>
     <string name="auto_backup.now">Cadangkan sekarang</string>
@@ -203,6 +203,8 @@
     <plurals name="folder.type.file_count">
         <item quantity="other">%d file audio</item>
     </plurals>
+    <string name="folder_sync.summary">Menjaga posisi dan penanda tetap sama di dua perangkat melalui file di folder buku Anda. Tidak diperlukan untuk ponsel baru: cadangan akan membawanya.</string>
+    <string name="folder_sync.title">Sinkronkan dengan perangkat lain</string>
     <string name="history.empty.message">Pemutaran, jeda, dan lompatan muncul di sini, jadi Anda selalu bisa kembali ke posisi semula.</string>
     <string name="history.empty.title">Belum ada apa-apa</string>
     <string name="history.event.bookmark_jump">Pindah ke markah</string>

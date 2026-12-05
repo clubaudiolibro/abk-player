@@ -62,9 +62,9 @@
     <string name="auto_backup.done">Sikkerhetskopi lagret</string>
     <string name="auto_backup.failed">Kunne ikke lagre sikkerhetskopien</string>
     <string name="auto_backup.folder">Ukentlig sikkerhetskopi</string>
-    <string name="auto_backup.folder_summary">Velg en mappe der statistikken og notatene dine lagres hver uke</string>
+    <string name="auto_backup.folder_summary">Velg en mappe der lytteposisjonene, bokmerkene, statistikken og notatene dine lagres hver uke</string>
     <string name="auto_backup.last">Siste sikkerhetskopi: %s</string>
-    <string name="auto_backup.notice_message">Statistikken og notatene dine er lagret i mappen for sikkerhetskopier.</string>
+    <string name="auto_backup.notice_message">Lytteposisjonene, bokmerkene, statistikken og notatene dine er lagret i mappen for sikkerhetskopier.</string>
     <string name="auto_backup.notice_ok">OK</string>
     <string name="auto_backup.notice_title">Ny sikkerhetskopi opprettet</string>
     <string name="auto_backup.now">Ta sikkerhetskopi nå</string>
@@ -214,6 +214,8 @@
         <item quantity="one">%d lydfil</item>
         <item quantity="other">%d lydfiler</item>
     </plurals>
+    <string name="folder_sync.summary">Holder lytteposisjoner og bokmerker like på to enheter via en fil i bokmappene dine. En ny telefon trenger ikke dette: sikkerhetskopien tar dem med.</string>
+    <string name="folder_sync.title">Synkroniser med en annen enhet</string>
     <string name="history.empty.message">Avspillinger, pauser og hopp vises her, så du alltid finner tilbake.</string>
     <string name="history.empty.title">Ingenting her ennå</string>
     <string name="history.event.bookmark_jump">Gikk til et bokmerke</string>

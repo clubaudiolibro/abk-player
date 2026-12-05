@@ -62,9 +62,9 @@
     <string name="auto_backup.done">Yedek kaydedildi</string>
     <string name="auto_backup.failed">Yedek kaydedilemedi</string>
     <string name="auto_backup.folder">Haftalık yedek</string>
-    <string name="auto_backup.folder_summary">İstatistiklerinizin ve notlarınızın her hafta kaydedileceği bir klasör seçin</string>
+    <string name="auto_backup.folder_summary">Konumlarınızın, yer işaretlerinizin, istatistiklerinizin ve notlarınızın her hafta kaydedileceği bir klasör seçin</string>
     <string name="auto_backup.last">Son yedek: %s</string>
-    <string name="auto_backup.notice_message">İstatistikleriniz ve notlarınız yedek klasörünüzde kayıtlı.</string>
+    <string name="auto_backup.notice_message">Konumlarınız, yer işaretleriniz, istatistikleriniz ve notlarınız yedek klasörünüzde kayıtlı.</string>
     <string name="auto_backup.notice_ok">Tamam</string>
     <string name="auto_backup.notice_title">Yeni yedek oluşturuldu</string>
     <string name="auto_backup.now">Şimdi yedekle</string>
@@ -214,6 +214,8 @@
         <item quantity="one">%d ses dosyası</item>
         <item quantity="other">%d ses dosyası</item>
     </plurals>
+    <string name="folder_sync.summary">Kitap klasörlerinizdeki bir dosya ile konumları ve yer işaretlerini iki cihazda aynı tutar. Yeni bir telefon için gerekmez: yedek bunları taşır.</string>
+    <string name="folder_sync.title">Başka bir cihazla eşitle</string>
     <string name="history.empty.message">Oynatma, duraklatma ve atlamalar burada görünür, böylece kaldığınız yeri her zaman bulabilirsiniz.</string>
     <string name="history.empty.title">Henüz burada bir şey yok</string>
     <string name="history.event.bookmark_jump">Yer imine gidildi</string>

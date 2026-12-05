@@ -45,6 +45,7 @@ class FolderSyncTest {
   private val playerController = mockk<PlayerController>(relaxUnitFun = true)
   private val playStateManager = PlayStateManager()
   private val currentBookStore = MemoryDataStore<BookId?>(null)
+  private val syncEnabled = MemoryDataStore(true)
   private val scannerActive = MutableStateFlow(false)
   private val mediaScanTrigger =
     mockk<MediaScanTrigger> {
@@ -149,6 +150,50 @@ class FolderSyncTest {
         ),
       actual = written,
     )
+  }
+
+  @Test
+  fun `nothing is written while the sync is off`() = scope.runTest {
+    syncEnabled.updateData { false }
+    val book = book(currentFile = 1, position = 3000, lastPlayedAt = 2000)
+
+    folderSync(MemoryBookRepository(book)).start()
+    testScheduler.advanceTimeBy(4.seconds)
+
+    assertTrue(written.isEmpty())
+  }
+
+  @Test
+  fun `a backup brings back the place, name and bookmarks on a new phone`() = scope.runTest {
+    val played = book(currentFile = 1, position = 3000, lastPlayedAt = 2000, customName = "My name")
+    val bookmarks = MemoryBookmarkRepo()
+    bookmarks.addBookmark(played.bookmark())
+    val backup = folderSync(MemoryBookRepository(played), bookmarks).backup()
+
+    val fresh = book()
+    val newRepo = MemoryBookRepository(fresh)
+    val newBookmarks = MemoryBookmarkRepo()
+    val restored = folderSync(newRepo, newBookmarks).restore(backup)
+
+    assertEquals(1, restored)
+    val book = newRepo.get(fresh.id)!!
+    assertEquals(3000, book.content.positionInChapter)
+    assertEquals(fresh.chapters[1].id, book.content.currentChapter)
+    assertEquals("My name", book.custom.name)
+    assertEquals(1, newBookmarks.flow().first().size)
+    assertEquals(fresh.id, currentBookStore.data.first())
+  }
+
+  @Test
+  fun `a backup doesn't move a book played here since`() = scope.runTest {
+    val backup =
+      folderSync(MemoryBookRepository(book(position = 3000, lastPlayedAt = 2000))).backup()
+    val newer = book(position = 9000, lastPlayedAt = 4000)
+    val repo = MemoryBookRepository(newer)
+
+    val _ = folderSync(repo).restore(backup)
+
+    assertEquals(9000, repo.get(newer.id)!!.content.positionInChapter)
   }
 
   @Test
@@ -518,6 +563,7 @@ class FolderSyncTest {
         object : Clock {
           override fun now(): Instant = Instant.fromEpochMilliseconds(NOW)
         },
+      enabledStore = FolderSyncEnabledStore(syncEnabled),
       dispatcherProvider =
         DispatcherProvider(main = dispatcher, io = dispatcher, mainImmediate = dispatcher),
     )

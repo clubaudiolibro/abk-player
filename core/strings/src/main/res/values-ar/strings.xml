@@ -74,9 +74,9 @@
     <string name="auto_backup.done">تم حفظ النسخة الاحتياطية</string>
     <string name="auto_backup.failed">تعذّر حفظ النسخة الاحتياطية</string>
     <string name="auto_backup.folder">نسخة احتياطية أسبوعية</string>
-    <string name="auto_backup.folder_summary">يمكنك اختيار مجلد لحفظ إحصاءاتك وملاحظاتك فيه كل أسبوع</string>
+    <string name="auto_backup.folder_summary">يمكنك اختيار مجلد لحفظ مواضع الاستماع والإشارات المرجعية والإحصاءات والملاحظات فيه كل أسبوع</string>
     <string name="auto_backup.last">آخر نسخة احتياطية: %s</string>
-    <string name="auto_backup.notice_message">تم حفظ إحصاءاتك وملاحظاتك في مجلد النسخ الاحتياطية.</string>
+    <string name="auto_backup.notice_message">تم حفظ مواضع الاستماع والإشارات المرجعية والإحصاءات والملاحظات في مجلد النسخ الاحتياطية.</string>
     <string name="auto_backup.notice_ok">حسنًا</string>
     <string name="auto_backup.notice_title">تم إنشاء نسخة احتياطية جديدة</string>
     <string name="auto_backup.now">نسخ احتياطي الآن</string>
@@ -258,6 +258,8 @@
         <item quantity="many">%d ملفًا صوتيًا</item>
         <item quantity="other">%d ملف صوتي</item>
     </plurals>
+    <string name="folder_sync.summary">تبقى مواضع الاستماع والإشارات المرجعية متطابقة على جهازين عبر ملف في مجلدات الكتب. لا حاجة إليها عند الانتقال إلى هاتف جديد: فالنسخة الاحتياطية تنقلها.</string>
+    <string name="folder_sync.title">المزامنة مع جهاز آخر</string>
     <string name="history.empty.message">يظهر هنا التشغيل والإيقاف المؤقت والقفزات، ليبقى طريق العودة واضحًا دائمًا.</string>
     <string name="history.empty.title">لا شيء هنا بعد</string>
     <string name="history.event.bookmark_jump">انتقال إلى علامة مرجعية</string>

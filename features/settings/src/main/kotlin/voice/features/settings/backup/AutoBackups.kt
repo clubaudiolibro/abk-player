@@ -20,6 +20,7 @@ import kotlinx.coroutines.withContext
 import voice.core.common.DispatcherProvider
 import voice.core.data.store.AutoBackup
 import voice.core.data.store.AutoBackupStore
+import voice.core.foldersync.FolderSyncEnabledStore
 
 @SingleIn(AppScope::class)
 @Inject
@@ -28,11 +29,18 @@ class AutoBackups(
   private val store: AutoBackupStore,
   private val statsBackup: StatsBackup,
   private val dispatcherProvider: DispatcherProvider,
+  private val folderSyncEnabledStore: FolderSyncEnabledStore,
 ) {
 
   private val mutex = Mutex()
 
   internal val state: Flow<AutoBackup> = store.data
+
+  internal val folderSyncEnabled: Flow<Boolean> = folderSyncEnabledStore.data
+
+  internal suspend fun setFolderSync(enabled: Boolean) {
+    folderSyncEnabledStore.updateData { enabled }
+  }
 
   internal suspend fun setFolder(folder: Uri): Boolean {
     val flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION

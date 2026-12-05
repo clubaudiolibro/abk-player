@@ -65,9 +65,9 @@
     <string name="auto_backup.done">Sauvegarde enregistrée</string>
     <string name="auto_backup.failed">Impossible d\'enregistrer la sauvegarde</string>
     <string name="auto_backup.folder">Sauvegarde hebdomadaire</string>
-    <string name="auto_backup.folder_summary">Choisissez un dossier où enregistrer vos statistiques et vos notes chaque semaine</string>
+    <string name="auto_backup.folder_summary">Choisissez un dossier où enregistrer chaque semaine vos positions, signets, statistiques et notes</string>
     <string name="auto_backup.last">Dernière sauvegarde : %s</string>
-    <string name="auto_backup.notice_message">Vos statistiques et vos notes sont enregistrées dans votre dossier de sauvegarde.</string>
+    <string name="auto_backup.notice_message">Vos positions, signets, statistiques et notes sont enregistrés dans votre dossier de sauvegarde.</string>
     <string name="auto_backup.notice_ok">OK</string>
     <string name="auto_backup.notice_title">Nouvelle sauvegarde créée</string>
     <string name="auto_backup.now">Sauvegarder maintenant</string>
@@ -225,6 +225,8 @@
         <item quantity="many">%d fichiers audio</item>
         <item quantity="other">%d fichiers audio</item>
     </plurals>
+    <string name="folder_sync.summary">Garde les positions et les signets identiques sur deux appareils grâce à un fichier dans vos dossiers de livres. Inutile pour un nouveau téléphone : la sauvegarde les transfère.</string>
+    <string name="folder_sync.title">Synchroniser avec un autre appareil</string>
     <string name="history.empty.message">Les lectures, pauses et sauts s\'affichent ici, pour que vous retrouviez toujours où vous en étiez.</string>
     <string name="history.empty.title">Rien pour l\'instant</string>
     <string name="history.event.bookmark_jump">Saut vers un marque-page</string>

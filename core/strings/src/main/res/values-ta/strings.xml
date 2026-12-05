@@ -62,9 +62,9 @@
     <string name="auto_backup.done">காப்புப்பிரதி சேமிக்கப்பட்டது</string>
     <string name="auto_backup.failed">காப்புப்பிரதியைச் சேமிக்க முடியவில்லை</string>
     <string name="auto_backup.folder">வாராந்திர காப்புப்பிரதி</string>
-    <string name="auto_backup.folder_summary">உங்கள் புள்ளிவிவரங்களையும் குறிப்புகளையும் ஒவ்வொரு வாரமும் சேமிக்க ஒரு கோப்புறையைத் தேர்ந்தெடுங்கள்</string>
+    <string name="auto_backup.folder_summary">உங்கள் நிலைகள், புக்மார்க்குகள், புள்ளிவிவரங்கள், குறிப்புகளை ஒவ்வொரு வாரமும் சேமிக்க ஒரு கோப்புறையைத் தேர்ந்தெடுங்கள்</string>
     <string name="auto_backup.last">கடைசி காப்புப்பிரதி: %s</string>
-    <string name="auto_backup.notice_message">உங்கள் புள்ளிவிவரங்களும் குறிப்புகளும் காப்புப்பிரதி கோப்புறையில் சேமிக்கப்பட்டுள்ளன.</string>
+    <string name="auto_backup.notice_message">உங்கள் நிலைகள், புக்மார்க்குகள், புள்ளிவிவரங்கள், குறிப்புகள் காப்புப்பிரதி கோப்புறையில் சேமிக்கப்பட்டுள்ளன.</string>
     <string name="auto_backup.notice_ok">சரி</string>
     <string name="auto_backup.notice_title">புதிய காப்புப்பிரதி உருவாக்கப்பட்டது</string>
     <string name="auto_backup.now">இப்போது காப்புப்பிரதி எடு</string>
@@ -214,6 +214,8 @@
         <item quantity="one">%d ஆடியோ கோப்பு</item>
         <item quantity="other">%d ஆடியோ கோப்புகள்</item>
     </plurals>
+    <string name="folder_sync.summary">புத்தகக் கோப்புறைகளில் உள்ள ஒரு கோப்பின் மூலம் இரண்டு சாதனங்களில் நிலைகளையும் புக்மார்க்குகளையும் ஒன்றாக வைக்கிறது. புதிய ஃபோனுக்கு இது தேவையில்லை: காப்புப்பிரதி அவற்றைக் கொண்டு வரும்.</string>
+    <string name="folder_sync.title">மற்றொரு சாதனத்துடன் ஒத்திசை</string>
     <string name="history.empty.message">இயக்கங்கள், இடைநிறுத்தங்கள், தாவல்கள் இங்கே காட்டப்படும், எனவே விட்ட இடத்திற்கு நீங்கள் எப்போதும் திரும்பலாம்.</string>
     <string name="history.empty.title">இங்கே இன்னும் எதுவும் இல்லை</string>
     <string name="history.event.bookmark_jump">புக்மார்க்கிற்குச் சென்றது</string>

@@ -68,9 +68,9 @@
     <string name="auto_backup.done">Záloha uložená</string>
     <string name="auto_backup.failed">Zálohu sa nepodarilo uložiť</string>
     <string name="auto_backup.folder">Týždenná záloha</string>
-    <string name="auto_backup.folder_summary">Vyberte priečinok, do ktorého sa každý týždeň uložia vaše štatistiky a poznámky</string>
+    <string name="auto_backup.folder_summary">Vyberte priečinok, do ktorého sa každý týždeň uložia vaše pozície, záložky, štatistiky a poznámky</string>
     <string name="auto_backup.last">Posledná záloha: %s</string>
-    <string name="auto_backup.notice_message">Vaše štatistiky a poznámky sú uložené v priečinku so zálohami.</string>
+    <string name="auto_backup.notice_message">Vaše pozície, záložky, štatistiky a poznámky sú uložené v priečinku so zálohami.</string>
     <string name="auto_backup.notice_ok">OK</string>
     <string name="auto_backup.notice_title">Vytvorená nová záloha</string>
     <string name="auto_backup.now">Zálohovať teraz</string>
@@ -236,6 +236,8 @@
         <item quantity="many">%d zvukových súborov</item>
         <item quantity="other">%d zvukových súborov</item>
     </plurals>
+    <string name="folder_sync.summary">Udržiava rovnaké pozície a záložky na dvoch zariadeniach pomocou súboru v priečinkoch s knihami. Pre nový telefón to nepotrebujete: prenesie ich záloha.</string>
+    <string name="folder_sync.title">Synchronizovať s iným zariadením</string>
     <string name="history.empty.message">Prehrávania, pozastavenia a skoky sa tu zobrazujú, takže vždy nájdete cestu späť.</string>
     <string name="history.empty.title">Zatiaľ tu nič nie je</string>
     <string name="history.event.bookmark_jump">Prechod na záložku</string>

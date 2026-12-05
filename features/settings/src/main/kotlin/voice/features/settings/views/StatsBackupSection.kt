@@ -63,6 +63,7 @@ internal fun StatsBackupSection(
       }
     }
   val autoBackup by autoBackups.state.collectAsState(initial = null)
+  val folderSync by autoBackups.folderSyncEnabled.collectAsState(initial = false)
   val backedUp = stringResource(StringsR.string.auto_backup_done)
   val backupFailed = stringResource(StringsR.string.auto_backup_failed)
   val folderLauncher =
@@ -162,6 +163,20 @@ internal fun StatsBackupSection(
         },
       )
     }
+    IslandSwitchRow(
+      title = stringResource(StringsR.string.folder_sync_title),
+      checked = folderSync,
+      onCheckedChange = { scope.launch { autoBackups.setFolderSync(it) } },
+      summary = { Text(stringResource(StringsR.string.folder_sync_summary)) },
+      leading = {
+        ShapedIcon(
+          icon = UiR.drawable.ic_sync,
+          shape = MaterialShapes.Cookie9Sided,
+          containerColor = colors.tertiaryContainer,
+          contentColor = colors.onTertiaryContainer,
+        )
+      },
+    )
   }
 }
 
