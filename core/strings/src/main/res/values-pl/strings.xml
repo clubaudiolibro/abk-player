@@ -518,7 +518,7 @@
     <string name="playback.action.rewind">Przewiń do tyłu</string>
     <string name="playback.battery_optimization.action">Wyłącz</string>
     <string name="playback.battery_optimization.rationale">Optymalizacja baterii może zatrzymać odtwarzanie w tle.</string>
-    <string name="playback.book_progress.read">%1$s książki</string>
+    <string name="playback.book_progress.read">%1$s wysłuchane</string>
     <string name="playback.book_progress.remaining">Pozostało %1$s</string>
     <string name="playback.book_progress.remaining_at_speed">Pozostało %1$s przy %2$s</string>
     <string name="playback.chapter.counter">Rozdział %1$d z %2$d</string>
@@ -620,6 +620,7 @@
     <string name="settings.playback.auto_rewind.off">Wyłączone</string>
     <string name="settings.playback.auto_rewind.summary">Po wznowieniu cofa się trochę, żeby nie zgubić wątku</string>
     <string name="settings.playback.auto_rewind.title">Automatyczne cofnięcie</string>
+    <string name="settings.playback.book_progress_decimals.title">Procent wysłuchanego</string>
     <string name="settings.playback.chapter_remaining_at_speed.summary">Pokazuje, ile naprawdę potrwa reszta rozdziału przy twojej prędkości odtwarzania. Wyłącz, aby widzieć czas przy normalnej prędkości.</string>
     <string name="settings.playback.chapter_remaining_at_speed.title">Pozostały czas przy twojej prędkości</string>
     <string name="settings.playback.lock_screen_slider.summary">Przewijaj rozdział z ekranu blokady i powiadomienia. Wyłącz go, żeby przypadkowy dotyk nie przesunął odtwarzania w inne miejsce.</string>

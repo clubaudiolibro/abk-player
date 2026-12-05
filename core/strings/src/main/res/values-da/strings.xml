@@ -462,7 +462,7 @@
     <string name="playback.action.rewind">Spol tilbage</string>
     <string name="playback.battery_optimization.action">Slå fra</string>
     <string name="playback.battery_optimization.rationale">Batterioptimering kan stoppe afspilningen i baggrunden.</string>
-    <string name="playback.book_progress.read">%1$s af bogen</string>
+    <string name="playback.book_progress.read">%1$s lyttet</string>
     <string name="playback.book_progress.remaining">%1$s tilbage</string>
     <string name="playback.book_progress.remaining_at_speed">%1$s tilbage ved %2$s</string>
     <string name="playback.chapter.counter">Kapitel %1$d af %2$d</string>
@@ -556,6 +556,7 @@
     <string name="settings.playback.auto_rewind.off">Fra</string>
     <string name="settings.playback.auto_rewind.summary">Springer lidt tilbage, når du genoptager, så du ikke mister tråden</string>
     <string name="settings.playback.auto_rewind.title">Automatisk tilbagespoling</string>
+    <string name="settings.playback.book_progress_decimals.title">Procent lyttet</string>
     <string name="settings.playback.chapter_remaining_at_speed.summary">Viser, hvor længe resten af kapitlet reelt varer ved din afspilningshastighed. Slå det fra for at se tiden ved normal hastighed.</string>
     <string name="settings.playback.chapter_remaining_at_speed.title">Resterende tid i din hastighed</string>
     <string name="settings.playback.lock_screen_slider.summary">Spol gennem kapitlet fra låseskærmen og notifikationen. Slå den fra, så du ikke kommer til at spole ved et uheld.</string>

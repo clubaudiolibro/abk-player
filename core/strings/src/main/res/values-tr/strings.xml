@@ -462,7 +462,7 @@
     <string name="playback.action.rewind">Geri sar</string>
     <string name="playback.battery_optimization.action">Kapat</string>
     <string name="playback.battery_optimization.rationale">Pil optimizasyonu arka planda oynatmayı durdurabilir.</string>
-    <string name="playback.book_progress.read">Kitabın %1$s kadarı</string>
+    <string name="playback.book_progress.read">%1$s dinlendi</string>
     <string name="playback.book_progress.remaining">%1$s kaldı</string>
     <string name="playback.book_progress.remaining_at_speed">%2$s hızda %1$s kaldı</string>
     <string name="playback.chapter.counter">Bölüm %1$d / %2$d</string>
@@ -556,6 +556,7 @@
     <string name="settings.playback.auto_rewind.off">Kapalı</string>
     <string name="settings.playback.auto_rewind.summary">Devam ettiğinizde biraz geri sarar, böylece konuyu kaçırmazsınız</string>
     <string name="settings.playback.auto_rewind.title">Otomatik geri sarma</string>
+    <string name="settings.playback.book_progress_decimals.title">Dinlenen yüzde</string>
     <string name="settings.playback.chapter_remaining_at_speed.summary">Bölümün geri kalanının oynatma hızında gerçekte ne kadar süreceğini gösterir. Normal hızdaki süreyi görmek için kapat.</string>
     <string name="settings.playback.chapter_remaining_at_speed.title">Hızına göre kalan süre</string>
     <string name="settings.playback.lock_screen_slider.summary">Kilit ekranından ve bildirimden bölüm içinde ileri geri gidebilirsiniz. Yanlışlıkla bir dokunuşla yerinizi kaybetmemek için kapatın.</string>

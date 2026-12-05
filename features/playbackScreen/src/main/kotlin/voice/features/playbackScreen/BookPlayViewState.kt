@@ -30,6 +30,8 @@ data class BookPlayViewState(
   val longSkipAmount: Duration = 1.minutes,
   /** The time left in the chapter passes this much faster, 1 to show it at normal speed. */
   val chapterRemainingSpeed: Float = 1F,
+  /** Decimals of the listened percentage. */
+  val bookProgressDecimals: Int = 0,
   val hiddenToolbarActions: Set<PlayerToolbarAction> = emptySet(),
   val jumpBack: JumpBackViewState?,
   /** A server book that isn't downloaded while the server can't be reached. */

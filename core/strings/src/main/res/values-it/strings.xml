@@ -490,8 +490,8 @@
     <string name="playback.action.rewind">Riavvolgi</string>
     <string name="playback.battery_optimization.action">Disattiva</string>
     <string name="playback.battery_optimization.rationale">L\'ottimizzazione della batteria potrebbe interrompere la riproduzione in background.</string>
-    <string name="playback.book_progress.read">%1$s del libro</string>
-    <string name="playback.book_progress.remaining">%1$s rimanenti</string>
+    <string name="playback.book_progress.read">%1$s ascoltato</string>
+    <string name="playback.book_progress.remaining">Rimanenti %1$s</string>
     <string name="playback.book_progress.remaining_at_speed">%1$s rimanenti a %2$s</string>
     <string name="playback.chapter.counter">Capitolo %1$d di %2$d</string>
     <string name="playback.chapter.current.content_description">Capitolo corrente</string>
@@ -588,6 +588,7 @@
     <string name="settings.playback.auto_rewind.off">Disattivato</string>
     <string name="settings.playback.auto_rewind.summary">Torna un po\' indietro quando riprendi, così non perdi il filo</string>
     <string name="settings.playback.auto_rewind.title">Riavvolgimento automatico</string>
+    <string name="settings.playback.book_progress_decimals.title">Percentuale ascoltata</string>
     <string name="settings.playback.chapter_remaining_at_speed.summary">Mostra quanto dura davvero il resto del capitolo alla velocità di riproduzione. Disattivalo per vedere il tempo a velocità normale.</string>
     <string name="settings.playback.chapter_remaining_at_speed.title">Tempo mancante del capitolo alla tua velocità</string>
     <string name="settings.playback.lock_screen_slider.summary">Scorri il capitolo dalla schermata di blocco e dalla notifica. Disattivalo perché un tocco accidentale non ti faccia perdere il segno.</string>

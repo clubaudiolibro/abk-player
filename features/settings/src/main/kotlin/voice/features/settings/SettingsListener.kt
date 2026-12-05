@@ -33,6 +33,8 @@ interface SettingsListener {
 
   fun toggleChapterRemainingAtSpeed()
 
+  fun setBookProgressDecimals(decimals: Int)
+
   fun toggleToolbarAction(action: PlayerToolbarAction)
 
   fun getSupport()
@@ -89,6 +91,8 @@ interface SettingsListener {
         override fun toggleLockScreenSlider() {}
 
         override fun toggleChapterRemainingAtSpeed() {}
+
+        override fun setBookProgressDecimals(decimals: Int) {}
 
         override fun toggleToolbarAction(action: PlayerToolbarAction) {}
 

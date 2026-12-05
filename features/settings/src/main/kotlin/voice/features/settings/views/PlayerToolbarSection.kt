@@ -50,6 +50,7 @@ internal fun PlayerToolbarSection(
             shape = MaterialShapes.Cookie4Sided,
             containerColor = colors.primaryContainer,
             contentColor = colors.onPrimaryContainer,
+            size = IslandIconSize,
           )
         },
       )

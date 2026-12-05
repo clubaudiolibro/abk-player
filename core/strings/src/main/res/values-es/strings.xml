@@ -490,7 +490,7 @@
     <string name="playback.action.rewind">Retroceder</string>
     <string name="playback.battery_optimization.action">Desactivar</string>
     <string name="playback.battery_optimization.rationale">La optimización de batería puede detener la reproducción en segundo plano.</string>
-    <string name="playback.book_progress.read">%1$s del libro</string>
+    <string name="playback.book_progress.read">%1$s escuchado</string>
     <string name="playback.book_progress.remaining">Quedan %1$s</string>
     <string name="playback.book_progress.remaining_at_speed">Quedan %1$s a %2$s</string>
     <string name="playback.chapter.counter">Capítulo %1$d de %2$d</string>
@@ -588,6 +588,7 @@
     <string name="settings.playback.auto_rewind.off">Desactivado</string>
     <string name="settings.playback.auto_rewind.summary">Retrocede un poco al reanudar para que no pierdas el hilo</string>
     <string name="settings.playback.auto_rewind.title">Retroceso automático</string>
+    <string name="settings.playback.book_progress_decimals.title">Porcentaje escuchado</string>
     <string name="settings.playback.chapter_remaining_at_speed.summary">Muestra cuánto dura de verdad el resto del capítulo a tu velocidad de reproducción. Desactívalo para ver el tiempo a velocidad normal.</string>
     <string name="settings.playback.chapter_remaining_at_speed.title">Tiempo restante a tu velocidad</string>
     <string name="settings.playback.lock_screen_slider.summary">Recorre el capítulo desde la pantalla de bloqueo y la notificación. Desactívala para que un toque sin querer no te haga perder por dónde ibas.</string>

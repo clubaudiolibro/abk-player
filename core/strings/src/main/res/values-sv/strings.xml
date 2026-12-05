@@ -462,7 +462,7 @@
     <string name="playback.action.rewind">Spola bakåt</string>
     <string name="playback.battery_optimization.action">Stäng av</string>
     <string name="playback.battery_optimization.rationale">Batterioptimering kan stoppa uppspelningen i bakgrunden.</string>
-    <string name="playback.book_progress.read">%1$s av boken</string>
+    <string name="playback.book_progress.read">%1$s lyssnat</string>
     <string name="playback.book_progress.remaining">%1$s kvar</string>
     <string name="playback.book_progress.remaining_at_speed">%1$s kvar i %2$s</string>
     <string name="playback.chapter.counter">Kapitel %1$d av %2$d</string>
@@ -556,6 +556,7 @@
     <string name="settings.playback.auto_rewind.off">Av</string>
     <string name="settings.playback.auto_rewind.summary">Hoppar tillbaka en bit när du fortsätter, så att du inte tappar tråden</string>
     <string name="settings.playback.auto_rewind.title">Automatisk bakåtspolning</string>
+    <string name="settings.playback.book_progress_decimals.title">Procent lyssnat</string>
     <string name="settings.playback.chapter_remaining_at_speed.summary">Visar hur länge resten av kapitlet faktiskt varar i din uppspelningshastighet. Stäng av för att se tiden i normal hastighet.</string>
     <string name="settings.playback.chapter_remaining_at_speed.title">Återstående tid i din hastighet</string>
     <string name="settings.playback.lock_screen_slider.summary">Spola genom kapitlet från låsskärmen och aviseringen. Stäng av det, så att en oavsiktlig beröring inte får dig att tappa bort var du var.</string>

@@ -462,7 +462,7 @@
     <string name="playback.action.rewind">Zurückspulen</string>
     <string name="playback.battery_optimization.action">Ausschalten</string>
     <string name="playback.battery_optimization.rationale">Die Akkuoptimierung kann die Wiedergabe im Hintergrund stoppen.</string>
-    <string name="playback.book_progress.read">%1$s des Buchs</string>
+    <string name="playback.book_progress.read">%1$s gehört</string>
     <string name="playback.book_progress.remaining">Noch %1$s</string>
     <string name="playback.book_progress.remaining_at_speed">Noch %1$s bei %2$s</string>
     <string name="playback.chapter.counter">Kapitel %1$d von %2$d</string>
@@ -556,6 +556,7 @@
     <string name="settings.playback.auto_rewind.off">Aus</string>
     <string name="settings.playback.auto_rewind.summary">Springt beim Fortsetzen ein Stück zurück, damit Du den Faden nicht verlierst</string>
     <string name="settings.playback.auto_rewind.title">Automatisch zurückspulen</string>
+    <string name="settings.playback.book_progress_decimals.title">Gehörter Anteil in Prozent</string>
     <string name="settings.playback.chapter_remaining_at_speed.summary">Zeigt, wie lange der Rest des Kapitels bei deinem Wiedergabetempo wirklich dauert. Schalte es aus, um die Zeit bei normalem Tempo zu sehen.</string>
     <string name="settings.playback.chapter_remaining_at_speed.title">Restzeit im Kapitel nach Tempo</string>
     <string name="settings.playback.lock_screen_slider.summary">Spult auf dem Sperrbildschirm und in der Benachrichtigung durchs Kapitel. Schalte ihn aus, damit eine versehentliche Berührung Dich nicht Deine Stelle kostet.</string>

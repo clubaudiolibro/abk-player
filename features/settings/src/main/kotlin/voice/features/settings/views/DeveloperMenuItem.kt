@@ -34,6 +34,7 @@ internal fun DeveloperMenuItem(
           shape = MaterialShapes.PixelCircle,
           containerColor = MaterialTheme.colorScheme.inverseSurface,
           contentColor = MaterialTheme.colorScheme.inverseOnSurface,
+          size = IslandIconSize,
         )
       },
     )

@@ -490,7 +490,7 @@
     <string name="playback.action.rewind">הרצה אחורה</string>
     <string name="playback.battery_optimization.action">כיבוי</string>
     <string name="playback.battery_optimization.rationale">אופטימיזציה של הסוללה עלולה לעצור את ההשמעה ברקע.</string>
-    <string name="playback.book_progress.read">%1$s מהספר</string>
+    <string name="playback.book_progress.read">%1$s הושמעו</string>
     <string name="playback.book_progress.remaining">נותרו %1$s</string>
     <string name="playback.book_progress.remaining_at_speed">נותרו %1$s במהירות %2$s</string>
     <string name="playback.chapter.counter">פרק %1$d מתוך %2$d</string>
@@ -588,6 +588,7 @@
     <string name="settings.playback.auto_rewind.off">כבוי</string>
     <string name="settings.playback.auto_rewind.summary">חוזר מעט אחורה כשממשיכים, כדי שלא תאבדו את החוט</string>
     <string name="settings.playback.auto_rewind.title">הרצה אחורה אוטומטית</string>
+    <string name="settings.playback.book_progress_decimals.title">אחוז ההאזנה</string>
     <string name="settings.playback.chapter_remaining_at_speed.summary">מראה כמה זמן באמת ייקח שאר הפרק במהירות ההשמעה שלך. כבה כדי לראות את הזמן במהירות רגילה.</string>
     <string name="settings.playback.chapter_remaining_at_speed.title">הזמן שנותר במהירות שלך</string>
     <string name="settings.playback.lock_screen_slider.summary">אפשר לנוע בפרק ממסך הנעילה ומההתראה. כבו את האפשרות כדי שנגיעה בטעות לא תזיז אתכם מהמקום שבו הייתם.</string>

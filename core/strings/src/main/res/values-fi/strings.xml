@@ -462,7 +462,7 @@
     <string name="playback.action.rewind">Takaisinkelaus</string>
     <string name="playback.battery_optimization.action">Poista käytöstä</string>
     <string name="playback.battery_optimization.rationale">Akun optimointi voi pysäyttää toiston taustalla.</string>
-    <string name="playback.book_progress.read">%1$s kirjasta</string>
+    <string name="playback.book_progress.read">%1$s kuunneltu</string>
     <string name="playback.book_progress.remaining">%1$s jäljellä</string>
     <string name="playback.book_progress.remaining_at_speed">%1$s jäljellä nopeudella %2$s</string>
     <string name="playback.chapter.counter">Luku %1$d/%2$d</string>
@@ -556,6 +556,7 @@
     <string name="settings.playback.auto_rewind.off">Pois</string>
     <string name="settings.playback.auto_rewind.summary">Kelaa jatkettaessa hieman taaksepäin, jotta et putoa kärryiltä</string>
     <string name="settings.playback.auto_rewind.title">Automaattinen takaisinkelaus</string>
+    <string name="settings.playback.book_progress_decimals.title">Kuunneltu prosentti</string>
     <string name="settings.playback.chapter_remaining_at_speed.summary">Näyttää, kuinka kauan luvun loppu todella kestää toistonopeudellasi. Poista käytöstä nähdäksesi ajan normaalinopeudella.</string>
     <string name="settings.playback.chapter_remaining_at_speed.title">Jäljellä oleva aika nopeudellasi</string>
     <string name="settings.playback.lock_screen_slider.summary">Kelaa lukua lukitusnäytöltä ja ilmoituksesta. Poista se käytöstä, jotta vahingossa osunut kosketus ei siirrä sinua pois kohdastasi.</string>

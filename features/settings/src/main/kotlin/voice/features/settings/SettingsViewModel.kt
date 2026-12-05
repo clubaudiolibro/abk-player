@@ -30,6 +30,7 @@ import voice.core.documentfile.nameWithoutExtension
 import voice.core.kioskmode.KioskModeDemoData
 import voice.core.kioskmode.KioskModeFeatureFlag
 import voice.core.playback.AutoRewindAmountStore
+import voice.core.playback.BookProgressDecimalsStore
 import voice.core.playback.ChapterRemainingAtSpeedStore
 import voice.core.playback.HiddenToolbarActionsStore
 import voice.core.playback.LockScreenSliderStore
@@ -62,6 +63,7 @@ class SettingsViewModel(
   private val longSeekTimeStore: LongSeekTimeStore,
   private val lockScreenSliderStore: LockScreenSliderStore,
   private val chapterRemainingAtSpeedStore: ChapterRemainingAtSpeedStore,
+  private val bookProgressDecimalsStore: BookProgressDecimalsStore,
   private val hiddenToolbarActionsStore: HiddenToolbarActionsStore,
   private val navigator: Navigator,
   private val appInfoProvider: AppInfoProvider,
@@ -113,6 +115,11 @@ class SettingsViewModel(
       .value
     val chapterRemainingAtSpeed = remember {
       chapterRemainingAtSpeedStore.data
+    }
+      .collectAsState(initial = null)
+      .value
+    val bookProgressDecimals = remember {
+      bookProgressDecimalsStore.data
     }
       .collectAsState(initial = null)
       .value
@@ -171,6 +178,7 @@ class SettingsViewModel(
         longSeekTime == null ||
         lockScreenSlider == null ||
         chapterRemainingAtSpeed == null ||
+        bookProgressDecimals == null ||
         hiddenToolbarActions == null ||
         gridMode == null ||
         autoSleepTimer == null ||
@@ -194,6 +202,7 @@ class SettingsViewModel(
       autoRewind = autoRewindAmount,
       lockScreenSlider = lockScreenSlider,
       chapterRemainingAtSpeed = chapterRemainingAtSpeed,
+      bookProgressDecimals = bookProgressDecimals,
       hiddenToolbarActions = hiddenToolbarActions,
       appVersion = appInfoProvider.versionName,
       useGrid =
@@ -322,6 +331,14 @@ class SettingsViewModel(
   override fun toggleChapterRemainingAtSpeed() {
     mainScope.launch {
       chapterRemainingAtSpeedStore.updateData { !it }
+    }
+  }
+
+  override fun setBookProgressDecimals(decimals: Int) {
+    mainScope.launch {
+      bookProgressDecimalsStore.updateData {
+        decimals.coerceIn(BookProgressDecimalsStore.RANGE)
+      }
     }
   }
 

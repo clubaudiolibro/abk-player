@@ -434,7 +434,7 @@
     <string name="playback.action.rewind">Mundur</string>
     <string name="playback.battery_optimization.action">Matikan</string>
     <string name="playback.battery_optimization.rationale">Pengoptimalan baterai dapat menghentikan pemutaran di latar belakang.</string>
-    <string name="playback.book_progress.read">%1$s dari buku</string>
+    <string name="playback.book_progress.read">%1$s didengarkan</string>
     <string name="playback.book_progress.remaining">Sisa %1$s</string>
     <string name="playback.book_progress.remaining_at_speed">Sisa %1$s pada %2$s</string>
     <string name="playback.chapter.counter">Bab %1$d dari %2$d</string>
@@ -524,6 +524,7 @@
     <string name="settings.playback.auto_rewind.off">Mati</string>
     <string name="settings.playback.auto_rewind.summary">Mundur sedikit saat Anda melanjutkan, agar Anda tidak kehilangan alur</string>
     <string name="settings.playback.auto_rewind.title">Mundur otomatis</string>
+    <string name="settings.playback.book_progress_decimals.title">Persentase didengarkan</string>
     <string name="settings.playback.chapter_remaining_at_speed.summary">Menampilkan berapa lama sisa bab benar-benar berlangsung pada kecepatan putarmu. Matikan untuk melihat waktu pada kecepatan normal.</string>
     <string name="settings.playback.chapter_remaining_at_speed.title">Sisa waktu sesuai kecepatanmu</string>
     <string name="settings.playback.lock_screen_slider.summary">Geser maju-mundur dalam bab dari layar kunci dan notifikasi. Matikan agar sentuhan tak sengaja tidak membuat Anda kehilangan posisi terakhir.</string>

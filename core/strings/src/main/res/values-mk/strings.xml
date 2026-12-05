@@ -462,7 +462,7 @@
     <string name="playback.action.rewind">Врати назад</string>
     <string name="playback.battery_optimization.action">Исклучи</string>
     <string name="playback.battery_optimization.rationale">Оптимизацијата на батеријата може да го прекине слушањето во заднина.</string>
-    <string name="playback.book_progress.read">%1$s од книгата</string>
+    <string name="playback.book_progress.read">%1$s преслушано</string>
     <string name="playback.book_progress.remaining">Уште %1$s</string>
     <string name="playback.book_progress.remaining_at_speed">Уште %1$s при %2$s</string>
     <string name="playback.chapter.counter">Поглавје %1$d од %2$d</string>
@@ -556,6 +556,7 @@
     <string name="settings.playback.auto_rewind.off">Исклучено</string>
     <string name="settings.playback.auto_rewind.summary">При продолжување се враќа малку назад, за да не ја изгубите нишката</string>
     <string name="settings.playback.auto_rewind.title">Автоматско враќање назад</string>
+    <string name="settings.playback.book_progress_decimals.title">Процент преслушано</string>
     <string name="settings.playback.chapter_remaining_at_speed.summary">Покажува колку навистина ќе трае остатокот од поглавјето со твојата брзина на репродукција. Исклучи го за да го гледаш времето со нормална брзина.</string>
     <string name="settings.playback.chapter_remaining_at_speed.title">Преостанато време според брзината</string>
     <string name="settings.playback.lock_screen_slider.summary">Премотувајте низ поглавјето од заклучениот екран и известувањето. Исклучете го за да не го изгубите местото со случаен допир.</string>

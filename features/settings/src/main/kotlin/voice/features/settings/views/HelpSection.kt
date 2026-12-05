@@ -126,6 +126,7 @@ internal fun HelpSection(
             shape = MaterialShapes.Square,
             containerColor = colors.surfaceContainerHighest,
             contentColor = colors.onSurfaceVariant,
+            size = IslandIconSize,
           )
         },
         summary = { Text(stringResource(StringsR.string.settings_analytics_consent_description)) },

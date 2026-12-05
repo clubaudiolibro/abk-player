@@ -477,7 +477,7 @@
         <item quantity="other">%d books in progress</item>
     </plurals>
     <!-- Below the library greeting: the time listened in this calendar week. %s is a time like "6h 40m". It can follow the number of books in progress, after a "·". A tap opens the listening stats. -->
-    <string name="library.header.listened_this_week">%s this week</string>
+    <string name="library.header.listened_this_week" tools:ignore="UnusedResources">%s this week</string>
     <!-- Quiet button at the end of the library while books are hidden from it. Opens the sheet with the switch that shows them again. -->
     <plurals name="library.hidden_books">
         <item quantity="one">%d hidden book</item>
@@ -797,12 +797,12 @@
     <string name="playback.battery_optimization.action">Turn off</string>
     <!-- Snackbar on the player after pressing play, on phones where Android's battery optimization is on for ABK Player. It can stop playback while ABK Player is in the background, for example with the screen off. Use Android's word for battery optimization. -->
     <string name="playback.battery_optimization.rationale">Battery optimization might stop playback in the background.</string>
-    <!-- Global book progress on the playback screen. The placeholder is a localized percentage, e.g. "72%". -->
-    <string name="playback.book_progress.read">%1$s of book</string>
+    <!-- How much of the book was listened to, on the playback screen and below the book in the library. The placeholder is a localized percentage, e.g. "72%" or "72.35%". -->
+    <string name="playback.book_progress.read">%1$s listened</string>
     <!-- Remaining listening time for the whole book on the playback screen, adjusted for playback speed. Also shown after the author below a book in Android Auto. The placeholder is a duration like "4:03:15". -->
     <string name="playback.book_progress.remaining">%1$s left</string>
     <!-- Remaining listening time for the whole book when playing faster or slower than normal. Placeholders are a duration like "4:03:15" and a playback speed like "1.5×". -->
-    <string name="playback.book_progress.remaining_at_speed">%1$s left at %2$s</string>
+    <string name="playback.book_progress.remaining_at_speed" tools:ignore="UnusedResources">%1$s left at %2$s</string>
     <!-- Position of the current chapter within the book, e.g. "Chapter 3 of 24". -->
     <string name="playback.chapter.counter">Chapter %1$d of %2$d</string>
     <!-- Content description prefix for the currently playing chapter. -->
@@ -958,9 +958,9 @@
     <string name="settings.library.audiobookshelf.summary">Stream the books on your own server</string>
     <!-- Summary text for the audiobook folders settings row. Also the subtitle of the audiobook folders screen. -->
     <string name="settings.library.folders.summary">Manage folders scanned for audiobooks</string>
-    <!-- Label of the preview tile that shows the library as a grid of covers. -->
+    <!-- Button in the settings that shows the library as a grid of covers. -->
     <string name="settings.library.layout.grid">Grid</string>
-    <!-- Label of the preview tile that shows the library as a list. -->
+    <!-- Button in the settings that shows the library as a list. -->
     <string name="settings.library.layout.list">List</string>
     <!-- Title of the settings section for the audiobook folders and the library layout. -->
     <string name="settings.library.title">Library</string>
@@ -972,6 +972,8 @@
     <string name="settings.playback.auto_rewind.summary">Jumps back a little when you resume, so you don\'t lose the thread</string>
     <!-- Title for the setting that rewinds automatically when playback resumes. -->
     <string name="settings.playback.auto_rewind.title">Auto rewind</string>
+    <!-- Title of the setting with three buttons, "17%", "17.2%" and "17.23%", that sets how precisely the playback screen shows how much of the book was listened to. -->
+    <string name="settings.playback.book_progress_decimals.title">Listened percentage</string>
     <!-- Explains the setting for the remaining chapter time on the playback screen. When it's on, the time left in the chapter is divided by the playback speed, so 15 minutes at 1.5× show as 10 minutes. -->
     <string name="settings.playback.chapter_remaining_at_speed.summary">Shows how long the rest of the chapter really takes at your playback speed. Turn it off to see the time at normal speed.</string>
     <!-- Title for the setting that shows the time left in the chapter adjusted for the playback speed. -->

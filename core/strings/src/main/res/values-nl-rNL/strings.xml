@@ -462,7 +462,7 @@
     <string name="playback.action.rewind">Terugspoelen</string>
     <string name="playback.battery_optimization.action">Uitzetten</string>
     <string name="playback.battery_optimization.rationale">Batterijoptimalisatie kan het afspelen op de achtergrond stoppen.</string>
-    <string name="playback.book_progress.read">%1$s van het boek</string>
+    <string name="playback.book_progress.read">%1$s geluisterd</string>
     <string name="playback.book_progress.remaining">Nog %1$s</string>
     <string name="playback.book_progress.remaining_at_speed">Nog %1$s op %2$s</string>
     <string name="playback.chapter.counter">Hoofdstuk %1$d van %2$d</string>
@@ -556,6 +556,7 @@
     <string name="settings.playback.auto_rewind.off">Uit</string>
     <string name="settings.playback.auto_rewind.summary">Springt een stukje terug als je verdergaat, zodat je de draad niet kwijtraakt</string>
     <string name="settings.playback.auto_rewind.title">Automatisch terugspoelen</string>
+    <string name="settings.playback.book_progress_decimals.title">Percentage geluisterd</string>
     <string name="settings.playback.chapter_remaining_at_speed.summary">Laat zien hoe lang de rest van het hoofdstuk echt duurt op je afspeelsnelheid. Zet het uit om de tijd op normale snelheid te zien.</string>
     <string name="settings.playback.chapter_remaining_at_speed.title">Resterende tijd op jouw snelheid</string>
     <string name="settings.playback.lock_screen_slider.summary">Spoel door het hoofdstuk vanaf het vergrendelscherm en de melding. Zet hem uit, zodat je door een onbedoelde aanraking niet je plek kwijtraakt.</string>

@@ -88,12 +88,12 @@ internal fun AboutFooter(
               squish.animateTo(1F, spring(dampingRatio = 0.3F, stiffness = Spring.StiffnessMedium))
             }
           }
-          .padding(horizontal = 24.dp, vertical = 12.dp),
+          .padding(horizontal = 24.dp, vertical = 8.dp),
       horizontalAlignment = Alignment.CenterHorizontally,
     ) {
       Box(
         modifier =
-          Modifier.size(64.dp).drawWithContent {
+          Modifier.size(40.dp).drawWithContent {
             drawContent()
             drawConfetti(
               state = confetti,
@@ -114,13 +114,13 @@ internal fun AboutFooter(
             .background(colors.primary, MaterialShapes.Cookie9Sided.toShape()),
         )
         Icon(
-          modifier = Modifier.size(32.dp),
+          modifier = Modifier.size(20.dp),
           painter = painterResource(UiR.drawable.ic_play_arrow),
           contentDescription = null,
           tint = colors.onPrimary,
         )
       }
-      Spacer(Modifier.height(12.dp))
+      Spacer(Modifier.height(8.dp))
       Text(
         text = stringResource(StringsR.string.settings_about_app_version_title),
         style = MaterialTheme.typography.labelLarge,

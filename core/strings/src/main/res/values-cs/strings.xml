@@ -518,7 +518,7 @@
     <string name="playback.action.rewind">Přetočit</string>
     <string name="playback.battery_optimization.action">Vypnout</string>
     <string name="playback.battery_optimization.rationale">Optimalizace baterie může zastavit přehrávání na pozadí.</string>
-    <string name="playback.book_progress.read">%1$s knihy</string>
+    <string name="playback.book_progress.read">%1$s poslechnuto</string>
     <string name="playback.book_progress.remaining">Zbývá %1$s</string>
     <string name="playback.book_progress.remaining_at_speed">Zbývá %1$s při %2$s</string>
     <string name="playback.chapter.counter">Kapitola %1$d z %2$d</string>
@@ -620,6 +620,7 @@
     <string name="settings.playback.auto_rewind.off">Vypnuto</string>
     <string name="settings.playback.auto_rewind.summary">Při obnovení přehrávání se kousek vrátí, abyste neztratili nit</string>
     <string name="settings.playback.auto_rewind.title">Automaticky přetočit</string>
+    <string name="settings.playback.book_progress_decimals.title">Procento poslechnutého</string>
     <string name="settings.playback.chapter_remaining_at_speed.summary">Ukazuje, jak dlouho zbytek kapitoly opravdu potrvá při tvé rychlosti přehrávání. Vypni to, abys viděl čas při normální rychlosti.</string>
     <string name="settings.playback.chapter_remaining_at_speed.title">Zbývající čas při tvé rychlosti</string>
     <string name="settings.playback.lock_screen_slider.summary">Posouvejte se v kapitole ze zamykací obrazovky a oznámení. Vypněte ho, aby náhodný dotyk nepřesunul přehrávání jinam.</string>

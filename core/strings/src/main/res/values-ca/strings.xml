@@ -490,7 +490,7 @@
     <string name="playback.action.rewind">Rebobina</string>
     <string name="playback.battery_optimization.action">Desactiva</string>
     <string name="playback.battery_optimization.rationale">L\'optimització de la bateria pot aturar la reproducció en segon pla.</string>
-    <string name="playback.book_progress.read">%1$s del llibre</string>
+    <string name="playback.book_progress.read">%1$s escoltat</string>
     <string name="playback.book_progress.remaining">Queden %1$s</string>
     <string name="playback.book_progress.remaining_at_speed">Queden %1$s a %2$s</string>
     <string name="playback.chapter.counter">Capítol %1$d de %2$d</string>
@@ -588,6 +588,7 @@
     <string name="settings.playback.auto_rewind.off">Desactivat</string>
     <string name="settings.playback.auto_rewind.summary">Torna una mica enrere en reprendre, perquè no perdeu el fil</string>
     <string name="settings.playback.auto_rewind.title">Rebobina automàticament</string>
+    <string name="settings.playback.book_progress_decimals.title">Percentatge escoltat</string>
     <string name="settings.playback.chapter_remaining_at_speed.summary">Mostra quant dura de debò la resta del capítol a la teva velocitat de reproducció. Desactiva-ho per veure el temps a velocitat normal.</string>
     <string name="settings.playback.chapter_remaining_at_speed.title">Temps restant a la teva velocitat</string>
     <string name="settings.playback.lock_screen_slider.summary">Moveu-vos pel capítol des de la pantalla de bloqueig i la notificació. Desactiveu-ho perquè un toc sense voler no us faci perdre per on anàveu.</string>

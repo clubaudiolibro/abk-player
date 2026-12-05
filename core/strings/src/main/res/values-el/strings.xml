@@ -462,7 +462,7 @@
     <string name="playback.action.rewind">Επαναφορά</string>
     <string name="playback.battery_optimization.action">Απενεργοποίηση</string>
     <string name="playback.battery_optimization.rationale">Η βελτιστοποίηση μπαταρίας μπορεί να σταματήσει την αναπαραγωγή στο παρασκήνιο.</string>
-    <string name="playback.book_progress.read">%1$s του βιβλίου</string>
+    <string name="playback.book_progress.read">%1$s ακούστηκε</string>
     <string name="playback.book_progress.remaining">Απομένουν %1$s</string>
     <string name="playback.book_progress.remaining_at_speed">Απομένουν %1$s στο %2$s</string>
     <string name="playback.chapter.counter">Κεφάλαιο %1$d από %2$d</string>
@@ -556,6 +556,7 @@
     <string name="settings.playback.auto_rewind.off">Ανενεργό</string>
     <string name="settings.playback.auto_rewind.summary">Γυρίζει λίγο πίσω όταν συνεχίζετε, για να μη χάνετε τον ειρμό</string>
     <string name="settings.playback.auto_rewind.title">Αυτόματο γύρισμα πίσω</string>
+    <string name="settings.playback.book_progress_decimals.title">Ποσοστό ακρόασης</string>
     <string name="settings.playback.chapter_remaining_at_speed.summary">Δείχνει πόσο διαρκεί πραγματικά το υπόλοιπο του κεφαλαίου στην ταχύτητα αναπαραγωγής σου. Απενεργοποίησέ το για να βλέπεις τον χρόνο σε κανονική ταχύτητα.</string>
     <string name="settings.playback.chapter_remaining_at_speed.title">Υπόλοιπος χρόνος στην ταχύτητά σου</string>
     <string name="settings.playback.lock_screen_slider.summary">Σύρετε μέσα στο κεφάλαιο από την οθόνη κλειδώματος και την ειδοποίηση. Απενεργοποιήστε το για να μη χάνετε το σημείο σας από ένα τυχαίο άγγιγμα.</string>

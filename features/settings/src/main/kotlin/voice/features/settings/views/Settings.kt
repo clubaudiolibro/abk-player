@@ -118,7 +118,7 @@ private fun Settings(
         modifier = Modifier.fillMaxSize(),
         contentPadding =
           contentPadding + PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
       ) {
         if (viewState != null && entrance != null) {
@@ -210,6 +210,8 @@ private fun LazyListScope.sections(
       onLockScreenSliderToggle = listener::toggleLockScreenSlider,
       chapterRemainingAtSpeed = viewState.chapterRemainingAtSpeed,
       onChapterRemainingAtSpeedToggle = listener::toggleChapterRemainingAtSpeed,
+      bookProgressDecimals = viewState.bookProgressDecimals,
+      onBookProgressDecimalsChange = listener::setBookProgressDecimals,
     )
   }
   section("playerToolbar") { modifier ->
