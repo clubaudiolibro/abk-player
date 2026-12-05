@@ -59,9 +59,9 @@
     <string name="auto_backup.done">備份已儲存</string>
     <string name="auto_backup.failed">無法儲存備份</string>
     <string name="auto_backup.folder">每週備份</string>
-    <string name="auto_backup.folder_summary">選擇一個資料夾，每週將你的統計和筆記儲存在其中</string>
+    <string name="auto_backup.folder_summary">選擇一個資料夾，每週將你的播放位置、書籤、統計和筆記儲存在其中</string>
     <string name="auto_backup.last">上次備份：%s</string>
-    <string name="auto_backup.notice_message">你的統計和筆記已儲存在備份資料夾中。</string>
+    <string name="auto_backup.notice_message">你的播放位置、書籤、統計和筆記已儲存在備份資料夾中。</string>
     <string name="auto_backup.notice_ok">確定</string>
     <string name="auto_backup.notice_title">已建立新備份</string>
     <string name="auto_backup.now">立即備份</string>
@@ -203,6 +203,8 @@
     <plurals name="folder.type.file_count">
         <item quantity="other">%d 個音訊檔案</item>
     </plurals>
+    <string name="folder_sync.summary">透過書籍資料夾中的一個檔案，讓兩台裝置上的播放位置和書籤保持一致。換新手機時不需要：備份會帶上它們。</string>
+    <string name="folder_sync.title">與其他裝置同步</string>
     <string name="history.empty.message">播放、暫停和跳轉都會記錄在這裡，讓你隨時都能找回原本的位置。</string>
     <string name="history.empty.title">這裡還沒有東西</string>
     <string name="history.event.bookmark_jump">跳到書籤</string>
@@ -320,6 +322,9 @@
     <string name="listening_stats.backup_exported">統計已匯出</string>
     <string name="listening_stats.backup_import">匯入統計</string>
     <string name="listening_stats.backup_import_failed">這個檔案中沒有可匯入的統計</string>
+    <string name="listening_stats.backup_import_help_action">選擇檔案</string>
+    <string name="listening_stats.backup_import_help_message">在新手機上，請先新增書籍資料夾，並等書籍出現在書庫中。然後再匯入備份，這樣播放位置和書籤才能找到對應的書。</string>
+    <string name="listening_stats.backup_import_help_title">匯入之前</string>
     <string name="listening_stats.backup_imported">統計已匯入。新增紀錄：%d</string>
     <string name="listening_stats.books_finished">聽完的書</string>
     <string name="listening_stats.calendar">日曆</string>

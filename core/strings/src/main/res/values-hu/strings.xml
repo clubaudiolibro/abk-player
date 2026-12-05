@@ -62,9 +62,9 @@
     <string name="auto_backup.done">Biztonsági mentés elmentve</string>
     <string name="auto_backup.failed">A biztonsági mentés nem sikerült</string>
     <string name="auto_backup.folder">Heti biztonsági mentés</string>
-    <string name="auto_backup.folder_summary">Válasszon mappát, ahová hetente mentjük statisztikáit és jegyzeteit</string>
+    <string name="auto_backup.folder_summary">Válasszon mappát, ahová hetente mentjük pozícióit, könyvjelzőit, statisztikáit és jegyzeteit</string>
     <string name="auto_backup.last">Utolsó mentés: %s</string>
-    <string name="auto_backup.notice_message">Statisztikái és jegyzetei a biztonsági mentések mappájában vannak.</string>
+    <string name="auto_backup.notice_message">Pozíciói, könyvjelzői, statisztikái és jegyzetei a biztonsági mentések mappájában vannak.</string>
     <string name="auto_backup.notice_ok">OK</string>
     <string name="auto_backup.notice_title">Új biztonsági mentés készült</string>
     <string name="auto_backup.now">Mentés most</string>
@@ -214,6 +214,8 @@
         <item quantity="one">%d hangfájl</item>
         <item quantity="other">%d hangfájl</item>
     </plurals>
+    <string name="folder_sync.summary">Egy fájllal a könyvmappákban egyformán tartja a pozíciókat és könyvjelzőket két eszközön. Új telefonhoz nincs rá szükség: a biztonsági mentés átviszi őket.</string>
+    <string name="folder_sync.title">Szinkronizálás másik eszközzel</string>
     <string name="history.empty.message">A lejátszások, szünetek és ugrások itt láthatók, így mindig visszatalál.</string>
     <string name="history.empty.title">Még nincs itt semmi</string>
     <string name="history.event.bookmark_jump">Ugrás könyvjelzőhöz</string>
@@ -343,6 +345,9 @@
     <string name="listening_stats.backup_exported">Statisztika exportálva</string>
     <string name="listening_stats.backup_import">Statisztika importálása</string>
     <string name="listening_stats.backup_import_failed">Ez a fájl nem tartalmaz importálható statisztikát</string>
+    <string name="listening_stats.backup_import_help_action">Fájl kiválasztása</string>
+    <string name="listening_stats.backup_import_help_message">Új telefonon először adja hozzá a könyvmappákat, és várja meg, amíg a könyvek megjelennek a könyvtárban. Ezután importálja a mentést, hogy a pozíciók és könyvjelzők megtalálják a könyveiket.</string>
+    <string name="listening_stats.backup_import_help_title">Importálás előtt</string>
     <string name="listening_stats.backup_imported">Statisztika importálva. Új munkamenetek: %d</string>
     <string name="listening_stats.books_finished">Befejezett könyvek</string>
     <string name="listening_stats.calendar">Naptár</string>

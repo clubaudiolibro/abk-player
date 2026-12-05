@@ -62,9 +62,9 @@
     <string name="auto_backup.done">Varmuuskopio tallennettu</string>
     <string name="auto_backup.failed">Varmuuskopion tallennus epäonnistui</string>
     <string name="auto_backup.folder">Viikoittainen varmuuskopio</string>
-    <string name="auto_backup.folder_summary">Valitse kansio, johon tilastosi ja muistiinpanosi tallennetaan joka viikko</string>
+    <string name="auto_backup.folder_summary">Valitse kansio, johon kuuntelukohtasi, kirjanmerkkisi, tilastosi ja muistiinpanosi tallennetaan joka viikko</string>
     <string name="auto_backup.last">Viimeisin varmuuskopio: %s</string>
-    <string name="auto_backup.notice_message">Tilastosi ja muistiinpanosi on tallennettu varmuuskopiokansioon.</string>
+    <string name="auto_backup.notice_message">Kuuntelukohtasi, kirjanmerkkisi, tilastosi ja muistiinpanosi on tallennettu varmuuskopiokansioon.</string>
     <string name="auto_backup.notice_ok">OK</string>
     <string name="auto_backup.notice_title">Uusi varmuuskopio luotu</string>
     <string name="auto_backup.now">Varmuuskopioi nyt</string>
@@ -214,6 +214,8 @@
         <item quantity="one">%d äänitiedosto</item>
         <item quantity="other">%d äänitiedostoa</item>
     </plurals>
+    <string name="folder_sync.summary">Pitää kuuntelukohdat ja kirjanmerkit samoina kahdella laitteella kirjakansioissasi olevan tiedoston avulla. Uutta puhelinta varten et tarvitse tätä: varmuuskopio tuo ne mukanaan.</string>
+    <string name="folder_sync.title">Synkronoi toisen laitteen kanssa</string>
     <string name="history.empty.message">Toistot, tauot ja siirtymät näkyvät täällä, joten löydät aina takaisin.</string>
     <string name="history.empty.title">Täällä ei ole vielä mitään</string>
     <string name="history.event.bookmark_jump">Siirryttiin kirjanmerkkiin</string>
@@ -343,6 +345,9 @@
     <string name="listening_stats.backup_exported">Tilastot viety</string>
     <string name="listening_stats.backup_import">Tuo tilastot</string>
     <string name="listening_stats.backup_import_failed">Tiedostossa ei ole tuotavia tilastoja</string>
+    <string name="listening_stats.backup_import_help_action">Valitse tiedosto</string>
+    <string name="listening_stats.backup_import_help_message">Lisää uudessa puhelimessa ensin kirjakansiosi ja odota, kunnes kirjat näkyvät kirjastossa. Tuo sitten varmuuskopio, jotta kuuntelukohdat ja kirjanmerkit löytävät kirjansa.</string>
+    <string name="listening_stats.backup_import_help_title">Ennen tuontia</string>
     <string name="listening_stats.backup_imported">Tilastot tuotu. Uusia kuuntelukertoja: %d</string>
     <string name="listening_stats.books_finished">Kuunnellut kirjat</string>
     <string name="listening_stats.calendar">Kalenteri</string>

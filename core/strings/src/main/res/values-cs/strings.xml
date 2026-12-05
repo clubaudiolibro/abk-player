@@ -68,9 +68,9 @@
     <string name="auto_backup.done">Záloha uložena</string>
     <string name="auto_backup.failed">Zálohu se nepodařilo uložit</string>
     <string name="auto_backup.folder">Týdenní záloha</string>
-    <string name="auto_backup.folder_summary">Vyberte složku, do které se každý týden uloží vaše statistiky a poznámky</string>
+    <string name="auto_backup.folder_summary">Vyberte složku, do které se každý týden uloží vaše pozice, záložky, statistiky a poznámky</string>
     <string name="auto_backup.last">Poslední záloha: %s</string>
-    <string name="auto_backup.notice_message">Vaše statistiky a poznámky jsou uložené ve složce se zálohami.</string>
+    <string name="auto_backup.notice_message">Vaše pozice, záložky, statistiky a poznámky jsou uložené ve složce se zálohami.</string>
     <string name="auto_backup.notice_ok">OK</string>
     <string name="auto_backup.notice_title">Vytvořena nová záloha</string>
     <string name="auto_backup.now">Zálohovat nyní</string>
@@ -236,6 +236,8 @@
         <item quantity="many">%d zvukových souborů</item>
         <item quantity="other">%d zvukových souborů</item>
     </plurals>
+    <string name="folder_sync.summary">Udržuje stejné pozice a záložky na dvou zařízeních pomocí souboru ve složkách s knihami. Pro nový telefon to nepotřebujete: přenese je záloha.</string>
+    <string name="folder_sync.title">Synchronizovat s jiným zařízením</string>
     <string name="history.empty.message">Přehrávání, pozastavení a skoky se tu zobrazují, takže vždy najdete cestu zpět.</string>
     <string name="history.empty.title">Zatím tu nic není</string>
     <string name="history.event.bookmark_jump">Přechod na záložku</string>
@@ -389,6 +391,9 @@
     <string name="listening_stats.backup_exported">Statistiky byly exportovány</string>
     <string name="listening_stats.backup_import">Importovat statistiky</string>
     <string name="listening_stats.backup_import_failed">Tento soubor neobsahuje statistiky k importu</string>
+    <string name="listening_stats.backup_import_help_action">Vybrat soubor</string>
+    <string name="listening_stats.backup_import_help_message">Na novém telefonu nejdřív přidejte složky s knihami a počkejte, až se knihy objeví v knihovně. Pak importujte zálohu, aby pozice a záložky našly své knihy.</string>
+    <string name="listening_stats.backup_import_help_title">Před importem</string>
     <string name="listening_stats.backup_imported">Statistiky byly importovány. Nové relace: %d</string>
     <string name="listening_stats.books_finished">Dokončené knihy</string>
     <string name="listening_stats.calendar">Kalendář</string>

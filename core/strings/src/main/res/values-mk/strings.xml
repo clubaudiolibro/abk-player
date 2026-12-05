@@ -62,9 +62,9 @@
     <string name="auto_backup.done">Резервната копија е зачувана</string>
     <string name="auto_backup.failed">Резервната копија не може да се зачува</string>
     <string name="auto_backup.folder">Неделна резервна копија</string>
-    <string name="auto_backup.folder_summary">Изберете фолдер каде секоја недела ќе се зачувуваат вашите статистики и белешки</string>
+    <string name="auto_backup.folder_summary">Изберете фолдер каде секоја недела ќе се зачувуваат вашите позиции, обележувачи, статистики и белешки</string>
     <string name="auto_backup.last">Последна копија: %s</string>
-    <string name="auto_backup.notice_message">Вашите статистики и белешки се зачувани во фолдерот за резервни копии.</string>
+    <string name="auto_backup.notice_message">Вашите позиции, обележувачи, статистики и белешки се зачувани во фолдерот за резервни копии.</string>
     <string name="auto_backup.notice_ok">Во ред</string>
     <string name="auto_backup.notice_title">Создадена е нова резервна копија</string>
     <string name="auto_backup.now">Направи копија сега</string>
@@ -214,6 +214,8 @@
         <item quantity="one">%d аудио датотека</item>
         <item quantity="other">%d аудио датотеки</item>
     </plurals>
+    <string name="folder_sync.summary">Ги одржува истите позиции и обележувачи на два уреда преку датотека во фолдерите со книги. За нов телефон не е потребно: ги пренесува резервната копија.</string>
+    <string name="folder_sync.title">Синхронизирај со друг уред</string>
     <string name="history.empty.message">Пуштањата, паузите и скоковите се прикажуваат тука, за секогаш да можете да се вратите.</string>
     <string name="history.empty.title">Сè уште нема ништо</string>
     <string name="history.event.bookmark_jump">Скок до обележувач</string>
@@ -343,6 +345,9 @@
     <string name="listening_stats.backup_exported">Статистиката е извезена</string>
     <string name="listening_stats.backup_import">Увези статистика</string>
     <string name="listening_stats.backup_import_failed">Оваа датотека нема статистика за увоз</string>
+    <string name="listening_stats.backup_import_help_action">Избери датотека</string>
+    <string name="listening_stats.backup_import_help_message">На нов телефон, прво додајте ги фолдерите со книги и почекајте да се појават во библиотеката. Потоа увезете ја резервната копија, за позициите и обележувачите да ги најдат своите книги.</string>
+    <string name="listening_stats.backup_import_help_title">Пред увозот</string>
     <string name="listening_stats.backup_imported">Статистиката е увезена. Нови сесии: %d</string>
     <string name="listening_stats.books_finished">Завршени книги</string>
     <string name="listening_stats.calendar">Календар</string>

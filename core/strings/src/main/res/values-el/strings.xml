@@ -62,9 +62,9 @@
     <string name="auto_backup.done">Το αντίγραφο ασφαλείας αποθηκεύτηκε</string>
     <string name="auto_backup.failed">Δεν ήταν δυνατή η αποθήκευση του αντιγράφου ασφαλείας</string>
     <string name="auto_backup.folder">Εβδομαδιαίο αντίγραφο ασφαλείας</string>
-    <string name="auto_backup.folder_summary">Επιλέξτε έναν φάκελο για να αποθηκεύονται εκεί κάθε εβδομάδα τα στατιστικά και οι σημειώσεις σας</string>
+    <string name="auto_backup.folder_summary">Επιλέξτε έναν φάκελο για να αποθηκεύονται εκεί κάθε εβδομάδα οι θέσεις, οι σελιδοδείκτες, τα στατιστικά και οι σημειώσεις σας</string>
     <string name="auto_backup.last">Τελευταίο αντίγραφο: %s</string>
-    <string name="auto_backup.notice_message">Τα στατιστικά και οι σημειώσεις σας είναι αποθηκευμένα στον φάκελο αντιγράφων ασφαλείας.</string>
+    <string name="auto_backup.notice_message">Οι θέσεις, οι σελιδοδείκτες, τα στατιστικά και οι σημειώσεις σας είναι αποθηκευμένα στον φάκελο αντιγράφων ασφαλείας.</string>
     <string name="auto_backup.notice_ok">OK</string>
     <string name="auto_backup.notice_title">Δημιουργήθηκε νέο αντίγραφο ασφαλείας</string>
     <string name="auto_backup.now">Δημιουργία αντιγράφου τώρα</string>
@@ -214,6 +214,8 @@
         <item quantity="one">%d αρχείο ήχου</item>
         <item quantity="other">%d αρχεία ήχου</item>
     </plurals>
+    <string name="folder_sync.summary">Διατηρεί ίδιες τις θέσεις και τους σελιδοδείκτες σε δύο συσκευές μέσω ενός αρχείου στους φακέλους των βιβλίων σας. Για νέο τηλέφωνο δεν χρειάζεται: τα μεταφέρει το αντίγραφο ασφαλείας.</string>
+    <string name="folder_sync.title">Συγχρονισμός με άλλη συσκευή</string>
     <string name="history.empty.message">Οι αναπαραγωγές, οι παύσεις και τα άλματα εμφανίζονται εδώ, ώστε να βρίσκετε πάντα τον δρόμο της επιστροφής.</string>
     <string name="history.empty.title">Τίποτα εδώ ακόμη</string>
     <string name="history.event.bookmark_jump">Μετάβαση σε σελιδοδείκτη</string>
@@ -343,6 +345,9 @@
     <string name="listening_stats.backup_exported">Τα στατιστικά εξήχθησαν</string>
     <string name="listening_stats.backup_import">Εισαγωγή στατιστικών</string>
     <string name="listening_stats.backup_import_failed">Αυτό το αρχείο δεν περιέχει στατιστικά για εισαγωγή</string>
+    <string name="listening_stats.backup_import_help_action">Επιλογή αρχείου</string>
+    <string name="listening_stats.backup_import_help_message">Σε νέο τηλέφωνο, προσθέστε πρώτα τους φακέλους των βιβλίων σας και περιμένετε να εμφανιστούν στη βιβλιοθήκη. Στη συνέχεια εισαγάγετε το αντίγραφο ασφαλείας, ώστε οι θέσεις και οι σελιδοδείκτες να βρουν τα βιβλία τους.</string>
+    <string name="listening_stats.backup_import_help_title">Πριν από την εισαγωγή</string>
     <string name="listening_stats.backup_imported">Τα στατιστικά εισήχθησαν. Νέες συνεδρίες: %d</string>
     <string name="listening_stats.books_finished">Ολοκληρωμένα βιβλία</string>
     <string name="listening_stats.calendar">Ημερολόγιο</string>

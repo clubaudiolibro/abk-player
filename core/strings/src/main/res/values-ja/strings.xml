@@ -59,9 +59,9 @@
     <string name="auto_backup.done">バックアップを保存しました</string>
     <string name="auto_backup.failed">バックアップを保存できませんでした</string>
     <string name="auto_backup.folder">毎週のバックアップ</string>
-    <string name="auto_backup.folder_summary">統計とメモを毎週保存するフォルダを選んでください</string>
+    <string name="auto_backup.folder_summary">再生位置、ブックマーク、統計、メモを毎週保存するフォルダを選んでください</string>
     <string name="auto_backup.last">前回のバックアップ：%s</string>
-    <string name="auto_backup.notice_message">統計とメモはバックアップ用フォルダに保存されています。</string>
+    <string name="auto_backup.notice_message">再生位置、ブックマーク、統計、メモはバックアップ用フォルダに保存されています。</string>
     <string name="auto_backup.notice_ok">OK</string>
     <string name="auto_backup.notice_title">新しいバックアップを作成しました</string>
     <string name="auto_backup.now">今すぐバックアップ</string>
@@ -203,6 +203,8 @@
     <plurals name="folder.type.file_count">
         <item quantity="other">%d 個の音声ファイル</item>
     </plurals>
+    <string name="folder_sync.summary">本のフォルダ内のファイルを使って、2 台の端末で再生位置とブックマークをそろえます。新しいスマートフォンには不要です。バックアップで引き継げます。</string>
+    <string name="folder_sync.title">別の端末と同期</string>
     <string name="history.empty.message">再生・一時停止・ジャンプの記録がここに表示されるので、いつでも元の位置に戻れます。</string>
     <string name="history.empty.title">まだ何もありません</string>
     <string name="history.event.bookmark_jump">ブックマークへ移動</string>
@@ -320,6 +322,9 @@
     <string name="listening_stats.backup_exported">統計をエクスポートしました</string>
     <string name="listening_stats.backup_import">統計をインポート</string>
     <string name="listening_stats.backup_import_failed">このファイルにはインポートできる統計がありません</string>
+    <string name="listening_stats.backup_import_help_action">ファイルを選ぶ</string>
+    <string name="listening_stats.backup_import_help_message">新しいスマートフォンでは、まず本のフォルダを追加し、ライブラリに本が表示されるまでお待ちください。そのあとバックアップをインポートすると、再生位置とブックマークが本に戻ります。</string>
+    <string name="listening_stats.backup_import_help_title">インポートの前に</string>
     <string name="listening_stats.backup_imported">統計をインポートしました。新しいセッション：%d</string>
     <string name="listening_stats.books_finished">聴き終えた本</string>
     <string name="listening_stats.calendar">カレンダー</string>

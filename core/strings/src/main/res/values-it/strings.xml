@@ -65,9 +65,9 @@
     <string name="auto_backup.done">Backup salvato</string>
     <string name="auto_backup.failed">Impossibile salvare il backup</string>
     <string name="auto_backup.folder">Backup settimanale</string>
-    <string name="auto_backup.folder_summary">Scegli una cartella in cui salvare ogni settimana statistiche e appunti</string>
+    <string name="auto_backup.folder_summary">Scegli una cartella in cui salvare ogni settimana posizioni, segnalibri, statistiche e appunti</string>
     <string name="auto_backup.last">Ultimo backup: %s</string>
-    <string name="auto_backup.notice_message">Le tue statistiche e i tuoi appunti sono salvati nella cartella di backup.</string>
+    <string name="auto_backup.notice_message">Posizioni, segnalibri, statistiche e appunti sono salvati nella cartella di backup.</string>
     <string name="auto_backup.notice_ok">OK</string>
     <string name="auto_backup.notice_title">Nuovo backup creato</string>
     <string name="auto_backup.now">Esegui backup ora</string>
@@ -225,6 +225,8 @@
         <item quantity="many">%d file audio</item>
         <item quantity="other">%d file audio</item>
     </plurals>
+    <string name="folder_sync.summary">Mantiene uguali posizioni e segnalibri su due dispositivi, con un file nelle cartelle dei libri. Per un nuovo telefono non serve: li porta il backup.</string>
+    <string name="folder_sync.title">Sincronizza con un altro dispositivo</string>
     <string name="history.empty.message">Riproduzioni, pause e salti compaiono qui, così puoi sempre ritrovare il punto in cui eri.</string>
     <string name="history.empty.title">Ancora niente qui</string>
     <string name="history.event.bookmark_jump">Salto a un segnalibro</string>
@@ -366,6 +368,9 @@
     <string name="listening_stats.backup_exported">Statistiche esportate</string>
     <string name="listening_stats.backup_import">Importa statistiche</string>
     <string name="listening_stats.backup_import_failed">Questo file non contiene statistiche da importare</string>
+    <string name="listening_stats.backup_import_help_action">Scegli il file</string>
+    <string name="listening_stats.backup_import_help_message">Su un nuovo telefono, prima aggiungi le cartelle dei libri e aspetta che compaiano nella libreria. Poi importa il backup, così posizioni e segnalibri ritrovano i loro libri.</string>
+    <string name="listening_stats.backup_import_help_title">Prima di importare</string>
     <string name="listening_stats.backup_imported">Statistiche importate. Nuove sessioni: %d</string>
     <string name="listening_stats.books_finished">Libri finiti</string>
     <string name="listening_stats.calendar">Calendario</string>

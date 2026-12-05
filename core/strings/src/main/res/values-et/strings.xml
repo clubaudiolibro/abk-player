@@ -62,9 +62,9 @@
     <string name="auto_backup.done">Varukoopia salvestatud</string>
     <string name="auto_backup.failed">Varukoopiat ei õnnestunud salvestada</string>
     <string name="auto_backup.folder">Iganädalane varukoopia</string>
-    <string name="auto_backup.folder_summary">Vali kaust, kuhu sinu statistika ja märkmed igal nädalal salvestatakse</string>
+    <string name="auto_backup.folder_summary">Vali kaust, kuhu sinu kuulamiskohad, järjehoidjad, statistika ja märkmed igal nädalal salvestatakse</string>
     <string name="auto_backup.last">Viimane varukoopia: %s</string>
-    <string name="auto_backup.notice_message">Sinu statistika ja märkmed on salvestatud varukoopiate kausta.</string>
+    <string name="auto_backup.notice_message">Sinu kuulamiskohad, järjehoidjad, statistika ja märkmed on salvestatud varukoopiate kausta.</string>
     <string name="auto_backup.notice_ok">OK</string>
     <string name="auto_backup.notice_title">Uus varukoopia loodud</string>
     <string name="auto_backup.now">Tee varukoopia kohe</string>
@@ -214,6 +214,8 @@
         <item quantity="one">%d helifail</item>
         <item quantity="other">%d helifaili</item>
     </plurals>
+    <string name="folder_sync.summary">Hoiab kuulamiskohad ja järjehoidjad kahes seadmes ühesugused, kasutades faili sinu raamatukaustades. Uue telefoni jaoks pole seda vaja: varukoopia toob need kaasa.</string>
+    <string name="folder_sync.title">Sünkrooni teise seadmega</string>
     <string name="history.empty.message">Esitused, pausid ja hüpped on siin näha, nii et leiad alati tee tagasi.</string>
     <string name="history.empty.title">Siin pole veel midagi</string>
     <string name="history.event.bookmark_jump">Hüpe järjehoidjale</string>
@@ -343,6 +345,9 @@
     <string name="listening_stats.backup_exported">Statistika eksporditud</string>
     <string name="listening_stats.backup_import">Impordi statistika</string>
     <string name="listening_stats.backup_import_failed">Selles failis pole imporditavat statistikat</string>
+    <string name="listening_stats.backup_import_help_action">Vali fail</string>
+    <string name="listening_stats.backup_import_help_message">Uues telefonis lisa esmalt oma raamatukaustad ja oota, kuni raamatud ilmuvad raamatukokku. Seejärel impordi varukoopia, et kuulamiskohad ja järjehoidjad leiaksid oma raamatud.</string>
+    <string name="listening_stats.backup_import_help_title">Enne importimist</string>
     <string name="listening_stats.backup_imported">Statistika imporditud. Uusi seansse: %d</string>
     <string name="listening_stats.books_finished">Kuulatud raamatud</string>
     <string name="listening_stats.calendar">Kalender</string>

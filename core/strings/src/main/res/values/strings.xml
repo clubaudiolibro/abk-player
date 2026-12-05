@@ -117,14 +117,14 @@
     <string name="auto_backup.done">Backup saved</string>
     <!-- Auto backup: message when the backup could not be written to the backup folder. -->
     <string name="auto_backup.failed">Couldn\'t save the backup</string>
-    <!-- Auto backup: settings row that picks the folder where the app saves a backup of the stats and notes every week. -->
+    <!-- Auto backup: settings row that picks the folder where the app saves a backup of places, bookmarks, stats and notes every week. -->
     <string name="auto_backup.folder">Weekly backup</string>
     <!-- Auto backup: text under the folder row before the listener picked a folder. -->
-    <string name="auto_backup.folder_summary">Pick a folder to save your stats and notes there every week</string>
+    <string name="auto_backup.folder_summary">Pick a folder to save your places, bookmarks, stats and notes there every week</string>
     <!-- Auto backup: text under the Back up now row. %s is the date and time of the last backup. -->
     <string name="auto_backup.last">Last backup: %s</string>
     <!-- Auto backup: text of the dialog on the library screen after an automatic backup. -->
-    <string name="auto_backup.notice_message">Your stats and notes are saved in your backup folder.</string>
+    <string name="auto_backup.notice_message">Your places, bookmarks, stats and notes are saved in your backup folder.</string>
     <!-- Auto backup: button that closes the dialog on the library screen. -->
     <string name="auto_backup.notice_ok">OK</string>
     <!-- Auto backup: title of the dialog on the library screen after an automatic backup. -->
@@ -369,6 +369,10 @@
         <item quantity="one">%d audio file</item>
         <item quantity="other">%d audio files</item>
     </plurals>
+    <!-- Settings switch summary: the app writes places and bookmarks into a file in the book folders so another device can read them. The automatic backup already moves them to a new phone. -->
+    <string name="folder_sync.summary">Keeps places and bookmarks the same on two devices through a file in your book folders. A new phone doesn\'t need it: the backup brings them along.</string>
+    <!-- Settings switch that turns on the sync of places and bookmarks with another device through the book folders. Off by default. -->
+    <string name="folder_sync.title">Sync with another device</string>
     <string name="history.empty.message">Plays, pauses and jumps show up here, so you can always find your way back.</string>
     <string name="history.empty.title">Nothing here yet</string>
     <string name="history.event.bookmark_jump">Went to a bookmark</string>
@@ -574,6 +578,12 @@
     <string name="listening_stats.backup_import">Import stats</string>
     <!-- Listening stats: message when the picked file is no stats file. -->
     <string name="listening_stats.backup_import_failed">This file holds no stats to import</string>
+    <!-- Button in the dialog before importing a backup: opens the file picker. -->
+    <string name="listening_stats.backup_import_help_action">Choose file</string>
+    <!-- Dialog before importing a backup: reminds the listener of the order of steps on a new phone. -->
+    <string name="listening_stats.backup_import_help_message">On a new phone, first add your book folders and wait until your books show up in the library. Then import the backup, so your places and bookmarks find their books.</string>
+    <!-- Title of the dialog shown before the listener picks a backup file to import. -->
+    <string name="listening_stats.backup_import_help_title">Before you import</string>
     <!-- Listening stats: message after an import. %d is the number of listening sessions that were new on this phone. -->
     <string name="listening_stats.backup_imported">Stats imported. New sessions: %d</string>
     <!-- Listening stats: title of the shelf with the covers of the books finished in the period, next to their number. -->

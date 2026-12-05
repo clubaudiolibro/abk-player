@@ -68,9 +68,9 @@
     <string name="auto_backup.done">Резервная копия сохранена</string>
     <string name="auto_backup.failed">Не удалось сохранить резервную копию</string>
     <string name="auto_backup.folder">Еженедельная резервная копия</string>
-    <string name="auto_backup.folder_summary">Выберите папку, куда каждую неделю будут сохраняться ваша статистика и заметки</string>
+    <string name="auto_backup.folder_summary">Выберите папку, куда каждую неделю будут сохраняться ваши позиции, закладки, статистика и заметки</string>
     <string name="auto_backup.last">Последняя копия: %s</string>
-    <string name="auto_backup.notice_message">Ваша статистика и заметки сохранены в папке резервных копий.</string>
+    <string name="auto_backup.notice_message">Ваши позиции, закладки, статистика и заметки сохранены в папке резервных копий.</string>
     <string name="auto_backup.notice_ok">ОК</string>
     <string name="auto_backup.notice_title">Создана новая резервная копия</string>
     <string name="auto_backup.now">Создать копию сейчас</string>
@@ -236,6 +236,8 @@
         <item quantity="many">%d аудиофайлов</item>
         <item quantity="other">%d аудиофайлов</item>
     </plurals>
+    <string name="folder_sync.summary">Сохраняет одинаковые позиции и закладки на двух устройствах с помощью файла в папках с книгами. Для нового телефона это не нужно: их перенесёт резервная копия.</string>
+    <string name="folder_sync.title">Синхронизация с другим устройством</string>
     <string name="history.empty.message">Воспроизведения, паузы и переходы хранятся здесь, чтобы вы всегда могли найти, где остановились.</string>
     <string name="history.empty.title">Здесь пока пусто</string>
     <string name="history.event.bookmark_jump">Переход к закладке</string>
@@ -389,6 +391,9 @@
     <string name="listening_stats.backup_exported">Статистика экспортирована</string>
     <string name="listening_stats.backup_import">Импортировать статистику</string>
     <string name="listening_stats.backup_import_failed">В этом файле нет статистики для импорта</string>
+    <string name="listening_stats.backup_import_help_action">Выбрать файл</string>
+    <string name="listening_stats.backup_import_help_message">На новом телефоне сначала добавьте папки с книгами и дождитесь, пока книги появятся в библиотеке. Затем импортируйте резервную копию, чтобы позиции и закладки нашли свои книги.</string>
+    <string name="listening_stats.backup_import_help_title">Перед импортом</string>
     <string name="listening_stats.backup_imported">Статистика импортирована. Новых сеансов: %d</string>
     <string name="listening_stats.books_finished">Прослушано книг</string>
     <string name="listening_stats.calendar">Календарь</string>

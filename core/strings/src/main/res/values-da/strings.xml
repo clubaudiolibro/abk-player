@@ -62,9 +62,9 @@
     <string name="auto_backup.done">Backup gemt</string>
     <string name="auto_backup.failed">Kunne ikke gemme backuppen</string>
     <string name="auto_backup.folder">Ugentlig backup</string>
-    <string name="auto_backup.folder_summary">Vælg en mappe, hvor din statistik og dine noter gemmes hver uge</string>
+    <string name="auto_backup.folder_summary">Vælg en mappe, hvor dine lyttepositioner, bogmærker, statistik og noter gemmes hver uge</string>
     <string name="auto_backup.last">Seneste backup: %s</string>
-    <string name="auto_backup.notice_message">Din statistik og dine noter er gemt i din backupmappe.</string>
+    <string name="auto_backup.notice_message">Dine lyttepositioner, bogmærker, statistik og noter er gemt i din backupmappe.</string>
     <string name="auto_backup.notice_ok">OK</string>
     <string name="auto_backup.notice_title">Ny backup oprettet</string>
     <string name="auto_backup.now">Tag backup nu</string>
@@ -214,6 +214,8 @@
         <item quantity="one">%d lydfil</item>
         <item quantity="other">%d lydfiler</item>
     </plurals>
+    <string name="folder_sync.summary">Holder lyttepositioner og bogmærker ens på to enheder via en fil i dine bogmapper. En ny telefon har ikke brug for det: backuppen tager dem med.</string>
+    <string name="folder_sync.title">Synkroniser med en anden enhed</string>
     <string name="history.empty.message">Afspilninger, pauser og spring vises her, så du altid kan finde tilbage.</string>
     <string name="history.empty.title">Intet her endnu</string>
     <string name="history.event.bookmark_jump">Gik til et bogmærke</string>
@@ -343,6 +345,9 @@
     <string name="listening_stats.backup_exported">Statistik eksporteret</string>
     <string name="listening_stats.backup_import">Importér statistik</string>
     <string name="listening_stats.backup_import_failed">Filen indeholder ingen statistik at importere</string>
+    <string name="listening_stats.backup_import_help_action">Vælg fil</string>
+    <string name="listening_stats.backup_import_help_message">På en ny telefon skal du først tilføje dine bogmapper og vente, til bøgerne vises i biblioteket. Importér derefter backuppen, så lyttepositioner og bogmærker finder deres bøger.</string>
+    <string name="listening_stats.backup_import_help_title">Før du importerer</string>
     <string name="listening_stats.backup_imported">Statistik importeret. Nye sessioner: %d</string>
     <string name="listening_stats.books_finished">Færdige bøger</string>
     <string name="listening_stats.calendar">Kalender</string>

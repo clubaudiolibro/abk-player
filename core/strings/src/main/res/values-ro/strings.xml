@@ -65,9 +65,9 @@
     <string name="auto_backup.done">Copie de rezervă salvată</string>
     <string name="auto_backup.failed">Copia de rezervă nu a putut fi salvată</string>
     <string name="auto_backup.folder">Copie de rezervă săptămânală</string>
-    <string name="auto_backup.folder_summary">Alege un dosar în care să se salveze în fiecare săptămână statisticile și notițele tale</string>
+    <string name="auto_backup.folder_summary">Alege un dosar în care să se salveze în fiecare săptămână pozițiile, marcajele, statisticile și notițele tale</string>
     <string name="auto_backup.last">Ultima copie: %s</string>
-    <string name="auto_backup.notice_message">Statisticile și notițele tale sunt salvate în dosarul pentru copii de rezervă.</string>
+    <string name="auto_backup.notice_message">Pozițiile, marcajele, statisticile și notițele tale sunt salvate în dosarul pentru copii de rezervă.</string>
     <string name="auto_backup.notice_ok">OK</string>
     <string name="auto_backup.notice_title">Copie de rezervă nouă creată</string>
     <string name="auto_backup.now">Fă o copie acum</string>
@@ -225,6 +225,8 @@
         <item quantity="few">%d fișiere audio</item>
         <item quantity="other">%d fișiere audio</item>
     </plurals>
+    <string name="folder_sync.summary">Păstrează la fel pozițiile și marcajele pe două dispozitive, printr-un fișier din dosarele cărților. Pentru un telefon nou nu e nevoie: copia de rezervă le aduce.</string>
+    <string name="folder_sync.title">Sincronizează cu alt dispozitiv</string>
     <string name="history.empty.message">Redările, pauzele și salturile apar aici, ca să găsești mereu drumul înapoi.</string>
     <string name="history.empty.title">Încă nimic aici</string>
     <string name="history.event.bookmark_jump">Salt la un semn de carte</string>
@@ -366,6 +368,9 @@
     <string name="listening_stats.backup_exported">Statisticile au fost exportate</string>
     <string name="listening_stats.backup_import">Importă statisticile</string>
     <string name="listening_stats.backup_import_failed">Acest fișier nu conține statistici de importat</string>
+    <string name="listening_stats.backup_import_help_action">Alege fișierul</string>
+    <string name="listening_stats.backup_import_help_message">Pe un telefon nou, adaugă mai întâi dosarele cu cărți și așteaptă să apară în bibliotecă. Apoi importă copia de rezervă, ca pozițiile și marcajele să-și găsească cărțile.</string>
+    <string name="listening_stats.backup_import_help_title">Înainte de import</string>
     <string name="listening_stats.backup_imported">Statisticile au fost importate. Sesiuni noi: %d</string>
     <string name="listening_stats.books_finished">Cărți terminate</string>
     <string name="listening_stats.calendar">Calendar</string>

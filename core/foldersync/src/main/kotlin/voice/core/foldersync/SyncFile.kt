@@ -3,6 +3,7 @@ package voice.core.foldersync
 import kotlin.uuid.Uuid
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonElement
 import voice.core.data.Bookmark
 
 /**
@@ -81,6 +82,15 @@ private val json = Json {
 }
 
 internal fun SyncFile.encode(): String = json.encodeToString(this)
+
+internal fun SyncFile.toJson(): JsonElement = json.encodeToJsonElement(SyncFile.serializer(), this)
+
+internal fun parseSyncFile(element: JsonElement): SyncFile? =
+  try {
+    json.decodeFromJsonElement(SyncFile.serializer(), element)
+  } catch (_: IllegalArgumentException) {
+    null
+  }
 
 // a sync tool can leave a file half-written
 internal fun parseSyncFile(text: String): SyncFile? =

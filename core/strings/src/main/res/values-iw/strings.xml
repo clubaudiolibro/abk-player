@@ -65,9 +65,9 @@
     <string name="auto_backup.done">הגיבוי נשמר</string>
     <string name="auto_backup.failed">לא ניתן לשמור את הגיבוי</string>
     <string name="auto_backup.folder">גיבוי שבועי</string>
-    <string name="auto_backup.folder_summary">בחרו תיקייה שבה יישמרו בכל שבוע הסטטיסטיקות וההערות שלכם</string>
+    <string name="auto_backup.folder_summary">בחרו תיקייה שבה יישמרו בכל שבוע המיקומים, הסימניות, הסטטיסטיקות וההערות שלכם</string>
     <string name="auto_backup.last">גיבוי אחרון: %s</string>
-    <string name="auto_backup.notice_message">הסטטיסטיקות וההערות שלכם שמורות בתיקיית הגיבוי.</string>
+    <string name="auto_backup.notice_message">המיקומים, הסימניות, הסטטיסטיקות וההערות שלכם שמורים בתיקיית הגיבוי.</string>
     <string name="auto_backup.notice_ok">אישור</string>
     <string name="auto_backup.notice_title">נוצר גיבוי חדש</string>
     <string name="auto_backup.now">גיבוי עכשיו</string>
@@ -225,6 +225,8 @@
         <item quantity="two">%d קבצי שמע</item>
         <item quantity="other">%d קבצי שמע</item>
     </plurals>
+    <string name="folder_sync.summary">שומר על אותם מיקומים וסימניות בשני מכשירים באמצעות קובץ בתיקיות הספרים. לא נדרש לטלפון חדש: הגיבוי מעביר אותם.</string>
+    <string name="folder_sync.title">סנכרון עם מכשיר אחר</string>
     <string name="history.empty.message">הפעלות, השהיות וקפיצות מופיעות כאן, כך שתמיד אפשר למצוא את הדרך חזרה.</string>
     <string name="history.empty.title">אין כאן עדיין כלום</string>
     <string name="history.event.bookmark_jump">מעבר לסימנייה</string>
@@ -366,6 +368,9 @@
     <string name="listening_stats.backup_exported">הסטטיסטיקה יוצאה</string>
     <string name="listening_stats.backup_import">ייבוא סטטיסטיקה</string>
     <string name="listening_stats.backup_import_failed">הקובץ הזה לא מכיל סטטיסטיקה לייבוא</string>
+    <string name="listening_stats.backup_import_help_action">בחירת קובץ</string>
+    <string name="listening_stats.backup_import_help_message">בטלפון חדש, קודם מוסיפים את תיקיות הספרים ומחכים שהספרים יופיעו בספרייה. אחר כך מייבאים את הגיבוי, כדי שהמיקומים והסימניות ימצאו את הספרים שלהם.</string>
+    <string name="listening_stats.backup_import_help_title">לפני הייבוא</string>
     <string name="listening_stats.backup_imported">הסטטיסטיקה יובאה. סשנים חדשים: %d</string>
     <string name="listening_stats.books_finished">ספרים שהסתיימו</string>
     <string name="listening_stats.calendar">לוח שנה</string>

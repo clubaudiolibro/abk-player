@@ -19,6 +19,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.serialization.json.JsonElement
 import voice.core.common.DispatcherProvider
 import voice.core.data.Book
 import voice.core.data.BookId
@@ -31,6 +32,7 @@ import voice.core.data.folders.FolderType
 import voice.core.data.repo.BookRepository
 import voice.core.data.repo.BookmarkRepo
 import voice.core.data.store.CurrentBookStore
+import voice.core.data.syncKey
 import voice.core.logging.api.Logger
 import voice.core.playback.PlayerController
 import voice.core.playback.playstate.PlayStateManager
@@ -56,6 +58,7 @@ internal constructor(
   private val mediaScanTrigger: MediaScanTrigger,
   private val currentBookStore: CurrentBookStore,
   private val clock: Clock,
+  private val enabledStore: FolderSyncEnabledStore,
   dispatcherProvider: DispatcherProvider,
 ) {
 
@@ -74,21 +77,23 @@ internal constructor(
   }
 
   internal fun requestSync() {
-    scope.launch { sync() }
+    scope.launch { if (enabledStore.data.first()) sync() }
   }
 
   @OptIn(FlowPreview::class)
   private suspend fun syncChanges() {
     combine(
+        enabledStore.data,
         audiobookFolders.all(),
         bookRepository.flow(),
         bookmarkRepo.flow(),
         // so a book becomes the current one once the scan is done
         mediaScanTrigger.scannerActive,
-      ) { _, _, _, _ ->
+      ) { enabled, _, _, _, _ ->
+        enabled
       }
       .debounce(3.seconds)
-      .collect { sync() }
+      .collect { enabled -> if (enabled) sync() }
   }
 
   internal suspend fun sync() {
@@ -96,6 +101,38 @@ internal constructor(
       audiobookFolders.all().first().uris().forEach { syncFolder(it) }
       // mid-scan, the book played last may not be in the library yet
       if (!mediaScanTrigger.scannerActive.first()) continueBookPlayedLast()
+    }
+  }
+
+  /** What this device knows about every book, for the backup file. */
+  public suspend fun backup(): JsonElement = lock.withLock {
+    val bookmarks = bookmarkRepo.flow().first().groupBy { it.chapterId }
+    val now = clock.now().toEpochMilliseconds()
+    val books =
+      bookRepository.all().keyed().mapValues { (_, copies) ->
+        copies.toSyncedBook(bookmarks, own = null, ownFileExists = true, now = now)
+      }
+    SyncFile(books.filterValues { it != SyncedBook() }).toJson()
+  }
+
+  /**
+   * Takes over places, names, hidden books and bookmarks from a backup. What changed here after the
+   * backup stays. Returns the number of books found, or null if [backup] isn't one.
+   */
+  public suspend fun restore(backup: JsonElement): Int? {
+    val file = parseSyncFile(backup) ?: return null
+    return lock.withLock {
+      val bookmarks = bookmarkRepo.flow().first().groupBy { it.chapterId }
+      val now = clock.now().toEpochMilliseconds()
+      var restored = 0
+      bookRepository.all().keyed().forEach { (key, copies) ->
+        val saved = file.books[key] ?: return@forEach
+        restored++
+        val mine = copies.toSyncedBook(bookmarks, own = null, ownFileExists = true, now = now)
+        takeOver(copies, mine, mine.with(saved))
+      }
+      continueBookPlayedLast()
+      restored
     }
   }
 
@@ -241,6 +278,11 @@ internal constructor(
       ?: UUID.randomUUID().toString().also { file.writeText(it) }
   }
 }
+
+private fun List<Book>.keyed(): Map<String, List<Book>> = mapNotNull { book ->
+  book.chapters.syncKey()?.let { it to book }
+}
+  .groupBy(keySelector = { it.first }, valueTransform = { it.second })
 
 private fun Map<FolderType, List<DocumentFileWithUri>>.uris(): List<Uri> =
   values.flatten().map { it.uri }

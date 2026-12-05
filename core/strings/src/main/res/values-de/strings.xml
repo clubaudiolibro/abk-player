@@ -62,9 +62,9 @@
     <string name="auto_backup.done">Backup gespeichert</string>
     <string name="auto_backup.failed">Backup konnte nicht gespeichert werden</string>
     <string name="auto_backup.folder">Wöchentliches Backup</string>
-    <string name="auto_backup.folder_summary">Wähle einen Ordner, in dem Deine Statistik und Notizen jede Woche gespeichert werden</string>
+    <string name="auto_backup.folder_summary">Wähle einen Ordner, in dem Deine Hörstellen, Lesezeichen, Statistik und Notizen jede Woche gespeichert werden</string>
     <string name="auto_backup.last">Letztes Backup: %s</string>
-    <string name="auto_backup.notice_message">Deine Statistik und Notizen sind in Deinem Backup-Ordner gespeichert.</string>
+    <string name="auto_backup.notice_message">Deine Hörstellen, Lesezeichen, Statistik und Notizen sind in Deinem Backup-Ordner gespeichert.</string>
     <string name="auto_backup.notice_ok">OK</string>
     <string name="auto_backup.notice_title">Neues Backup erstellt</string>
     <string name="auto_backup.now">Jetzt sichern</string>
@@ -214,6 +214,8 @@
         <item quantity="one">%d Audiodatei</item>
         <item quantity="other">%d Audiodateien</item>
     </plurals>
+    <string name="folder_sync.summary">Hält Hörstellen und Lesezeichen auf zwei Geräten gleich, über eine Datei in Deinen Buchordnern. Für ein neues Handy brauchst Du das nicht: Das Backup nimmt sie mit.</string>
+    <string name="folder_sync.title">Mit einem anderen Gerät synchronisieren</string>
     <string name="history.empty.message">Wiedergaben, Pausen und Sprünge erscheinen hier, damit Du immer zurückfindest.</string>
     <string name="history.empty.title">Noch nichts da</string>
     <string name="history.event.bookmark_jump">Zu Lesezeichen gesprungen</string>
@@ -343,6 +345,9 @@
     <string name="listening_stats.backup_exported">Statistik exportiert</string>
     <string name="listening_stats.backup_import">Statistik importieren</string>
     <string name="listening_stats.backup_import_failed">Diese Datei enthält keine Statistik zum Importieren</string>
+    <string name="listening_stats.backup_import_help_action">Datei auswählen</string>
+    <string name="listening_stats.backup_import_help_message">Füge auf einem neuen Handy zuerst Deine Buchordner hinzu und warte, bis Deine Bücher in der Bibliothek erscheinen. Importiere dann das Backup, damit Hörstellen und Lesezeichen ihre Bücher finden.</string>
+    <string name="listening_stats.backup_import_help_title">Vor dem Import</string>
     <string name="listening_stats.backup_imported">Statistik importiert. Neue Sitzungen: %d</string>
     <string name="listening_stats.books_finished">Bücher beendet</string>
     <string name="listening_stats.calendar">Kalender</string>

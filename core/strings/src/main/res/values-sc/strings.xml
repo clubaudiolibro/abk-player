@@ -62,9 +62,9 @@
     <string name="auto_backup.done">Còpia de seguresa sarvada</string>
     <string name="auto_backup.failed">Non est istadu possìbile sarvare sa còpia de seguresa</string>
     <string name="auto_backup.folder">Còpia de cada chida</string>
-    <string name="auto_backup.folder_summary">Sèbera una cartella pro sarvare inie cada chida sas istatìsticas e sos apuntos tuos</string>
+    <string name="auto_backup.folder_summary">Sèbera una cartella pro sarvare inie cada chida sas positziones, sos sinnalibros, sas istatìsticas e sos apuntos tuos</string>
     <string name="auto_backup.last">Ùrtima còpia: %s</string>
-    <string name="auto_backup.notice_message">Sas istatìsticas e sos apuntos tuos sunt sarvados in sa cartella de sas còpias.</string>
+    <string name="auto_backup.notice_message">Sas positziones, sos sinnalibros, sas istatìsticas e sos apuntos tuos sunt sarvados in sa cartella de sas còpias.</string>
     <string name="auto_backup.notice_ok">Andat bene</string>
     <string name="auto_backup.notice_title">Còpia de seguresa noa creada</string>
     <string name="auto_backup.now">Faghe sa còpia como</string>
@@ -214,6 +214,8 @@
         <item quantity="one">%d documentu àudio</item>
         <item quantity="other">%d documentos àudio</item>
     </plurals>
+    <string name="folder_sync.summary">Mantenet uguales sas positziones e sos sinnalibros in duos dispositivos, cun unu file in sas cartellas de sos libros. Pro unu telèfonu nou non serbit: las giughet sa còpia.</string>
+    <string name="folder_sync.title">Sincroniza cun àteru dispositivu</string>
     <string name="history.empty.message">Riprodutziones, pàusas e brincos aparint inoghe, gasi podes semper torrare a agatare in ue fias.</string>
     <string name="history.empty.title">Galu nudda inoghe</string>
     <string name="history.event.bookmark_jump">Brincu a unu sinnalibru</string>
@@ -343,6 +345,9 @@
     <string name="listening_stats.backup_exported">Istatìsticas esportadas</string>
     <string name="listening_stats.backup_import">Importa sas istatìsticas</string>
     <string name="listening_stats.backup_import_failed">Custu archìviu no tenet istatìsticas de importare</string>
+    <string name="listening_stats.backup_import_help_action">Sèbera su file</string>
+    <string name="listening_stats.backup_import_help_message">In unu telèfonu nou, in antis agiunghe sas cartellas de sos libros e iseta chi aparessant in sa biblioteca. A pustis importa sa còpia, gai sas positziones e sos sinnalibros agatant sos libros issoro.</string>
+    <string name="listening_stats.backup_import_help_title">In antis de importare</string>
     <string name="listening_stats.backup_imported">Istatìsticas importadas. Sessiones noas: %d</string>
     <string name="listening_stats.books_finished">Libros acabbados</string>
     <string name="listening_stats.calendar">Calendàriu</string>

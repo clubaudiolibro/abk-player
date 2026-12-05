@@ -62,9 +62,9 @@
     <string name="auto_backup.done">پشتیبان ذخیره شد</string>
     <string name="auto_backup.failed">ذخیرهٔ پشتیبان ممکن نشد</string>
     <string name="auto_backup.folder">پشتیبان هفتگی</string>
-    <string name="auto_backup.folder_summary">پوشه‌ای انتخاب کنید تا آمار و یادداشت‌های شما هر هفته در آن ذخیره شود</string>
+    <string name="auto_backup.folder_summary">پوشه‌ای انتخاب کنید تا جایگاه‌ها، نشانک‌ها، آمار و یادداشت‌های شما هر هفته در آن ذخیره شود</string>
     <string name="auto_backup.last">آخرین پشتیبان: %s</string>
-    <string name="auto_backup.notice_message">آمار و یادداشت‌های شما در پوشهٔ پشتیبان ذخیره شده است.</string>
+    <string name="auto_backup.notice_message">جایگاه‌ها، نشانک‌ها، آمار و یادداشت‌های شما در پوشهٔ پشتیبان ذخیره شده است.</string>
     <string name="auto_backup.notice_ok">باشه</string>
     <string name="auto_backup.notice_title">پشتیبان جدید ساخته شد</string>
     <string name="auto_backup.now">پشتیبان‌گیری اکنون</string>
@@ -214,6 +214,8 @@
         <item quantity="one">%d فایل صوتی</item>
         <item quantity="other">%d فایل صوتی</item>
     </plurals>
+    <string name="folder_sync.summary">جایگاه‌ها و نشانک‌ها را با یک فایل در پوشه‌های کتاب‌هایتان روی دو دستگاه یکسان نگه می‌دارد. برای گوشی جدید لازم نیست: پشتیبان آن‌ها را منتقل می‌کند.</string>
+    <string name="folder_sync.title">همگام‌سازی با دستگاهی دیگر</string>
     <string name="history.empty.message">پخش‌ها، توقف‌ها و پرش‌ها اینجا نمایش داده می‌شوند تا همیشه بتوانید راه برگشت را پیدا کنید.</string>
     <string name="history.empty.title">هنوز چیزی اینجا نیست</string>
     <string name="history.event.bookmark_jump">رفتن به نشانه</string>
@@ -343,6 +345,9 @@
     <string name="listening_stats.backup_exported">آمار صادر شد</string>
     <string name="listening_stats.backup_import">ورود آمار</string>
     <string name="listening_stats.backup_import_failed">این فایل آماری برای وارد کردن ندارد</string>
+    <string name="listening_stats.backup_import_help_action">انتخاب فایل</string>
+    <string name="listening_stats.backup_import_help_message">در گوشی جدید، اول پوشه‌های کتاب‌هایتان را اضافه کنید و صبر کنید تا کتاب‌ها در کتابخانه ظاهر شوند. سپس پشتیبان را وارد کنید تا جایگاه‌ها و نشانک‌ها کتاب‌هایشان را پیدا کنند.</string>
+    <string name="listening_stats.backup_import_help_title">پیش از وارد کردن</string>
     <string name="listening_stats.backup_imported">آمار وارد شد. جلسه‌های جدید: %d</string>
     <string name="listening_stats.books_finished">کتاب‌های تمام‌شده</string>
     <string name="listening_stats.calendar">تقویم</string>
