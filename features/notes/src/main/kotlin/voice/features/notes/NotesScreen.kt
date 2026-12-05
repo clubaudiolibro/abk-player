@@ -3,6 +3,7 @@
 package voice.features.notes
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
@@ -52,27 +53,41 @@ object NotesProvider {
 fun NotesScreen() {
   val viewModel = retain { rootGraphAs<NotesViewModel.Provider>().notesViewModel }
   val state = viewModel.textFieldState() ?: return
-  NotesScreen(state = state, onCloseClick = viewModel::onCloseClick)
+  NotesScreen(
+    state = state,
+    onCloseClick = viewModel::onCloseClick,
+    playerBar = {
+      NotesPlayerBar(
+        playing = viewModel.playing(),
+        onPlayPauseClick = viewModel::playPause,
+        onSkipClick = viewModel::skip,
+      )
+    },
+  )
 }
 
 @Composable
 private fun NotesScreen(
   state: TextFieldState,
   onCloseClick: () -> Unit,
+  playerBar: @Composable () -> Unit,
 ) {
   Scaffold(
     topBar = {
-      TopAppBar(
-        title = { Text(stringResource(StringsR.string.notes_title)) },
-        navigationIcon = {
-          IconButton(onClick = onCloseClick) {
-            Icon(
-              painterResource(UiR.drawable.ic_arrow_back),
-              contentDescription = stringResource(StringsR.string.common_action_back),
-            )
-          }
-        },
-      )
+      Column {
+        TopAppBar(
+          title = { Text(stringResource(StringsR.string.notes_title)) },
+          navigationIcon = {
+            IconButton(onClick = onCloseClick) {
+              Icon(
+                painterResource(UiR.drawable.ic_arrow_back),
+                contentDescription = stringResource(StringsR.string.common_action_back),
+              )
+            }
+          },
+        )
+        playerBar()
+      }
     },
   ) { padding ->
     val hint = stringResource(StringsR.string.notes_hint)
@@ -110,6 +125,9 @@ private fun NotesScreenPreview() {
     NotesScreen(
       state = rememberTextFieldState("1929. William lives on an island in Mexico with his mother."),
       onCloseClick = {},
+      playerBar = {
+        NotesPlayerBar(playing = true, onPlayPauseClick = {}, onSkipClick = { _, _ -> })
+      },
     )
   }
 }
@@ -118,6 +136,12 @@ private fun NotesScreenPreview() {
 @Composable
 private fun NotesScreenEmptyPreview() {
   VoiceTheme {
-    NotesScreen(state = rememberTextFieldState(), onCloseClick = {})
+    NotesScreen(
+      state = rememberTextFieldState(),
+      onCloseClick = {},
+      playerBar = {
+        NotesPlayerBar(playing = false, onPlayPauseClick = {}, onSkipClick = { _, _ -> })
+      },
+    )
   }
 }

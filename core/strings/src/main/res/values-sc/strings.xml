@@ -462,7 +462,7 @@
     <string name="playback.action.rewind">Torra in segus</string>
     <string name="playback.battery_optimization.action">Disativa</string>
     <string name="playback.battery_optimization.rationale">S\'otimizatzione de sa bateria podet firmare sa riprodutzione in segundu pianu.</string>
-    <string name="playback.book_progress.read">%1$s de su libru</string>
+    <string name="playback.book_progress.read">%1$s ascurtadu</string>
     <string name="playback.book_progress.remaining">Mancant %1$s</string>
     <string name="playback.book_progress.remaining_at_speed">Mancant %1$s a %2$s</string>
     <string name="playback.chapter.counter">Capìtulu %1$d de %2$d</string>
@@ -556,6 +556,7 @@
     <string name="settings.playback.auto_rewind.off">Disativadu</string>
     <string name="settings.playback.auto_rewind.summary">Torrat unu pagu in segus cando sighis, gasi non perdes su filu</string>
     <string name="settings.playback.auto_rewind.title">Torra in segus in automàticu</string>
+    <string name="settings.playback.book_progress_decimals.title">Pertzentuale ascurtadu</string>
     <string name="settings.playback.chapter_remaining_at_speed.summary">Mustrat cantu durat a beru su chi abarrat de su capìtulu a sa velotzidade de riprodutzione tua. Disativalu pro bìdere su tempus a velotzidade normale.</string>
     <string name="settings.playback.chapter_remaining_at_speed.title">Tempus chi mancat a sa velotzidade tua</string>
     <string name="settings.playback.lock_screen_slider.summary">Trìsina in su capìtulu dae s\'ischermu de blocu e dae sa notìfica. Disativalu pro chi unu tocu pro isbàlliu non ti fatzat pèrdere in ue fias.</string>

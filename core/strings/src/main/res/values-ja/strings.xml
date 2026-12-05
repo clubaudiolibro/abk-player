@@ -434,7 +434,7 @@
     <string name="playback.action.rewind">巻き戻し</string>
     <string name="playback.battery_optimization.action">オフにする</string>
     <string name="playback.battery_optimization.rationale">バッテリーの最適化により、バックグラウンドでの再生が停止することがあります。</string>
-    <string name="playback.book_progress.read">本全体の %1$s</string>
+    <string name="playback.book_progress.read">%1$s 聴取済み</string>
     <string name="playback.book_progress.remaining">残り %1$s</string>
     <string name="playback.book_progress.remaining_at_speed">%2$s で残り %1$s</string>
     <string name="playback.chapter.counter">チャプター %1$d / %2$d</string>
@@ -524,6 +524,7 @@
     <string name="settings.playback.auto_rewind.off">オフ</string>
     <string name="settings.playback.auto_rewind.summary">再開時に少し巻き戻すので、話の流れを見失いません</string>
     <string name="settings.playback.auto_rewind.title">自動巻き戻し</string>
+    <string name="settings.playback.book_progress_decimals.title">聴取済みの割合</string>
     <string name="settings.playback.chapter_remaining_at_speed.summary">チャプターの残りが今の再生速度で実際にどれくらいかかるかを表示します。オフにすると通常速度での時間を表示します。</string>
     <string name="settings.playback.chapter_remaining_at_speed.title">再生速度での残り時間</string>
     <string name="settings.playback.lock_screen_slider.summary">ロック画面や通知から、チャプター内を移動できます。オフにすると、うっかり触れても再生位置がずれません。</string>

@@ -490,7 +490,7 @@
     <string name="playback.action.rewind">Derulare înapoi</string>
     <string name="playback.battery_optimization.action">Dezactivează</string>
     <string name="playback.battery_optimization.rationale">Optimizarea bateriei poate opri redarea în fundal.</string>
-    <string name="playback.book_progress.read">%1$s din carte</string>
+    <string name="playback.book_progress.read">%1$s ascultat</string>
     <string name="playback.book_progress.remaining">Mai sunt %1$s</string>
     <string name="playback.book_progress.remaining_at_speed">Mai sunt %1$s la %2$s</string>
     <string name="playback.chapter.counter">Capitolul %1$d din %2$d</string>
@@ -588,6 +588,7 @@
     <string name="settings.playback.auto_rewind.off">Dezactivat</string>
     <string name="settings.playback.auto_rewind.summary">Sare puțin înapoi la reluare, ca să nu pierzi firul</string>
     <string name="settings.playback.auto_rewind.title">Derulare înapoi automată</string>
+    <string name="settings.playback.book_progress_decimals.title">Procent ascultat</string>
     <string name="settings.playback.chapter_remaining_at_speed.summary">Arată cât durează de fapt restul capitolului la viteza ta de redare. Dezactivează pentru a vedea timpul la viteză normală.</string>
     <string name="settings.playback.chapter_remaining_at_speed.title">Timp rămas la viteza ta</string>
     <string name="settings.playback.lock_screen_slider.summary">Derulează prin capitol de pe ecranul de blocare și din notificare. Dezactiveaz-o, ca o atingere din greșeală să nu te mute de unde ai rămas.</string>

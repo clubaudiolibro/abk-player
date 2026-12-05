@@ -518,7 +518,7 @@
     <string name="playback.action.rewind">Перемотать назад</string>
     <string name="playback.battery_optimization.action">Отключить</string>
     <string name="playback.battery_optimization.rationale">Оптимизация батареи может остановить воспроизведение в фоновом режиме.</string>
-    <string name="playback.book_progress.read">%1$s книги</string>
+    <string name="playback.book_progress.read">%1$s прослушано</string>
     <string name="playback.book_progress.remaining">Осталось %1$s</string>
     <string name="playback.book_progress.remaining_at_speed">Осталось %1$s при %2$s</string>
     <string name="playback.chapter.counter">Глава %1$d из %2$d</string>
@@ -620,6 +620,7 @@
     <string name="settings.playback.auto_rewind.off">Выкл.</string>
     <string name="settings.playback.auto_rewind.summary">При возобновлении немного отматывает назад, чтобы вы не потеряли нить</string>
     <string name="settings.playback.auto_rewind.title">Автоперемотка назад</string>
+    <string name="settings.playback.book_progress_decimals.title">Процент прослушанного</string>
     <string name="settings.playback.chapter_remaining_at_speed.summary">Показывает, сколько на самом деле продлится остаток главы при вашей скорости воспроизведения. Выключите, чтобы видеть время при обычной скорости.</string>
     <string name="settings.playback.chapter_remaining_at_speed.title">Оставшееся время с учётом скорости</string>
     <string name="settings.playback.lock_screen_slider.summary">Перематывайте главу с экрана блокировки и из уведомления. Отключите, чтобы случайное касание не уводило вас с места, где вы остановились.</string>

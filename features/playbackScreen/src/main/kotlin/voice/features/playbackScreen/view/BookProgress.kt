@@ -14,7 +14,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -23,8 +22,10 @@ import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import java.text.DecimalFormat
 import java.text.NumberFormat
+import kotlin.math.floor
+import kotlin.math.pow
+import kotlin.time.Duration
 import voice.core.strings.R
 import voice.core.ui.BookBar
 import voice.core.ui.formatTime
@@ -41,9 +42,14 @@ internal fun BookProgress(
       animationSpec = spring(stiffness = Spring.StiffnessLow),
       label = "bookProgress",
     )
-  val percentFormat = remember { NumberFormat.getPercentInstance() }
-  val speedFormat = remember { DecimalFormat("0.0#") }
-  val percent = percentFormat.format(viewState.bookProgress.toDouble())
+  val listened =
+    if (viewState.bookDuration > Duration.ZERO) {
+      (viewState.bookPlayedTime / viewState.bookDuration).coerceIn(0.0, 1.0)
+    } else {
+      0.0
+    }
+  val percent = listenedPercent(listened, viewState.bookProgressDecimals)
+  // the time it really takes at the current speed
   val remaining =
     (viewState.bookDuration - viewState.bookPlayedTime) /
       viewState.playbackSpeed.coerceAtLeast(0.1F).toDouble()
@@ -71,18 +77,12 @@ internal fun BookProgress(
         color = colors.primary,
       )
       Spacer(Modifier.weight(1F))
-      val remainingText = formatTime(remaining.inWholeMilliseconds)
       Text(
         text =
-          if (viewState.playbackSpeed in 0.99F..1.01F) {
-            stringResource(R.string.playback_book_progress_remaining, remainingText)
-          } else {
-            stringResource(
-              R.string.playback_book_progress_remaining_at_speed,
-              remainingText,
-              speedFormat.format(viewState.playbackSpeed) + "×",
-            )
-          },
+          stringResource(
+            R.string.playback_book_progress_remaining,
+            formatTime(remaining.inWholeMilliseconds),
+          ),
         style = MaterialTheme.typography.labelLarge.copy(fontFeatureSettings = "tnum"),
         color = colors.onSurfaceVariant,
         maxLines = 1,
@@ -90,4 +90,22 @@ internal fun BookProgress(
       )
     }
   }
+}
+
+/**
+ * Rounds down, so a book only shows 100% once it's really over. The tiny nudge keeps a value like
+ * 0.29, which a double stores as 0.28999…, from showing as 28%.
+ */
+internal fun listenedPercent(
+  progress: Double,
+  decimals: Int,
+): String {
+  val scale = 10.0.pow(decimals + 2)
+  val truncated = floor(progress * scale + 1e-6) / scale
+  return NumberFormat.getPercentInstance()
+    .apply {
+      minimumFractionDigits = decimals
+      maximumFractionDigits = decimals
+    }
+    .format(truncated)
 }

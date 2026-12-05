@@ -462,7 +462,7 @@
     <string name="playback.action.rewind">Visszatekerés</string>
     <string name="playback.battery_optimization.action">Kikapcsolás</string>
     <string name="playback.battery_optimization.rationale">Az akkumulátoroptimalizálás leállíthatja a háttérben futó lejátszást.</string>
-    <string name="playback.book_progress.read">%1$s a könyvből</string>
+    <string name="playback.book_progress.read">%1$s meghallgatva</string>
     <string name="playback.book_progress.remaining">%1$s van hátra</string>
     <string name="playback.book_progress.remaining_at_speed">%1$s van hátra %2$s sebességgel</string>
     <string name="playback.chapter.counter">Fejezet: %1$d / %2$d</string>
@@ -556,6 +556,7 @@
     <string name="settings.playback.auto_rewind.off">Ki</string>
     <string name="settings.playback.auto_rewind.summary">Folytatáskor kicsit visszaugrik, hogy ne veszítse el a fonalat</string>
     <string name="settings.playback.auto_rewind.title">Automatikus visszatekerés</string>
+    <string name="settings.playback.book_progress_decimals.title">Meghallgatott százalék</string>
     <string name="settings.playback.chapter_remaining_at_speed.summary">Megmutatja, valójában mennyi ideig tart a fejezet hátralévő része a lejátszási sebességeden. Kapcsold ki, hogy normál sebességgel lásd az időt.</string>
     <string name="settings.playback.chapter_remaining_at_speed.title">Hátralévő idő a sebességeden</string>
     <string name="settings.playback.lock_screen_slider.summary">Tekerjen a fejezetben a lezárási képernyőről és az értesítésből. Kapcsolja ki, hogy egy véletlen érintés ne vigye el onnan, ahol tartott.</string>

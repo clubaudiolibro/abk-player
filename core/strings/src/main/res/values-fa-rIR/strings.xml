@@ -462,7 +462,7 @@
     <string name="playback.action.rewind">عقب بردن</string>
     <string name="playback.battery_optimization.action">خاموش کردن</string>
     <string name="playback.battery_optimization.rationale">بهینه‌سازی مصرف باتری ممکن است پخش را در پس‌زمینه متوقف کند.</string>
-    <string name="playback.book_progress.read">%1$s از کتاب</string>
+    <string name="playback.book_progress.read">%1$s شنیده‌شده</string>
     <string name="playback.book_progress.remaining">%1$s باقی‌مانده</string>
     <string name="playback.book_progress.remaining_at_speed">%1$s باقی‌مانده با سرعت %2$s</string>
     <string name="playback.chapter.counter">فصل %1$d از %2$d</string>
@@ -556,6 +556,7 @@
     <string name="settings.playback.auto_rewind.off">خاموش</string>
     <string name="settings.playback.auto_rewind.summary">هنگام ادامه کمی به عقب برمی‌گردد تا رشته‌ی داستان از دستتان نرود</string>
     <string name="settings.playback.auto_rewind.title">عقب بردن خودکار</string>
+    <string name="settings.playback.book_progress_decimals.title">درصد شنیده‌شده</string>
     <string name="settings.playback.chapter_remaining_at_speed.summary">نشان می‌دهد بقیهٔ فصل با سرعت پخش شما واقعاً چقدر طول می‌کشد. خاموشش کنید تا زمان را با سرعت عادی ببینید.</string>
     <string name="settings.playback.chapter_remaining_at_speed.title">زمان باقی‌مانده با سرعت شما</string>
     <string name="settings.playback.lock_screen_slider.summary">از صفحه قفل و اعلان، در فصل جلو و عقب بروید. خاموشش کنید تا یک لمس ناخواسته جایی را که بودید از دستتان نگیرد.</string>

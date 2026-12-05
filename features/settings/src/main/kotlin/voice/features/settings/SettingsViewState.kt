@@ -21,6 +21,8 @@ data class SettingsViewState(
   val autoRewind: Duration,
   val lockScreenSlider: Boolean,
   val chapterRemainingAtSpeed: Boolean,
+  /** Decimals of the listened percentage on the playback screen. */
+  val bookProgressDecimals: Int,
   val hiddenToolbarActions: Set<PlayerToolbarAction>,
   val appVersion: String,
   val useGrid: Boolean,
@@ -49,6 +51,7 @@ data class SettingsViewState(
         autoRewind = 2.seconds,
         lockScreenSlider = true,
         chapterRemainingAtSpeed = true,
+        bookProgressDecimals = 0,
         hiddenToolbarActions = setOf(PlayerToolbarAction.SkipSilence),
         appVersion = "1.2.3",
         useGrid = true,

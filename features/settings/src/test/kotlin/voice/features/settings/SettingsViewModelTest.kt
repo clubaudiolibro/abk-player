@@ -47,6 +47,7 @@ import voice.core.featureflag.MemoryFeatureFlag
 import voice.core.kioskmode.KioskModeDemoData
 import voice.core.kioskmode.KioskModeFeatureFlag
 import voice.core.playback.AutoRewindAmountStore
+import voice.core.playback.BookProgressDecimalsStore
 import voice.core.playback.ChapterRemainingAtSpeedStore
 import voice.core.playback.HiddenToolbarActionsStore
 import voice.core.playback.LockScreenSliderStore
@@ -79,6 +80,7 @@ class SettingsViewModelTest {
   private val seekTimeStore = MemoryDataStore(30.seconds)
   private val lockScreenSliderStore = MemoryDataStore(true)
   private val chapterRemainingAtSpeedStore = MemoryDataStore(true)
+  private val bookProgressDecimalsStore = MemoryDataStore(0)
   private val hiddenToolbarActionsStore = MemoryDataStore(emptySet<PlayerToolbarAction>())
   private val gridModeStore = MemoryDataStore(GridMode.GRID)
   private val sleepTimerPreferenceStore = MemoryDataStore(SleepTimerPreference.Default)
@@ -127,6 +129,7 @@ class SettingsViewModelTest {
       longSeekTimeStore = LongSeekTimeStore(MemoryDataStore(1.minutes)),
       lockScreenSliderStore = LockScreenSliderStore(lockScreenSliderStore),
       chapterRemainingAtSpeedStore = ChapterRemainingAtSpeedStore(chapterRemainingAtSpeedStore),
+      bookProgressDecimalsStore = BookProgressDecimalsStore(bookProgressDecimalsStore),
       hiddenToolbarActionsStore = HiddenToolbarActionsStore(hiddenToolbarActionsStore),
       navigator = navigator,
       appInfoProvider = appInfoProvider,
@@ -498,6 +501,29 @@ class SettingsViewModelTest {
 
         viewModel.toggleChapterRemainingAtSpeed()
         assertTrue(awaitItem().chapterRemainingAtSpeed)
+      }
+  }
+
+  @Test
+  fun `the listened percentage shows 0, 1 or 2 decimals, never more`() = scope.runTest {
+    backgroundScope
+      .launchMolecule(RecompositionMode.Immediate) {
+        viewModel.viewState()
+      }
+      .filterNotNull()
+      .test {
+        assertEquals(expected = 0, actual = awaitItem().bookProgressDecimals)
+
+        viewModel.setBookProgressDecimals(2)
+        assertEquals(expected = 2, actual = awaitItem().bookProgressDecimals)
+        assertEquals(expected = 2, actual = bookProgressDecimalsStore.data.first())
+
+        viewModel.setBookProgressDecimals(5)
+        runCurrent()
+        assertEquals(expected = 2, actual = bookProgressDecimalsStore.data.first())
+
+        viewModel.setBookProgressDecimals(1)
+        assertEquals(expected = 1, actual = awaitItem().bookProgressDecimals)
       }
   }
 

@@ -518,7 +518,7 @@
     <string name="playback.action.rewind">Dozadu</string>
     <string name="playback.battery_optimization.action">Vypnúť</string>
     <string name="playback.battery_optimization.rationale">Optimalizácia batérie môže zastaviť prehrávanie na pozadí.</string>
-    <string name="playback.book_progress.read">%1$s knihy</string>
+    <string name="playback.book_progress.read">%1$s vypočutých</string>
     <string name="playback.book_progress.remaining">Zostáva %1$s</string>
     <string name="playback.book_progress.remaining_at_speed">Zostáva %1$s pri %2$s</string>
     <string name="playback.chapter.counter">Kapitola %1$d z %2$d</string>
@@ -620,6 +620,7 @@
     <string name="settings.playback.auto_rewind.off">Vypnuté</string>
     <string name="settings.playback.auto_rewind.summary">Pri pokračovaní sa trochu vráti, aby ste nestratili niť</string>
     <string name="settings.playback.auto_rewind.title">Automaticky pretočiť dozadu</string>
+    <string name="settings.playback.book_progress_decimals.title">Percento vypočutého</string>
     <string name="settings.playback.chapter_remaining_at_speed.summary">Ukazuje, ako dlho zvyšok kapitoly naozaj potrvá pri tvojej rýchlosti prehrávania. Vypni to, ak chceš vidieť čas pri normálnej rýchlosti.</string>
     <string name="settings.playback.chapter_remaining_at_speed.title">Zostávajúci čas pri tvojej rýchlosti</string>
     <string name="settings.playback.lock_screen_slider.summary">Posúvajte sa v kapitole z uzamknutej obrazovky a upozornenia. Vypnite ho, aby náhodný dotyk nepresunul prehrávanie inam.</string>

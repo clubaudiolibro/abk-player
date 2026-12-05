@@ -4,9 +4,7 @@ package voice.features.settings.views
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.fadeIn
@@ -18,16 +16,12 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -51,9 +45,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.asComposePath
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
@@ -63,12 +55,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.graphics.shapes.Morph
-import androidx.graphics.shapes.toPath as toAndroidPath
 import voice.core.strings.R as StringsR
-import voice.core.ui.CheckBadge
 import voice.core.ui.MorphShape
 import voice.core.ui.R as UiR
 import voice.core.ui.ShapedIcon
@@ -104,25 +93,17 @@ internal fun AppearanceSection(
   ) {
     Column {
       SectionLabel(stringResource(StringsR.string.settings_appearance_theme_title))
-      Row(
-        modifier = Modifier.selectableGroup().padding(horizontal = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-      ) {
-        ThemeMode.entries.forEach { mode ->
-          ThemeModeTile(
-            modifier = Modifier.weight(1F),
-            themeMode = mode,
-            themeColorScheme = selectedColorScheme,
-            pureBlack = pureBlack,
-            selected = mode == themeMode,
-            onClick = { onThemeModeSelect(mode) },
-          )
-        }
-      }
+      IslandChoices(
+        options = ThemeMode.entries.map { it.label() },
+        selectedIndex = ThemeMode.entries.indexOf(themeMode),
+        onSelect = { onThemeModeSelect(ThemeMode.entries[it]) },
+        checkedContainerColor = MaterialTheme.colorScheme.primary,
+        checkedContentColor = MaterialTheme.colorScheme.onPrimary,
+      )
       // it only changes the dark theme
       AnimatedVisibility(visible = themeMode != ThemeMode.Light) {
         IslandSwitchRow(
-          modifier = Modifier.padding(top = 12.dp),
+          modifier = Modifier.padding(top = 4.dp),
           title = stringResource(StringsR.string.settings_appearance_pure_black_title),
           checked = pureBlack,
           onCheckedChange = { onPureBlackToggle() },
@@ -132,6 +113,7 @@ internal fun AppearanceSection(
               shape = MaterialShapes.Cookie12Sided,
               containerColor = MaterialTheme.colorScheme.primary,
               contentColor = MaterialTheme.colorScheme.onPrimary,
+              size = IslandIconSize,
             )
           },
           summary = {
@@ -139,12 +121,12 @@ internal fun AppearanceSection(
           },
         )
       }
-      Spacer(Modifier.height(24.dp))
+      Spacer(Modifier.height(12.dp))
       SectionLabel(stringResource(StringsR.string.settings_appearance_color_scheme_title))
       FlowRow(
         modifier = Modifier.selectableGroup().padding(horizontal = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
       ) {
         ThemeColorScheme.entries
           .filter { it != ThemeColorScheme.Dynamic || dynamicColorAvailable }
@@ -156,10 +138,10 @@ internal fun AppearanceSection(
             )
           }
       }
-      Spacer(Modifier.height(16.dp))
+      Spacer(Modifier.height(8.dp))
       SelectedColorScheme(selectedColorScheme)
       IslandSwitchRow(
-        modifier = Modifier.padding(top = 12.dp),
+        modifier = Modifier.padding(top = 4.dp),
         title = stringResource(StringsR.string.settings_appearance_cover_colors_title),
         checked = coverColors,
         onCheckedChange = { onCoverColorsToggle() },
@@ -169,6 +151,7 @@ internal fun AppearanceSection(
             shape = MaterialShapes.Flower,
             containerColor = MaterialTheme.colorScheme.primary,
             contentColor = MaterialTheme.colorScheme.onPrimary,
+            size = IslandIconSize,
           )
         },
         summary = {
@@ -182,98 +165,11 @@ internal fun AppearanceSection(
 @Composable
 private fun SectionLabel(text: String) {
   IslandLabel(
-    modifier = Modifier.padding(bottom = 12.dp),
+    modifier = Modifier.padding(bottom = 8.dp),
     text = text,
   )
 }
 
-@Composable
-private fun ThemeModeTile(
-  themeMode: ThemeMode,
-  themeColorScheme: ThemeColorScheme,
-  pureBlack: Boolean,
-  selected: Boolean,
-  onClick: () -> Unit,
-  modifier: Modifier = Modifier,
-) {
-  val light = rememberThemeColorScheme(themeColorScheme, dark = false)
-  val dark = rememberThemeColorScheme(themeColorScheme, dark = true, pureBlack = pureBlack)
-  val playPath = remember { MaterialShapes.Cookie9Sided.toAndroidPath().asComposePath() }
-  val playIconPath = remember { playIconPath() }
-  val splitPath = remember { Path() }
-  val scale by
-    animateFloatAsState(
-      targetValue = if (selected) 1F else 0.92F,
-      animationSpec = spring(dampingRatio = 0.45F, stiffness = Spring.StiffnessMediumLow),
-      label = "tileScale",
-    )
-  val borderWidth by
-    animateDpAsState(
-      targetValue = if (selected) 3.dp else 1.dp,
-      animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
-      label = "tileBorderWidth",
-    )
-  val borderColor by
-    animateColorAsState(
-      targetValue =
-        if (selected) MaterialTheme.colorScheme.primary
-        else MaterialTheme.colorScheme.outlineVariant,
-      label = "tileBorderColor",
-    )
-  val shape = MaterialTheme.shapes.largeIncreased
-  Column(
-    modifier =
-      modifier
-        .clip(MaterialTheme.shapes.large)
-        .selectable(
-          selected = selected,
-          onClick = onClick,
-          role = Role.RadioButton,
-        ),
-    horizontalAlignment = Alignment.CenterHorizontally,
-  ) {
-    Box(
-      modifier =
-        Modifier.fillMaxWidth().aspectRatio(0.75F).graphicsLayer {
-          scaleX = scale
-          scaleY = scale
-        },
-    ) {
-      Canvas(
-        Modifier.fillMaxSize().clip(shape).border(borderWidth, borderColor, shape),
-      ) {
-        when (themeMode) {
-          ThemeMode.Light -> drawMiniScreen(light, playPath, playIconPath)
-          ThemeMode.Dark -> drawMiniScreen(dark, playPath, playIconPath)
-          ThemeMode.FollowSystem -> {
-            drawMiniScreen(light, playPath, playIconPath)
-            splitPath.reset()
-            splitPath.moveTo(size.width, 0F)
-            splitPath.lineTo(size.width, size.height)
-            splitPath.lineTo(0F, size.height)
-            splitPath.close()
-            clipPath(splitPath) {
-              drawMiniScreen(dark, playPath, playIconPath)
-            }
-          }
-        }
-      }
-      CheckBadge(
-        visible = selected,
-        modifier = Modifier.align(Alignment.TopEnd).padding(8.dp),
-      )
-    }
-    Spacer(Modifier.height(8.dp))
-    Text(
-      text = themeMode.label(),
-      style = MaterialTheme.typography.labelLarge,
-      color = LocalContentColor.current.copy(alpha = if (selected) 1F else 0.7F),
-      textAlign = TextAlign.Center,
-    )
-  }
-}
-
-/** A cover, a title, a progress bar and a play button. Just enough to look like Voice. */
 private fun DrawScope.drawMiniScreen(
   colors: ColorScheme,
   playPath: Path,
@@ -353,7 +249,7 @@ private fun PaletteSwatch(
   val label = themeColorScheme.label()
   Box(
     modifier =
-      Modifier.size(56.dp)
+      Modifier.size(44.dp)
         .clip(CircleShape)
         .selectable(
           selected = selected,
@@ -402,14 +298,14 @@ private fun PaletteSwatch(
       exit = scaleOut() + fadeOut(),
     ) {
       Box(
-        modifier = Modifier.size(28.dp).background(colors.primaryContainer, CircleShape),
+        modifier = Modifier.size(24.dp).background(colors.primaryContainer, CircleShape),
         contentAlignment = Alignment.Center,
       ) {
         Icon(
           painter = painterResource(UiR.drawable.ic_check),
           contentDescription = null,
           tint = colors.onPrimaryContainer,
-          modifier = Modifier.size(18.dp),
+          modifier = Modifier.size(16.dp),
         )
       }
     }

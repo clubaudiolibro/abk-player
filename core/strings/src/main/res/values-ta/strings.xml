@@ -462,7 +462,7 @@
     <string name="playback.action.rewind">பின்னோக்கி</string>
     <string name="playback.battery_optimization.action">முடக்கு</string>
     <string name="playback.battery_optimization.rationale">பேட்டரி சேமிப்பு காரணமாகப் பின்னணியில் இயக்கம் நின்றுவிடக்கூடும்.</string>
-    <string name="playback.book_progress.read">புத்தகத்தின் %1$s</string>
+    <string name="playback.book_progress.read">%1$s கேட்கப்பட்டது</string>
     <string name="playback.book_progress.remaining">%1$s மீதமுள்ளது</string>
     <string name="playback.book_progress.remaining_at_speed">%2$s வேகத்தில் %1$s மீதமுள்ளது</string>
     <string name="playback.chapter.counter">அத்தியாயம் %1$d / %2$d</string>
@@ -556,6 +556,7 @@
     <string name="settings.playback.auto_rewind.off">ஆஃப்</string>
     <string name="settings.playback.auto_rewind.summary">மீண்டும் தொடங்கும்போது சற்று பின்னோக்கிச் செல்லும், அதனால் நீங்கள் கதையின் இழையை இழக்க மாட்டீர்கள்</string>
     <string name="settings.playback.auto_rewind.title">தானாகப் பின்னோக்கி</string>
+    <string name="settings.playback.book_progress_decimals.title">கேட்ட சதவீதம்</string>
     <string name="settings.playback.chapter_remaining_at_speed.summary">உங்கள் இயக்க வேகத்தில் அத்தியாயத்தின் மீதி உண்மையில் எவ்வளவு நேரம் ஆகும் என்பதைக் காட்டுகிறது. சாதாரண வேகத்தில் நேரத்தைப் பார்க்க இதை முடக்கவும்.</string>
     <string name="settings.playback.chapter_remaining_at_speed.title">உங்கள் வேகத்தில் மீதமுள்ள நேரம்</string>
     <string name="settings.playback.lock_screen_slider.summary">பூட்டுத் திரையிலும் அறிவிப்பிலும் அத்தியாயத்தில் முன்னும் பின்னும் செல்லலாம். தவறுதலாகத் தொட்டாலும் நீங்கள் கேட்ட இடம் மாறாமல் இருக்க இதை முடக்கவும்.</string>

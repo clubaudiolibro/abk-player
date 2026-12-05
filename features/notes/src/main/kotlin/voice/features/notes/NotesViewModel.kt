@@ -4,6 +4,7 @@ import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -19,12 +20,16 @@ import kotlinx.coroutines.launch
 import voice.core.common.DispatcherProvider
 import voice.core.common.MainScope
 import voice.core.data.store.NotesStore
+import voice.core.playback.PlayerController
+import voice.core.playback.playstate.PlayStateManager
 import voice.navigation.Navigator
 
 @Inject
 class NotesViewModel(
   private val notesStore: NotesStore,
   private val navigator: Navigator,
+  private val player: PlayerController,
+  private val playStateManager: PlayStateManager,
   dispatcherProvider: DispatcherProvider,
 ) {
 
@@ -55,6 +60,27 @@ class NotesViewModel(
 
   private suspend fun save(text: String) {
     notesStore.updateData { text }
+  }
+
+  @Composable
+  internal fun playing(): Boolean {
+    val playState by playStateManager.playStateFlow.collectAsState()
+    return playState is PlayStateManager.PlayState.Playing
+  }
+
+  internal fun playPause() {
+    player.playPause()
+  }
+
+  internal fun skip(
+    forward: Boolean,
+    long: Boolean,
+  ) {
+    when {
+      long -> player.longSkip(forward)
+      forward -> player.fastForward()
+      else -> player.rewind()
+    }
   }
 
   internal fun onCloseClick() {

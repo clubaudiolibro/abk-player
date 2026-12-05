@@ -51,6 +51,7 @@ import voice.core.data.store.CurrentBookStore
 import voice.core.featureflag.MemoryFeatureFlag
 import voice.core.kioskmode.KioskModeDemoData
 import voice.core.kioskmode.KioskModeFeatureFlag
+import voice.core.playback.BookProgressDecimalsStore
 import voice.core.playback.ChapterRemainingAtSpeedStore
 import voice.core.playback.CurrentBookResolver
 import voice.core.playback.HiddenToolbarActionsStore
@@ -173,6 +174,7 @@ class BookPlayViewModelTest {
       seekTimeStore = SeekTimeStore(MemoryDataStore(20.seconds)),
       longSeekTimeStore = LongSeekTimeStore(MemoryDataStore(1.minutes)),
       chapterRemainingAtSpeedStore = ChapterRemainingAtSpeedStore(MemoryDataStore(true)),
+      bookProgressDecimalsStore = BookProgressDecimalsStore(MemoryDataStore(0)),
       hiddenToolbarActionsStore = HiddenToolbarActionsStore(MemoryDataStore(emptySet())),
       bookId = book.id,
       dispatcherProvider =
@@ -1122,6 +1124,7 @@ class BookPlayViewModelTest {
       longSeekTimeStore = LongSeekTimeStore(MemoryDataStore(1.minutes)),
       chapterRemainingAtSpeedStore =
         ChapterRemainingAtSpeedStore(MemoryDataStore(chapterRemainingAtSpeed)),
+      bookProgressDecimalsStore = BookProgressDecimalsStore(MemoryDataStore(0)),
       hiddenToolbarActionsStore = HiddenToolbarActionsStore(MemoryDataStore(emptySet())),
       bookId = book.id,
       dispatcherProvider =

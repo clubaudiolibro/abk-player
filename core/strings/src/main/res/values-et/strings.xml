@@ -462,7 +462,7 @@
     <string name="playback.action.rewind">Keri tagasi</string>
     <string name="playback.battery_optimization.action">Lülita välja</string>
     <string name="playback.battery_optimization.rationale">Aku optimeerimine võib taasesituse taustal katkestada.</string>
-    <string name="playback.book_progress.read">%1$s raamatust</string>
+    <string name="playback.book_progress.read">%1$s kuulatud</string>
     <string name="playback.book_progress.remaining">%1$s jäänud</string>
     <string name="playback.book_progress.remaining_at_speed">%1$s jäänud kiirusel %2$s</string>
     <string name="playback.chapter.counter">Peatükk %1$d/%2$d</string>
@@ -556,6 +556,7 @@
     <string name="settings.playback.auto_rewind.off">Väljas</string>
     <string name="settings.playback.auto_rewind.summary">Jätkamisel kerib veidi tagasi, et sa järge ei kaotaks</string>
     <string name="settings.playback.auto_rewind.title">Automaatne tagasikerimine</string>
+    <string name="settings.playback.book_progress_decimals.title">Kuulatud protsent</string>
     <string name="settings.playback.chapter_remaining_at_speed.summary">Näitab, kui kaua peatüki ülejäänud osa sinu esituskiirusel tegelikult kestab. Lülita välja, et näha aega tavakiirusel.</string>
     <string name="settings.playback.chapter_remaining_at_speed.title">Järelejäänud aeg sinu kiirusel</string>
     <string name="settings.playback.lock_screen_slider.summary">Keri peatükis lukustuskuvalt ja teavitusest. Lülita see välja, et juhuslik puudutus sind järjest välja ei viiks.</string>

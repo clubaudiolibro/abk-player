@@ -13,6 +13,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -20,7 +21,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -30,6 +34,8 @@ import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.ToggleButton
+import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -40,9 +46,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import voice.core.ui.R as UiR
 
 /** Content lines up with the title when it keeps [IslandContentPadding] to the island's edges. */
@@ -60,15 +68,18 @@ internal fun SettingsIsland(
     color = containerColor,
     contentColor = contentColor,
   ) {
-    Column(Modifier.padding(vertical = 20.dp)) {
+    Column(Modifier.padding(vertical = 16.dp)) {
       IslandTitle(title)
-      Spacer(Modifier.height(12.dp))
+      Spacer(Modifier.height(8.dp))
       content()
     }
   }
 }
 
 internal val IslandContentPadding = 24.dp
+
+/** The icons at the start of the rows. */
+internal val IslandIconSize = 36.dp
 
 @Composable
 internal fun IslandTitle(
@@ -198,21 +209,21 @@ private fun IslandRowLayout(
 ) {
   Row(
     modifier =
-      modifier.fillMaxWidth().heightIn(min = 72.dp).padding(horizontal = 12.dp, vertical = 8.dp),
+      modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 12.dp, vertical = 6.dp),
     verticalAlignment = Alignment.CenterVertically,
-    horizontalArrangement = Arrangement.spacedBy(16.dp),
+    horizontalArrangement = Arrangement.spacedBy(14.dp),
   ) {
     leading()
     Column(
       modifier = Modifier.weight(1F),
-      verticalArrangement = Arrangement.spacedBy(2.dp),
+      verticalArrangement = Arrangement.spacedBy(1.dp),
     ) {
       Text(
         text = title,
         style = titleStyle,
       )
       if (summary != null) {
-        ProvideTextStyle(MaterialTheme.typography.bodyMedium) {
+        ProvideTextStyle(MaterialTheme.typography.bodySmall) {
           CompositionLocalProvider(
             LocalContentColor provides LocalContentColor.current.copy(alpha = 0.8F),
             content = summary,
@@ -221,6 +232,53 @@ private fun IslandRowLayout(
       }
     }
     trailing()
+  }
+}
+
+/** Connected buttons to pick one of a few options, as wide as the island. */
+@Composable
+internal fun IslandChoices(
+  options: List<String>,
+  selectedIndex: Int,
+  onSelect: (Int) -> Unit,
+  modifier: Modifier = Modifier,
+  checkedContainerColor: Color = MaterialTheme.colorScheme.secondary,
+  checkedContentColor: Color = MaterialTheme.colorScheme.onSecondary,
+) {
+  Row(
+    modifier = modifier.fillMaxWidth().padding(horizontal = IslandContentPadding).selectableGroup(),
+    horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+  ) {
+    options.forEachIndexed { index, option ->
+      ToggleButton(
+        checked = index == selectedIndex,
+        onCheckedChange = { onSelect(index) },
+        modifier = Modifier.weight(1F).semantics { role = Role.RadioButton },
+        shapes =
+          when (index) {
+            0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+            options.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+            else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+          },
+        colors =
+          ToggleButtonDefaults.colors(
+            containerColor = MaterialTheme.colorScheme.surfaceBright,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            checkedContainerColor = checkedContainerColor,
+            checkedContentColor = checkedContentColor,
+          ),
+        contentPadding = PaddingValues(horizontal = 4.dp),
+      ) {
+        val style = MaterialTheme.typography.labelLarge
+        Text(
+          text = option,
+          style = style,
+          maxLines = 1,
+          softWrap = false,
+          autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = style.fontSize),
+        )
+      }
+    }
   }
 }
 

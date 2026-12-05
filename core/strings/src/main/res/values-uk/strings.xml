@@ -518,7 +518,7 @@
     <string name="playback.action.rewind">Перемотати назад</string>
     <string name="playback.battery_optimization.action">Вимкнути</string>
     <string name="playback.battery_optimization.rationale">Оптимізація батареї може зупинити відтворення у фоновому режимі.</string>
-    <string name="playback.book_progress.read">%1$s книги</string>
+    <string name="playback.book_progress.read">%1$s прослухано</string>
     <string name="playback.book_progress.remaining">Залишилося %1$s</string>
     <string name="playback.book_progress.remaining_at_speed">Залишилося %1$s при %2$s</string>
     <string name="playback.chapter.counter">Розділ %1$d з %2$d</string>
@@ -620,6 +620,7 @@
     <string name="settings.playback.auto_rewind.off">Вимкнено</string>
     <string name="settings.playback.auto_rewind.summary">Під час відновлення трохи відмотує назад, щоб ви не втратили нитку</string>
     <string name="settings.playback.auto_rewind.title">Автовідмотування назад</string>
+    <string name="settings.playback.book_progress_decimals.title">Відсоток прослуханого</string>
     <string name="settings.playback.chapter_remaining_at_speed.summary">Показує, скільки насправді триватиме решта розділу за вашої швидкості відтворення. Вимкніть, щоб бачити час за звичайної швидкості.</string>
     <string name="settings.playback.chapter_remaining_at_speed.title">Залишок часу з урахуванням швидкості</string>
     <string name="settings.playback.lock_screen_slider.summary">Перемотуйте розділ з екрана блокування та сповіщення. Вимкніть, щоб випадковий дотик не відвів вас від місця, де ви зупинилися.</string>

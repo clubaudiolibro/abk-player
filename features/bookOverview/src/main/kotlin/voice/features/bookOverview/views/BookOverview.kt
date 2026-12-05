@@ -334,7 +334,6 @@ internal fun BookOverview(
         onAuthorLongClick = onAuthorLongClick,
         onPlayClick = onPlayButtonClick,
         onPermissionBugCardClick = onPermissionBugCardClick,
-        onListeningClick = onListeningClick,
         onSurveyClick = onSurveyClick,
         onSurveyDismiss = onSurveyDismiss,
         onSupportCardClick = onSupportCardClick,

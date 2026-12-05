@@ -54,6 +54,7 @@ import voice.core.ui.ThemeColorScheme
 import voice.core.ui.VoiceTheme
 import voice.core.ui.rememberAnimationClock
 import voice.features.settings.SettingsViewState
+import voice.features.settings.views.IslandIconSize
 import voice.features.settings.views.IslandSwitchRow
 import voice.features.settings.views.TimePickerDialog
 
@@ -99,7 +100,7 @@ internal fun AutoSleepTimerSection(
           val timeFormatter = rememberLocalTimeFormatter()
           IslandSwitchRow(
             title = stringResource(StringsR.string.settings_auto_sleep_timer_title),
-            titleStyle = MaterialTheme.typography.titleLargeEmphasized,
+            titleStyle = MaterialTheme.typography.titleMediumEmphasized,
             checked = night,
             onCheckedChange = onEnabledChange,
             leading = {
@@ -108,6 +109,7 @@ internal fun AutoSleepTimerSection(
                 shape = MaterialShapes.Cookie7Sided,
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary,
+                size = IslandIconSize,
               )
             },
             summary = {
@@ -151,7 +153,7 @@ internal fun AutoSleepTimerSection(
           AnimatedVisibility(visible = night) {
             ShakeHint()
           }
-          Spacer(Modifier.height(12.dp))
+          Spacer(Modifier.height(4.dp))
         }
       }
     }
@@ -177,7 +179,7 @@ private fun TimeTile(
       label = "timeTileAlpha",
     )
   val timeFormatter = rememberLocalTimeFormatter()
-  Column(
+  Row(
     modifier =
       modifier
         .graphicsLayer { this.alpha = alpha }
@@ -189,17 +191,18 @@ private fun TimeTile(
           role = Role.Button,
           onClick = { showTimePicker = true },
         )
-        .padding(16.dp),
+        .padding(horizontal = 12.dp, vertical = 10.dp),
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(10.dp),
   ) {
     ShapedIcon(
       icon = icon,
       shape = shape,
       containerColor = iconContainerColor,
       contentColor = iconContentColor,
-      size = 40.dp,
+      size = 32.dp,
     )
-    Spacer(Modifier.height(12.dp))
-    val style = MaterialTheme.typography.headlineMediumEmphasized
+    val style = MaterialTheme.typography.titleLargeEmphasized
     Text(
       text = timeFormatter.format(time),
       style = style,
@@ -226,7 +229,7 @@ private fun TimeTile(
 @Composable
 private fun ShakeHint() {
   Row(
-    modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 16.dp),
+    modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 10.dp),
     horizontalArrangement = Arrangement.spacedBy(12.dp),
     verticalAlignment = Alignment.CenterVertically,
   ) {

@@ -462,7 +462,7 @@
     <string name="playback.action.rewind">रिवाइंड</string>
     <string name="playback.battery_optimization.action">बंद करें</string>
     <string name="playback.battery_optimization.rationale">बैटरी ऑप्टिमाइज़ेशन की वजह से बैकग्राउंड में प्लेबैक रुक सकता है।</string>
-    <string name="playback.book_progress.read">पुस्तक का %1$s</string>
+    <string name="playback.book_progress.read">%1$s सुना गया</string>
     <string name="playback.book_progress.remaining">%1$s बाकी</string>
     <string name="playback.book_progress.remaining_at_speed">%2$s पर %1$s बाकी</string>
     <string name="playback.chapter.counter">%2$d में से अध्याय %1$d</string>
@@ -556,6 +556,7 @@
     <string name="settings.playback.auto_rewind.off">बंद</string>
     <string name="settings.playback.auto_rewind.summary">फिर से शुरू करने पर थोड़ा पीछे जाता है, ताकि आप कहानी का सिरा न खोएँ</string>
     <string name="settings.playback.auto_rewind.title">ऑटो रिवाइंड</string>
+    <string name="settings.playback.book_progress_decimals.title">सुना गया प्रतिशत</string>
     <string name="settings.playback.chapter_remaining_at_speed.summary">दिखाता है कि आपकी प्लेबैक गति पर अध्याय का बाकी हिस्सा वास्तव में कितना समय लेगा। सामान्य गति पर समय देखने के लिए इसे बंद करें।</string>
     <string name="settings.playback.chapter_remaining_at_speed.title">आपकी गति पर बचा समय</string>
     <string name="settings.playback.lock_screen_slider.summary">लॉक स्क्रीन और सूचना से खींचकर अध्याय में आगे-पीछे जाएँ। बंद करने पर गलती से छूने से आपकी जगह नहीं खोएगी।</string>

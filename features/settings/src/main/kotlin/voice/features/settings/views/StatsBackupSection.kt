@@ -104,6 +104,7 @@ internal fun StatsBackupSection(
           shape = MaterialShapes.Cookie4Sided,
           containerColor = colors.primaryContainer,
           contentColor = colors.onPrimaryContainer,
+          size = IslandIconSize,
         )
       },
     )
@@ -116,6 +117,7 @@ internal fun StatsBackupSection(
           shape = MaterialShapes.Clover4Leaf,
           containerColor = colors.tertiaryContainer,
           contentColor = colors.onTertiaryContainer,
+          size = IslandIconSize,
         )
       },
     )
@@ -138,6 +140,7 @@ internal fun StatsBackupSection(
           shape = MaterialShapes.Pill,
           containerColor = colors.secondaryContainer,
           contentColor = colors.onSecondaryContainer,
+          size = IslandIconSize,
         )
       },
     )
@@ -172,6 +175,7 @@ internal fun StatsBackupSection(
             shape = MaterialShapes.Sunny,
             containerColor = colors.primaryContainer,
             contentColor = colors.onPrimaryContainer,
+            size = IslandIconSize,
           )
         },
       )
@@ -187,6 +191,7 @@ internal fun StatsBackupSection(
           shape = MaterialShapes.Cookie9Sided,
           containerColor = colors.tertiaryContainer,
           contentColor = colors.onTertiaryContainer,
+          size = IslandIconSize,
         )
       },
     )
