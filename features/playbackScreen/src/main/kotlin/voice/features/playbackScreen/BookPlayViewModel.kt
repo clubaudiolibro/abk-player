@@ -415,7 +415,8 @@ class BookPlayViewModel(
                 BookPlayDialogViewState.SelectChapterDialog.ItemViewState(
                   number = number,
                   name = chapterMark.displayName(number, chapterCount),
-                  duration = formatChapterDuration(chapterMark.durationMs),
+                  // a mark ends on its last millisecond
+                  duration = formatChapterDuration(chapterMark.endMs - chapterMark.startMs + 1),
                 )
               }
             },
