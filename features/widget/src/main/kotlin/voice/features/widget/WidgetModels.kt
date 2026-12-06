@@ -59,13 +59,22 @@ internal data class NowPlayingBook(
   val chapterNumber: Int,
   val chapterCount: Int,
   val progress: Float,
-  val remaining: Duration,
+  val timeLeft: TimeLeft,
   val duration: Duration,
   val speed: Float,
   val playing: Boolean,
   val finished: Boolean,
   val sleepTimerEnd: SleepTimerEnd?,
 )
+
+/** The time left in the book, at the playback speed. */
+internal sealed interface TimeLeft {
+
+  data class Paused(val left: Duration) : TimeLeft
+
+  /** While playing, the widget counts down to the end on its own. */
+  data class Counting(val endsAt: Instant) : TimeLeft
+}
 
 /** When a running sleep timer stops playback, rounded to the minute as the widgets show minutes. */
 internal sealed interface SleepTimerEnd {
@@ -104,8 +113,8 @@ internal data class ShelfBook(
 internal const val SHELF_MAX_BOOKS = 5
 
 /**
- * The position only counts in whole minutes, so a playing book changes the widget once a minute and
- * not with every position update.
+ * The progress only counts whole minutes, so a playing book changes the widget once a minute and
+ * not with every position update. The time left counts down on its own while playing.
  */
 internal fun nowPlayingBook(
   book: Book,
@@ -127,9 +136,16 @@ internal fun nowPlayingBook(
     chapterNumber = chapterNumber.coerceAtLeast(1),
     chapterCount = chapterCount,
     progress = progress(position, book.duration),
-    remaining =
-      ((book.duration - position).coerceAtLeast(0).milliseconds / speed.atSpeed())
-        .roundUpToMinutes(),
+    timeLeft =
+      if (playing) {
+        TimeLeft.Counting(
+          Instant.fromEpochSeconds(
+            ((now + book.timeLeftAtSpeed()).toEpochMilliseconds() + 500) / 1000,
+          ),
+        )
+      } else {
+        TimeLeft.Paused(book.timeLeftAtSpeed())
+      },
     duration = book.duration.milliseconds,
     speed = speed,
     playing = playing,
@@ -203,6 +219,9 @@ private fun progress(
 // the same rule the library uses to show a book as completed
 internal fun Book.finished(): Boolean =
   position > 0 && position >= duration - 5.seconds.inWholeMilliseconds
+
+internal fun Book.timeLeftAtSpeed(): Duration =
+  (duration - position).coerceAtLeast(0).milliseconds / content.playbackSpeed.atSpeed()
 
 private fun Float.atSpeed(): Double = coerceAtLeast(0.1F).toDouble()
 

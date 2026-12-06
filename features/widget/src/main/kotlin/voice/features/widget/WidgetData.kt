@@ -7,6 +7,7 @@ import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
@@ -14,7 +15,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
@@ -56,6 +56,7 @@ class WidgetData(
   private val coverColorsStore: CoverColorsStore,
   private val coverSeedColors: CoverSeedColors,
   private val images: WidgetImages,
+  private val clock: Clock,
   scope: CoroutineScope,
 ) {
 
@@ -82,21 +83,23 @@ class WidgetData(
           flowOf(null)
         } else {
           combine(
-            bookRepository.flow(id).distinctUntilChangedBy { book ->
-              book?.let { Triple(it.content.withoutPlaybackNoise(), it.custom, it.finished()) }
-            },
-            playing,
-            refreshWhilePlaying(),
-            lastPlaybackSpeedStore.data,
-          ) { book, playing, _, defaultSpeed ->
-            if (book != null && playing) {
-                // the stored position lags behind while playing
-                currentBookResolver.value.book(id) ?: book
-              } else {
-                book
-              }
-              ?.withDefaultSpeed { defaultSpeed }
-          }
+              bookRepository.flow(id),
+              playing,
+              refreshWhilePlaying(),
+              lastPlaybackSpeedStore.data,
+            ) { book, playing, tick, defaultSpeed ->
+              val shown =
+                if (book != null && playing) {
+                    // the stored position lags behind while playing
+                    currentBookResolver.value.book(id) ?: book
+                  } else {
+                    book
+                  }
+                  ?.withDefaultSpeed { defaultSpeed }
+              WidgetBookSnapshot(shown, playing, tick, clock.now())
+            }
+            .distinctUntilChanged(::sameOnWidget)
+            .map { it.book }
         }
       }
       .shareIn(scope, sharing, replay = 1)
@@ -110,7 +113,7 @@ class WidgetData(
         libraryEmpty(),
       ) { book, playing, sleepTimerState, colorSettings, libraryEmpty ->
         NowPlayingModel(
-          book = book?.let { nowPlayingBook(it, playing, sleepTimerState, Clock.System.now()) },
+          book = book?.let { nowPlayingBook(it, playing, sleepTimerState, clock.now()) },
           libraryEmpty = libraryEmpty,
           colorSettings = colorSettings,
         )
@@ -204,11 +207,42 @@ class WidgetData(
   }
 }
 
+private class WidgetBookSnapshot(
+  val book: Book?,
+  val playing: Boolean,
+  val tick: Int,
+  val at: Instant,
+)
+
+/**
+ * While playing, the time left counts down on its own, so the position only matters when it jumps,
+ * like after a skip, and for the minute the rest of the widget shows.
+ */
+private fun sameOnWidget(
+  old: WidgetBookSnapshot,
+  new: WidgetBookSnapshot,
+): Boolean {
+  if (old.playing != new.playing || old.tick != new.tick) return false
+  val oldBook = old.book
+  val newBook = new.book
+  if (oldBook == null || newBook == null) return oldBook == newBook
+  if (oldBook.custom != newBook.custom || oldBook.finished() != newBook.finished()) return false
+  return if (new.playing) {
+    oldBook.content.withoutPlaybackNoise() == newBook.content.withoutPlaybackNoise() &&
+      (old.at + oldBook.timeLeftAtSpeed() - (new.at + newBook.timeLeftAtSpeed())).absoluteValue <
+        2.seconds
+  } else {
+    oldBook.content.withoutLastPlayed() == newBook.content.withoutLastPlayed()
+  }
+}
+
 // the position is saved several times a second while playing, but the widgets only show minutes
 private fun BookContent.withoutPlaybackNoise(): BookContent =
+  withoutLastPlayed().copy(positionInChapter = positionInChapter / 60_000)
+
+// whether the book was played stays, because a book that never was shows the last speed
+private fun BookContent.withoutLastPlayed(): BookContent =
   copy(
-    positionInChapter = positionInChapter / 60_000,
-    // whether the book was played stays, because a book that never was shows the last speed
     lastPlayedAt =
       if (lastPlayedAt == Instant.fromEpochMilliseconds(0)) lastPlayedAt
       else Instant.DISTANT_FUTURE,

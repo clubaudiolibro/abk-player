@@ -39,12 +39,17 @@ class ChapterSheetTest {
           dialogState =
             SelectChapterDialog(
               listOf(
-                SelectChapterDialog.ItemViewState(number = 1, name = "Arrival", time = "0:00"),
-                SelectChapterDialog.ItemViewState(number = 2, name = "Departure", time = "2:00"),
+                SelectChapterDialog.ItemViewState(number = 1, name = "Arrival", duration = "02:00"),
+                SelectChapterDialog.ItemViewState(
+                  number = 2,
+                  name = "Departure",
+                  duration = "03:00",
+                ),
               ),
             ),
           currentChapterNumber = currentChapterNumber,
           playing = false,
+          currentChapterProgress = 0.5F,
           onChapterClick = {},
           onDismiss = {},
         )
@@ -84,12 +89,17 @@ class ChapterSheetTest {
           dialogState =
             SelectChapterDialog(
               listOf(
-                SelectChapterDialog.ItemViewState(number = 1, name = "Prologue", time = "0:00"),
-                SelectChapterDialog.ItemViewState(number = 2, name = name, time = "2:00"),
+                SelectChapterDialog.ItemViewState(
+                  number = 1,
+                  name = "Prologue",
+                  duration = "02:00",
+                ),
+                SelectChapterDialog.ItemViewState(number = 2, name = name, duration = "03:00"),
               ),
             ),
           currentChapterNumber = 1,
           playing = false,
+          currentChapterProgress = 0.5F,
           onChapterClick = {},
           onDismiss = {},
         )

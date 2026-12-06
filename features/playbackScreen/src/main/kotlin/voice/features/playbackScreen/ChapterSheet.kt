@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -29,8 +30,9 @@ import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
@@ -46,6 +48,8 @@ internal fun ChapterSheet(
   dialogState: BookPlayDialogViewState.SelectChapterDialog,
   currentChapterNumber: Int,
   playing: Boolean,
+  /** How much of the current chapter was played, from 0 to 1. */
+  currentChapterProgress: Float,
   onChapterClick: (number: Int) -> Unit,
   onDismiss: () -> Unit,
 ) {
@@ -89,6 +93,7 @@ internal fun ChapterSheet(
           active = index == selectedIndex,
           played = selectedIndex >= 0 && index < selectedIndex,
           playing = playing,
+          progress = currentChapterProgress,
           shape = segmentedShape(index = index, count = items.size),
           onClick = { onChapterClick(chapter.number) },
         )
@@ -103,6 +108,7 @@ private fun ChapterItem(
   active: Boolean,
   played: Boolean,
   playing: Boolean,
+  progress: Float,
   shape: Shape,
   onClick: () -> Unit,
   modifier: Modifier = Modifier,
@@ -113,54 +119,82 @@ private fun ChapterItem(
   Surface(
     onClick = onClick,
     modifier =
-      modifier.fillMaxWidth().semantics {
+      modifier.fillMaxWidth().alpha(if (played) PLAYED_ALPHA else 1F).semantics {
         selected = active
         if (active) contentDescription = currentDescription
       },
     shape = shape,
-    color = if (active) colors.primaryContainer else colors.surfaceContainerHigh,
+    color =
+      if (active) {
+        colors.primaryContainer.copy(alpha = 0.35F).compositeOver(colors.surfaceContainerHigh)
+      } else {
+        colors.surfaceContainerHigh
+      },
     contentColor = if (active) colors.onPrimaryContainer else colors.onSurface,
   ) {
-    Row(
-      modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
-      verticalAlignment = Alignment.CenterVertically,
-    ) {
-      Box(
-        modifier =
-          Modifier.size(44.dp)
-            .background(
-              color = if (active) colors.primary else colors.secondaryContainer,
-              shape = if (active) MaterialShapes.Cookie9Sided.toShape() else CircleShape,
-            ),
-        contentAlignment = Alignment.Center,
-      ) {
-        if (active) {
-          NowPlayingBars(playing = playing, color = colors.onPrimary)
-        } else {
-          Text(
-            text = chapter.number.toString(),
-            style = MaterialTheme.typography.labelLargeEmphasized,
-            color = colors.onSecondaryContainer,
+    Box {
+      if (active) {
+        // the played part of the chapter fills the row from the start
+        Box(Modifier.matchParentSize()) {
+          Box(
+            Modifier.fillMaxHeight()
+              .fillMaxWidth(progress.coerceIn(0F, 1F))
+              .background(colors.primaryContainer),
           )
         }
       }
-      Spacer(Modifier.width(16.dp))
-      val nameStyle =
-        if (active) MaterialTheme.typography.titleMediumEmphasized
-        else MaterialTheme.typography.bodyLarge
-      Text(
-        modifier = Modifier.weight(1F),
-        text =
-          chapter.name ?: stringResource(StringsR.string.playback_chapter_unnamed, chapter.number),
-        style = if (chapter.name != null) nameStyle.bookText() else nameStyle,
-        color = if (played) colors.onSurfaceVariant else Color.Unspecified,
-      )
-      Spacer(Modifier.width(12.dp))
-      Text(
-        text = chapter.time,
-        style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum"),
-        color = if (active) colors.onPrimaryContainer else colors.onSurfaceVariant,
-      )
+      ChapterRow(chapter = chapter, active = active, playing = playing)
     }
   }
 }
+
+@Composable
+private fun ChapterRow(
+  chapter: BookPlayDialogViewState.SelectChapterDialog.ItemViewState,
+  active: Boolean,
+  playing: Boolean,
+) {
+  val colors = MaterialTheme.colorScheme
+  Row(
+    modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
+    verticalAlignment = Alignment.CenterVertically,
+  ) {
+    Box(
+      modifier =
+        Modifier.size(44.dp)
+          .background(
+            color = if (active) colors.primary else colors.secondaryContainer,
+            shape = if (active) MaterialShapes.Cookie9Sided.toShape() else CircleShape,
+          ),
+      contentAlignment = Alignment.Center,
+    ) {
+      if (active) {
+        NowPlayingBars(playing = playing, color = colors.onPrimary)
+      } else {
+        Text(
+          text = chapter.number.toString(),
+          style = MaterialTheme.typography.labelLargeEmphasized,
+          color = colors.onSecondaryContainer,
+        )
+      }
+    }
+    Spacer(Modifier.width(16.dp))
+    val nameStyle =
+      if (active) MaterialTheme.typography.titleMediumEmphasized
+      else MaterialTheme.typography.bodyLarge
+    Text(
+      modifier = Modifier.weight(1F),
+      text =
+        chapter.name ?: stringResource(StringsR.string.playback_chapter_unnamed, chapter.number),
+      style = if (chapter.name != null) nameStyle.bookText() else nameStyle,
+    )
+    Spacer(Modifier.width(12.dp))
+    Text(
+      text = chapter.duration,
+      style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum"),
+      color = if (active) colors.onPrimaryContainer else colors.onSurfaceVariant,
+    )
+  }
+}
+
+private const val PLAYED_ALPHA = 0.45F
