@@ -315,7 +315,6 @@ private fun ArtLayout(
   actions: WidgetActions,
 ) {
   val size = LocalSize.current
-  val context = LocalContext.current
   val playSize = (min(size.width, size.height) * 0.32F).coerceIn(40.dp, 64.dp)
   Box(
     modifier =
@@ -349,10 +348,11 @@ private fun ArtLayout(
       verticalAlignment = Alignment.Bottom,
     ) {
       Column(modifier = GlanceModifier.defaultWeight()) {
-        TitleText(
-          text = context.formatTimeLeft(book.remaining, compact = true),
+        TimeLeftText(
+          timeLeft = book.timeLeft,
           color = White,
           fontSize = 15.sp,
+          bold = true,
         )
         Spacer(GlanceModifier.height(6.dp))
         ProgressWave(
@@ -502,7 +502,11 @@ private fun HeroProgress(
         } else {
           Spacer(GlanceModifier.defaultWeight())
         }
-        SubtitleText(text = context.formatTimeLeft(book.remaining), fontSize = 12.sp)
+        TimeLeftText(
+          timeLeft = book.timeLeft,
+          fontSize = 12.sp,
+          color = GlanceTheme.colors.onSurfaceVariant,
+        )
       }
     }
   }
@@ -570,7 +574,11 @@ private fun Subtitle(
           },
       )
     compact || book.chapterName == null ->
-      SubtitleText(text = context.formatTimeLeft(book.remaining, compact = compact))
+      TimeLeftText(
+        timeLeft = book.timeLeft,
+        fontSize = 13.sp,
+        color = GlanceTheme.colors.onSurfaceVariant,
+      )
     else ->
       SubtitleText(
         text =

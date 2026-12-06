@@ -382,32 +382,32 @@ class BookPlayViewModelTest {
           BookPlayDialogViewState.SelectChapterDialog.ItemViewState(
             number = 1,
             name = "Chapter Start",
-            time = "0:00",
+            duration = "02:00",
           ),
           BookPlayDialogViewState.SelectChapterDialog.ItemViewState(
             number = 2,
             name = "Middle Section",
-            time = "2:00",
+            duration = "02:00",
           ),
           BookPlayDialogViewState.SelectChapterDialog.ItemViewState(
             number = 3,
             name = null,
-            time = "4:00",
+            duration = "01:00",
           ),
           BookPlayDialogViewState.SelectChapterDialog.ItemViewState(
             number = 4,
             name = "Chapter Start",
-            time = "5:00",
+            duration = "02:00",
           ),
           BookPlayDialogViewState.SelectChapterDialog.ItemViewState(
             number = 5,
             name = "Middle Section",
-            time = "7:00",
+            duration = "02:00",
           ),
           BookPlayDialogViewState.SelectChapterDialog.ItemViewState(
             number = 6,
             name = null,
-            time = "9:00",
+            duration = "01:00",
           ),
         ),
       actual = dialogState.items,

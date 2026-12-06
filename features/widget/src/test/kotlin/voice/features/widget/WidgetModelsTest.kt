@@ -47,7 +47,7 @@ class WidgetModelsTest {
   }
 
   @Test
-  fun `time left is at the playback speed and the position only counts in whole minutes`() {
+  fun `time left is at the playback speed and to the second, the progress counts whole minutes`() {
     val first = chapter(duration = 30.minutes.inWholeMilliseconds)
     val second = chapter(duration = 30.minutes.inWholeMilliseconds)
     val book =
@@ -58,21 +58,21 @@ class WidgetModelsTest {
         speed = 2F,
       )
 
-    val nowPlaying = nowPlayingBook(book, playing = true, SleepTimerState.Disabled, now)
+    val nowPlaying = nowPlayingBook(book, playing = false, SleepTimerState.Disabled, now)
 
-    assertEquals(10.minutes, nowPlaying.remaining)
+    assertEquals(TimeLeft.Paused(9.minutes + 50.seconds), nowPlaying.timeLeft)
     assertEquals(40F / 60F, nowPlaying.progress)
     assertEquals(60.minutes, nowPlaying.duration)
   }
 
   @Test
-  fun `time left rounds up to whole minutes`() {
-    val single = chapter(duration = (2.minutes + 30.seconds).inWholeMilliseconds)
-    val book = book(chapters = listOf(single))
+  fun `playing, the time left counts down to the end of the book`() {
+    val single = chapter(duration = 30.minutes.inWholeMilliseconds)
+    val book = book(chapters = listOf(single), positionInChapter = 10.minutes.inWholeMilliseconds)
 
     assertEquals(
-      3.minutes,
-      nowPlayingBook(book, playing = false, SleepTimerState.Disabled, now).remaining,
+      TimeLeft.Counting(now + 20.minutes),
+      nowPlayingBook(book, playing = true, SleepTimerState.Disabled, now).timeLeft,
     )
   }
 

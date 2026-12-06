@@ -5,8 +5,13 @@ import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertIs
 import kotlin.test.assertTrue
+import kotlin.time.Clock
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.Instant
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
@@ -28,6 +33,7 @@ class WidgetDataTest {
   private val chapter = chapter(duration = 600_000)
   private val currentBook = MutableStateFlow<Book?>(null)
   private val playStateManager = PlayStateManager()
+  private val clock = TestClock()
 
   // the end and 10 seconds before it are in the same minute, which is all the widget shows
   private val tenSecondsBeforeTheEnd = 589_999L
@@ -67,12 +73,41 @@ class WidgetDataTest {
     widgetData().nowPlaying.test {
       assertFalse(awaitItem().book!!.finished)
 
+      clock.now += 10.seconds
       currentBook.value = book(positionInChapter = theEnd)
       runCurrent()
       expectNoEvents()
 
       playStateManager.playState = PlayStateManager.PlayState.Paused
       assertTrue(awaitItem().book!!.finished)
+    }
+  }
+
+  @Test
+  fun `playing, a skip back moves the countdown`() = scope.runTest {
+    currentBook.value = book(positionInChapter = theEnd)
+    playStateManager.playState = PlayStateManager.PlayState.Playing(bookId)
+
+    widgetData().nowPlaying.test {
+      val before = assertIs<TimeLeft.Counting>(awaitItem().book!!.timeLeft)
+
+      currentBook.value = book(positionInChapter = tenSecondsBeforeTheEnd)
+
+      val after = assertIs<TimeLeft.Counting>(awaitItem().book!!.timeLeft)
+      assertEquals(before.endsAt + 10.seconds, after.endsAt)
+    }
+  }
+
+  @Test
+  fun `paused, a skip within the same minute changes the time left`() = scope.runTest {
+    currentBook.value = book(positionInChapter = 0)
+
+    widgetData().nowPlaying.test {
+      assertEquals(TimeLeft.Paused(600.seconds), awaitItem().book!!.timeLeft)
+
+      currentBook.value = book(positionInChapter = 30_000)
+
+      assertEquals(TimeLeft.Paused(570.seconds), awaitItem().book!!.timeLeft)
     }
   }
 
@@ -95,6 +130,13 @@ class WidgetDataTest {
       coverColorsStore = CoverColorsStore(MemoryDataStore(false)),
       coverSeedColors = mockk(),
       images = mockk(),
+      clock = clock,
       scope = backgroundScope,
     )
+}
+
+private class TestClock : Clock {
+  var now: Instant = Instant.parse("2026-12-06T10:00:00Z")
+
+  override fun now(): Instant = now
 }

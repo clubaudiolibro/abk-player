@@ -116,6 +116,12 @@ fun BookPlayScreen(bookId: BookId) {
           dialogState = dialogState,
           currentChapterNumber = viewState.chapterNumber,
           playing = viewState.playing,
+          currentChapterProgress =
+            if (viewState.duration.isPositive()) {
+              (viewState.playedTime / viewState.duration).toFloat()
+            } else {
+              0F
+            },
           onChapterClick = viewModel::onChapterClick,
           onDismiss = viewModel::dismissDialog,
         )
