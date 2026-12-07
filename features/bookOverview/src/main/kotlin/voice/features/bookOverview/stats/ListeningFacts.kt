@@ -1,11 +1,11 @@
 package voice.features.bookOverview.stats
 
 import androidx.compose.runtime.Immutable
-import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.Month
 import java.time.temporal.ChronoUnit
 import kotlin.math.ceil
+import kotlin.math.roundToInt
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.milliseconds
@@ -26,6 +26,21 @@ internal data class StatsBookViewState(
 )
 
 internal fun Book.toStatsBook() = StatsBookViewState(id, name, coverUrl, inLibrary = true)
+
+internal enum class DayPart(val hours: List<Int>) {
+  Morning((5..11).toList()),
+  Afternoon((12..16).toList()),
+  Evening((17..21).toList()),
+  Night(listOf(22, 23, 0, 1, 2, 3, 4)),
+}
+
+internal fun List<Duration>.share(hours: Iterable<Int>): Double {
+  val all = fold(Duration.ZERO, Duration::plus)
+  if (all == Duration.ZERO) return 0.0
+  return hours.fold(Duration.ZERO) { sum, hour -> sum + this[hour] } / all
+}
+
+internal fun Double.percent(): Int = (this * 100).roundToInt()
 
 @Immutable
 internal sealed interface WideFact {
@@ -70,22 +85,10 @@ internal sealed interface SmallFact {
 
   data class LongestStretch(val listened: Duration) : SmallFact
 
-  data class YourDay(val day: DayOfWeek) : SmallFact
-
   data class Streak(
     val current: Int,
     val longest: Int,
   ) : SmallFact
-}
-
-internal fun <T> List<T>.pick(
-  day: LocalDate,
-  count: Int,
-): List<T> {
-  if (size <= count) return this
-  return List(count) { Math.floorMod(day.toEpochDay() * count + it, size) }
-    .sorted()
-    .map { this[it] }
 }
 
 internal fun PeriodStats.whenYouListen(): WideFact.WhenYouListen? =
@@ -158,11 +161,6 @@ internal fun PeriodStats.saved(): SmallFact.Saved? =
 
 internal fun PeriodStats.longestStretch(): SmallFact.LongestStretch? =
   SmallFact.LongestStretch(longestStretch).takeIf { longestStretch >= 1.hours }
-
-internal fun PeriodStats.yourDay(kind: PeriodKind): SmallFact.YourDay? {
-  if (kind == PeriodKind.Week || weeks < 4) return null
-  return SmallFact.YourDay(weekdays.maxBy { it.value }.key)
-}
 
 internal fun streak(
   sessions: List<ListeningSession>,

@@ -66,9 +66,6 @@ internal data class PeriodStats(
   val bars: List<Duration>,
   val finished: List<Finish>,
   val hours: List<Duration>,
-  val workdayHours: List<Duration>,
-  val weekdays: Map<DayOfWeek, Duration>,
-  val weeks: Int,
   val longestStretch: Duration,
   val books: Map<BookId, Duration>,
 ) {
@@ -129,34 +126,12 @@ internal fun Period.stats(
         .map { (_, finishes) -> finishes.maxBy { it.day } }
         .sortedByDescending { it.day },
     hours = inPeriod.hours(),
-    workdayHours = inPeriod.filter { it.day().dayOfWeek < DayOfWeek.SATURDAY }.hours(),
-    weekdays = inPeriod.groupBy { it.day().dayOfWeek }.mapValues { it.value.listened() },
-    weeks =
-      listenedDays.distinctBy { it.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)) }.size,
     longestStretch = (inPeriod.maxOfOrNull { it.listenedMillis } ?: 0).milliseconds,
     books = inPeriod.groupBy { it.bookId }.mapValues { it.value.listened() },
   )
 }
 
 internal fun List<ListeningSession>.listened(): Duration = sumOf { it.listenedMillis }.milliseconds
-
-internal fun Period.countedDays(
-  firstDay: LocalDate,
-  today: LocalDate,
-): Int =
-  ChronoUnit.DAYS.between(maxOf(start, firstDay), minOf(end, today.plusDays(1)))
-    .toInt()
-    .coerceAtLeast(1)
-
-internal fun Period.habitDays(
-  sessions: List<ListeningSession>,
-  firstDay: LocalDate,
-  today: LocalDate,
-): Int {
-  // like the streak, today counts only from its first listening
-  val open = today in this && sessions.none { it.day() == today && it.listenedMillis > 0 }
-  return countedDays(firstDay, today) - if (open) 1 else 0
-}
 
 private const val HOUR_MILLIS = 3_600_000L
 

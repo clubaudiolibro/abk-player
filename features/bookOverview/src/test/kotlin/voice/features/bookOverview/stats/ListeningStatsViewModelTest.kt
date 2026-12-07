@@ -16,8 +16,7 @@ import kotlin.test.Test
 import kotlin.test.assertContains
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
-import kotlin.test.assertIs
-import kotlin.test.assertNotEquals
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.time.Clock
@@ -612,311 +611,110 @@ class ListeningStatsViewModelTest {
   }
 
   @Test
-  fun `a week with 5 h, 70 percent of it between 22_00 and 5_00, open the week, You are a night owl, 70 percent of your listening is at night`() =
-    runTest {
-      sessions.value =
-        listening(monday, 22, 105.minutes) +
-          listening(monday.plusDays(1), 22, 105.minutes) +
-          listening(monday.plusDays(2), 12, 90.minutes)
-
-      assertEquals(expected = ListenerName.NightOwl(percent = 70), actual = state().name)
-    }
-
-  @Test
-  fun `a week with 5 h, 45 percent of it between 5_00 and 9_00, open the week, You are an early bird`() =
-    runTest {
-      sessions.value =
-        listening(monday, 6, 75.minutes) +
-          listening(monday.plusDays(1), 6, 1.hours) +
-          listening(monday.plusDays(2), 12, 165.minutes)
-
-      assertEquals(expected = ListenerName.EarlyBird(percent = 45), actual = state().name)
-    }
-
-  @Test
-  fun `a week with 14 h, open the week, You are an audiomaniac, 2h on an average day`() = runTest {
-    at(sunday, 12)
-    sessions.value = List(5) { listening(monday.plusDays(it.toLong()), 10, 168.minutes) }.flatten()
-
-    assertEquals(expected = ListenerName.Audiomaniac(perDay = 2.hours), actual = state().name)
-  }
-
-  @Test
-  fun `a week with one stretch of 3 h 10 min, open the week, You are a marathon listener, 3h 10m in one go`() =
-    runTest {
-      sessions.value = listOf(session(monday.atHour(10), 190.minutes))
-
-      assertEquals(
-        expected = ListenerName.MarathonListener(stretch = 190.minutes),
-        actual = state().name,
-      )
-    }
-
-  @Test
-  fun `a week with listening only on Monday to Friday, half at 7_00 and half at 17_00, open the week, You are a commuter`() =
-    runTest {
-      at(sunday.minusDays(1), 12)
-      sessions.value =
-        List(5) {
-            val day = monday.plusDays(it.toLong())
-            listening(day, 7, 30.minutes) + listening(day, 17, 30.minutes)
-          }
-          .flatten()
-
-      // half at 7:00 also makes an early bird, so each of the two names has its day
-      assertEquals(
-        expected = setOf(ListenerName.EarlyBird(percent = 50), ListenerName.Commuter),
-        actual = setOf(state().name, stateTomorrow().name),
-      )
-    }
-
-  @Test
-  fun `a week with 5 h on Saturday, and 10 min on Monday at 8_00 and on Wednesday at 17_00, open the week, no commuter`() =
-    runTest {
-      val saturday = monday.plusDays(5)
-      at(saturday, 20)
-      sessions.value =
-        listening(monday, 8, 10.minutes) +
-          listening(monday.plusDays(2), 17, 10.minutes) +
-          listening(saturday, 12, 5.hours)
-
-      assertEquals(
-        expected = ListenerName.PartOfDay(DayPart.Afternoon, percent = 94),
-        actual = state().name,
-      )
-    }
-
-  @Test
-  fun `a week with 3 books, 1 h each, open the week, You are a juggler, 3 books at the same time`() =
-    runTest {
-      sessions.value =
-        List(3) { listening(monday.plusDays(it.toLong()), 12, 1.hours, BookId("book$it")) }
-          .flatten()
-
-      assertEquals(expected = ListenerName.Juggler(books = 3), actual = state().name)
-    }
-
-  @Test
-  fun `a year with 3 books, 1 h each, open the year, no juggler`() = runTest {
-    sessions.value =
-      List(3) { listening(LocalDate.of(2026, 3 + it, 2), 12, 1.hours, BookId("book$it")) }.flatten()
-    viewModel.onKindClick(PeriodKind.Year)
-
-    assertEquals(
-      expected = ListenerName.PartOfDay(DayPart.Afternoon, percent = 100),
-      actual = state().name,
-    )
-  }
-
-  @Test
-  fun `a week with 2 books of 1 h and a book of 20 min, open the week, no juggler`() = runTest {
-    sessions.value =
-      listening(monday, 12, 1.hours, BookId("a")) +
-        listening(monday.plusDays(1), 12, 1.hours, BookId("b")) +
-        listening(monday.plusDays(2), 12, 20.minutes, BookId("c"))
-
-    assertEquals(
-      expected = ListenerName.PartOfDay(DayPart.Afternoon, percent = 100),
-      actual = state().name,
-    )
-  }
-
-  @Test
-  fun `a week with 4 h at 1,5x, open the week, You are a speedster, You listen at 1,5x`() =
-    runTest {
-      sessions.value =
-        listening(monday, 12, 2.hours, speed = 1.5) +
-          listening(monday.plusDays(1), 12, 2.hours, speed = 1.5)
-
-      assertEquals(expected = ListenerName.Speedster(speed = 1.5F), actual = state().name)
-    }
-
-  @Test
-  fun `a month with 10 h, 7 h of it on Saturdays and Sundays, open the month, You are a weekend listener`() =
-    runTest {
-      val november = LocalDate.of(2026, 11, 1)
-      sessions.value =
-        listening(november.withDayOfMonth(3), 12, 90.minutes) +
-          listening(november.withDayOfMonth(7), 12, 2.hours) +
-          listening(november.withDayOfMonth(8), 12, 2.hours) +
-          listening(november.withDayOfMonth(10), 12, 90.minutes) +
-          listening(november.withDayOfMonth(14), 12, 90.minutes) +
-          listening(november.withDayOfMonth(15), 12, 90.minutes)
-      viewModel.onKindClick(PeriodKind.Month)
-
-      assertEquals(expected = ListenerName.WeekendListener(percent = 70), actual = state().name)
-    }
-
-  @Test
-  fun `Saturday, 3 h today and none on the days before, open the week, no weekend listener`() =
-    runTest {
-      val saturday = monday.plusDays(5)
-      at(saturday, 20)
-      sessions.value =
-        listening(monday.minusWeeks(2), 8, 30.minutes) + listening(saturday, 12, 3.hours)
-
-      assertEquals(
-        expected = ListenerName.PartOfDay(DayPart.Afternoon, percent = 100),
-        actual = state().name,
-      )
-    }
-
-  @Test
-  fun `Thursday, listening on Monday to Thursday, open the week, no creature of habit`() = runTest {
-    at(monday.plusDays(3), 12)
-    sessions.value = List(4) { listening(monday.plusDays(it.toLong()), 10, 30.minutes) }.flatten()
-
-    assertEquals(
-      expected = ListenerName.PartOfDay(DayPart.Morning, percent = 100),
-      actual = state().name,
-    )
-  }
-
-  @Test
-  fun `Friday morning, listening on Monday to Thursday, none yet today, open the week, no creature of habit`() =
-    runTest {
-      at(today, 8)
-      sessions.value = List(4) { listening(monday.plusDays(it.toLong()), 10, 30.minutes) }.flatten()
-
-      assertEquals(
-        expected = ListenerName.PartOfDay(DayPart.Morning, percent = 100),
-        actual = state().name,
-      )
-    }
-
-  @Test
-  fun `Saturday morning, listening on Monday to Friday, none yet today, open the week, You are a creature of habit`() =
-    runTest {
-      at(monday.plusDays(5), 8)
-      sessions.value = List(5) { listening(monday.plusDays(it.toLong()), 10, 30.minutes) }.flatten()
-
-      assertEquals(expected = ListenerName.CreatureOfHabit, actual = state().name)
-    }
-
-  @Test
-  fun `a full week with listening on each day, open the week, You are a creature of habit`() =
-    runTest {
-      at(sunday, 12)
-      sessions.value = List(7) { listening(monday.plusDays(it.toLong()), 10, 30.minutes) }.flatten()
-
-      assertEquals(expected = ListenerName.CreatureOfHabit, actual = state().name)
-    }
-
-  @Test
-  fun `a week with 4 h, most of it between 12_00 and 17_00, and no other name true, open the week, You are an afternoon listener`() =
-    runTest {
-      sessions.value =
-        listening(monday, 13, 90.minutes) +
-          listening(monday.plusDays(1), 13, 90.minutes) +
-          listening(monday.plusDays(2), 18, 1.hours)
-
-      assertEquals(
-        expected = ListenerName.PartOfDay(DayPart.Afternoon, percent = 75),
-        actual = state().name,
-      )
-    }
-
-  @Test
-  fun `a week with 1 h 30 min, open the week, no name tile`() = runTest {
-    sessions.value = listening(monday, 12, 90.minutes)
-
-    assertNull(state().name)
-  }
-
-  @Test
-  fun `a week where night owl and juggler are true, open the week today, and again tomorrow, night owl today, juggler tomorrow`() =
-    runTest {
-      at(monday.plusDays(3), 12)
-      nightOwlAndJuggler()
-
-      assertEquals(expected = ListenerName.NightOwl(percent = 100), actual = state().name)
-      assertEquals(expected = ListenerName.Juggler(books = 3), actual = stateTomorrow().name)
-    }
-
-  @Test
-  fun `a week where night owl and juggler are true, open the week two times on one day, the same name`() =
-    runTest {
-      nightOwlAndJuggler()
-
-      assertEquals(expected = state().name, actual = state().name)
-    }
-
-  @Test
-  fun `a week with 5 true facts, open the week today, and again tomorrow, one wide and two small facts today, other facts tomorrow`() =
+  fun `a week with 5 true facts, open the week today, and again tomorrow, all 5 facts both days`() =
     runTest {
       fiveFacts(monday)
-
-      val days = listOf(state(), stateTomorrow(), stateTomorrow())
-
-      days.forEach { assertEquals(expected = 2, actual = it.smallFacts.size) }
-      assertNotEquals(illegal = days[0].wideFact, actual = days[1].wideFact)
-      assertNotEquals(illegal = days[0].smallFacts, actual = days[1].smallFacts)
-      assertEquals(expected = 2, actual = days.mapNotNull { it.wideFact }.toSet().size)
-      assertEquals(expected = 3, actual = days.flatMap { it.smallFacts }.toSet().size)
-    }
-
-  @Test
-  fun `a week with 3 true facts, open the week today, and again tomorrow, the same 3 facts`() =
-    runTest {
-      sessions.value =
-        listOf(session(monday.atHour(12), 90.minutes)) +
-          listening(monday.plusDays(2), 12, 45.minutes)
 
       val today = state()
       val tomorrow = stateTomorrow()
 
-      assertIs<WideFact.WhenYouListen>(today.wideFact)
+      assertEquals(
+        expected = listOf(WideFact.WhenYouListen::class, WideFact.MostListened::class),
+        actual = today.wideFacts.map { it::class },
+      )
       assertEquals(
         expected =
-          listOf(SmallFact.LongestDay(90.minutes, monday), SmallFact.LongestStretch(90.minutes)),
+          listOf(
+            SmallFact.LongestDay(90.minutes, monday),
+            SmallFact.Saved(45.minutes, speed = 1.33F),
+            SmallFact.LongestStretch(90.minutes),
+          ),
         actual = today.smallFacts,
       )
-      assertEquals(expected = today.wideFact, actual = tomorrow.wideFact)
+      assertEquals(expected = today.wideFacts, actual = tomorrow.wideFacts)
       assertEquals(expected = today.smallFacts, actual = tomorrow.smallFacts)
     }
 
   @Test
-  fun `a week with 2 wide facts and 1 small fact, open the week today, and again tomorrow, the small fact stays and the wide tile alternates`() =
+  fun `a book in progress at 10 percent, 30 min 2 days ago and 30 min today, open the screen, one line from 0 to 10 percent`() =
     runTest {
-      val a = inLibrary(book(time = 0))
-      val b = inLibrary(book(time = 0))
+      val book = inLibrary(bookWith9HoursLeft())
       sessions.value =
-        listOf(session(monday.atHour(12), 90.minutes, bookId = a.id)) +
-          listening(monday, 15, 45.minutes, b.id)
+        listening(today.minusDays(2), 8, 30.minutes, book.id) +
+          listening(today, 8, 30.minutes, book.id)
 
-      val days = listOf(state(), stateTomorrow(), stateTomorrow())
-
-      days.forEach {
-        assertEquals(
-          expected = listOf<SmallFact>(SmallFact.LongestStretch(90.minutes)),
-          actual = it.smallFacts,
-        )
-      }
       assertEquals(
-        expected = setOf(WideFact.WhenYouListen::class, WideFact.MostListened::class),
-        actual = days.take(2).map { it.wideFact!!::class }.toSet(),
+        expected =
+          PaceViewState(
+            start = today.minusDays(3),
+            today = today,
+            books =
+              listOf(
+                BookPaceViewState(
+                  book.toStatsBook(),
+                  from = 0,
+                  progress = listOf(0F, 0.05F, 0.05F, 0.1F),
+                ),
+              ),
+          ),
+        actual = state().pace,
       )
-      assertEquals(expected = days[0].wideFact, actual = days[2].wideFact)
     }
 
   @Test
-  fun `a week with a name and 5 true facts, 3 weeks ago, open it today, and again tomorrow, it rotates like the current week`() =
+  fun `2 books in progress and a book not started, open the screen, one line for each book in progress, the furthest first`() =
     runTest {
-      fiveFacts(monday.minusWeeks(3))
-      repeat(3) { viewModel.onEarlierClick() }
+      val near = inLibrary(bookWith9HoursLeft())
+      val far =
+        inLibrary(
+          book(
+            chapters = listOf(chapter(duration = 10.hours.inWholeMilliseconds)),
+            time = 5.hours.inWholeMilliseconds,
+          ),
+        )
+      val notStarted = inLibrary(book(time = 0))
+      sessions.value =
+        listening(today.minusDays(5), 8, 30.minutes, near.id) +
+          listening(today, 8, 1.hours, far.id) +
+          listening(today, 12, 30.minutes, notStarted.id)
 
-      val today = state()
-      val tomorrow = stateTomorrow()
+      val pace = assertNotNull(state().pace)
 
-      assertEquals(expected = monday.minusWeeks(3), actual = today.period.start)
-      assertEquals(
-        expected = ListenerName.PartOfDay(DayPart.Afternoon, percent = 100),
-        actual = today.name,
-      )
-      assertEquals(expected = 2, actual = today.smallFacts.size)
-      assertNotEquals(illegal = today.wideFact, actual = tomorrow.wideFact)
-      assertNotEquals(illegal = today.smallFacts, actual = tomorrow.smallFacts)
+      assertEquals(expected = today.minusDays(6), actual = pace.start)
+      assertEquals(expected = listOf(far.id, near.id), actual = pace.books.map { it.book.id })
+      assertEquals(expected = 5, actual = pace.books[0].from)
+      assertEquals(expected = listOf(0.4F, 0.5F), actual = pace.books[0].progress)
     }
+
+  @Test
+  fun `a book in progress, first played 100 days ago, open the screen, the chart starts 60 days ago`() =
+    runTest {
+      val book = inLibrary(bookWith9HoursLeft())
+      sessions.value =
+        listening(today.minusDays(100), 8, 30.minutes, book.id) +
+          listening(today, 8, 30.minutes, book.id)
+
+      val pace = assertNotNull(state().pace)
+
+      assertEquals(expected = today.minusDays(PACE_DAYS - 1L), actual = pace.start)
+      assertEquals(expected = PACE_DAYS, actual = pace.books.single().progress.size)
+    }
+
+  @Test
+  fun `no book in progress, open the screen, no chart`() = runTest {
+    sessions.value = listening(today, 8, 30.minutes)
+
+    assertNull(state().pace)
+  }
+
+  @Test
+  fun `a book in progress, open last week, no chart`() = runTest {
+    val book = inLibrary(bookWith9HoursLeft())
+    sessions.value = listening(today, 8, 30.minutes, book.id)
+    viewModel.onEarlierClick()
+
+    assertNull(state().pace)
+  }
 
   @Test
   fun `Wednesday, 4 h this week, 2 h 40 min from Monday to Wednesday last week, the change shows, +1h 20m, more than last week`() =
@@ -1070,8 +868,8 @@ class ListeningStatsViewModelTest {
     val today = state()
     val tomorrow = stateTomorrow()
 
-    assertIs<WideFact.WhenYouListen>(today.wideFact)
-    assertIs<WideFact.WhenYouListen>(tomorrow.wideFact)
+    assertNull(today.wide<WideFact.MostListened>())
+    assertNull(tomorrow.wide<WideFact.MostListened>())
   }
 
   @Test
@@ -1081,10 +879,9 @@ class ListeningStatsViewModelTest {
       val b = inLibrary(book(time = 0))
       sessions.value = listening(monday, 8, 3.hours, a.id) + listening(monday, 14, 1.hours, b.id)
 
-      // it shares the wide tile with "When you listen", so it shows on one of two days
-      assertContains(
-        listOf(state().wideFact, stateTomorrow().wideFact),
-        WideFact.MostListened(a.toStatsBook(), listened = 3.hours),
+      assertEquals(
+        expected = WideFact.MostListened(a.toStatsBook(), listened = 3.hours),
+        actual = state().wide<WideFact.MostListened>(),
       )
     }
 
@@ -1094,7 +891,7 @@ class ListeningStatsViewModelTest {
     val b = inLibrary(book(time = 0))
     sessions.value = listening(monday, 8, 1.hours, a.id) + listening(monday, 14, 30.minutes, b.id)
 
-    val fact = assertIs<WideFact.MostListened>(state().wideFact)
+    val fact = assertNotNull(state().wide<WideFact.MostListened>())
     assertTrue(fact.book.inLibrary)
     viewModel.onBookClick(fact.book.id)
 
@@ -1114,7 +911,7 @@ class ListeningStatsViewModelTest {
             StatsBookViewState(removed.id, "Dune", cover = null, inLibrary = false),
             listened = 1.hours,
           ),
-        actual = state().wideFact,
+        actual = state().wide<WideFact.MostListened>(),
       )
     }
 
@@ -1132,7 +929,7 @@ class ListeningStatsViewModelTest {
             day = today.plusDays(4),
             today = today,
           ),
-        actual = state().wideFact,
+        actual = state().wide<WideFact.Forecast>(),
       )
     }
 
@@ -1149,7 +946,7 @@ class ListeningStatsViewModelTest {
           day = today.plusDays(2),
           today = today,
         ),
-      actual = state().wideFact,
+      actual = state().wide<WideFact.Forecast>(),
     )
   }
 
@@ -1161,7 +958,7 @@ class ListeningStatsViewModelTest {
       listening(today.minusDays(14), 8, 30.minutes, book.id) +
         listening(monday, 8, 95.minutes, book.id)
 
-    assertNull(state().wideFact)
+    assertNull(state().wide<WideFact.Forecast>())
   }
 
   @Test
@@ -1173,7 +970,7 @@ class ListeningStatsViewModelTest {
           listening(monday.minusDays(6), 8, 1.hours, book.id) +
           listening(monday, 8, 64.minutes, book.id)
 
-      val fact = assertIs<WideFact.Forecast>(state().wideFact)
+      val fact = assertNotNull(state().wide<WideFact.Forecast>())
       assertEquals(expected = today.plusDays(60), actual = fact.day)
     }
 
@@ -1182,7 +979,7 @@ class ListeningStatsViewModelTest {
     val book = inLibrary(bookWith9HoursLeft())
     sessions.value = listening(today.minusDays(14), 8, 2.hours, book.id)
 
-    assertNull(state().wideFact)
+    assertNull(state().wide<WideFact.Forecast>())
     assertNull(forecast(sessions.value, listOf(book), today.minusDays(14), today))
   }
 
@@ -1195,7 +992,7 @@ class ListeningStatsViewModelTest {
         List(5) { listening(LocalDate.of(2026, 11, 1 + it), 8, 20.minutes, book.id) }.flatten()
       viewModel.onKindClick(PeriodKind.Month)
 
-      assertNull(state().wideFact)
+      assertNull(state().wide<WideFact.Forecast>())
     }
 
   @Test
@@ -1214,7 +1011,7 @@ class ListeningStatsViewModelTest {
           listening(monday.minusDays(3), 8, 2.hours, b.id) +
           listening(today.minusDays(1), 8, 30.minutes, b.id)
 
-      assertNull(state().wideFact)
+      assertNull(state().wide<WideFact.Forecast>())
     }
 
   @Test
@@ -1227,7 +1024,7 @@ class ListeningStatsViewModelTest {
           listening(monday.minusDays(2), 8, 2.hours, hidden.id) +
           listening(monday, 8, 30.minutes, hidden.id)
 
-      val fact = assertIs<WideFact.Forecast>(state().wideFact)
+      val fact = assertNotNull(state().wide<WideFact.Forecast>())
       assertEquals(expected = shown.id, actual = fact.book.id)
     }
 
@@ -1241,7 +1038,7 @@ class ListeningStatsViewModelTest {
         listening(monday.minusDays(1), 8, 2.hours, a.id) +
         listening(monday, 8, 30.minutes, b.id)
 
-    val fact = assertIs<WideFact.Forecast>(state().wideFact)
+    val fact = assertNotNull(state().wide<WideFact.Forecast>())
     assertEquals(expected = b.id, actual = fact.book.id)
   }
 
@@ -1250,12 +1047,11 @@ class ListeningStatsViewModelTest {
     val book = inLibrary(bookWith9HoursLeft())
     twoHoursPerDay(book.id)
 
-    assertIs<WideFact.Forecast>(state().wideFact)
+    assertNotNull(state().wide<WideFact.Forecast>())
 
     viewModel.onKindClick(PeriodKind.AllTime)
 
-    assertIs<WideFact.WhenYouListen>(state().wideFact)
-    assertIs<WideFact.WhenYouListen>(stateTomorrow().wideFact)
+    assertNull(state().wide<WideFact.Forecast>())
   }
 
   @Test
@@ -1265,11 +1061,11 @@ class ListeningStatsViewModelTest {
       List(3) { listening(monday.minusDays(7L - it), 8, 330.minutes, book.id) }.flatten() +
         listening(monday, 8, 30.minutes, book.id)
 
-    assertIs<WideFact.Forecast>(state().wideFact)
+    assertNotNull(state().wide<WideFact.Forecast>())
 
     viewModel.onEarlierClick()
 
-    assertIs<WideFact.WhenYouListen>(state().wideFact)
+    assertNull(state().wide<WideFact.Forecast>())
   }
 
   @Test
@@ -1282,7 +1078,7 @@ class ListeningStatsViewModelTest {
 
       val state = state()
 
-      val hours = assertIs<WideFact.WhenYouListen>(state.wideFact).hours
+      val hours = assertNotNull(state.wide<WideFact.WhenYouListen>()).hours
       assertEquals(expected = 30.minutes, actual = hours[23])
       assertEquals(expected = 30.minutes, actual = hours[0])
       assertEquals(expected = 1.hours, actual = state.bars[1])
@@ -1294,51 +1090,11 @@ class ListeningStatsViewModelTest {
     runTest {
       sessions.value = listening(monday, 18, 3.hours) + listening(monday.plusDays(1), 8, 1.hours)
 
-      val fact = assertIs<WideFact.WhenYouListen>(state().wideFact)
+      val fact = assertNotNull(state().wide<WideFact.WhenYouListen>())
       assertEquals(expected = 75, actual = fact.percent(DayPart.Evening))
       assertEquals(expected = 25, actual = fact.percent(DayPart.Morning))
       assertEquals(expected = DayPart.Evening, actual = fact.top)
     }
-
-  @Test
-  fun `a month with 4 weeks of listening, most of it on Sundays, Your day shows, Sunday, is your day`() =
-    runTest {
-      fourWeeksWithSundays()
-      viewModel.onKindClick(PeriodKind.Month)
-
-      assertContains(state().smallFacts, SmallFact.YourDay(DayOfWeek.SUNDAY))
-    }
-
-  @Test
-  fun `a month with 3 weeks of listening, open the month, no Your day`() = runTest {
-    val first = LocalDate.of(2026, 11, 1)
-    sessions.value = listOf(1, 8, 15).flatMap { listening(first.withDayOfMonth(it), 8, 30.minutes) }
-    viewModel.onKindClick(PeriodKind.Month)
-
-    assertEquals(
-      expected = listOf<SmallFact>(SmallFact.LongestDay(30.minutes, first)),
-      actual = state().smallFacts,
-    )
-  }
-
-  @Test
-  fun `a year with 4 weeks of listening, most of it on Sundays, Your day shows, Sunday, is your day`() =
-    runTest {
-      fourWeeksWithSundays()
-      viewModel.onKindClick(PeriodKind.Year)
-
-      assertEquals(
-        expected = listOf<SmallFact>(SmallFact.YourDay(DayOfWeek.SUNDAY)),
-        actual = state().smallFacts,
-      )
-    }
-
-  @Test
-  fun `a week, open it, no Your day`() = runTest {
-    fourWeeksWithSundays()
-
-    assertEquals(expected = listOf(SmallFact.Change(by = 20.minutes)), actual = state().smallFacts)
-  }
 
   @Test
   fun `a week with a stretch of 2 h 15 min, the longest stretch shows, 2h 15m, in one go`() =
@@ -1458,7 +1214,7 @@ class ListeningStatsViewModelTest {
     }
 
   @Test
-  fun `a week without listening, open it, nothing here yet, with no name and no facts`() = runTest {
+  fun `a week without listening, open it, nothing here yet, with no facts`() = runTest {
     at(monday.plusWeeks(1), 8)
     val book = inLibrary(bookWith9HoursLeft())
     sessions.value =
@@ -1467,30 +1223,27 @@ class ListeningStatsViewModelTest {
     val state = state()
 
     assertTrue(state.empty)
-    assertNull(state.name)
-    assertNull(state.wideFact)
+    assertEquals(expected = emptyList(), actual = state.wideFacts)
     assertEquals(expected = emptyList(), actual = state.smallFacts)
   }
 
   @Test
-  fun `the screen, with analytics on, open it, the screen and the kind of period are reported, no name and no fact is reported`() =
+  fun `the screen, with analytics on, open it, the screen and the kind of period are reported, no fact is reported`() =
     runTest {
       val _ = inLibrary(bookWith9HoursLeft())
       fiveFacts(monday)
 
       val state = state()
 
-      assertTrue(state.name != null && state.wideFact != null && state.smallFacts.isNotEmpty())
+      assertTrue(state.wideFacts.isNotEmpty() && state.smallFacts.isNotEmpty())
       verify(exactly = 1) {
         analytics.event("listening_stats_period", mapOf("period" to "week"))
       }
       verify(exactly = 1) { analytics.event(any(), any()) }
     }
 
-  private fun nightOwlAndJuggler() {
-    sessions.value =
-      List(3) { listening(monday.plusDays(it.toLong()), 22, 1.hours, BookId("book$it")) }.flatten()
-  }
+  private inline fun <reified T : WideFact> ListeningStatsViewState.wide(): T? =
+    wideFacts.filterIsInstance<T>().singleOrNull()
 
   private fun fiveFacts(from: LocalDate) {
     val a = inLibrary(book(time = 0))
@@ -1512,12 +1265,6 @@ class ListeningStatsViewModelTest {
     sessions.value =
       List(5) { listening(today.minusDays(13L - it), 8, 330.minutes, bookId) }.flatten() +
         listening(monday, 8, 30.minutes, bookId)
-  }
-
-  private fun fourWeeksWithSundays() {
-    sessions.value =
-      listOf(1, 8, 15).flatMap { listening(LocalDate.of(2026, 11, it), 8, 30.minutes) } +
-        listening(monday.plusDays(1), 8, 20.minutes)
   }
 
   private fun daysInARow(

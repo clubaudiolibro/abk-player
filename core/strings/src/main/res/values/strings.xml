@@ -654,57 +654,8 @@
     <string name="listening_stats.month">Month</string>
     <!-- Listening stats: label above the book with the most listening time in the period. -->
     <string name="listening_stats.most_listened">Most listened</string>
-    <!-- Listening stats: a playful name for the kind of listener the period shows, as one whole sentence. Use the idiom of the language for someone who listens mostly in the afternoon. It describes, it is never a rank or a goal. -->
-    <string name="listening_stats.name.afternoon">You are an afternoon listener</string>
-    <!-- Listening stats: the reason below the name "You are an afternoon listener". %s is a percentage like "61%". -->
-    <string name="listening_stats.name.afternoon_reason">%s of your listening is in the afternoon</string>
-    <!-- Listening stats: a playful name for the kind of listener the period shows, as one whole sentence. Use the idiom of the language for someone who listens a lot, each day. It describes, it is never a rank or a goal. -->
-    <string name="listening_stats.name.audiomaniac">You are an audiomaniac</string>
-    <!-- Listening stats: the reason below the name "You are an audiomaniac". %s is a time like "2h 40m". -->
-    <string name="listening_stats.name.audiomaniac_reason">%s on an average day</string>
-    <!-- Listening stats: a playful name for the kind of listener the period shows, as one whole sentence. Use the idiom of the language for someone who listens on the way to work and back. It describes, it is never a rank or a goal. -->
-    <string name="listening_stats.name.commuter">You are a commuter</string>
-    <!-- Listening stats: the reason below the name "You are a commuter". When they listen, from Monday to Friday. -->
-    <string name="listening_stats.name.commuter_reason">Mornings and late afternoons on weekdays</string>
-    <!-- Listening stats: a playful name for the kind of listener the period shows, as one whole sentence. Use the idiom of the language for someone who listens early in the morning. It describes, it is never a rank or a goal. -->
-    <string name="listening_stats.name.early_bird">You are an early bird</string>
-    <!-- Listening stats: the reason below the name "You are an early bird". %s is a percentage like "61%". -->
-    <string name="listening_stats.name.early_bird_reason">%s of your listening is before 9 in the morning</string>
-    <!-- Listening stats: a playful name for the kind of listener the period shows, as one whole sentence. Use the idiom of the language for someone who listens mostly in the evening. It describes, it is never a rank or a goal. -->
-    <string name="listening_stats.name.evening">You are an evening listener</string>
-    <!-- Listening stats: the reason below the name "You are an evening listener". %s is a percentage like "61%". -->
-    <string name="listening_stats.name.evening_reason">%s of your listening is in the evening</string>
-    <!-- Listening stats: a playful name for the kind of listener the period shows, as one whole sentence. Use the idiom of the language for someone who listens each day. It describes, it is never a rank or a goal. -->
-    <string name="listening_stats.name.habit">You are a creature of habit</string>
-    <!-- Listening stats: the reason below the name "You are a creature of habit". -->
-    <string name="listening_stats.name.habit_reason">You listened on each day</string>
-    <!-- Listening stats: a playful name for the kind of listener the period shows, as one whole sentence. Use the idiom of the language for someone who listens to several books at the same time. It describes, it is never a rank or a goal. -->
-    <string name="listening_stats.name.juggler">You are a juggler</string>
-    <!-- Listening stats: the reason below the name "You are a juggler". %d is the number of books, 3 or more. -->
-    <plurals name="listening_stats.name.juggler_reason">
-        <item quantity="one">%d book at the same time</item>
-        <item quantity="other">%d books at the same time</item>
-    </plurals>
-    <!-- Listening stats: a playful name for the kind of listener the period shows, as one whole sentence. Use the idiom of the language for someone who listens for hours without a stop. It describes, it is never a rank or a goal. -->
-    <string name="listening_stats.name.marathon">You are a marathon listener</string>
-    <!-- Listening stats: the reason below the name "You are a marathon listener". %s is a time like "2h 40m". The longest time without a stop. -->
-    <string name="listening_stats.name.marathon_reason">%s in one go</string>
-    <!-- Listening stats: a playful name for the kind of listener the period shows, as one whole sentence. Use the idiom of the language for someone who listens mostly in the morning. It describes, it is never a rank or a goal. -->
-    <string name="listening_stats.name.morning">You are a morning listener</string>
-    <!-- Listening stats: the reason below the name "You are a morning listener". %s is a percentage like "61%". -->
-    <string name="listening_stats.name.morning_reason">%s of your listening is in the morning</string>
-    <!-- Listening stats: a playful name for the kind of listener the period shows, as one whole sentence. Use the idiom of the language for someone who listens late at night. It describes, it is never a rank or a goal. -->
-    <string name="listening_stats.name.night_owl">You are a night owl</string>
-    <!-- Listening stats: the reason below the name "You are a night owl". %s is a percentage like "61%". -->
-    <string name="listening_stats.name.night_owl_reason">%s of your listening is at night</string>
-    <!-- Listening stats: a playful name for the kind of listener the period shows, as one whole sentence. Use the idiom of the language for someone who listens at a fast playback speed. It describes, it is never a rank or a goal. -->
-    <string name="listening_stats.name.speedster">You are a speedster</string>
-    <!-- Listening stats: the reason below the name "You are a speedster". %s is a playback speed like "1.6×". -->
-    <string name="listening_stats.name.speedster_reason">You listen at %s</string>
-    <!-- Listening stats: a playful name for the kind of listener the period shows, as one whole sentence. Use the idiom of the language for someone who listens mostly on Saturday and Sunday. It describes, it is never a rank or a goal. -->
-    <string name="listening_stats.name.weekend">You are a weekend listener</string>
-    <!-- Listening stats: the reason below the name "You are a weekend listener". %s is a percentage like "61%". -->
-    <string name="listening_stats.name.weekend_reason">%s of your listening is on Saturday and Sunday</string>
+    <!-- Listening stats: title of the chart with one line for each book in progress, which shows how far along each book was on each day. -->
+    <string name="listening_stats.pace">Books in progress</string>
     <!-- Listening stats: part of the day, below its share of the listening time. A short label, four of them stand side by side. -->
     <string name="listening_stats.part.afternoon">Afternoon</string>
     <!-- Listening stats: part of the day, below its share of the listening time. A short label, four of them stand side by side. -->
@@ -745,8 +696,6 @@
     <string name="listening_stats.when">When you listen</string>
     <!-- Listening stats: chip for calendar years. -->
     <string name="listening_stats.year">Year</string>
-    <!-- Listening stats: small tile below a day of the week like "Sunday", the day with the most listening. Lowercase, it reads on from the day. -->
-    <string name="listening_stats.your_day">is your day</string>
     <!-- Media browser title for recently played audiobooks. -->
     <string name="media_session.library.recent">Recent</string>
     <!-- Media browser root title for all audiobooks. -->
