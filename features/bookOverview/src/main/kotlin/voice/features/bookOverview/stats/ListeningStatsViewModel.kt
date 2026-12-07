@@ -77,6 +77,7 @@ class ListeningStatsViewModel(
     val booksById = remember(books) { books.associateBy { it.id } }
     val contentsById = remember(contents) { contents.associateBy { it.id } }
     val keptById = remember(kept) { kept.associateBy { it.bookId } }
+    val pace = remember(sessions, books, today) { readingPace(sessions, books, today) }
     fun book(id: BookId): StatsBookViewState? =
       booksById[id]?.toStatsBook()
         ?: contentsById[id]?.let {
@@ -102,55 +103,39 @@ class ListeningStatsViewModel(
       days = stats.days,
       bars = stats.bars,
       countsSince = firstDay.takeIf { kind == PeriodKind.AllTime },
-      name =
-        if (listening) {
-          stats
-            .names(
-              kind = kind,
-              countedDays = period.countedDays(firstDay, today),
-              habitDays = period.habitDays(sessions, firstDay, today),
-            )
-            .pick(today, count = 1)
-            .firstOrNull()
-        } else {
-          null
-        },
-      wideFact =
+      wideFacts =
         if (listening) {
           listOfNotNull(
-              stats.whenYouListen(),
-              stats.mostListened(::book),
-              if (current && kind != PeriodKind.AllTime) {
-                forecast(sessions, books, firstDay, today)
-              } else {
-                null
-              },
-            )
-            .pick(today, count = 1)
-            .firstOrNull()
+            stats.whenYouListen(),
+            stats.mostListened(::book),
+            if (current && kind != PeriodKind.AllTime) {
+              forecast(sessions, books, firstDay, today)
+            } else {
+              null
+            },
+          )
         } else {
-          null
+          emptyList()
         },
       smallFacts =
         if (listening) {
           listOfNotNull(
-              period.change(
-                listened = stats.listened,
-                before = kind.period(today, back + 1, weekStart),
-                sessions = sessions,
-                firstDay = firstDay,
-                today = today,
-              ),
-              period.longest(stats.bars),
-              stats.saved(),
-              stats.longestStretch(),
-              stats.yourDay(kind),
-              if (current) streak(sessions, today) else null,
-            )
-            .pick(today, count = 2)
+            period.change(
+              listened = stats.listened,
+              before = kind.period(today, back + 1, weekStart),
+              sessions = sessions,
+              firstDay = firstDay,
+              today = today,
+            ),
+            period.longest(stats.bars),
+            stats.saved(),
+            stats.longestStretch(),
+            if (current) streak(sessions, today) else null,
+          )
         } else {
           emptyList()
         },
+      pace = pace.takeIf { current },
       finished =
         stats.finished.mapNotNull { finish ->
           book(finish.bookId)?.let { FinishedBookViewState(it, finish.day) }
@@ -220,9 +205,9 @@ internal data class ListeningStatsViewState(
   val days: Int,
   val bars: List<Duration>,
   val countsSince: LocalDate?,
-  val name: ListenerName?,
-  val wideFact: WideFact?,
+  val wideFacts: List<WideFact>,
   val smallFacts: List<SmallFact>,
+  val pace: PaceViewState?,
   val finished: List<FinishedBookViewState>,
   val supporterBadge: SupporterBadge?,
   val calendar: CalendarViewState? = null,

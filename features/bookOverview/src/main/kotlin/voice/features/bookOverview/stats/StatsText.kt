@@ -161,61 +161,6 @@ internal fun DayPart.label(): String =
   )
 
 @Composable
-internal fun ListenerName.text(): String =
-  stringResource(
-    when (this) {
-      is ListenerName.Audiomaniac -> StringsR.string.listening_stats_name_audiomaniac
-      is ListenerName.MarathonListener -> StringsR.string.listening_stats_name_marathon
-      is ListenerName.NightOwl -> StringsR.string.listening_stats_name_night_owl
-      is ListenerName.EarlyBird -> StringsR.string.listening_stats_name_early_bird
-      ListenerName.Commuter -> StringsR.string.listening_stats_name_commuter
-      is ListenerName.Juggler -> StringsR.string.listening_stats_name_juggler
-      is ListenerName.Speedster -> StringsR.string.listening_stats_name_speedster
-      is ListenerName.WeekendListener -> StringsR.string.listening_stats_name_weekend
-      ListenerName.CreatureOfHabit -> StringsR.string.listening_stats_name_habit
-      is ListenerName.PartOfDay ->
-        when (part) {
-          DayPart.Afternoon -> StringsR.string.listening_stats_name_afternoon
-          DayPart.Evening -> StringsR.string.listening_stats_name_evening
-          DayPart.Morning,
-          DayPart.Night -> StringsR.string.listening_stats_name_morning
-        }
-    },
-  )
-
-@Composable
-internal fun ListenerName.reason(): String =
-  when (this) {
-    is ListenerName.Audiomaniac ->
-      stringResource(StringsR.string.listening_stats_name_audiomaniac_reason, listenedText(perDay))
-    is ListenerName.MarathonListener ->
-      stringResource(StringsR.string.listening_stats_name_marathon_reason, listenedText(stretch))
-    is ListenerName.NightOwl ->
-      stringResource(StringsR.string.listening_stats_name_night_owl_reason, percentText(percent))
-    is ListenerName.EarlyBird ->
-      stringResource(StringsR.string.listening_stats_name_early_bird_reason, percentText(percent))
-    ListenerName.Commuter -> stringResource(StringsR.string.listening_stats_name_commuter_reason)
-    is ListenerName.Juggler ->
-      pluralStringResource(StringsR.plurals.listening_stats_name_juggler_reason, books, books)
-    is ListenerName.Speedster ->
-      stringResource(StringsR.string.listening_stats_name_speedster_reason, speedText(speed))
-    is ListenerName.WeekendListener ->
-      stringResource(StringsR.string.listening_stats_name_weekend_reason, percentText(percent))
-    ListenerName.CreatureOfHabit ->
-      stringResource(StringsR.string.listening_stats_name_habit_reason)
-    is ListenerName.PartOfDay ->
-      stringResource(
-        when (part) {
-          DayPart.Afternoon -> StringsR.string.listening_stats_name_afternoon_reason
-          DayPart.Evening -> StringsR.string.listening_stats_name_evening_reason
-          DayPart.Morning,
-          DayPart.Night -> StringsR.string.listening_stats_name_morning_reason
-        },
-        percentText(percent),
-      )
-  }
-
-@Composable
 internal fun WideFact.Forecast.dayText(): String =
   when (ChronoUnit.DAYS.between(today, day)) {
     0L -> stringResource(StringsR.string.listening_stats_forecast_today)
@@ -233,12 +178,6 @@ internal fun SmallFact.value(): String =
     is SmallFact.LongestMonth -> listenedText(listened)
     is SmallFact.Saved -> listenedText(saved)
     is SmallFact.LongestStretch -> listenedText(listened)
-    is SmallFact.YourDay -> {
-      val locale = locale()
-      day.getDisplayName(TextStyle.FULL_STANDALONE, locale).replaceFirstChar {
-        it.titlecase(locale)
-      }
-    }
     is SmallFact.Streak -> {
       val days = if (current >= 2) current else longest
       pluralStringResource(StringsR.plurals.listening_stats_streak_days, days, days)
@@ -293,7 +232,6 @@ internal fun SmallFact.label(
       )
     is SmallFact.Saved -> stringResource(StringsR.string.listening_stats_saved_at, speedText(speed))
     is SmallFact.LongestStretch -> stringResource(StringsR.string.listening_stats_stretch)
-    is SmallFact.YourDay -> stringResource(StringsR.string.listening_stats_your_day)
     is SmallFact.Streak ->
       when {
         current < 2 -> stringResource(StringsR.string.listening_stats_streak_longest)
@@ -338,6 +276,8 @@ private fun bestPattern(
   DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, skeleton), locale)
 
 private fun LocalDate.epochMillis(): Long = atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli()
+
+@Composable internal fun shortDayText(day: LocalDate): String = dayText(day, skeleton = "dMMM")
 
 @Composable
 internal fun calendarDayText(day: LocalDate): String = dayText(day, skeleton = "EEEEdMMMM")

@@ -174,9 +174,11 @@ internal fun ListeningStatsScreen(
         Hero(viewState, onEarlierClick, onLaterClick)
         if (!viewState.empty) {
           viewState.calendar?.let { CalendarTile(it, onDayClick, onBookClick) }
-          viewState.name?.let { NameTile(it) }
-          viewState.wideFact?.let { WideFactTile(it, onBookClick) }
           SmallFactTiles(viewState.smallFacts, viewState.period.kind, viewState.current)
+        }
+        viewState.pace?.let { ReadingPaceTile(it, onBookClick) }
+        if (!viewState.empty) {
+          viewState.wideFacts.forEach { WideFactTile(it, onBookClick) }
           Shelf(viewState.finished, viewState.period.kind, onBookClick)
           if (FeedbackLinks.showSupport) {
             SupportLine(viewState.supporterBadge, onSupportClick)
@@ -597,20 +599,51 @@ private val previewWeek =
     days = 5,
     bars = listOf(60, 95, 0, 120, 45, 80, 0).map { it.minutes },
     countsSince = null,
-    name = ListenerName.NightOwl(percent = 61),
-    wideFact =
-      WideFact.WhenYouListen(
-        List(24) { hour ->
-          when (hour) {
-            in 22..23 -> 70.minutes
-            0 -> 55.minutes
-            7 -> 35.minutes
-            in 17..19 -> 40.minutes
-            else -> Duration.ZERO
-          }
-        },
+    wideFacts =
+      listOf(
+        WideFact.WhenYouListen(
+          List(24) { hour ->
+            when (hour) {
+              in 22..23 -> 70.minutes
+              0 -> 55.minutes
+              7 -> 35.minutes
+              in 17..19 -> 40.minutes
+              else -> Duration.ZERO
+            }
+          },
+        ),
+        WideFact.Forecast(
+          StatsBookViewState(BookId("1"), "Long Way North", null, inLibrary = true),
+          left = 9.hours,
+          day = previewToday.plusDays(4),
+          today = previewToday,
+        ),
       ),
-    smallFacts = listOf(SmallFact.Change(80.minutes), SmallFact.Streak(current = 4, longest = 9)),
+    smallFacts =
+      listOf(
+        SmallFact.Change(80.minutes),
+        SmallFact.LongestDay(2.hours, previewToday.minusDays(3)),
+        SmallFact.Saved(saved = 1.hours + 10.minutes, speed = 1.25F),
+        SmallFact.Streak(current = 4, longest = 9),
+      ),
+    pace =
+      PaceViewState(
+        start = previewToday.minusDays(13),
+        today = previewToday,
+        books =
+          listOf(
+            BookPaceViewState(
+              StatsBookViewState(BookId("1"), "Long Way North", null, inLibrary = true),
+              from = 0,
+              progress = List(14) { 0.2F + it * 0.045F },
+            ),
+            BookPaceViewState(
+              StatsBookViewState(BookId("4"), "Paper Moons", null, inLibrary = true),
+              from = 6,
+              progress = listOf(0F, 0.05F, 0.05F, 0.12F, 0.2F, 0.2F, 0.24F, 0.31F),
+            ),
+          ),
+      ),
     finished =
       listOf(
         FinishedBookViewState(
@@ -653,22 +686,20 @@ private fun ListeningStatsMonthPreview() {
       listened = 71.hours + 5.minutes,
       days = 28,
       bars = List(31) { (it * 37 % 190).minutes },
-      name = ListenerName.Audiomaniac(perDay = 2.hours + 17.minutes),
-      wideFact =
-        WideFact.MostListened(
-          StatsBookViewState(
-            BookId("2"),
-            "The Unlikely Pilgrimage of the Lighthouse Keeper",
-            null,
-            inLibrary = true,
-          ),
-          listened = 31.hours + 20.minutes,
-        ),
-      smallFacts =
+      wideFacts =
         listOf(
-          SmallFact.LongestDay(5.hours + 10.minutes, LocalDate.of(2026, 10, 14)),
-          SmallFact.YourDay(DayOfWeek.WEDNESDAY),
+          WideFact.MostListened(
+            StatsBookViewState(
+              BookId("2"),
+              "The Unlikely Pilgrimage of the Lighthouse Keeper",
+              null,
+              inLibrary = true,
+            ),
+            listened = 31.hours + 20.minutes,
+          ),
         ),
+      smallFacts = listOf(SmallFact.LongestDay(5.hours + 10.minutes, LocalDate.of(2026, 10, 14))),
+      pace = null,
       finished = previewWeek.finished.take(1),
       calendar =
         CalendarViewState(
@@ -696,14 +727,7 @@ private fun ListeningStatsYearPreview() {
       listened = 212.hours + 30.minutes,
       days = 143,
       bars = listOf(0, 0, 0, 0, 0, 0, 0, 0, 0, 62, 97, 53).map { it.hours },
-      name = ListenerName.Juggler(books = 4),
-      wideFact =
-        WideFact.Forecast(
-          StatsBookViewState(BookId("1"), "Long Way North", null, inLibrary = true),
-          left = 9.hours,
-          day = previewToday.plusDays(4),
-          today = previewToday,
-        ),
+      wideFacts = previewWeek.wideFacts.drop(1),
       smallFacts =
         listOf(
           SmallFact.LongestMonth(97.hours, Month.NOVEMBER),
@@ -726,9 +750,9 @@ private fun ListeningStatsEmptyPreview() {
       listened = Duration.ZERO,
       days = 0,
       bars = List(31) { Duration.ZERO },
-      name = null,
-      wideFact = null,
+      wideFacts = emptyList(),
       smallFacts = emptyList(),
+      pace = null,
       finished = emptyList(),
     ),
   )
@@ -745,8 +769,8 @@ private fun ListeningStatsAllTimeSupporterPreview() {
       days = 31,
       bars = emptyList(),
       countsSince = LocalDate.of(2026, 10, 8),
-      name = ListenerName.PartOfDay(DayPart.Evening, percent = 52),
-      wideFact = null,
+      wideFacts = emptyList(),
+      pace = null,
       smallFacts = listOf(SmallFact.LongestStretch(2.hours + 15.minutes)),
       finished = emptyList(),
       supporterBadge = SupporterBadge.ThreeMonths,

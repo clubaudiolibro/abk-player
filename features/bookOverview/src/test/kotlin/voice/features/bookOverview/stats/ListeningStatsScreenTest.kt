@@ -62,11 +62,26 @@ class ListeningStatsScreenTest {
       days = 2,
       bars = List(7) { if (it == 0) 2.hours else if (it == 4) 1.hours else Duration.ZERO },
       countsSince = null,
-      name = null,
-      wideFact = null,
+      wideFacts = emptyList(),
       smallFacts = emptyList(),
+      pace = null,
       finished = listOf(FinishedBookViewState(dune, friday)),
       supporterBadge = null,
+    )
+
+  private val pace =
+    PaceViewState(
+      start = friday.minusDays(3),
+      today = friday,
+      books =
+        listOf(
+          BookPaceViewState(
+            dune.copy(id = BookId("emma"), name = "Emma"),
+            from = 0,
+            progress = listOf(0.1F, 0.2F, 0.3F, 0.4F),
+          ),
+          BookPaceViewState(dune, from = 2, progress = listOf(0F, 0.1F)),
+        ),
     )
 
   @Test
@@ -122,66 +137,6 @@ class ListeningStatsScreenTest {
   }
 
   @Test
-  fun `animations off in Android's settings, open the screen, the shape of the name stands still`() {
-    compose.mainClock.autoAdvance = false
-    var rotation = -1F
-    compose.setContent { rotation = nameShapeRotation() }
-
-    compose.mainClock.advanceTimeBy(10_000)
-
-    assertEquals(expected = 0F, actual = rotation)
-  }
-
-  @Test
-  fun `a week with 5 h, 70 percent of it between 22_00 and 5_00, open the week, You are a night owl, 70 percent of your listening is at night`() {
-    setContent(week.copy(name = ListenerName.NightOwl(percent = 70)))
-
-    compose.onNodeWithText("You are a night owl").assertIsDisplayed()
-    compose.onNodeWithText("70% of your listening is at night").assertIsDisplayed()
-  }
-
-  @Test
-  fun `each name, open the screen, its sentence and the line that says why`() {
-    var state by mutableStateOf(week)
-    setContent { state }
-
-    mapOf(
-        ListenerName.Audiomaniac(2.hours) to ("You are an audiomaniac" to "2h on an average day"),
-        ListenerName.MarathonListener(190.minutes) to
-          ("You are a marathon listener" to "3h 10m in one go"),
-        ListenerName.EarlyBird(45) to
-          ("You are an early bird" to "45% of your listening is before 9 in the morning"),
-        ListenerName.Commuter to
-          ("You are a commuter" to "Mornings and late afternoons on weekdays"),
-        ListenerName.Juggler(3) to ("You are a juggler" to "3 books at the same time"),
-        ListenerName.Speedster(1.5F) to ("You are a speedster" to "You listen at 1.5×"),
-        ListenerName.WeekendListener(70) to
-          ("You are a weekend listener" to "70% of your listening is on Saturday and Sunday"),
-        ListenerName.CreatureOfHabit to
-          ("You are a creature of habit" to "You listened on each day"),
-        ListenerName.PartOfDay(DayPart.Morning, 52) to
-          ("You are a morning listener" to "52% of your listening is in the morning"),
-        ListenerName.PartOfDay(DayPart.Afternoon, 75) to
-          ("You are an afternoon listener" to "75% of your listening is in the afternoon"),
-        ListenerName.PartOfDay(DayPart.Evening, 52) to
-          ("You are an evening listener" to "52% of your listening is in the evening"),
-      )
-      .forEach { (name, texts) ->
-        state = week.copy(name = name)
-
-        compose.onNodeWithText(texts.first).assertIsDisplayed()
-        compose.onNodeWithText(texts.second).assertIsDisplayed()
-      }
-  }
-
-  @Test
-  fun `a week with 1 h 30 min, open the week, no name tile`() {
-    setContent(week)
-
-    compose.onNodeWithText("You are", substring = true).assertDoesNotExist()
-  }
-
-  @Test
   fun `each small fact, open the screen, its number and its line`() {
     var state by mutableStateOf(week)
     setContent { state }
@@ -207,7 +162,6 @@ class ListeningStatsScreenTest {
         Triple(year, SmallFact.LongestMonth(21.hours, Month.NOVEMBER), "21h" to "in November"),
         Triple(week, SmallFact.Saved(1.hours, speed = 1.5F), "1h" to "saved at 1.5×"),
         Triple(week, SmallFact.LongestStretch(135.minutes), "2h 15m" to "in one go"),
-        Triple(november, SmallFact.YourDay(DayOfWeek.SUNDAY), "Sunday" to "is your day"),
         Triple(
           week,
           SmallFact.Streak(current = 4, longest = 4),
@@ -233,9 +187,47 @@ class ListeningStatsScreenTest {
   }
 
   @Test
+  fun `a week with 4 true small facts, open the week, all 4 show`() {
+    setContent(
+      week.copy(
+        smallFacts =
+          listOf(
+            SmallFact.Change(80.minutes),
+            SmallFact.LongestDay(2.hours, friday.minusDays(1)),
+            SmallFact.LongestStretch(135.minutes),
+            SmallFact.Streak(current = 4, longest = 4),
+          ),
+      ),
+    )
+
+    listOf("+1h 20m", "on Thursday", "2h 15m", "4 days").forEach {
+      compose.onNodeWithText(it).performScrollTo().assertIsDisplayed()
+    }
+  }
+
+  @Test
+  fun `2 books in progress, open the screen, a line and a legend entry for each book, with its progress`() {
+    setContent(week.copy(pace = pace))
+
+    compose.onNodeWithText("Books in progress").performScrollTo().assertIsDisplayed()
+    compose.onNode(hasText("Emma") and hasText("40%")).performScrollTo().assertIsDisplayed()
+    compose.onNode(hasText("Dune") and hasText("10%")).performScrollTo().assertIsDisplayed()
+  }
+
+  @Test
+  fun `books in progress, tap a book in the legend, the book opens`() {
+    var opened: BookId? = null
+    setContent(week.copy(pace = pace, finished = emptyList()), onBookClick = { opened = it })
+
+    compose.onNodeWithText("Emma").performScrollTo().performClick()
+
+    assertEquals(expected = BookId("emma"), actual = opened)
+  }
+
+  @Test
   fun `a week with 3 h in the evening and 1 h in the morning, When you listen shows, evening 75 percent, morning 25 percent`() {
     val hours = List(24) { if (it in 18..20) 1.hours else if (it == 8) 1.hours else Duration.ZERO }
-    setContent(week.copy(wideFact = WideFact.WhenYouListen(hours)))
+    setContent(week.copy(wideFacts = listOf(WideFact.WhenYouListen(hours))))
 
     compose.onNodeWithText("When you listen").performScrollTo().assertIsDisplayed()
     compose.onNode(hasText("75%") and hasText("Evening")).performScrollTo().assertIsDisplayed()
@@ -245,7 +237,9 @@ class ListeningStatsScreenTest {
 
   @Test
   fun `a week with 3 h of book A and 1 h of book B, Most listened shows, book A with 3h`() {
-    setContent(week.copy(listened = 4.hours, wideFact = WideFact.MostListened(dune, 3.hours)))
+    setContent(
+      week.copy(listened = 4.hours, wideFacts = listOf(WideFact.MostListened(dune, 3.hours))),
+    )
 
     compose
       .onNode(hasText("Most listened") and hasText("Dune") and hasText("3h"))
@@ -257,7 +251,7 @@ class ListeningStatsScreenTest {
   fun `Most listened, tap it, the book opens`() {
     var opened: BookId? = null
     setContent(
-      week.copy(wideFact = WideFact.MostListened(dune, 2.hours), finished = emptyList()),
+      week.copy(wideFacts = listOf(WideFact.MostListened(dune, 2.hours)), finished = emptyList()),
       onBookClick = { opened = it },
     )
 
@@ -270,7 +264,7 @@ class ListeningStatsScreenTest {
   fun `the most listened book, later removed with its files, Most listened shows, its name without a cover, and no tap`() {
     setContent(
       week.copy(
-        wideFact = WideFact.MostListened(dune.copy(inLibrary = false), 2.hours),
+        wideFacts = listOf(WideFact.MostListened(dune.copy(inLibrary = false), 2.hours)),
         finished = emptyList(),
       ),
     )
@@ -292,7 +286,9 @@ class ListeningStatsScreenTest {
       )
       .forEach { (days, text) ->
         state =
-          state.copy(wideFact = WideFact.Forecast(dune, 9.hours, friday.plusDays(days), friday))
+          state.copy(
+            wideFacts = listOf(WideFact.Forecast(dune, 9.hours, friday.plusDays(days), friday)),
+          )
 
         compose
           .onNode(hasText("9h left") and hasText("Dune") and hasText(text))

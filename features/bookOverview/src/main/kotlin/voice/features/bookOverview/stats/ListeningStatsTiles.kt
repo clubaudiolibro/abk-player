@@ -28,8 +28,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.compositeOver
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -39,7 +37,6 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.TextUnit
@@ -52,59 +49,6 @@ import voice.core.strings.R as StringsR
 import voice.core.ui.R as UiR
 import voice.core.ui.ShapedIcon
 import voice.core.ui.bookText
-import voice.core.ui.rememberAnimationClock
-
-@Composable
-internal fun NameTile(name: ListenerName) {
-  val large = LocalDensity.current.fontScale >= 1.5F
-  val colors = MaterialTheme.colorScheme
-  // the tertiary container is a light tone in the dark theme, which glares as a whole tile
-  val dark = colors.surface.luminance() < 0.5F
-  val color =
-    if (dark) {
-      colors.tertiary.copy(alpha = 0.2F).compositeOver(colors.surfaceContainer)
-    } else {
-      colors.tertiaryContainer
-    }
-  Surface(
-    shape = MaterialTheme.shapes.extraLargeIncreased,
-    color = color,
-    contentColor = if (dark) colors.onSurface else colors.onTertiaryContainer,
-    modifier = Modifier.fillMaxWidth(),
-  ) {
-    Row(
-      Modifier.padding(start = 24.dp, end = 20.dp, top = 20.dp, bottom = 20.dp).semantics(
-        mergeDescendants = true,
-      ) {},
-      verticalAlignment = Alignment.CenterVertically,
-    ) {
-      Column(Modifier.weight(1F)) {
-        val style =
-          if (large) {
-            MaterialTheme.typography.titleLargeEmphasized
-          } else {
-            MaterialTheme.typography.headlineMediumEmphasized
-          }
-        Text(
-          text = name.text(),
-          style = style.shrinkable().copy(hyphens = Hyphens.Auto),
-          autoSize = ShrinkToFit(min = 16.sp, max = style.fontSize),
-        )
-        Spacer(Modifier.height(6.dp))
-        Text(name.reason(), style = MaterialTheme.typography.bodyMedium)
-      }
-      // with large text, the sticker gives up its space first
-      if (!large) {
-        Spacer(Modifier.width(16.dp))
-        NameSticker(
-          name = name,
-          color = if (dark) colors.tertiary else colors.onTertiaryContainer,
-          contentColor = if (dark) colors.onTertiary else colors.tertiaryContainer,
-        )
-      }
-    }
-  }
-}
 
 // StepBased lets a word break. This shrinks until the text fits and no word breaks.
 private data class ShrinkToFit(
@@ -146,48 +90,6 @@ private fun TextStyle.shrinkable(): TextStyle =
   copy(lineHeight = (lineHeight.value / fontSize.value).em)
 
 @Composable
-private fun NameSticker(
-  name: ListenerName,
-  color: Color,
-  contentColor: Color,
-) {
-  val (icon, shape) =
-    when (name) {
-      is ListenerName.Audiomaniac -> UiR.drawable.ic_headphones to MaterialShapes.SoftBurst
-      is ListenerName.MarathonListener -> UiR.drawable.ic_fast_forward to MaterialShapes.Pill
-      is ListenerName.NightOwl -> UiR.drawable.ic_bedtime_filled to MaterialShapes.Cookie12Sided
-      is ListenerName.EarlyBird -> UiR.drawable.ic_light_mode to MaterialShapes.Sunny
-      ListenerName.Commuter -> UiR.drawable.ic_swap_horiz to MaterialShapes.Cookie4Sided
-      is ListenerName.Juggler -> UiR.drawable.ic_collections_bookmark to MaterialShapes.Clover4Leaf
-      is ListenerName.Speedster -> UiR.drawable.ic_speed to MaterialShapes.Flower
-      is ListenerName.WeekendListener ->
-        UiR.drawable.ic_emoji_food_beverage to MaterialShapes.Cookie7Sided
-      ListenerName.CreatureOfHabit -> UiR.drawable.ic_schedule to MaterialShapes.Cookie6Sided
-      is ListenerName.PartOfDay ->
-        when (name.part) {
-          DayPart.Afternoon -> UiR.drawable.ic_light_mode to MaterialShapes.Cookie9Sided
-          DayPart.Evening -> UiR.drawable.ic_bedtime to MaterialShapes.Clover8Leaf
-          DayPart.Morning,
-          DayPart.Night -> UiR.drawable.ic_coffee to MaterialShapes.Cookie9Sided
-        }
-    }
-  ShapedIcon(
-    icon = icon,
-    shape = shape,
-    containerColor = color,
-    contentColor = contentColor,
-    size = 80.dp,
-    shapeRotation = nameShapeRotation(),
-  )
-}
-
-@Composable
-internal fun nameShapeRotation(): Float {
-  val clock = rememberAnimationClock(running = true)
-  return clock.value * 9F
-}
-
-@Composable
 internal fun WideFactTile(
   fact: WideFact,
   onBookClick: (BookId) -> Unit,
@@ -226,13 +128,13 @@ private fun WhenYouListenTile(fact: WideFact.WhenYouListen) {
     color = MaterialTheme.colorScheme.surfaceContainerHigh,
     modifier = Modifier.fillMaxWidth(),
   ) {
-    Column(Modifier.padding(horizontal = 24.dp, vertical = 20.dp)) {
+    Column(Modifier.padding(horizontal = 20.dp, vertical = 16.dp)) {
       Text(
         text = stringResource(StringsR.string.listening_stats_when),
-        style = MaterialTheme.typography.titleLargeEmphasized,
+        style = MaterialTheme.typography.titleMediumEmphasized,
         modifier = Modifier.semantics { heading() },
       )
-      Spacer(Modifier.height(16.dp))
+      Spacer(Modifier.height(12.dp))
       Bars(
         bars = hours.map { fact.hours[it] },
         labels = hourLabels(hours),
@@ -243,9 +145,9 @@ private fun WhenYouListenTile(fact: WideFact.WhenYouListen) {
             MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3F)
           }
         },
-        modifier = Modifier.height(88.dp),
+        modifier = Modifier.height(64.dp),
       )
-      Spacer(Modifier.height(16.dp))
+      Spacer(Modifier.height(12.dp))
       BoxWithConstraints {
         val measurer = rememberTextMeasurer()
         val style = MaterialTheme.typography.labelMedium.copy(fontSize = PartLabelMinSize)
@@ -285,7 +187,7 @@ private fun DayPartShare(
   Column(
     modifier
       .background(color, MaterialTheme.shapes.large)
-      .padding(horizontal = PartPadding, vertical = 10.dp)
+      .padding(horizontal = PartPadding, vertical = 6.dp)
       .semantics(mergeDescendants = true) {},
     horizontalAlignment = Alignment.CenterHorizontally,
   ) {
@@ -332,8 +234,11 @@ private fun BookTile(
           },
         ),
   ) {
-    Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
-      BookCover(book, Modifier.size(80.dp))
+    Row(
+      Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+      verticalAlignment = Alignment.CenterVertically,
+    ) {
+      BookCover(book, Modifier.size(56.dp))
       Spacer(Modifier.width(16.dp))
       Column(Modifier.weight(1F)) {
         Text(
@@ -343,13 +248,13 @@ private fun BookTile(
         )
         Text(
           text = book.name,
-          style = MaterialTheme.typography.titleLarge.bookText(),
-          maxLines = 2,
+          style = MaterialTheme.typography.titleMedium.bookText(),
+          maxLines = 1,
           overflow = TextOverflow.Ellipsis,
         )
         Text(
           text = line,
-          style = MaterialTheme.typography.bodyMedium,
+          style = MaterialTheme.typography.bodySmall,
           color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
       }
@@ -364,19 +269,16 @@ internal fun SmallFactTiles(
   current: Boolean,
 ) {
   if (facts.isEmpty()) return
-  if (LocalDensity.current.fontScale >= 1.5F) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-      facts.forEachIndexed { index, fact ->
-        SmallFactTile(fact, kind, current, index, Modifier.fillMaxWidth())
-      }
-    }
-  } else {
-    Row(
-      Modifier.height(IntrinsicSize.Min),
-      horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-      facts.forEachIndexed { index, fact ->
-        SmallFactTile(fact, kind, current, index, Modifier.weight(1F).fillMaxHeight())
+  val inRow = if (LocalDensity.current.fontScale >= 1.5F) 1 else 2
+  Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    facts.chunked(inRow).forEachIndexed { row, rowFacts ->
+      Row(
+        Modifier.height(IntrinsicSize.Min),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        rowFacts.forEachIndexed { column, fact ->
+          SmallFactTile(fact, kind, current, row + column, Modifier.weight(1F).fillMaxHeight())
+        }
       }
     }
   }
@@ -406,27 +308,32 @@ private fun SmallFactTile(
     color = color,
     contentColor = contentColor,
   ) {
-    Column(Modifier.padding(20.dp).semantics(mergeDescendants = true) {}) {
+    Row(
+      Modifier.padding(horizontal = 12.dp, vertical = 12.dp).semantics(mergeDescendants = true) {},
+      verticalAlignment = Alignment.CenterVertically,
+    ) {
       ShapedIcon(
         icon = icon,
         shape = shape,
         containerColor = contentColor,
         contentColor = color,
-        size = 40.dp,
+        size = 32.dp,
       )
-      Spacer(Modifier.weight(1F).height(16.dp))
-      val style = MaterialTheme.typography.headlineMediumEmphasized
-      Text(
-        text = fact.value(),
-        style = style.shrinkable().copy(fontFamily = FontFamily.Default),
-        autoSize = ShrinkToFit(min = 12.sp, max = style.fontSize),
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-      )
-      Text(
-        text = fact.label(kind, current),
-        style = MaterialTheme.typography.bodyMedium,
-      )
+      Spacer(Modifier.width(10.dp))
+      Column {
+        val style = MaterialTheme.typography.titleLargeEmphasized
+        Text(
+          text = fact.value(),
+          style = style.shrinkable().copy(fontFamily = FontFamily.Default),
+          autoSize = ShrinkToFit(min = 12.sp, max = style.fontSize),
+          maxLines = 1,
+          overflow = TextOverflow.Ellipsis,
+        )
+        Text(
+          text = fact.label(kind, current),
+          style = MaterialTheme.typography.bodySmall,
+        )
+      }
     }
   }
 }
@@ -438,6 +345,5 @@ private fun SmallFact.sticker(): Pair<Int, RoundedPolygon> =
     is SmallFact.LongestMonth -> UiR.drawable.ic_star to MaterialShapes.Cookie9Sided
     is SmallFact.Saved -> UiR.drawable.ic_speed to MaterialShapes.Sunny
     is SmallFact.LongestStretch -> UiR.drawable.ic_hourglass_empty to MaterialShapes.Clover4Leaf
-    is SmallFact.YourDay -> UiR.drawable.ic_favorite to MaterialShapes.Flower
     is SmallFact.Streak -> UiR.drawable.ic_auto_awesome to MaterialShapes.SoftBurst
   }
