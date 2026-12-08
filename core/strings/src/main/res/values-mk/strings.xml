@@ -159,6 +159,8 @@
         <item quantity="one">%d секунда</item>
         <item quantity="other">%d секунди</item>
     </plurals>
+    <string name="finished_chart.message">Да се зачува графиконот за тоа како ја слушаше во твоите слики?</string>
+    <string name="finished_chart.title">Заврши една книга!</string>
     <string name="folder.add.action.audiobookshelf">Поврзи го Audiobookshelf</string>
     <string name="folder.add.action.file">Наместо тоа, додај една датотека</string>
     <string name="folder.add.action.folder">Избери фолдер</string>
@@ -387,6 +389,9 @@
     <string name="listening_stats.month">Месец</string>
     <string name="listening_stats.most_listened">Најслушана</string>
     <string name="listening_stats.pace">Книги во тек</string>
+    <string name="listening_stats.pace_export">Зачувај како слика</string>
+    <string name="listening_stats.pace_save_failed">Графиконот не можеше да се зачува</string>
+    <string name="listening_stats.pace_saved">Графиконот е зачуван во твоите слики</string>
     <string name="listening_stats.part.afternoon">Попладне</string>
     <string name="listening_stats.part.evening">Вечер</string>
     <string name="listening_stats.part.morning">Утро</string>

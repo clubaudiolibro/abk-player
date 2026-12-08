@@ -169,6 +169,8 @@
         <item quantity="many">%d sekund</item>
         <item quantity="other">%d sekund</item>
     </plurals>
+    <string name="finished_chart.message">Zapisać w obrazach wykres tego, jak jej słuchałeś?</string>
+    <string name="finished_chart.title">Skończyłeś książkę!</string>
     <string name="folder.add.action.audiobookshelf">Połącz z Audiobookshelf</string>
     <string name="folder.add.action.file">Zamiast tego dodaj pojedynczy plik</string>
     <string name="folder.add.action.folder">Wybierz folder</string>
@@ -437,6 +439,9 @@
     <string name="listening_stats.month">Miesiąc</string>
     <string name="listening_stats.most_listened">Najczęściej słuchana</string>
     <string name="listening_stats.pace">Książki w trakcie</string>
+    <string name="listening_stats.pace_export">Zapisz jako obraz</string>
+    <string name="listening_stats.pace_save_failed">Nie udało się zapisać wykresu</string>
+    <string name="listening_stats.pace_saved">Wykres zapisany w Twoich obrazach</string>
     <string name="listening_stats.part.afternoon">Popołudnie</string>
     <string name="listening_stats.part.evening">Wieczór</string>
     <string name="listening_stats.part.morning">Rano</string>

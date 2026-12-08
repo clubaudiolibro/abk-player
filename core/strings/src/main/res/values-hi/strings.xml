@@ -159,6 +159,8 @@
         <item quantity="one">%d सेकंड</item>
         <item quantity="other">%d सेकंड</item>
     </plurals>
+    <string name="finished_chart.message">क्या आप इसे सुनने का चार्ट अपनी तस्वीरों में सहेजना चाहते हैं?</string>
+    <string name="finished_chart.title">आपने एक किताब पूरी कर ली!</string>
     <string name="folder.add.action.audiobookshelf">Audiobookshelf कनेक्ट करें</string>
     <string name="folder.add.action.file">इसके बजाय एक फ़ाइल जोड़ें</string>
     <string name="folder.add.action.folder">फ़ोल्डर चुनें</string>
@@ -387,6 +389,9 @@
     <string name="listening_stats.month">महीना</string>
     <string name="listening_stats.most_listened">सबसे ज़्यादा सुनी गई</string>
     <string name="listening_stats.pace">चल रही किताबें</string>
+    <string name="listening_stats.pace_export">इमेज के रूप में सहेजें</string>
+    <string name="listening_stats.pace_save_failed">चार्ट सहेजा नहीं जा सका</string>
+    <string name="listening_stats.pace_saved">चार्ट आपकी तस्वीरों में सहेजा गया</string>
     <string name="listening_stats.part.afternoon">दोपहर</string>
     <string name="listening_stats.part.evening">शाम</string>
     <string name="listening_stats.part.morning">सुबह</string>

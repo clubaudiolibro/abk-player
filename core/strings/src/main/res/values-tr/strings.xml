@@ -159,6 +159,8 @@
         <item quantity="one">%d saniye</item>
         <item quantity="other">%d saniye</item>
     </plurals>
+    <string name="finished_chart.message">Onu nasıl dinlediğinin grafiğini resimlerine kaydetmek ister misin?</string>
+    <string name="finished_chart.title">Bir kitabı bitirdin!</string>
     <string name="folder.add.action.audiobookshelf">Audiobookshelf\'e bağlan</string>
     <string name="folder.add.action.file">Bunun yerine tek bir dosya ekle</string>
     <string name="folder.add.action.folder">Klasör seç</string>
@@ -387,6 +389,9 @@
     <string name="listening_stats.month">Ay</string>
     <string name="listening_stats.most_listened">En çok dinlenen</string>
     <string name="listening_stats.pace">Devam eden kitaplar</string>
+    <string name="listening_stats.pace_export">Resim olarak kaydet</string>
+    <string name="listening_stats.pace_save_failed">Grafik kaydedilemedi</string>
+    <string name="listening_stats.pace_saved">Grafik resimlerine kaydedildi</string>
     <string name="listening_stats.part.afternoon">Öğleden sonra</string>
     <string name="listening_stats.part.evening">Akşam</string>
     <string name="listening_stats.part.morning">Sabah</string>

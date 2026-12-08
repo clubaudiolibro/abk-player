@@ -159,6 +159,8 @@
         <item quantity="one">%d δευτερόλεπτο</item>
         <item quantity="other">%d δευτερόλεπτα</item>
     </plurals>
+    <string name="finished_chart.message">Να αποθηκευτεί στις εικόνες σου το γράφημα για το πώς το άκουσες;</string>
+    <string name="finished_chart.title">Τελείωσες ένα βιβλίο!</string>
     <string name="folder.add.action.audiobookshelf">Σύνδεση με το Audiobookshelf</string>
     <string name="folder.add.action.file">Προσθήκη μεμονωμένου αρχείου</string>
     <string name="folder.add.action.folder">Επιλογή φακέλου</string>
@@ -387,6 +389,9 @@
     <string name="listening_stats.month">Μήνας</string>
     <string name="listening_stats.most_listened">Το πιο ακουσμένο</string>
     <string name="listening_stats.pace">Βιβλία σε εξέλιξη</string>
+    <string name="listening_stats.pace_export">Αποθήκευση ως εικόνα</string>
+    <string name="listening_stats.pace_save_failed">Δεν ήταν δυνατή η αποθήκευση του γραφήματος</string>
+    <string name="listening_stats.pace_saved">Το γράφημα αποθηκεύτηκε στις εικόνες σου</string>
     <string name="listening_stats.part.afternoon">Απόγευμα</string>
     <string name="listening_stats.part.evening">Βράδυ</string>
     <string name="listening_stats.part.morning">Πρωί</string>

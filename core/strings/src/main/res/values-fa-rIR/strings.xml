@@ -159,6 +159,8 @@
         <item quantity="one">%d ثانیه</item>
         <item quantity="other">%d ثانیه</item>
     </plurals>
+    <string name="finished_chart.message">نمودار نحوهٔ گوش دادنت به آن در تصاویرت ذخیره شود؟</string>
+    <string name="finished_chart.title">یک کتاب را تمام کردی!</string>
     <string name="folder.add.action.audiobookshelf">اتصال به Audiobookshelf</string>
     <string name="folder.add.action.file">افزودن یک فایل به‌جای پوشه</string>
     <string name="folder.add.action.folder">انتخاب پوشه</string>
@@ -387,6 +389,9 @@
     <string name="listening_stats.month">ماه</string>
     <string name="listening_stats.most_listened">بیشترین گوش دادن</string>
     <string name="listening_stats.pace">کتاب‌های در حال شنیدن</string>
+    <string name="listening_stats.pace_export">ذخیره به‌صورت تصویر</string>
+    <string name="listening_stats.pace_save_failed">ذخیرهٔ نمودار ممکن نشد</string>
+    <string name="listening_stats.pace_saved">نمودار در تصاویر شما ذخیره شد</string>
     <string name="listening_stats.part.afternoon">بعدازظهر</string>
     <string name="listening_stats.part.evening">سر شب</string>
     <string name="listening_stats.part.morning">صبح</string>

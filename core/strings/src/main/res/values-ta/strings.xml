@@ -159,6 +159,8 @@
         <item quantity="one">%d விநாடி</item>
         <item quantity="other">%d விநாடிகள்</item>
     </plurals>
+    <string name="finished_chart.message">இதை நீங்கள் கேட்ட விதத்தின் வரைபடத்தை உங்கள் படங்களில் சேமிக்கவா?</string>
+    <string name="finished_chart.title">ஒரு புத்தகத்தை முடித்துவிட்டீர்கள்!</string>
     <string name="folder.add.action.audiobookshelf">Audiobookshelf-ஐ இணைக்கவும்</string>
     <string name="folder.add.action.file">பதிலாக ஒரு கோப்பை மட்டும் சேர்க்கவும்</string>
     <string name="folder.add.action.folder">கோப்புறையைத் தேர்ந்தெடுக்கவும்</string>
@@ -387,6 +389,9 @@
     <string name="listening_stats.month">மாதம்</string>
     <string name="listening_stats.most_listened">அதிகம் கேட்டது</string>
     <string name="listening_stats.pace">கேட்டுக்கொண்டிருக்கும் புத்தகங்கள்</string>
+    <string name="listening_stats.pace_export">படமாகச் சேமி</string>
+    <string name="listening_stats.pace_save_failed">வரைபடத்தைச் சேமிக்க முடியவில்லை</string>
+    <string name="listening_stats.pace_saved">வரைபடம் உங்கள் படங்களில் சேமிக்கப்பட்டது</string>
     <string name="listening_stats.part.afternoon">பிற்பகல்</string>
     <string name="listening_stats.part.evening">மாலை</string>
     <string name="listening_stats.part.morning">காலை</string>

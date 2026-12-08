@@ -643,21 +643,18 @@ class ListeningStatsViewModelTest {
         listening(today.minusDays(2), 8, 30.minutes, book.id) +
           listening(today, 8, 30.minutes, book.id)
 
+      val pace = assertNotNull(state().pace)
+
+      val start = today.minusDays(2).atHour(8).toEpochMilliseconds()
+      val end = today.atHour(8).toEpochMilliseconds() + 30.minutes.inWholeMilliseconds
+      val line = pace.books.single()
+      assertEquals(expected = book.id, actual = line.book.id)
+      assertEquals(expected = PacePoint(start, 0F), actual = line.points.first())
+      assertEquals(expected = PacePoint(end, 0.1F), actual = line.points.last())
+      assertEquals(expected = 0.05F, actual = line.points[1].progress)
       assertEquals(
-        expected =
-          PaceViewState(
-            start = today.minusDays(3),
-            today = today,
-            books =
-              listOf(
-                BookPaceViewState(
-                  book.toStatsBook(),
-                  from = 0,
-                  progress = listOf(0F, 0.05F, 0.05F, 0.1F),
-                ),
-              ),
-          ),
-        actual = state().pace,
+        expected = listOf(today.minusDays(2), today.minusDays(1), today),
+        actual = pace.axis.labels.map { it.at.toLocalDate() },
       )
     }
 
@@ -680,24 +677,26 @@ class ListeningStatsViewModelTest {
 
       val pace = assertNotNull(state().pace)
 
-      assertEquals(expected = today.minusDays(6), actual = pace.start)
       assertEquals(expected = listOf(far.id, near.id), actual = pace.books.map { it.book.id })
-      assertEquals(expected = 5, actual = pace.books[0].from)
-      assertEquals(expected = listOf(0.4F, 0.5F), actual = pace.books[0].progress)
+      assertEquals(expected = 0.4F, actual = pace.books[0].points.first().progress)
+      assertEquals(expected = 0.5F, actual = pace.books[0].progress)
     }
 
   @Test
-  fun `a book in progress, first played 100 days ago, open the screen, the chart starts 60 days ago`() =
+  fun `a book heard to its end and now heard again, open the screen, the line starts after the end`() =
     runTest {
       val book = inLibrary(bookWith9HoursLeft())
       sessions.value =
-        listening(today.minusDays(100), 8, 30.minutes, book.id) +
-          listening(today, 8, 30.minutes, book.id)
+        listOf(
+          session(today.minusDays(10).atHour(8), 1.hours, bookId = book.id, reachedEnd = true),
+        ) + listening(today, 8, 30.minutes, book.id)
 
-      val pace = assertNotNull(state().pace)
+      val line = assertNotNull(state().pace).books.single()
 
-      assertEquals(expected = today.minusDays(PACE_DAYS - 1L), actual = pace.start)
-      assertEquals(expected = PACE_DAYS, actual = pace.books.single().progress.size)
+      assertEquals(
+        expected = today.atHour(8).toEpochMilliseconds(),
+        actual = line.points.first().atMillis,
+      )
     }
 
   @Test

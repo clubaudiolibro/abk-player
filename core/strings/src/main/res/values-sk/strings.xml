@@ -169,6 +169,8 @@
         <item quantity="many">%d sekúnd</item>
         <item quantity="other">%d sekúnd</item>
     </plurals>
+    <string name="finished_chart.message">Uložiť graf toho, ako si ju počúval(a), do obrázkov?</string>
+    <string name="finished_chart.title">Dopočúval(a) si knihu!</string>
     <string name="folder.add.action.audiobookshelf">Pripojiť Audiobookshelf</string>
     <string name="folder.add.action.file">Radšej pridať jeden súbor</string>
     <string name="folder.add.action.folder">Vybrať priečinok</string>
@@ -437,6 +439,9 @@
     <string name="listening_stats.month">Mesiac</string>
     <string name="listening_stats.most_listened">Najpočúvanejšia</string>
     <string name="listening_stats.pace">Rozpočúvané knihy</string>
+    <string name="listening_stats.pace_export">Uložiť ako obrázok</string>
+    <string name="listening_stats.pace_save_failed">Graf sa nepodarilo uložiť</string>
+    <string name="listening_stats.pace_saved">Graf uložený do obrázkov</string>
     <string name="listening_stats.part.afternoon">Popoludnie</string>
     <string name="listening_stats.part.evening">Večer</string>
     <string name="listening_stats.part.morning">Ráno</string>

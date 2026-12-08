@@ -154,6 +154,8 @@
     <plurals name="duration.seconds">
         <item quantity="other">%d detik</item>
     </plurals>
+    <string name="finished_chart.message">Simpan grafik cara Anda mendengarkannya ke gambar Anda?</string>
+    <string name="finished_chart.title">Anda menyelesaikan sebuah buku!</string>
     <string name="folder.add.action.audiobookshelf">Hubungkan Audiobookshelf</string>
     <string name="folder.add.action.file">Tambahkan satu berkas saja</string>
     <string name="folder.add.action.folder">Pilih folder</string>
@@ -362,6 +364,9 @@
     <string name="listening_stats.month">Bulan</string>
     <string name="listening_stats.most_listened">Paling banyak didengarkan</string>
     <string name="listening_stats.pace">Buku yang sedang didengarkan</string>
+    <string name="listening_stats.pace_export">Simpan sebagai gambar</string>
+    <string name="listening_stats.pace_save_failed">Tidak dapat menyimpan grafik</string>
+    <string name="listening_stats.pace_saved">Grafik disimpan ke gambar Anda</string>
     <string name="listening_stats.part.afternoon">Siang</string>
     <string name="listening_stats.part.evening">Petang</string>
     <string name="listening_stats.part.morning">Pagi</string>

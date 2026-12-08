@@ -159,6 +159,8 @@
         <item quantity="one">%d sekunti</item>
         <item quantity="other">%d sekuntia</item>
     </plurals>
+    <string name="finished_chart.message">Tallennetaanko kaavio kuuntelustasi kuviisi?</string>
+    <string name="finished_chart.title">Sait kirjan loppuun!</string>
     <string name="folder.add.action.audiobookshelf">Yhdistä Audiobookshelf</string>
     <string name="folder.add.action.file">Lisää sen sijaan yksittäinen tiedosto</string>
     <string name="folder.add.action.folder">Valitse kansio</string>
@@ -387,6 +389,9 @@
     <string name="listening_stats.month">Kuukausi</string>
     <string name="listening_stats.most_listened">Eniten kuunneltu</string>
     <string name="listening_stats.pace">Kesken olevat kirjat</string>
+    <string name="listening_stats.pace_export">Tallenna kuvana</string>
+    <string name="listening_stats.pace_save_failed">Kaaviota ei voitu tallentaa</string>
+    <string name="listening_stats.pace_saved">Kaavio tallennettu kuviisi</string>
     <string name="listening_stats.part.afternoon">Iltapäivä</string>
     <string name="listening_stats.part.evening">Ilta</string>
     <string name="listening_stats.part.morning">Aamu</string>

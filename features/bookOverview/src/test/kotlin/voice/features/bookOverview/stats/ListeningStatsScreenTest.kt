@@ -15,6 +15,7 @@ import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -69,20 +70,20 @@ class ListeningStatsScreenTest {
       supporterBadge = null,
     )
 
-  private val pace =
-    PaceViewState(
-      start = friday.minusDays(3),
-      today = friday,
-      books =
+  private val pace: PaceViewState
+    get() {
+      val day = 86_400_000L
+      val start = friday.minusDays(3).toEpochDay() * day
+      val books =
         listOf(
           BookPaceViewState(
             dune.copy(id = BookId("emma"), name = "Emma"),
-            from = 0,
-            progress = listOf(0.1F, 0.2F, 0.3F, 0.4F),
+            List(4) { PacePoint(start + it * day, 0.1F * (it + 1)) },
           ),
-          BookPaceViewState(dune, from = 2, progress = listOf(0F, 0.1F)),
-        ),
-    )
+          BookPaceViewState(dune, List(2) { PacePoint(start + (it + 2) * day, 0.1F * it) }),
+        )
+      return PaceViewState(books, paceAxis(books.flatMap { it.points }))
+    }
 
   @Test
   fun `animations off in Android's settings, open the screen, the time shows at once`() {
@@ -210,6 +211,7 @@ class ListeningStatsScreenTest {
     setContent(week.copy(pace = pace))
 
     compose.onNodeWithText("Books in progress").performScrollTo().assertIsDisplayed()
+    compose.onNodeWithContentDescription("Save as image").assertIsDisplayed()
     compose.onNode(hasText("Emma") and hasText("40%")).performScrollTo().assertIsDisplayed()
     compose.onNode(hasText("Dune") and hasText("10%")).performScrollTo().assertIsDisplayed()
   }

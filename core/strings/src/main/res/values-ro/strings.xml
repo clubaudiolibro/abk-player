@@ -164,6 +164,8 @@
         <item quantity="few">%d secunde</item>
         <item quantity="other">%d secunde</item>
     </plurals>
+    <string name="finished_chart.message">Salvezi în imaginile tale graficul cu felul în care ai ascultat-o?</string>
+    <string name="finished_chart.title">Ai terminat o carte!</string>
     <string name="folder.add.action.audiobookshelf">Conectează Audiobookshelf</string>
     <string name="folder.add.action.file">Adaugă doar un fișier</string>
     <string name="folder.add.action.folder">Alege un director</string>
@@ -412,6 +414,9 @@
     <string name="listening_stats.month">Lună</string>
     <string name="listening_stats.most_listened">Cea mai ascultată</string>
     <string name="listening_stats.pace">Cărți în curs</string>
+    <string name="listening_stats.pace_export">Salvează ca imagine</string>
+    <string name="listening_stats.pace_save_failed">Graficul nu a putut fi salvat</string>
+    <string name="listening_stats.pace_saved">Graficul a fost salvat în imaginile tale</string>
     <string name="listening_stats.part.afternoon">După-amiază</string>
     <string name="listening_stats.part.evening">Seară</string>
     <string name="listening_stats.part.morning">Dimineață</string>

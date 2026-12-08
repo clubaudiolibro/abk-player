@@ -159,6 +159,8 @@
         <item quantity="one">%d seconde</item>
         <item quantity="other">%d seconden</item>
     </plurals>
+    <string name="finished_chart.message">De grafiek van hoe je het hebt beluisterd opslaan in je afbeeldingen?</string>
+    <string name="finished_chart.title">Je hebt een boek uit!</string>
     <string name="folder.add.action.audiobookshelf">Audiobookshelf koppelen</string>
     <string name="folder.add.action.file">Liever één los bestand toevoegen</string>
     <string name="folder.add.action.folder">Kies een map</string>
@@ -387,6 +389,9 @@
     <string name="listening_stats.month">Maand</string>
     <string name="listening_stats.most_listened">Meest geluisterd</string>
     <string name="listening_stats.pace">Boeken die je nu luistert</string>
+    <string name="listening_stats.pace_export">Opslaan als afbeelding</string>
+    <string name="listening_stats.pace_save_failed">Kan de grafiek niet opslaan</string>
+    <string name="listening_stats.pace_saved">Grafiek opgeslagen in je afbeeldingen</string>
     <string name="listening_stats.part.afternoon">Middag</string>
     <string name="listening_stats.part.evening">Avond</string>
     <string name="listening_stats.part.morning">Ochtend</string>

@@ -179,6 +179,8 @@
         <item quantity="many">%d ثانية</item>
         <item quantity="other">%d ثانية</item>
     </plurals>
+    <string name="finished_chart.message">هل تريد حفظ الرسم البياني لطريقة استماعك إليه في صورك؟</string>
+    <string name="finished_chart.title">لقد أنهيت كتابًا!</string>
     <string name="folder.add.action.audiobookshelf">ربط Audiobookshelf</string>
     <string name="folder.add.action.file">إضافة ملف واحد بدلًا من ذلك</string>
     <string name="folder.add.action.folder">اختيار مجلد</string>
@@ -487,6 +489,9 @@
     <string name="listening_stats.month">شهر</string>
     <string name="listening_stats.most_listened">الأكثر استماعًا</string>
     <string name="listening_stats.pace">كتب قيد الاستماع</string>
+    <string name="listening_stats.pace_export">حفظ كصورة</string>
+    <string name="listening_stats.pace_save_failed">تعذّر حفظ الرسم البياني</string>
+    <string name="listening_stats.pace_saved">تم حفظ الرسم البياني في صورك</string>
     <string name="listening_stats.part.afternoon">بعد الظهر</string>
     <string name="listening_stats.part.evening">المساء</string>
     <string name="listening_stats.part.morning">الصباح</string>
