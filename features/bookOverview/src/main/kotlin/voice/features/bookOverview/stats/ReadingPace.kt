@@ -165,6 +165,6 @@ private fun Long.localDateTime(): LocalDateTime =
 internal fun labelledDays(
   days: Int,
   step: Int,
-): List<Int> = (days - 1 downTo 0 step step).reversed()
+): List<Int> = (days - 1 downTo 0 step step).toList().asReversed()
 
 internal val LABEL_STEPS = listOf(1, 2, 3, 7, 14, 30, 60, 90, 180, 365)
