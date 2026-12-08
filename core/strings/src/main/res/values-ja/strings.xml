@@ -154,6 +154,8 @@
     <plurals name="duration.seconds">
         <item quantity="other">%d 秒</item>
     </plurals>
+    <string name="finished_chart.message">聴いた経過のグラフを画像に保存しますか？</string>
+    <string name="finished_chart.title">本を聴き終えました！</string>
     <string name="folder.add.action.audiobookshelf">Audiobookshelf に接続</string>
     <string name="folder.add.action.file">代わりに単一ファイルを追加</string>
     <string name="folder.add.action.folder">フォルダーを選択</string>
@@ -362,6 +364,9 @@
     <string name="listening_stats.month">月</string>
     <string name="listening_stats.most_listened">いちばん聴いた本</string>
     <string name="listening_stats.pace">聴いている途中の本</string>
+    <string name="listening_stats.pace_export">画像として保存</string>
+    <string name="listening_stats.pace_save_failed">グラフを保存できませんでした</string>
+    <string name="listening_stats.pace_saved">グラフを画像に保存しました</string>
     <string name="listening_stats.part.afternoon">午後</string>
     <string name="listening_stats.part.evening">夜</string>
     <string name="listening_stats.part.morning">朝</string>

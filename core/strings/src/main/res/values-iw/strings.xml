@@ -164,6 +164,8 @@
         <item quantity="two">%d שניות</item>
         <item quantity="other">%d שניות</item>
     </plurals>
+    <string name="finished_chart.message">לשמור בתמונות שלך את התרשים של איך האזנת לו?</string>
+    <string name="finished_chart.title">סיימת ספר!</string>
     <string name="folder.add.action.audiobookshelf">חיבור ל-Audiobookshelf</string>
     <string name="folder.add.action.file">הוספת קובץ בודד במקום זאת</string>
     <string name="folder.add.action.folder">בחירת תיקייה</string>
@@ -412,6 +414,9 @@
     <string name="listening_stats.month">חודש</string>
     <string name="listening_stats.most_listened">הכי הרבה האזנה</string>
     <string name="listening_stats.pace">ספרים בהאזנה</string>
+    <string name="listening_stats.pace_export">שמירה כתמונה</string>
+    <string name="listening_stats.pace_save_failed">לא ניתן לשמור את התרשים</string>
+    <string name="listening_stats.pace_saved">התרשים נשמר בתמונות שלך</string>
     <string name="listening_stats.part.afternoon">אחר הצהריים</string>
     <string name="listening_stats.part.evening">ערב</string>
     <string name="listening_stats.part.morning">בוקר</string>

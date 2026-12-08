@@ -164,6 +164,8 @@
         <item quantity="many">%d segons</item>
         <item quantity="other">%d segons</item>
     </plurals>
+    <string name="finished_chart.message">Vols desar el gràfic de com l\'has escoltat a les teves imatges?</string>
+    <string name="finished_chart.title">Has acabat un llibre!</string>
     <string name="folder.add.action.audiobookshelf">Connecta Audiobookshelf</string>
     <string name="folder.add.action.file">O afegeix un sol fitxer</string>
     <string name="folder.add.action.folder">Tria una carpeta</string>
@@ -412,6 +414,9 @@
     <string name="listening_stats.month">Mes</string>
     <string name="listening_stats.most_listened">El més escoltat</string>
     <string name="listening_stats.pace">Llibres en curs</string>
+    <string name="listening_stats.pace_export">Desa com a imatge</string>
+    <string name="listening_stats.pace_save_failed">No s\'ha pogut desar el gràfic</string>
+    <string name="listening_stats.pace_saved">Gràfic desat a les teves imatges</string>
     <string name="listening_stats.part.afternoon">Tarda</string>
     <string name="listening_stats.part.evening">Vespre</string>
     <string name="listening_stats.part.morning">Matí</string>

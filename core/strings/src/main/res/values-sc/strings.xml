@@ -159,6 +159,8 @@
         <item quantity="one">%d segundu</item>
         <item quantity="other">%d segundos</item>
     </plurals>
+    <string name="finished_chart.message">Boles sarvare in is immàgines tuas su gràficu de comente dd\'as ascurtadu?</string>
+    <string name="finished_chart.title">As acabadu unu libru!</string>
     <string name="folder.add.action.audiobookshelf">Connete Audiobookshelf</string>
     <string name="folder.add.action.file">Agiunghe imbetzes unu documentu sìngulu</string>
     <string name="folder.add.action.folder">Issèbera una cartella</string>
@@ -387,6 +389,9 @@
     <string name="listening_stats.month">Mese</string>
     <string name="listening_stats.most_listened">Su prus ascurtadu</string>
     <string name="listening_stats.pace">Libros in cursu</string>
+    <string name="listening_stats.pace_export">Sarva comente immàgine</string>
+    <string name="listening_stats.pace_save_failed">No est istadu possìbile sarvare su gràficu</string>
+    <string name="listening_stats.pace_saved">Gràficu sarvadu in is immàgines tuas</string>
     <string name="listening_stats.part.afternoon">Merie</string>
     <string name="listening_stats.part.evening">Sero</string>
     <string name="listening_stats.part.morning">Mangianu</string>

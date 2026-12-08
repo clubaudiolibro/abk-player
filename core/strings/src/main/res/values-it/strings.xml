@@ -164,6 +164,8 @@
         <item quantity="many">%d secondi</item>
         <item quantity="other">%d secondi</item>
     </plurals>
+    <string name="finished_chart.message">Vuoi salvare nelle tue immagini il grafico di come lo hai ascoltato?</string>
+    <string name="finished_chart.title">Hai finito un libro!</string>
     <string name="folder.add.action.audiobookshelf">Collega Audiobookshelf</string>
     <string name="folder.add.action.file">Aggiungi invece un singolo file</string>
     <string name="folder.add.action.folder">Scegli una cartella</string>
@@ -412,6 +414,9 @@
     <string name="listening_stats.month">Mese</string>
     <string name="listening_stats.most_listened">Il più ascoltato</string>
     <string name="listening_stats.pace">Libri in corso</string>
+    <string name="listening_stats.pace_export">Salva come immagine</string>
+    <string name="listening_stats.pace_save_failed">Impossibile salvare il grafico</string>
+    <string name="listening_stats.pace_saved">Grafico salvato nelle tue immagini</string>
     <string name="listening_stats.part.afternoon">Pomeriggio</string>
     <string name="listening_stats.part.evening">Sera</string>
     <string name="listening_stats.part.morning">Mattina</string>

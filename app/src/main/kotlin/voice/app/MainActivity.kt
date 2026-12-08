@@ -53,6 +53,7 @@ import voice.core.ui.SplashScreenHolds
 import voice.core.ui.ThemeColorSchemeStore
 import voice.core.ui.ThemeModeStore
 import voice.core.ui.VoiceTheme
+import voice.features.bookOverview.stats.FinishedBookChartPrompt
 import voice.features.review.ReviewFeature
 import voice.navigation.Destination
 import voice.navigation.NavigationCommand
@@ -188,6 +189,7 @@ class MainActivity : AppCompatActivity() {
                 navEntryResolver.create(key)
               },
             )
+            FinishedBookChartPrompt()
           }
         }
 

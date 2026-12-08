@@ -154,6 +154,8 @@
     <plurals name="duration.seconds">
         <item quantity="other">%d 秒</item>
     </plurals>
+    <string name="finished_chart.message">要將你收聽這本書的圖表儲存到圖片嗎？</string>
+    <string name="finished_chart.title">你聽完了一本書！</string>
     <string name="folder.add.action.audiobookshelf">連結 Audiobookshelf</string>
     <string name="folder.add.action.file">改為新增單一檔案</string>
     <string name="folder.add.action.folder">選擇資料夾</string>
@@ -362,6 +364,9 @@
     <string name="listening_stats.month">月</string>
     <string name="listening_stats.most_listened">聽得最多</string>
     <string name="listening_stats.pace">正在聽的書</string>
+    <string name="listening_stats.pace_export">儲存為圖片</string>
+    <string name="listening_stats.pace_save_failed">無法儲存圖表</string>
+    <string name="listening_stats.pace_saved">圖表已儲存到圖片</string>
     <string name="listening_stats.part.afternoon">下午</string>
     <string name="listening_stats.part.evening">晚上</string>
     <string name="listening_stats.part.morning">上午</string>

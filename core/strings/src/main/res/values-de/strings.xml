@@ -159,6 +159,8 @@
         <item quantity="one">%d Sekunde</item>
         <item quantity="other">%d Sekunden</item>
     </plurals>
+    <string name="finished_chart.message">Das Diagramm, wie du es gehört hast, in deinen Bildern speichern?</string>
+    <string name="finished_chart.title">Du hast ein Buch beendet!</string>
     <string name="folder.add.action.audiobookshelf">Audiobookshelf verbinden</string>
     <string name="folder.add.action.file">Stattdessen eine einzelne Datei hinzufügen</string>
     <string name="folder.add.action.folder">Ordner auswählen</string>
@@ -387,6 +389,9 @@
     <string name="listening_stats.month">Monat</string>
     <string name="listening_stats.most_listened">Am meisten gehört</string>
     <string name="listening_stats.pace">Bücher in Arbeit</string>
+    <string name="listening_stats.pace_export">Als Bild speichern</string>
+    <string name="listening_stats.pace_save_failed">Diagramm konnte nicht gespeichert werden</string>
+    <string name="listening_stats.pace_saved">Diagramm in deinen Bildern gespeichert</string>
     <string name="listening_stats.part.afternoon">Nachmittag</string>
     <string name="listening_stats.part.evening">Abend</string>
     <string name="listening_stats.part.morning">Morgen</string>

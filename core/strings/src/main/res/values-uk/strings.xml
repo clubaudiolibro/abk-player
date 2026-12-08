@@ -169,6 +169,8 @@
         <item quantity="many">%d секунд</item>
         <item quantity="other">%d секунд</item>
     </plurals>
+    <string name="finished_chart.message">Зберегти в зображення графік того, як ви її слухали?</string>
+    <string name="finished_chart.title">Ви дослухали книжку!</string>
     <string name="folder.add.action.audiobookshelf">Підключити Audiobookshelf</string>
     <string name="folder.add.action.file">Натомість додати один файл</string>
     <string name="folder.add.action.folder">Вибрати папку</string>
@@ -437,6 +439,9 @@
     <string name="listening_stats.month">Місяць</string>
     <string name="listening_stats.most_listened">Найбільше слухали</string>
     <string name="listening_stats.pace">Книжки в процесі</string>
+    <string name="listening_stats.pace_export">Зберегти як зображення</string>
+    <string name="listening_stats.pace_save_failed">Не вдалося зберегти графік</string>
+    <string name="listening_stats.pace_saved">Графік збережено в зображення</string>
     <string name="listening_stats.part.afternoon">День</string>
     <string name="listening_stats.part.evening">Вечір</string>
     <string name="listening_stats.part.morning">Ранок</string>

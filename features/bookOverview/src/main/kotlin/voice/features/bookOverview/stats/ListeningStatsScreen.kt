@@ -589,6 +589,26 @@ private fun SupportLine(
 
 private val previewToday = LocalDate.of(2026, 11, 20)
 
+private val previewPace: PaceViewState
+  get() {
+    val day = 86_400_000L
+    val start = previewToday.minusDays(13).toEpochDay() * day
+    val books =
+      listOf(
+        BookPaceViewState(
+          StatsBookViewState(BookId("1"), "Long Way North", null, inLibrary = true),
+          List(14) { PacePoint(start + it * day + day / 2, 0.2F + it * 0.045F) },
+        ),
+        BookPaceViewState(
+          StatsBookViewState(BookId("4"), "Paper Moons", null, inLibrary = true),
+          listOf(0F, 0.05F, 0.05F, 0.12F, 0.2F, 0.2F, 0.24F, 0.31F).mapIndexed { index, progress ->
+            PacePoint(start + (index + 6) * day + day / 2, progress)
+          },
+        ),
+      )
+    return PaceViewState(books, paceAxis(books.flatMap { it.points }))
+  }
+
 private val previewWeek =
   ListeningStatsViewState(
     period = PeriodKind.Week.period(previewToday, back = 0, DayOfWeek.MONDAY),
@@ -626,24 +646,7 @@ private val previewWeek =
         SmallFact.Saved(saved = 1.hours + 10.minutes, speed = 1.25F),
         SmallFact.Streak(current = 4, longest = 9),
       ),
-    pace =
-      PaceViewState(
-        start = previewToday.minusDays(13),
-        today = previewToday,
-        books =
-          listOf(
-            BookPaceViewState(
-              StatsBookViewState(BookId("1"), "Long Way North", null, inLibrary = true),
-              from = 0,
-              progress = List(14) { 0.2F + it * 0.045F },
-            ),
-            BookPaceViewState(
-              StatsBookViewState(BookId("4"), "Paper Moons", null, inLibrary = true),
-              from = 6,
-              progress = listOf(0F, 0.05F, 0.05F, 0.12F, 0.2F, 0.2F, 0.24F, 0.31F),
-            ),
-          ),
-      ),
+    pace = previewPace,
     finished =
       listOf(
         FinishedBookViewState(

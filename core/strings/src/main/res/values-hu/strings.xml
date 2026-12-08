@@ -159,6 +159,8 @@
         <item quantity="one">%d másodperc</item>
         <item quantity="other">%d másodperc</item>
     </plurals>
+    <string name="finished_chart.message">Elmented a képeid közé a diagramot arról, hogyan hallgattad?</string>
+    <string name="finished_chart.title">Befejeztél egy könyvet!</string>
     <string name="folder.add.action.audiobookshelf">Audiobookshelf csatlakoztatása</string>
     <string name="folder.add.action.file">Inkább egyetlen fájl hozzáadása</string>
     <string name="folder.add.action.folder">Mappa kiválasztása</string>
@@ -387,6 +389,9 @@
     <string name="listening_stats.month">Hónap</string>
     <string name="listening_stats.most_listened">Legtöbbet hallgatott</string>
     <string name="listening_stats.pace">Folyamatban lévő könyvek</string>
+    <string name="listening_stats.pace_export">Mentés képként</string>
+    <string name="listening_stats.pace_save_failed">Nem sikerült menteni a diagramot</string>
+    <string name="listening_stats.pace_saved">A diagram a képeid közé mentve</string>
     <string name="listening_stats.part.afternoon">Délután</string>
     <string name="listening_stats.part.evening">Este</string>
     <string name="listening_stats.part.morning">Délelőtt</string>
