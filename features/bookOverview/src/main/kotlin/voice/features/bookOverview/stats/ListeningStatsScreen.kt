@@ -592,21 +592,22 @@ private val previewToday = LocalDate.of(2026, 11, 20)
 private val previewPace: PaceViewState
   get() {
     val day = 86_400_000L
-    val start = previewToday.minusDays(13).toEpochDay() * day
+    val days = List(14) { previewToday.minusDays(13L - it) }
+    fun noon(index: Int) = days[index].toEpochDay() * day + day / 2
     val books =
       listOf(
         BookPaceViewState(
           StatsBookViewState(BookId("1"), "Long Way North", null, inLibrary = true),
-          List(14) { PacePoint(start + it * day + day / 2, 0.2F + it * 0.045F) },
+          List(14) { PacePoint(noon(it), 0.2F + it * 0.045F) },
         ),
         BookPaceViewState(
           StatsBookViewState(BookId("4"), "Paper Moons", null, inLibrary = true),
           listOf(0F, 0.05F, 0.05F, 0.12F, 0.2F, 0.2F, 0.24F, 0.31F).mapIndexed { index, progress ->
-            PacePoint(start + (index + 6) * day + day / 2, progress)
+            PacePoint(noon(index + 6), progress)
           },
         ),
       )
-    return PaceViewState(books, paceAxis(books.flatMap { it.points }))
+    return PaceViewState(books, PaceAxis(noon(0), noon(13), hours = false, days = days))
   }
 
 private val previewWeek =

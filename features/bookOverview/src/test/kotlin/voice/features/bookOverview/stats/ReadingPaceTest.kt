@@ -6,8 +6,10 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.hours
+import kotlin.time.Duration.Companion.minutes
 import voice.core.data.BookId
 import voice.core.data.ListeningSession
 import voice.features.bookOverview.book
@@ -15,68 +17,106 @@ import voice.features.bookOverview.chapter
 
 class ReadingPaceTest {
 
-  private val day = LocalDate.of(2026, 11, 20)
+  private val today = LocalDate.of(2026, 11, 20)
+  private val book =
+    book(
+      chapters = listOf(chapter(duration = 10.hours.inWholeMilliseconds)),
+      time = 1.hours.inWholeMilliseconds,
+    )
 
   @Test
-  fun `listening on one day from 8_00 to 11_00, the axis, 4 times, from 8_00 to 11_00`() {
-    val axis = paceAxis(listOf(point(day, 8, 0F), point(day, 11, 0.5F)))
-
-    assertEquals(expected = true, actual = axis.hours)
-    assertEquals(
-      expected = listOf(8, 9, 10, 11).map { day.atTime(it, 0) },
-      actual = axis.labels.map { it.at },
-    )
-    assertEquals(
-      expected = listOf(0F, 1 / 3F, 2 / 3F, 1F),
-      actual = axis.labels.map { it.fraction },
-    )
-  }
-
-  @Test
-  fun `listening on 2 days, the axis, both days`() {
-    val axis = paceAxis(listOf(point(day, 8, 0F), point(day.plusDays(1), 21, 0.5F)))
-
-    assertEquals(expected = false, actual = axis.hours)
-    assertEquals(
-      expected = listOf(day, day.plusDays(1)),
-      actual = axis.labels.map { it.at.toLocalDate() },
-    )
-    assertEquals(expected = listOf(0.25F, 0.75F), actual = axis.labels.map { it.fraction })
-  }
-
-  @Test
-  fun `listening over 60 days, the axis, 4 days at the same distance`() {
-    val axis = paceAxis(listOf(point(day, 8, 0F), point(day.plusDays(59), 21, 0.5F)))
-
-    assertEquals(
-      expected = listOf(0L, 20L, 39L, 59L).map { day.plusDays(it) },
-      actual = axis.labels.map { it.at.toLocalDate() },
-    )
-  }
-
-  @Test
-  fun `a book heard twice to its end, the chart of the second time, from its start to 100 percent`() {
-    val book = book(chapters = listOf(chapter(duration = 2.hours.inWholeMilliseconds)), time = 0)
-    val second = session(day.plusDays(5), 8, 2.hours, book.id, reachedEnd = true)
+  fun `30 min 2 days ago and 30 min today, one point for each day, with the progress at its end`() {
     val sessions =
       listOf(
-        session(day, 8, 1.hours, book.id),
-        session(day.plusDays(1), 8, 1.hours, book.id, reachedEnd = true),
-        session(day.plusDays(4), 8, 1.hours, book.id),
+        session(today.minusDays(2), 8, 30.minutes, book.id),
+        session(today, 8, 30.minutes, book.id),
+      )
+
+    val pace = assertNotNull(readingPace(sessions, listOf(book), today))
+
+    assertEquals(
+      expected = (3L downTo 0L).map { today.minusDays(it) },
+      actual = pace.axis.days,
+    )
+    assertEquals(
+      expected = listOf(0F, 0.05F, 0.05F, 0.1F),
+      actual = pace.books.single().points.map { it.progress },
+    )
+  }
+
+  @Test
+  fun `30 min 5 days ago only, the line goes on to today`() {
+    val sessions = listOf(session(today.minusDays(5), 8, 30.minutes, book.id))
+
+    val pace = assertNotNull(readingPace(sessions, listOf(book), today))
+
+    assertEquals(expected = today, actual = pace.axis.days.last())
+    assertEquals(expected = 0.1F, actual = pace.books.single().progress)
+    assertEquals(expected = 0.05F, actual = pace.books.single().points.first().progress)
+  }
+
+  @Test
+  fun `listening only today, from 8_00 and from 10_00, the chart by the time`() {
+    val sessions =
+      listOf(
+        session(today, 8, 30.minutes, book.id),
+        session(today, 10, 30.minutes, book.id),
+      )
+
+    val pace = assertNotNull(readingPace(sessions, listOf(book), today))
+
+    assertTrue(pace.axis.hours)
+    assertEquals(expected = millis(today, 8), actual = pace.axis.startMillis)
+    assertEquals(
+      expected = listOf(0F, 0.05F, 0.05F, 0.1F),
+      actual = pace.books.single().points.map { it.progress },
+    )
+  }
+
+  @Test
+  fun `a book heard twice to its end, the chart of the second time, from the day before it to 100 percent`() {
+    val book = book(chapters = listOf(chapter(duration = 2.hours.inWholeMilliseconds)), time = 0)
+    val second = session(today.plusDays(5), 8, 1.hours, book.id, reachedEnd = true)
+    val sessions =
+      listOf(
+        session(today, 8, 1.hours, book.id),
+        session(today.plusDays(1), 8, 1.hours, book.id, reachedEnd = true),
+        session(today.plusDays(4), 8, 1.hours, book.id),
         second,
       )
 
-    val line = assertNotNull(finishedPace(book, sessions, second.endedAtMillis)).books.single()
+    val pace = assertNotNull(finishedPace(book, sessions, second.endedAtMillis))
 
-    assertEquals(expected = millis(day.plusDays(4), 8), actual = line.points.first().atMillis)
-    assertEquals(expected = 1F, actual = line.progress)
-    assertEquals(expected = 0F, actual = line.points.first().progress)
+    assertEquals(
+      expected = (3L..5L).map { today.plusDays(it) },
+      actual = pace.axis.days,
+    )
+    assertEquals(
+      expected = listOf(0F, 0.5F, 1F),
+      actual = pace.books.single().points.map { it.progress },
+    )
+  }
+
+  @Test
+  fun `30 days, a label each 7 days, the last day has its label`() {
+    assertEquals(expected = listOf(1, 8, 15, 22, 29), actual = labelledDays(days = 30, step = 7))
+  }
+
+  @Test
+  fun `5 days, touch the middle, the third day`() {
+    val days = List(5) { today.plusDays(it.toLong()) }
+    val axis = PaceAxis(0, 1, hours = false, days = days)
+
+    assertEquals(
+      expected = today.plusDays(2).toEpochDay() * 86_400_000L + 43_200_000L,
+      actual = axis.at(0.5F),
+    )
   }
 
   @Test
   fun `a book that played to its end after the last seen time, the latest finish, that book`() {
-    val old = session(day, 8, 1.hours, BookId("old"), reachedEnd = true)
-    val new = session(day.plusDays(1), 8, 1.hours, BookId("new"), reachedEnd = true)
+    val old = session(today, 8, 1.hours, BookId("old"), reachedEnd = true)
+    val new = session(today.plusDays(1), 8, 1.hours, BookId("new"), reachedEnd = true)
 
     assertEquals(
       expected = BookId("new") to new.endedAtMillis,
@@ -89,12 +129,6 @@ class ReadingPaceTest {
     day: LocalDate,
     hour: Int,
   ): Long = day.atTime(hour, 0).toEpochSecond(ZoneOffset.UTC) * 1000
-
-  private fun point(
-    day: LocalDate,
-    hour: Int,
-    progress: Float,
-  ) = PacePoint(millis(day, hour), progress)
 
   private fun session(
     day: LocalDate,

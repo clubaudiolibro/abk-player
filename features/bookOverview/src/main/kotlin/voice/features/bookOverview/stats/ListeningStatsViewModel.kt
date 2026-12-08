@@ -77,7 +77,7 @@ class ListeningStatsViewModel(
     val booksById = remember(books) { books.associateBy { it.id } }
     val contentsById = remember(contents) { contents.associateBy { it.id } }
     val keptById = remember(kept) { kept.associateBy { it.bookId } }
-    val pace = remember(sessions, books) { readingPace(sessions, books) }
+    val pace = remember(sessions, books, today) { readingPace(sessions, books, today) }
     fun book(id: BookId): StatsBookViewState? =
       booksById[id]?.toStatsBook()
         ?: contentsById[id]?.let {

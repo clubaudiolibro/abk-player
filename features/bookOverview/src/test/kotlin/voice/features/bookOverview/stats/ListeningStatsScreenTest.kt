@@ -82,7 +82,8 @@ class ListeningStatsScreenTest {
           ),
           BookPaceViewState(dune, List(2) { PacePoint(start + (it + 2) * day, 0.1F * it) }),
         )
-      return PaceViewState(books, paceAxis(books.flatMap { it.points }))
+      val days = List(4) { friday.minusDays(3L - it) }
+      return PaceViewState(books, PaceAxis(start, start + 3 * day, hours = false, days = days))
     }
 
   @Test
