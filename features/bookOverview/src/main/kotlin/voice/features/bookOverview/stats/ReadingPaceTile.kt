@@ -14,12 +14,16 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -34,8 +38,11 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -45,13 +52,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
-import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.layer.GraphicsLayer
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -66,6 +73,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.ZoneOffset
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -219,6 +228,7 @@ private fun PaceChart(
   val animate = animationsEnabled()
   val reveal = remember(axis) { Animatable(if (animate) 0F else 1F) }
   LaunchedEffect(reveal) { reveal.animateTo(1F, tween(durationMillis = 900)) }
+  var selected by remember(axis) { mutableStateOf<Float?>(null) }
   val labelStyle = MaterialTheme.typography.labelSmall
   val measurer = rememberTextMeasurer()
   val percents = listOf(100, 50, 0).map { percentText(it) }
@@ -235,47 +245,152 @@ private fun PaceChart(
       ) {
         percents.forEach { Text(text = it, style = labelStyle, color = quiet) }
       }
-      Canvas(Modifier.weight(1F).fillMaxHeight().padding(vertical = 8.dp)) {
-        val gridStroke = 1.dp.toPx()
-        listOf(0F, 0.5F, 1F).forEach { y ->
-          drawLine(
-            grid,
-            Offset(0F, size.height * y),
-            Offset(size.width, size.height * y),
-            gridStroke,
-          )
-        }
-        fun point(at: PacePoint) =
-          Offset(axis.fraction(at.atMillis) * size.width, size.height * (1F - at.progress))
-        clipRect(right = size.width * reveal.value + 8.dp.toPx()) {
-          pace.books.forEachIndexed { index, line ->
-            val color = colors[index % colors.size]
-            val path = Path()
-            line.points.forEachIndexed { at, point ->
-              val offset = point(point)
-              if (at == 0) path.moveTo(offset.x, offset.y) else path.lineTo(offset.x, offset.y)
+      Box(Modifier.weight(1F).fillMaxHeight()) {
+        Canvas(
+          Modifier.fillMaxSize()
+            .pointerInput(axis) {
+              detectTapGestures { offset ->
+                selected = if (selected == null) offset.x / size.width else null
+              }
             }
-            drawPath(
-              path,
-              color,
-              style = Stroke(3.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round),
+            .pointerInput(axis) {
+              detectDragGesturesAfterLongPress(
+                onDragStart = { selected = (it.x / size.width).coerceIn(0F, 1F) },
+              ) { change, _ ->
+                selected = (change.position.x / size.width).coerceIn(0F, 1F)
+              }
+            }
+            .padding(vertical = 8.dp),
+        ) {
+          val gridStroke = 1.dp.toPx()
+          listOf(0F, 0.5F, 1F).forEach { y ->
+            drawLine(
+              grid,
+              Offset(0F, size.height * y),
+              Offset(size.width, size.height * y),
+              gridStroke,
             )
-            drawCircle(color, radius = 4.dp.toPx(), center = point(line.points.last()))
+          }
+          if (!axis.hours) {
+            val tick = 4.dp.toPx()
+            axis.days.indices.forEach { index ->
+              val x = size.width * index / axis.days.lastIndex
+              drawLine(grid, Offset(x, size.height), Offset(x, size.height + tick), gridStroke)
+            }
+          }
+          fun offset(at: PacePoint) =
+            Offset(axis.fraction(at.atMillis) * size.width, size.height * (1F - at.progress))
+          // dots on each day help count the days, until they crowd
+          val dots = !axis.hours && size.width / axis.days.size >= 6.dp.toPx()
+          clipRect(right = size.width * reveal.value + 8.dp.toPx()) {
+            pace.books.forEachIndexed { index, line ->
+              val color = colors[index % colors.size]
+              val path = Path()
+              line.points.forEachIndexed { at, point ->
+                val offset = offset(point)
+                if (at == 0) path.moveTo(offset.x, offset.y) else path.lineTo(offset.x, offset.y)
+                if (dots) drawCircle(color, radius = 2.5.dp.toPx(), center = offset)
+              }
+              drawPath(
+                path,
+                color,
+                style = Stroke(3.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round),
+              )
+              drawCircle(color, radius = 4.dp.toPx(), center = offset(line.points.last()))
+            }
+          }
+          selected?.let { fraction ->
+            val at = axis.at(fraction)
+            val x = axis.fraction(at) * size.width
+            drawLine(quiet, Offset(x, 0F), Offset(x, size.height), gridStroke)
+            pace.books.forEachIndexed { index, line ->
+              line.progressAt(at)?.let { progress ->
+                drawCircle(
+                  colors[index % colors.size],
+                  radius = 5.dp.toPx(),
+                  center = Offset(x, size.height * (1F - progress)),
+                )
+              }
+            }
+          }
+        }
+        selected?.let { fraction ->
+          val at = axis.at(fraction)
+          Layout(
+            content = { PaceTooltip(pace, at, colors) },
+            modifier = Modifier.matchParentSize(),
+          ) { measurables, constraints ->
+            val tooltip =
+              measurables.single().measure(constraints.copy(minWidth = 0, minHeight = 0))
+            val x =
+              (axis.fraction(at) * constraints.maxWidth - tooltip.width / 2F)
+                .roundToInt()
+                .coerceIn(0, (constraints.maxWidth - tooltip.width).coerceAtLeast(0))
+            layout(constraints.maxWidth, constraints.maxHeight) { tooltip.place(x, 0) }
           }
         }
       }
     }
     Row(Modifier.fillMaxWidth()) {
       Spacer(Modifier.width(yWidth))
-      AxisLabels(
-        texts =
-          axis.labels.map {
-            if (axis.hours) timeText(it.at.toLocalTime()) else shortDayText(it.at.toLocalDate())
-          },
-        fractions = axis.labels.map { it.fraction },
-        color = quiet,
-        modifier = Modifier.weight(1F),
+      if (axis.hours) {
+        AxisLabels(
+          texts = axis.hourLabels.map { timeText(it.toLocalTime()) },
+          fractions = List(4) { it / 3F },
+          color = quiet,
+          modifier = Modifier.weight(1F),
+        )
+      } else {
+        BoxWithConstraints(Modifier.weight(1F)) {
+          val texts = axis.days.map { shortDayText(it) }
+          val widest =
+            with(LocalDensity.current) {
+              texts.maxOf { measurer.measure(it, labelStyle).size.width }.toDp() + 8.dp
+            }
+          val gaps = axis.days.lastIndex.coerceAtLeast(1)
+          val step =
+            LABEL_STEPS.firstOrNull { maxWidth * it / gaps >= widest } ?: LABEL_STEPS.last()
+          val shown = labelledDays(axis.days.size, step)
+          AxisLabels(
+            texts = shown.map { texts[it] },
+            fractions = shown.map { it.toFloat() / gaps },
+            color = quiet,
+          )
+        }
+      }
+    }
+  }
+}
+
+@Composable
+private fun PaceTooltip(
+  pace: PaceViewState,
+  at: Long,
+  colors: List<Color>,
+) {
+  Surface(
+    shape = MaterialTheme.shapes.small,
+    color = MaterialTheme.colorScheme.inverseSurface,
+    contentColor = MaterialTheme.colorScheme.inverseOnSurface,
+  ) {
+    Column(Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) {
+      val time = LocalDateTime.ofEpochSecond(Math.floorDiv(at, 1000L), 0, ZoneOffset.UTC)
+      Text(
+        text =
+          if (pace.axis.hours) timeText(time.toLocalTime()) else shortDayText(time.toLocalDate()),
+        style = MaterialTheme.typography.labelMedium,
       )
+      pace.books.forEachIndexed { index, line ->
+        val progress = line.progressAt(at) ?: return@forEachIndexed
+        Row(verticalAlignment = Alignment.CenterVertically) {
+          Box(Modifier.size(8.dp).clip(CircleShape).background(colors[index % colors.size]))
+          Spacer(Modifier.width(6.dp))
+          Text(
+            text = percentText((progress * 100).roundToInt()),
+            style = MaterialTheme.typography.labelMedium,
+          )
+        }
+      }
     }
   }
 }
@@ -299,33 +414,17 @@ private fun AxisLabels(
         )
       }
     },
-    modifier = modifier.padding(top = 4.dp),
+    modifier = modifier.padding(top = 6.dp),
   ) { measurables, constraints ->
     val width = constraints.maxWidth
     val labels = measurables.map { it.measure(Constraints()) }
-    val centers = fractions.map { it * width }
-    val lefts = labels.mapIndexed { index, label ->
-      (centers[index] - label.width / 2F)
-        .coerceIn(0F, (width - label.width).toFloat().coerceAtLeast(0F))
-        .roundToInt()
-    }
-    val gap = 6.dp.roundToPx()
-    val crowded =
-      (1 until labels.size).any { lefts[it] < lefts[it - 1] + labels[it - 1].width + gap }
-    if (!crowded) {
-      layout(width, labels.maxOf { it.height }) {
-        labels.forEachIndexed { index, label -> label.place(lefts[index], 0) }
-      }
-    } else {
-      // slanted labels end at their point, so they need no room to the side
-      val height = labels.maxOf { ((it.width + it.height) * 0.71F).roundToInt() }
-      layout(width, height) {
-        labels.forEachIndexed { index, label ->
-          label.placeWithLayer(centers[index].roundToInt() - label.width, 0) {
-            rotationZ = -45F
-            transformOrigin = TransformOrigin(1F, 0F)
-          }
-        }
+    layout(width, labels.maxOfOrNull { it.height } ?: 0) {
+      labels.forEachIndexed { index, label ->
+        val left =
+          (fractions[index] * width - label.width / 2F)
+            .coerceIn(0F, (width - label.width).toFloat().coerceAtLeast(0F))
+            .roundToInt()
+        label.place(left, 0)
       }
     }
   }

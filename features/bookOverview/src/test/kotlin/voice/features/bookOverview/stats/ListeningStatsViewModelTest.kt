@@ -645,16 +645,15 @@ class ListeningStatsViewModelTest {
 
       val pace = assertNotNull(state().pace)
 
-      val start = today.minusDays(2).atHour(8).toEpochMilliseconds()
-      val end = today.atHour(8).toEpochMilliseconds() + 30.minutes.inWholeMilliseconds
       val line = pace.books.single()
       assertEquals(expected = book.id, actual = line.book.id)
-      assertEquals(expected = PacePoint(start, 0F), actual = line.points.first())
-      assertEquals(expected = PacePoint(end, 0.1F), actual = line.points.last())
-      assertEquals(expected = 0.05F, actual = line.points[1].progress)
       assertEquals(
-        expected = listOf(today.minusDays(2), today.minusDays(1), today),
-        actual = pace.axis.labels.map { it.at.toLocalDate() },
+        expected = listOf(0F, 0.05F, 0.05F, 0.1F),
+        actual = line.points.map { it.progress },
+      )
+      assertEquals(
+        expected = (3L downTo 0L).map { today.minusDays(it) },
+        actual = pace.axis.days,
       )
     }
 
