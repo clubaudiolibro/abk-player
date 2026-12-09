@@ -45,7 +45,7 @@ internal constructor(
           ?: (book?.cover ?: content?.metadata?.cover)?.let {
             withContext(Dispatchers.IO) { thumbnail(it) }
           }
-      if (known == null || thumbnail != known.cover || duration != known.durationMillis) {
+      if (known == null || thumbnail !== known.cover || duration != known.durationMillis) {
         dao.save(StatsBook(id, name, thumbnail, duration))
       }
     }
