@@ -440,6 +440,7 @@
     <string name="listening_stats.most_listened">Najpočúvanejšia</string>
     <string name="listening_stats.pace">Rozpočúvané knihy</string>
     <string name="listening_stats.pace_export">Uložiť ako obrázok</string>
+    <string name="listening_stats.pace_finish">Predpokladaný koniec: %s</string>
     <string name="listening_stats.pace_save_failed">Graf sa nepodarilo uložiť</string>
     <string name="listening_stats.pace_saved">Graf uložený do obrázkov</string>
     <string name="listening_stats.part.afternoon">Popoludnie</string>

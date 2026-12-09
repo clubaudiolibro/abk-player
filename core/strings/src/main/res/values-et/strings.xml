@@ -390,6 +390,7 @@
     <string name="listening_stats.most_listened">Enim kuulatud</string>
     <string name="listening_stats.pace">Pooleli raamatud</string>
     <string name="listening_stats.pace_export">Salvesta pildina</string>
+    <string name="listening_stats.pace_finish">Eeldatav lõpp: %s</string>
     <string name="listening_stats.pace_save_failed">Diagrammi ei õnnestunud salvestada</string>
     <string name="listening_stats.pace_saved">Diagramm salvestati sinu piltidesse</string>
     <string name="listening_stats.part.afternoon">Pärastlõuna</string>

@@ -390,6 +390,7 @@
     <string name="listening_stats.most_listened">அதிகம் கேட்டது</string>
     <string name="listening_stats.pace">கேட்டுக்கொண்டிருக்கும் புத்தகங்கள்</string>
     <string name="listening_stats.pace_export">படமாகச் சேமி</string>
+    <string name="listening_stats.pace_finish">எதிர்பார்க்கும் முடிவு: %s</string>
     <string name="listening_stats.pace_save_failed">வரைபடத்தைச் சேமிக்க முடியவில்லை</string>
     <string name="listening_stats.pace_saved">வரைபடம் உங்கள் படங்களில் சேமிக்கப்பட்டது</string>
     <string name="listening_stats.part.afternoon">பிற்பகல்</string>

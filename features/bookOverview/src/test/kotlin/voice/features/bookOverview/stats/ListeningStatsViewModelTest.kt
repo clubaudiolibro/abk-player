@@ -653,7 +653,7 @@ class ListeningStatsViewModelTest {
       )
       assertEquals(
         expected = (3L downTo 0L).map { today.minusDays(it) },
-        actual = pace.axis.days,
+        actual = pace.axis.days.take(4),
       )
     }
 

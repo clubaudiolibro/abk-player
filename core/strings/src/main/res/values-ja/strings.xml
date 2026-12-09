@@ -365,6 +365,7 @@
     <string name="listening_stats.most_listened">いちばん聴いた本</string>
     <string name="listening_stats.pace">聴いている途中の本</string>
     <string name="listening_stats.pace_export">画像として保存</string>
+    <string name="listening_stats.pace_finish">終了予定: %s</string>
     <string name="listening_stats.pace_save_failed">グラフを保存できませんでした</string>
     <string name="listening_stats.pace_saved">グラフを画像に保存しました</string>
     <string name="listening_stats.part.afternoon">午後</string>

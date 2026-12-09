@@ -415,6 +415,7 @@
     <string name="listening_stats.most_listened">Il più ascoltato</string>
     <string name="listening_stats.pace">Libri in corso</string>
     <string name="listening_stats.pace_export">Salva come immagine</string>
+    <string name="listening_stats.pace_finish">Fine prevista: %s</string>
     <string name="listening_stats.pace_save_failed">Impossibile salvare il grafico</string>
     <string name="listening_stats.pace_saved">Grafico salvato nelle tue immagini</string>
     <string name="listening_stats.part.afternoon">Pomeriggio</string>

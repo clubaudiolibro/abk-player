@@ -36,12 +36,40 @@ class ReadingPaceTest {
 
     assertEquals(
       expected = (3L downTo 0L).map { today.minusDays(it) },
-      actual = pace.axis.days,
+      actual = pace.axis.days.take(4),
     )
     assertEquals(
       expected = listOf(0F, 0.05F, 0.05F, 0.1F),
       actual = pace.books.single().points.map { it.progress },
     )
+  }
+
+  @Test
+  fun `1 h a day in the last 3 days and 9 h left, the finish in 9 days, and the axis goes on to it`() {
+    val sessions = List(3) { session(today.minusDays(it.toLong()), 8, 1.hours, book.id) }
+    val book = book.update { it.copy(positionInChapter = 3.hours.inWholeMilliseconds) }
+
+    val pace = assertNotNull(readingPace(sessions, listOf(book), today))
+    val line = pace.books.single()
+
+    assertEquals(expected = today.plusDays(7), actual = line.finishDay)
+    assertEquals(expected = today.plusDays(7), actual = pace.axis.days.last())
+    val halfway = (today.toEpochDay() * 2 + 7) * 43_200_000L + 43_200_000L
+    assertEquals(expected = 0.65F, actual = assertNotNull(line.progressAt(halfway)), 0.001F)
+  }
+
+  @Test
+  fun `31 min in the last 14 days and 9 h left, no finish, the axis ends today`() {
+    val sessions =
+      listOf(
+        session(today.minusDays(13), 8, 30.minutes, book.id),
+        session(today, 8, 1.minutes, book.id),
+      )
+
+    val pace = assertNotNull(readingPace(sessions, listOf(book), today))
+
+    assertNull(pace.books.single().finish)
+    assertEquals(expected = today, actual = pace.axis.days.last())
   }
 
   @Test

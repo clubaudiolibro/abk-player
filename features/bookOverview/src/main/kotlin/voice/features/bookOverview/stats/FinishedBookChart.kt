@@ -111,6 +111,7 @@ fun FinishedBookChartPrompt() {
     val _ = scope.launch { chart.markSeen(state.finishedAtMillis) }
   }
   val layer = rememberGraphicsLayer()
+  val frame = rememberExportFrame()
   val save = rememberChartSaver(onDone = done)
   val book = state.pace.books.single().book
   AlertDialog(
@@ -124,7 +125,7 @@ fun FinishedBookChartPrompt() {
           pace = state.pace,
           title = book.name,
           onBookClick = null,
-          modifier = Modifier.recordInto(layer),
+          modifier = Modifier.recordInto(layer, frame),
         )
       }
     },

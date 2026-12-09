@@ -390,6 +390,7 @@
     <string name="listening_stats.most_listened">Legtöbbet hallgatott</string>
     <string name="listening_stats.pace">Folyamatban lévő könyvek</string>
     <string name="listening_stats.pace_export">Mentés képként</string>
+    <string name="listening_stats.pace_finish">Várható befejezés: %s</string>
     <string name="listening_stats.pace_save_failed">Nem sikerült menteni a diagramot</string>
     <string name="listening_stats.pace_saved">A diagram a képeid közé mentve</string>
     <string name="listening_stats.part.afternoon">Délután</string>

@@ -490,6 +490,7 @@
     <string name="listening_stats.most_listened">الأكثر استماعًا</string>
     <string name="listening_stats.pace">كتب قيد الاستماع</string>
     <string name="listening_stats.pace_export">حفظ كصورة</string>
+    <string name="listening_stats.pace_finish">الانتهاء المتوقع في %s</string>
     <string name="listening_stats.pace_save_failed">تعذّر حفظ الرسم البياني</string>
     <string name="listening_stats.pace_saved">تم حفظ الرسم البياني في صورك</string>
     <string name="listening_stats.part.afternoon">بعد الظهر</string>

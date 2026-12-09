@@ -390,6 +390,7 @@
     <string name="listening_stats.most_listened">En çok dinlenen</string>
     <string name="listening_stats.pace">Devam eden kitaplar</string>
     <string name="listening_stats.pace_export">Resim olarak kaydet</string>
+    <string name="listening_stats.pace_finish">Tahmini bitiş: %s</string>
     <string name="listening_stats.pace_save_failed">Grafik kaydedilemedi</string>
     <string name="listening_stats.pace_saved">Grafik resimlerine kaydedildi</string>
     <string name="listening_stats.part.afternoon">Öğleden sonra</string>

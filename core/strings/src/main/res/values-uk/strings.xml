@@ -440,6 +440,7 @@
     <string name="listening_stats.most_listened">Найбільше слухали</string>
     <string name="listening_stats.pace">Книжки в процесі</string>
     <string name="listening_stats.pace_export">Зберегти як зображення</string>
+    <string name="listening_stats.pace_finish">Очікуване завершення: %s</string>
     <string name="listening_stats.pace_save_failed">Не вдалося зберегти графік</string>
     <string name="listening_stats.pace_saved">Графік збережено в зображення</string>
     <string name="listening_stats.part.afternoon">День</string>

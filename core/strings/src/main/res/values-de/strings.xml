@@ -390,6 +390,7 @@
     <string name="listening_stats.most_listened">Am meisten gehört</string>
     <string name="listening_stats.pace">Bücher in Arbeit</string>
     <string name="listening_stats.pace_export">Als Bild speichern</string>
+    <string name="listening_stats.pace_finish">Voraussichtlich fertig am %s</string>
     <string name="listening_stats.pace_save_failed">Diagramm konnte nicht gespeichert werden</string>
     <string name="listening_stats.pace_saved">Diagramm in deinen Bildern gespeichert</string>
     <string name="listening_stats.part.afternoon">Nachmittag</string>

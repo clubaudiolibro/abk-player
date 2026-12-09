@@ -390,6 +390,7 @@
     <string name="listening_stats.most_listened">Најслушана</string>
     <string name="listening_stats.pace">Книги во тек</string>
     <string name="listening_stats.pace_export">Зачувај како слика</string>
+    <string name="listening_stats.pace_finish">Очекуван крај: %s</string>
     <string name="listening_stats.pace_save_failed">Графиконот не можеше да се зачува</string>
     <string name="listening_stats.pace_saved">Графиконот е зачуван во твоите слики</string>
     <string name="listening_stats.part.afternoon">Попладне</string>

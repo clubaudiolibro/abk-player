@@ -662,6 +662,8 @@
     <string name="listening_stats.pace">Books in progress</string>
     <!-- Listening stats: description of the button that saves the chart of the books in progress as an image in the phone's pictures. -->
     <string name="listening_stats.pace_export">Save as image</string>
+    <!-- Listening stats: below a book in progress in the chart legend. %s is a short date like "Dec 14", the day the listener likely finishes the book at their recent pace. -->
+    <string name="listening_stats.pace_finish">Likely done on %s</string>
     <!-- Listening stats: short message when the chart could not be saved as an image. -->
     <string name="listening_stats.pace_save_failed">Couldn\'t save the chart</string>
     <!-- Listening stats: short message after the chart was saved as an image in the phone's pictures. -->

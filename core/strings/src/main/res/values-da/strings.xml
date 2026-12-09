@@ -390,6 +390,7 @@
     <string name="listening_stats.most_listened">Mest lyttet til</string>
     <string name="listening_stats.pace">Bøger i gang</string>
     <string name="listening_stats.pace_export">Gem som billede</string>
+    <string name="listening_stats.pace_finish">Forventet færdig: %s</string>
     <string name="listening_stats.pace_save_failed">Kunne ikke gemme diagrammet</string>
     <string name="listening_stats.pace_saved">Diagram gemt i dine billeder</string>
     <string name="listening_stats.part.afternoon">Eftermiddag</string>

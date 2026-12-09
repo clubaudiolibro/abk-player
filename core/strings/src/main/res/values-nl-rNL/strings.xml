@@ -390,6 +390,7 @@
     <string name="listening_stats.most_listened">Meest geluisterd</string>
     <string name="listening_stats.pace">Boeken die je nu luistert</string>
     <string name="listening_stats.pace_export">Opslaan als afbeelding</string>
+    <string name="listening_stats.pace_finish">Verwacht klaar: %s</string>
     <string name="listening_stats.pace_save_failed">Kan de grafiek niet opslaan</string>
     <string name="listening_stats.pace_saved">Grafiek opgeslagen in je afbeeldingen</string>
     <string name="listening_stats.part.afternoon">Middag</string>

@@ -390,6 +390,7 @@
     <string name="listening_stats.most_listened">Eniten kuunneltu</string>
     <string name="listening_stats.pace">Kesken olevat kirjat</string>
     <string name="listening_stats.pace_export">Tallenna kuvana</string>
+    <string name="listening_stats.pace_finish">Arvioitu loppu: %s</string>
     <string name="listening_stats.pace_save_failed">Kaaviota ei voitu tallentaa</string>
     <string name="listening_stats.pace_saved">Kaavio tallennettu kuviisi</string>
     <string name="listening_stats.part.afternoon">Iltapäivä</string>
