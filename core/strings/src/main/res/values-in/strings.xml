@@ -425,6 +425,7 @@
     <string name="playback.chapters.title">Bab</string>
     <string name="playback.jump_back">Kembali ke %1$s</string>
     <string name="playback.jump_back.chapter">Kembali ke Bab %1$d · %2$s</string>
+    <string name="playback.option.keep_screen_on">Biarkan layar menyala</string>
     <string name="playback.option.skip_silence">Lewati keheningan</string>
     <string name="playback.option.volume_boost">Peningkatan volume</string>
     <string name="playback.seek_bar">Posisi</string>

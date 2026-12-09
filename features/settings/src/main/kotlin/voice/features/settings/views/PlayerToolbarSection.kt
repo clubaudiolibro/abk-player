@@ -68,6 +68,7 @@ private val PlayerToolbarAction.title: Int
       PlayerToolbarAction.SkipSilence -> StringsR.string.playback_option_skip_silence
       PlayerToolbarAction.VolumeBoost -> StringsR.string.playback_option_volume_boost
       PlayerToolbarAction.Notes -> StringsR.string.notes_title
+      PlayerToolbarAction.KeepScreenOn -> StringsR.string.playback_option_keep_screen_on
     }
 
 private val PlayerToolbarAction.icon: Int
@@ -80,4 +81,5 @@ private val PlayerToolbarAction.icon: Int
       PlayerToolbarAction.SkipSilence -> UiR.drawable.ic_content_cut
       PlayerToolbarAction.VolumeBoost -> UiR.drawable.ic_volume_up
       PlayerToolbarAction.Notes -> UiR.drawable.ic_edit_note
+      PlayerToolbarAction.KeepScreenOn -> UiR.drawable.ic_lightbulb
     }

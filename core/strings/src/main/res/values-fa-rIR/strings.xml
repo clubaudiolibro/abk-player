@@ -452,6 +452,7 @@
     <string name="playback.chapters.title">فصل‌ها</string>
     <string name="playback.jump_back">بازگشت به %1$s</string>
     <string name="playback.jump_back.chapter">بازگشت به فصل %1$d · %2$s</string>
+    <string name="playback.option.keep_screen_on">روشن نگه‌داشتن صفحه</string>
     <string name="playback.option.skip_silence">رد کردن بخش های حاوی سکوت</string>
     <string name="playback.option.volume_boost">افزایش ولوم صدا</string>
     <string name="playback.seek_bar">موقعیت</string>

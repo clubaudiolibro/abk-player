@@ -452,6 +452,7 @@
     <string name="playback.chapters.title">Kapitler</string>
     <string name="playback.jump_back">Tilbage til %1$s</string>
     <string name="playback.jump_back.chapter">Tilbage til kap. %1$d · %2$s</string>
+    <string name="playback.option.keep_screen_on">Hold skærmen tændt</string>
     <string name="playback.option.skip_silence">Spring stilhed over</string>
     <string name="playback.option.volume_boost">Lydstyrkeforøgelse</string>
     <string name="playback.seek_bar">Position</string>

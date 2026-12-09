@@ -16,6 +16,7 @@ enum class PlayerToolbarAction {
   SkipSilence,
   VolumeBoost,
   Notes,
+  KeepScreenOn,
 }
 
 /** The toolbar actions the listener hid, so that an action added later shows up by default. */

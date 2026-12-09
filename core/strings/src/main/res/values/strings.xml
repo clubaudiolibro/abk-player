@@ -778,6 +778,8 @@
     <string name="playback.chapters.title">Chapters</string>
     <string name="playback.jump_back">Back to %1$s</string>
     <string name="playback.jump_back.chapter">Back to Ch. %1$d · %2$s</string>
+    <!-- Player toolbar button and settings row: while on, the screen doesn't turn off as long as the app is open. -->
+    <string name="playback.option.keep_screen_on">Keep screen on</string>
     <!-- Menu label for toggling silence skipping during playback. -->
     <string name="playback.option.skip_silence">Skip Silence</string>
     <!-- Menu and dialog title for changing volume gain. -->

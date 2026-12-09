@@ -452,6 +452,7 @@
     <string name="playback.chapters.title">अध्याय</string>
     <string name="playback.jump_back">%1$s पर वापस जाएँ</string>
     <string name="playback.jump_back.chapter">अध्याय %1$d · %2$s पर वापस जाएँ</string>
+    <string name="playback.option.keep_screen_on">स्क्रीन चालू रखें</string>
     <string name="playback.option.skip_silence">मौन भाग छोड़ें</string>
     <string name="playback.option.volume_boost">आवाज बढ़ाएँ</string>
     <string name="playback.seek_bar">स्थान</string>

@@ -506,6 +506,7 @@
     <string name="playback.chapters.title">Rozdziały</string>
     <string name="playback.jump_back">Wróć do %1$s</string>
     <string name="playback.jump_back.chapter">Wróć do rozdz. %1$d · %2$s</string>
+    <string name="playback.option.keep_screen_on">Nie wygaszaj ekranu</string>
     <string name="playback.option.skip_silence">Pomiń ciszę</string>
     <string name="playback.option.volume_boost">Wzmocnienie głośności</string>
     <string name="playback.seek_bar">Pozycja</string>

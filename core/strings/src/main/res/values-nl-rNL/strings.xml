@@ -452,6 +452,7 @@
     <string name="playback.chapters.title">Hoofdstukken</string>
     <string name="playback.jump_back">Terug naar %1$s</string>
     <string name="playback.jump_back.chapter">Terug naar hfst. %1$d · %2$s</string>
+    <string name="playback.option.keep_screen_on">Scherm aan houden</string>
     <string name="playback.option.skip_silence">Stilte overslaan</string>
     <string name="playback.option.volume_boost">Volumeversterking</string>
     <string name="playback.seek_bar">Positie</string>
