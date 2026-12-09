@@ -506,6 +506,7 @@
     <string name="playback.chapters.title">Kapitoly</string>
     <string name="playback.jump_back">Zpět na %1$s</string>
     <string name="playback.jump_back.chapter">Zpět na kap. %1$d · %2$s</string>
+    <string name="playback.option.keep_screen_on">Nechat obrazovku zapnutou</string>
     <string name="playback.option.skip_silence">Přeskočit ticho</string>
     <string name="playback.option.volume_boost">Zesílení hlasitosti</string>
     <string name="playback.seek_bar">Pozice</string>

@@ -69,6 +69,7 @@ internal fun BookPlayContent(
   onSkipSilenceClick: () -> Unit,
   onVolumeBoostClick: () -> Unit,
   onNotesClick: () -> Unit,
+  onKeepScreenOnClick: () -> Unit,
   onCloseClick: () -> Unit,
   onBookActionsClick: () -> Unit,
   onAuthorClick: (String) -> Unit,
@@ -189,6 +190,7 @@ internal fun BookPlayContent(
           playbackSpeed = viewState.playbackSpeed,
           skipSilence = viewState.skipSilence,
           volumeBoostActive = viewState.volumeBoostActive,
+          keepScreenOn = viewState.keepScreenOn,
           hiddenActions = viewState.hiddenToolbarActions,
           onSleepTimerClick = onSleepTimerClick,
           onSpeedClick = onSpeedChangeClick,
@@ -197,6 +199,7 @@ internal fun BookPlayContent(
           onSkipSilenceClick = onSkipSilenceClick,
           onVolumeBoostClick = onVolumeBoostClick,
           onNotesClick = onNotesClick,
+          onKeepScreenOnClick = onKeepScreenOnClick,
           // with labels the toolbar may get wider than the padded column on narrow phones
           modifier = Modifier.wrapContentWidth(unbounded = true).entrance(entrance, 4),
         )

@@ -83,6 +83,7 @@ fun BookPlayScreen(bookId: BookId) {
       onSleepTimerClick = viewModel::toggleSleepTimer,
       onVolumeBoostClick = viewModel::onVolumeGainIconClick,
       onNotesClick = viewModel::onNotesClick,
+      onKeepScreenOnClick = viewModel::toggleKeepScreenOn,
       onSpeedChangeClick = viewModel::onPlaybackSpeedIconClick,
       onCloseClick = viewModel::onCloseClick,
       onBookActionsClick = viewModel::onBookActionsClick,

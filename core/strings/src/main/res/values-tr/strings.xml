@@ -452,6 +452,7 @@
     <string name="playback.chapters.title">Bölümler</string>
     <string name="playback.jump_back">%1$s konumuna dön</string>
     <string name="playback.jump_back.chapter">Böl. %1$d · %2$s konumuna dön</string>
+    <string name="playback.option.keep_screen_on">Ekranı açık tut</string>
     <string name="playback.option.skip_silence">Sessizliği geç</string>
     <string name="playback.option.volume_boost">Ses yükseltme</string>
     <string name="playback.seek_bar">Konum</string>

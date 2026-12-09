@@ -50,6 +50,7 @@ import voice.core.playback.BookProgressDecimalsStore
 import voice.core.playback.ChapterRemainingAtSpeedStore
 import voice.core.playback.CurrentBookResolver
 import voice.core.playback.HiddenToolbarActionsStore
+import voice.core.playback.KeepScreenOnStore
 import voice.core.playback.LastPlaybackSpeedStore
 import voice.core.playback.LongSeekTimeStore
 import voice.core.playback.PlayerController
@@ -89,6 +90,7 @@ class BookPlayViewModel(
   private val chapterRemainingAtSpeedStore: ChapterRemainingAtSpeedStore,
   private val bookProgressDecimalsStore: BookProgressDecimalsStore,
   private val hiddenToolbarActionsStore: HiddenToolbarActionsStore,
+  private val keepScreenOnStore: KeepScreenOnStore,
   private val kioskModeFeatureFlag: KioskModeFeatureFlag,
   private val historyRecorder: ListeningHistoryRecorder,
   private val clock: Clock,
@@ -165,6 +167,8 @@ class BookPlayViewModel(
       remember { bookProgressDecimalsStore.data }.collectAsState(initial = null).value ?: 0
     val hiddenToolbarActions =
       remember { hiddenToolbarActionsStore.data }.collectAsState(initial = null).value ?: emptySet()
+    val keepScreenOn =
+      remember { keepScreenOnStore.data }.collectAsState(initial = null).value ?: false
     val chapterCount = book.chapters.sumOf { it.chapterMarks.count() }
     val hasMoreThanOneChapter = chapterCount > 1
     val chapterNumber =
@@ -215,6 +219,7 @@ class BookPlayViewModel(
       chapterRemainingSpeed = if (chapterRemainingAtSpeed) book.content.playbackSpeed else 1F,
       bookProgressDecimals = bookProgressDecimals,
       hiddenToolbarActions = hiddenToolbarActions,
+      keepScreenOn = keepScreenOn,
       jumpBack = lastJump?.let { jumpBackViewState(book, it, chapterNumber) },
       unavailable = book.id in unavailableBooks,
       upNext =
@@ -545,6 +550,12 @@ class BookPlayViewModel(
       val skipSilence = currentBook()?.content?.skipSilence ?: return@inOrder
       selectBook()
       player.skipSilence(!skipSilence)
+    }
+  }
+
+  fun toggleKeepScreenOn() {
+    scope.launch {
+      keepScreenOnStore.updateData { !it }
     }
   }
 

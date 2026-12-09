@@ -55,6 +55,7 @@ import voice.core.playback.BookProgressDecimalsStore
 import voice.core.playback.ChapterRemainingAtSpeedStore
 import voice.core.playback.CurrentBookResolver
 import voice.core.playback.HiddenToolbarActionsStore
+import voice.core.playback.KeepScreenOnStore
 import voice.core.playback.LastPlaybackSpeedStore
 import voice.core.playback.LivePlaybackState
 import voice.core.playback.LongSeekTimeStore
@@ -176,6 +177,7 @@ class BookPlayViewModelTest {
       chapterRemainingAtSpeedStore = ChapterRemainingAtSpeedStore(MemoryDataStore(true)),
       bookProgressDecimalsStore = BookProgressDecimalsStore(MemoryDataStore(0)),
       hiddenToolbarActionsStore = HiddenToolbarActionsStore(MemoryDataStore(emptySet())),
+      keepScreenOnStore = KeepScreenOnStore(MemoryDataStore(false)),
       bookId = book.id,
       dispatcherProvider =
         DispatcherProvider(scope.coroutineContext, scope.coroutineContext, scope.coroutineContext),
@@ -1126,6 +1128,7 @@ class BookPlayViewModelTest {
         ChapterRemainingAtSpeedStore(MemoryDataStore(chapterRemainingAtSpeed)),
       bookProgressDecimalsStore = BookProgressDecimalsStore(MemoryDataStore(0)),
       hiddenToolbarActionsStore = HiddenToolbarActionsStore(MemoryDataStore(emptySet())),
+      keepScreenOnStore = KeepScreenOnStore(MemoryDataStore(false)),
       bookId = book.id,
       dispatcherProvider =
         DispatcherProvider(

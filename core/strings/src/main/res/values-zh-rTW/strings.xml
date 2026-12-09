@@ -425,6 +425,7 @@
     <string name="playback.chapters.title">章節</string>
     <string name="playback.jump_back">回到 %1$s</string>
     <string name="playback.jump_back.chapter">回到第 %1$d 章 · %2$s</string>
+    <string name="playback.option.keep_screen_on">保持螢幕常亮</string>
     <string name="playback.option.skip_silence">略過靜音</string>
     <string name="playback.option.volume_boost">音量增強</string>
     <string name="playback.seek_bar">播放位置</string>

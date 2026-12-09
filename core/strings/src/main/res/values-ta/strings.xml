@@ -452,6 +452,7 @@
     <string name="playback.chapters.title">அத்தியாயங்கள்</string>
     <string name="playback.jump_back">%1$s-க்குத் திரும்பு</string>
     <string name="playback.jump_back.chapter">அத். %1$d · %2$s-க்குத் திரும்பு</string>
+    <string name="playback.option.keep_screen_on">திரையை இயக்கத்தில் வை</string>
     <string name="playback.option.skip_silence">மௌனத்தைத் தவிர்</string>
     <string name="playback.option.volume_boost">ஒலியளவு அதிகரிப்பு</string>
     <string name="playback.seek_bar">நிலை</string>

@@ -192,6 +192,7 @@ class BookPlayViewTest {
               onSkipSilenceClick = {},
               onVolumeBoostClick = {},
               onNotesClick = {},
+              onKeepScreenOnClick = {},
               onSkipToNext = {},
               onSkipToPrevious = {},
               onCloseClick = {},

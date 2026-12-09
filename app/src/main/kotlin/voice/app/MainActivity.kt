@@ -8,6 +8,7 @@ import android.os.SystemClock
 import android.provider.Settings
 import android.view.View
 import android.view.ViewTreeObserver
+import android.view.WindowManager
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -39,6 +40,7 @@ import voice.app.navigation.StartDestinationProvider
 import voice.core.analytics.api.Analytics
 import voice.core.common.rootGraphAs
 import voice.core.logging.api.Logger
+import voice.core.playback.KeepScreenOnStore
 import voice.core.ui.CoverColorsStore
 import voice.core.ui.CoverSeedColors
 import voice.core.ui.LocalCoverSeedColors
@@ -84,6 +86,8 @@ class MainActivity : AppCompatActivity() {
 
   @Inject private lateinit var coverSeedColors: CoverSeedColors
 
+  @Inject private lateinit var keepScreenOnStore: KeepScreenOnStore
+
   private val splashScreenHolds = SplashScreenHolds()
   private var contentComposed = false
 
@@ -124,6 +128,15 @@ class MainActivity : AppCompatActivity() {
         return@setContent
       }
       SideEffect { contentComposed = true }
+      // the flag only holds while the app is in front
+      val keepScreenOn = keepScreenOnStore.data.collectAsState(initial = false).value
+      LaunchedEffect(keepScreenOn) {
+        if (keepScreenOn) {
+          window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        } else {
+          window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        }
+      }
       VoiceTheme(
         themeMode = themeMode,
         themeColorScheme = themeColorScheme,

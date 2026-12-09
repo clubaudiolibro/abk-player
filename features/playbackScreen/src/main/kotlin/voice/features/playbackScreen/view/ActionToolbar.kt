@@ -79,6 +79,7 @@ internal fun ActionToolbar(
   playbackSpeed: Float,
   skipSilence: Boolean,
   volumeBoostActive: Boolean,
+  keepScreenOn: Boolean,
   hiddenActions: Set<PlayerToolbarAction>,
   onSleepTimerClick: () -> Unit,
   onSpeedClick: () -> Unit,
@@ -87,6 +88,7 @@ internal fun ActionToolbar(
   onSkipSilenceClick: () -> Unit,
   onVolumeBoostClick: () -> Unit,
   onNotesClick: () -> Unit,
+  onKeepScreenOnClick: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
   if (hiddenActions.containsAll(PlayerToolbarAction.entries)) return
@@ -157,6 +159,18 @@ internal fun ActionToolbar(
           onClick = onNotesClick,
           selectable = false,
           modifier = Modifier.testTag("notes"),
+        )
+      }
+      if (PlayerToolbarAction.KeepScreenOn !in hiddenActions) {
+        ToolbarAction(
+          active = keepScreenOn,
+          icon = UiR.drawable.ic_lightbulb,
+          contentDescription = stringResource(R.string.playback_option_keep_screen_on),
+          onClick = onKeepScreenOnClick,
+          toggle = true,
+          // like skip silence, it opens nothing that would name it
+          showTooltipOnClick = true,
+          modifier = Modifier.testTag("keep_screen_on"),
         )
       }
     }

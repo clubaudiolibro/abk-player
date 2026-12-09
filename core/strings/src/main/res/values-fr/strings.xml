@@ -479,6 +479,7 @@
     <string name="playback.chapters.title">Chapitres</string>
     <string name="playback.jump_back">Retour à %1$s</string>
     <string name="playback.jump_back.chapter">Retour au chap. %1$d · %2$s</string>
+    <string name="playback.option.keep_screen_on">Garder l’écran allumé</string>
     <string name="playback.option.skip_silence">Sauter les silences</string>
     <string name="playback.option.volume_boost">Augmentation du volume</string>
     <string name="playback.seek_bar">Position</string>
