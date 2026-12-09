@@ -390,6 +390,7 @@
     <string name="listening_stats.most_listened">Το πιο ακουσμένο</string>
     <string name="listening_stats.pace">Βιβλία σε εξέλιξη</string>
     <string name="listening_stats.pace_export">Αποθήκευση ως εικόνα</string>
+    <string name="listening_stats.pace_finish">Αναμενόμενο τέλος: %s</string>
     <string name="listening_stats.pace_save_failed">Δεν ήταν δυνατή η αποθήκευση του γραφήματος</string>
     <string name="listening_stats.pace_saved">Το γράφημα αποθηκεύτηκε στις εικόνες σου</string>
     <string name="listening_stats.part.afternoon">Απόγευμα</string>

@@ -137,8 +137,18 @@ class ListeningStatsViewModel(
         },
       pace = pace.takeIf { current },
       finished =
-        stats.finished.mapNotNull { finish ->
-          book(finish.bookId)?.let { FinishedBookViewState(it, finish.day) }
+        remember(stats.finished, sessions, booksById, keptById, contentsById) {
+          stats.finished.mapNotNull { finish ->
+            book(finish.bookId)?.let { book ->
+              val duration =
+                booksById[book.id]?.duration?.takeIf { it > 0 } ?: keptById[book.id]?.durationMillis
+              FinishedBookViewState(
+                book = book,
+                day = finish.day,
+                chart = duration?.let { finishedPace(book, it, sessions, finish.day) },
+              )
+            }
+          }
         },
       supporterBadge = supporter.badge,
       calendar =
@@ -220,4 +230,5 @@ internal data class ListeningStatsViewState(
 internal data class FinishedBookViewState(
   val book: StatsBookViewState,
   val day: LocalDate,
+  val chart: PaceViewState? = null,
 )

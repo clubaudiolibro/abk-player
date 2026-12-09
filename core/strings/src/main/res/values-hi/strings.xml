@@ -390,6 +390,7 @@
     <string name="listening_stats.most_listened">सबसे ज़्यादा सुनी गई</string>
     <string name="listening_stats.pace">चल रही किताबें</string>
     <string name="listening_stats.pace_export">इमेज के रूप में सहेजें</string>
+    <string name="listening_stats.pace_finish">अनुमानित समाप्ति: %s</string>
     <string name="listening_stats.pace_save_failed">चार्ट सहेजा नहीं जा सका</string>
     <string name="listening_stats.pace_saved">चार्ट आपकी तस्वीरों में सहेजा गया</string>
     <string name="listening_stats.part.afternoon">दोपहर</string>

@@ -415,6 +415,7 @@
     <string name="listening_stats.most_listened">הכי הרבה האזנה</string>
     <string name="listening_stats.pace">ספרים בהאזנה</string>
     <string name="listening_stats.pace_export">שמירה כתמונה</string>
+    <string name="listening_stats.pace_finish">סיום צפוי: %s</string>
     <string name="listening_stats.pace_save_failed">לא ניתן לשמור את התרשים</string>
     <string name="listening_stats.pace_saved">התרשים נשמר בתמונות שלך</string>
     <string name="listening_stats.part.afternoon">אחר הצהריים</string>

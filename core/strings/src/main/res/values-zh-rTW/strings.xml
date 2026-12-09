@@ -365,6 +365,7 @@
     <string name="listening_stats.most_listened">聽得最多</string>
     <string name="listening_stats.pace">正在聽的書</string>
     <string name="listening_stats.pace_export">儲存為圖片</string>
+    <string name="listening_stats.pace_finish">預計完成：%s</string>
     <string name="listening_stats.pace_save_failed">無法儲存圖表</string>
     <string name="listening_stats.pace_saved">圖表已儲存到圖片</string>
     <string name="listening_stats.part.afternoon">下午</string>

@@ -49,6 +49,14 @@ public abstract class ListeningArchiveDao {
     cover: ByteArray,
   )
 
+  @Query(
+    "UPDATE stats_book SET durationMillis = :durationMillis WHERE bookId = :bookId AND durationMillis IS NULL",
+  )
+  internal abstract suspend fun addDuration(
+    bookId: BookId,
+    durationMillis: Long,
+  )
+
   @Transaction
   public open suspend fun merge(
     sessions: List<ListeningSession>,
@@ -64,7 +72,10 @@ public abstract class ListeningArchiveDao {
     }
     insertTallies(tallies)
     insertBooks(books)
-    books.forEach { book -> book.cover?.let { addCover(book.bookId, it) } }
+    books.forEach { book ->
+      book.cover?.let { addCover(book.bookId, it) }
+      book.durationMillis?.let { addDuration(book.bookId, it) }
+    }
     return added
   }
 }

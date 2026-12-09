@@ -390,6 +390,7 @@
     <string name="listening_stats.most_listened">Su prus ascurtadu</string>
     <string name="listening_stats.pace">Libros in cursu</string>
     <string name="listening_stats.pace_export">Sarva comente immàgine</string>
+    <string name="listening_stats.pace_finish">Fine prevista: %s</string>
     <string name="listening_stats.pace_save_failed">No est istadu possìbile sarvare su gràficu</string>
     <string name="listening_stats.pace_saved">Gràficu sarvadu in is immàgines tuas</string>
     <string name="listening_stats.part.afternoon">Merie</string>

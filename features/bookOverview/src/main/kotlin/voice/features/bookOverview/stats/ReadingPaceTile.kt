@@ -14,7 +14,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -48,30 +48,38 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.layer.GraphicsLayer
-import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.toSize
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneOffset
@@ -92,12 +100,13 @@ internal fun ReadingPaceTile(
 ) {
   val layer = rememberGraphicsLayer()
   val save = rememberChartSaver()
+  val frame = rememberExportFrame()
   Box {
     PaceCard(
       pace = pace,
       title = stringResource(StringsR.string.listening_stats_pace),
       onBookClick = onBookClick,
-      modifier = Modifier.recordInto(layer),
+      modifier = Modifier.recordInto(layer, frame),
     )
     IconButton(
       onClick = { save(layer, "abk-player-libri-in-corso") },
@@ -111,9 +120,47 @@ internal fun ReadingPaceTile(
   }
 }
 
-internal fun Modifier.recordInto(layer: GraphicsLayer): Modifier = drawWithContent {
-  layer.record { this@drawWithContent.drawContent() }
-  drawLayer(layer)
+internal class ExportFrame(
+  val background: Color,
+  val margin: Float,
+  val footer: TextLayoutResult,
+)
+
+@Composable
+internal fun rememberExportFrame(): ExportFrame {
+  val measurer = rememberTextMeasurer()
+  val footer = "ABK Player · ${longDayText(LocalDate.now())}"
+  val style =
+    MaterialTheme.typography.labelLarge.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
+  val background = MaterialTheme.colorScheme.surface
+  val margin = with(LocalDensity.current) { 16.dp.toPx() }
+  return remember(footer, style, background, margin) {
+    ExportFrame(background, margin, measurer.measure(footer, style))
+  }
+}
+
+// the saved image gets a margin, a plain background and a footer that the screen does not show
+internal fun Modifier.recordInto(
+  layer: GraphicsLayer,
+  frame: ExportFrame,
+): Modifier = drawWithContent {
+  drawContent()
+  val content = size
+  val margin = frame.margin
+  val footer = frame.footer.size
+  val whole =
+    IntSize(
+      (content.width + margin * 2).roundToInt(),
+      (content.height + margin * 3 + footer.height).roundToInt(),
+    )
+  layer.record(size = whole) {
+    drawRect(frame.background, size = whole.toSize())
+    translate(margin, margin) { this@drawWithContent.drawContent() }
+    drawText(
+      frame.footer,
+      topLeft = Offset(whole.width - margin - footer.width, margin * 2 + content.height),
+    )
+  }
 }
 
 @Composable
@@ -229,6 +276,7 @@ private fun PaceChart(
   val reveal = remember(axis) { Animatable(if (animate) 0F else 1F) }
   LaunchedEffect(reveal) { reveal.animateTo(1F, tween(durationMillis = 900)) }
   var selected by remember(axis) { mutableStateOf<Float?>(null) }
+  val haptics = LocalHapticFeedback.current
   val labelStyle = MaterialTheme.typography.labelSmall
   val measurer = rememberTextMeasurer()
   val percents = listOf(100, 50, 0).map { percentText(it) }
@@ -254,10 +302,18 @@ private fun PaceChart(
               }
             }
             .pointerInput(axis) {
-              detectDragGesturesAfterLongPress(
-                onDragStart = { selected = (it.x / size.width).coerceIn(0F, 1F) },
-              ) { change, _ ->
-                selected = (change.position.x / size.width).coerceIn(0F, 1F)
+              fun select(x: Float) {
+                val fraction = (x / size.width).coerceIn(0F, 1F)
+                val before = selected?.let { axis.at(it) }
+                selected = fraction
+                if (before != null && axis.at(fraction) != before) {
+                  haptics.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
+                }
+              }
+              // the chart takes sideways drags, which elsewhere turn to the period before
+              detectHorizontalDragGestures(onDragStart = { select(it.x) }) { change, _ ->
+                change.consume()
+                select(change.position.x)
               }
             }
             .padding(vertical = 8.dp),
@@ -283,16 +339,59 @@ private fun PaceChart(
           // dots on each day help count the days, until they crowd
           val dots = !axis.hours && size.width / axis.days.size >= 6.dp.toPx()
           clipRect(right = size.width * reveal.value + 8.dp.toPx()) {
+            val lines =
+              pace.books.map { line ->
+                Path().apply {
+                  line.points.forEachIndexed { at, point ->
+                    val offset = offset(point)
+                    if (at == 0) moveTo(offset.x, offset.y) else lineTo(offset.x, offset.y)
+                  }
+                }
+              }
             pace.books.forEachIndexed { index, line ->
               val color = colors[index % colors.size]
-              val path = Path()
-              line.points.forEachIndexed { at, point ->
-                val offset = offset(point)
-                if (at == 0) path.moveTo(offset.x, offset.y) else path.lineTo(offset.x, offset.y)
-                if (dots) drawCircle(color, radius = 2.5.dp.toPx(), center = offset)
+              val area =
+                Path().apply {
+                  addPath(lines[index])
+                  lineTo(offset(line.points.last()).x, size.height)
+                  lineTo(offset(line.points.first()).x, size.height)
+                  close()
+                }
+              drawPath(
+                area,
+                Brush.verticalGradient(
+                  listOf(color.copy(alpha = 0.22F), color.copy(alpha = 0F)),
+                  startY = 0F,
+                  endY = size.height,
+                ),
+              )
+            }
+            pace.books.forEachIndexed { index, line ->
+              val color = colors[index % colors.size]
+              line.finish?.let { finish ->
+                val dash = 5.dp.toPx()
+                drawLine(
+                  color.copy(alpha = 0.7F),
+                  offset(line.points.last()),
+                  offset(finish),
+                  strokeWidth = 2.dp.toPx(),
+                  cap = StrokeCap.Round,
+                  pathEffect = PathEffect.dashPathEffect(floatArrayOf(dash, dash)),
+                )
+                drawCircle(
+                  color,
+                  radius = 4.dp.toPx(),
+                  center = offset(finish),
+                  style = Stroke(2.dp.toPx()),
+                )
+              }
+              if (dots) {
+                line.points.forEach {
+                  drawCircle(color, radius = 2.5.dp.toPx(), center = offset(it))
+                }
               }
               drawPath(
-                path,
+                lines[index],
                 color,
                 style = Stroke(3.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round),
               )
@@ -454,13 +553,23 @@ private fun PaceLegend(
     Spacer(Modifier.width(12.dp))
     BookCover(book, Modifier.size(36.dp))
     Spacer(Modifier.width(12.dp))
-    Text(
-      text = book.name,
-      style = MaterialTheme.typography.titleSmall.bookText(),
-      maxLines = 1,
-      overflow = TextOverflow.Ellipsis,
-      modifier = Modifier.weight(1F),
-    )
+    Column(Modifier.weight(1F)) {
+      Text(
+        text = book.name,
+        style = MaterialTheme.typography.titleSmall.bookText(),
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+      )
+      line.finishDay?.let {
+        Text(
+          text = stringResource(StringsR.string.listening_stats_pace_finish, shortDayText(it)),
+          style = MaterialTheme.typography.bodySmall,
+          color = MaterialTheme.colorScheme.onSurfaceVariant,
+          maxLines = 1,
+          overflow = TextOverflow.Ellipsis,
+        )
+      }
+    }
     Spacer(Modifier.width(12.dp))
     Text(
       text = percentText((line.progress * 100).roundToInt()),

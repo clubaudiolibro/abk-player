@@ -390,6 +390,7 @@
     <string name="listening_stats.most_listened">Mest lyssnat på</string>
     <string name="listening_stats.pace">Böcker du lyssnar på</string>
     <string name="listening_stats.pace_export">Spara som bild</string>
+    <string name="listening_stats.pace_finish">Klar runt %s</string>
     <string name="listening_stats.pace_save_failed">Det gick inte att spara diagrammet</string>
     <string name="listening_stats.pace_saved">Diagrammet sparades i dina bilder</string>
     <string name="listening_stats.part.afternoon">Eftermiddag</string>

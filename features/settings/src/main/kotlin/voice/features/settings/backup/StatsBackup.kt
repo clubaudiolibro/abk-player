@@ -145,6 +145,7 @@ internal data class BookEntry(
   val bookId: String,
   val name: String,
   val cover: String? = null,
+  val durationMillis: Long? = null,
 )
 
 private fun ListeningSession.toEntry() =
@@ -174,6 +175,8 @@ private fun ListeningTally.toEntry() = TallyEntry(day.toString(), bookId.value, 
 private fun TallyEntry.toTally() =
   ListeningTally(LocalDate.parse(day), BookId(bookId), name, number)
 
-private fun StatsBook.toEntry() = BookEntry(bookId.value, name, cover?.let { Base64.encode(it) })
+private fun StatsBook.toEntry() =
+  BookEntry(bookId.value, name, cover?.let { Base64.encode(it) }, durationMillis)
 
-private fun BookEntry.toBook() = StatsBook(BookId(bookId), name, cover?.let { Base64.decode(it) })
+private fun BookEntry.toBook() =
+  StatsBook(BookId(bookId), name, cover?.let { Base64.decode(it) }, durationMillis)

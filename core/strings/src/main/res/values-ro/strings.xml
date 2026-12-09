@@ -415,6 +415,7 @@
     <string name="listening_stats.most_listened">Cea mai ascultată</string>
     <string name="listening_stats.pace">Cărți în curs</string>
     <string name="listening_stats.pace_export">Salvează ca imagine</string>
+    <string name="listening_stats.pace_finish">Final estimat: %s</string>
     <string name="listening_stats.pace_save_failed">Graficul nu a putut fi salvat</string>
     <string name="listening_stats.pace_saved">Graficul a fost salvat în imaginile tale</string>
     <string name="listening_stats.part.afternoon">După-amiază</string>
