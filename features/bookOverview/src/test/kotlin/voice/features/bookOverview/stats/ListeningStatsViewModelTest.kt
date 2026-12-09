@@ -542,6 +542,33 @@ class ListeningStatsViewModelTest {
     }
 
   @Test
+  fun `a finished book, its files gone, its length kept, open the screen, its chart to 100 percent`() =
+    runTest {
+      val id = BookId("gone")
+      kept.value = listOf(StatsBook(id, "Dune", null, 2.hours.inWholeMilliseconds))
+      sessions.value =
+        listOf(
+          session(today.minusDays(1).atHour(8), 1.hours, bookId = id),
+          session(today.atHour(8), 1.hours, bookId = id, reachedEnd = true),
+        )
+
+      val chart = assertNotNull(state().finished.single().chart)
+      assertEquals(
+        expected = listOf(0F, 0.5F, 1F),
+        actual = chart.books.single().points.map { it.progress },
+      )
+    }
+
+  @Test
+  fun `a finished book, its files gone, no length kept, open the screen, no chart`() = runTest {
+    val id = BookId("gone")
+    kept.value = listOf(StatsBook(id, "Dune", null))
+    sessions.value = listOf(session(today.atHour(8), 1.hours, bookId = id, reachedEnd = true))
+
+    assertNull(state().finished.single().chart)
+  }
+
+  @Test
   fun `a finished book, its files gone, open the screen, the kept cover with the content name`() =
     runTest {
       val book = book(name = "Dune")

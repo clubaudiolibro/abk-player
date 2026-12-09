@@ -113,7 +113,8 @@ class ReadingPaceTest {
         second,
       )
 
-    val pace = assertNotNull(finishedPace(book, sessions, second.endedAtMillis))
+    val pace =
+      assertNotNull(finishedPace(book.toStatsBook(), book.duration, sessions, second.day()))
 
     assertEquals(
       expected = (3L..5L).map { today.plusDays(it) },
@@ -123,6 +124,27 @@ class ReadingPaceTest {
       expected = listOf(0F, 0.5F, 1F),
       actual = pace.books.single().points.map { it.progress },
     )
+  }
+
+  @Test
+  fun `a deleted book with its kept length, its chart to 100 percent`() {
+    val gone = StatsBookViewState(BookId("gone"), "Gone", cover = null, inLibrary = false)
+    val sessions =
+      listOf(
+        session(today, 8, 1.hours, gone.id),
+        session(today.plusDays(1), 8, 1.hours, gone.id, reachedEnd = true),
+      )
+
+    val pace =
+      assertNotNull(
+        finishedPace(gone, 2.hours.inWholeMilliseconds, sessions, today.plusDays(1)),
+      )
+
+    assertEquals(
+      expected = listOf(0F, 0.5F, 1F),
+      actual = pace.books.single().points.map { it.progress },
+    )
+    assertNull(finishedPace(gone, durationMillis = 0, sessions, today.plusDays(1)))
   }
 
   @Test
@@ -147,10 +169,11 @@ class ReadingPaceTest {
     val new = session(today.plusDays(1), 8, 1.hours, BookId("new"), reachedEnd = true)
 
     assertEquals(
-      expected = BookId("new") to new.endedAtMillis,
-      actual = latestFinish(listOf(old, new), emptyList(), after = old.endedAtMillis),
+      expected = FinishEvent(BookId("new"), new.endedAtMillis, new.day()),
+      actual =
+        latestFinish(listOf(old, new), emptyList(), ZoneOffset.UTC, after = old.endedAtMillis),
     )
-    assertNull(latestFinish(listOf(old, new), emptyList(), after = new.endedAtMillis))
+    assertNull(latestFinish(listOf(old, new), emptyList(), ZoneOffset.UTC, new.endedAtMillis))
   }
 
   private fun millis(

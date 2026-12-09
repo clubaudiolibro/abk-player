@@ -44,9 +44,12 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.retain.retain
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -407,6 +410,20 @@ private fun Shelf(
   kind: PeriodKind,
   onBookClick: (BookId) -> Unit,
 ) {
+  var opened by remember { mutableStateOf<PaceViewState?>(null) }
+  opened?.let { chart ->
+    FinishedChartDialog(
+      pace = chart,
+      title = null,
+      message = null,
+      dismissText = stringResource(StringsR.string.common_action_close),
+      onDismiss = { opened = null },
+      onBookClick = {
+        opened = null
+        onBookClick(it)
+      },
+    )
+  }
   Surface(
     shape = MaterialTheme.shapes.extraLargeIncreased,
     color = MaterialTheme.colorScheme.surfaceContainerHigh,
@@ -437,7 +454,7 @@ private fun Shelf(
         ) {
           finished.forEachIndexed { index, book ->
             key(book.book.id) {
-              ShelfBook(book, kind, index, onBookClick)
+              ShelfBook(book, kind, index, onBookClick, onChartClick = { opened = it })
             }
           }
         }
@@ -452,8 +469,10 @@ private fun ShelfBook(
   kind: PeriodKind,
   index: Int,
   onBookClick: (BookId) -> Unit,
+  onChartClick: (PaceViewState) -> Unit,
 ) {
   val book = finished.book
+  val chart = finished.chart
   val animate = animationsEnabled()
   val landing = remember { Animatable(if (animate) 0F else 1F) }
   LaunchedEffect(landing) {
@@ -470,10 +489,10 @@ private fun ShelfBook(
     Modifier.width(width)
       .clip(MaterialTheme.shapes.small)
       .then(
-        if (book.inLibrary) {
-          Modifier.clickable(role = Role.Button) { onBookClick(book.id) }
-        } else {
-          Modifier
+        when {
+          chart != null -> Modifier.clickable(role = Role.Button) { onChartClick(chart) }
+          book.inLibrary -> Modifier.clickable(role = Role.Button) { onBookClick(book.id) }
+          else -> Modifier
         },
       ),
   ) {

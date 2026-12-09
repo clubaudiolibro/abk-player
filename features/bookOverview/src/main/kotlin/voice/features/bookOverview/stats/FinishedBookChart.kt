@@ -22,7 +22,10 @@ import androidx.compose.ui.unit.dp
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.Inject
+import java.time.LocalDate
+import java.time.ZoneId
 import kotlin.time.Clock
+import kotlin.time.toJavaInstant
 import kotlinx.coroutines.launch
 import voice.core.common.rootGraphAs
 import voice.core.data.BookContent
@@ -30,6 +33,7 @@ import voice.core.data.BookId
 import voice.core.data.ListeningSession
 import voice.core.data.repo.BookContentRepo
 import voice.core.data.repo.BookRepository
+import voice.core.data.repo.ListeningArchive
 import voice.core.data.repo.ListeningStatsRepo
 import voice.core.data.store.FinishedChartStore
 import voice.core.strings.R as StringsR
@@ -41,6 +45,8 @@ class FinishedBookChart(
   private val contentRepo: BookContentRepo,
   private val store: FinishedChartStore,
   private val clock: Clock,
+  private val zone: () -> ZoneId,
+  private val archive: ListeningArchive,
 ) {
 
   @Composable
@@ -49,7 +55,8 @@ class FinishedBookChart(
     val sessions = remember { statsRepo.sessions() }.collectAsState(initial = null).value
     val contents = remember { contentRepo.flow() }.collectAsState(initial = null).value
     val books = remember { bookRepo.flow() }.collectAsState(initial = null).value
-    if (sessions == null || contents == null || books == null) return null
+    val kept = remember { archive.books() }.collectAsState(initial = null).value
+    if (sessions == null || contents == null || books == null || kept == null) return null
     val seenUntil = seen.seenUntilMillis
     // finishes from before this feature came are not news
     LaunchedEffect(seenUntil) {
@@ -58,17 +65,31 @@ class FinishedBookChart(
     if (seenUntil == null) return null
     val finish =
       remember(sessions, contents, seenUntil) {
-        latestFinish(sessions, contents, after = seenUntil)
+        latestFinish(sessions, contents, zone(), after = seenUntil)
       } ?: return null
+    // keeps the length of the book, so its chart stays after its files are gone
+    LaunchedEffect(finish) { archive.keepBooks() }
     val pace =
-      remember(finish, books, sessions) {
-        books.find { it.id == finish.first }?.let { finishedPace(it, sessions, finish.second) }
+      remember(finish, books, kept, sessions) {
+        val book = books.find { it.id == finish.bookId }
+        val stored = kept.find { it.bookId == finish.bookId }
+        val duration = book?.duration ?: stored?.durationMillis
+        val statsBook =
+          book?.toStatsBook()
+            ?: stored?.let {
+              StatsBookViewState(it.bookId, it.name, null, inLibrary = false, thumbnail = it.cover)
+            }
+        if (statsBook == null || duration == null) {
+          null
+        } else {
+          finishedPace(statsBook, duration, sessions, finish.day)
+        }
       }
     if (pace == null) {
-      LaunchedEffect(finish) { markSeen(finish.second) }
+      LaunchedEffect(finish) { markSeen(finish.atMillis) }
       return null
     }
-    return FinishedChartViewState(pace, finish.second)
+    return FinishedChartViewState(pace, finish.atMillis)
   }
 
   internal suspend fun markSeen(untilMillis: Long) {
@@ -81,19 +102,33 @@ class FinishedBookChart(
   }
 }
 
+internal data class FinishEvent(
+  val bookId: BookId,
+  val atMillis: Long,
+  val day: LocalDate,
+)
+
 internal fun latestFinish(
   sessions: List<ListeningSession>,
   contents: List<BookContent>,
+  zone: ZoneId,
   after: Long,
-): Pair<BookId, Long>? {
-  val played = sessions.filter { it.reachedEnd }.map { it.bookId to it.endedAtMillis }
+): FinishEvent? {
+  val played =
+    sessions.filter { it.reachedEnd }.map { FinishEvent(it.bookId, it.endedAtMillis, it.day()) }
   val marked =
     contents
       .filter { it.isActive && it.startedBeforeMark }
       .mapNotNull { content ->
-        content.markedCompletedAt?.let { content.id to it.toEpochMilliseconds() }
+        content.markedCompletedAt?.let {
+          FinishEvent(
+            content.id,
+            it.toEpochMilliseconds(),
+            it.toJavaInstant().atZone(zone).toLocalDate(),
+          )
+        }
       }
-  return (played + marked).filter { it.second > after }.maxByOrNull { it.second }
+  return (played + marked).filter { it.atMillis > after }.maxByOrNull { it.atMillis }
 }
 
 @Immutable
@@ -110,21 +145,43 @@ fun FinishedBookChartPrompt() {
   val done: () -> Unit = {
     val _ = scope.launch { chart.markSeen(state.finishedAtMillis) }
   }
+  FinishedChartDialog(
+    pace = state.pace,
+    title = stringResource(StringsR.string.finished_chart_title),
+    message = stringResource(StringsR.string.finished_chart_message),
+    dismissText = stringResource(StringsR.string.review_prompt_action_later),
+    onDismiss = done,
+    onSaved = done,
+  )
+}
+
+@Composable
+internal fun FinishedChartDialog(
+  pace: PaceViewState,
+  title: String?,
+  message: String?,
+  dismissText: String,
+  onDismiss: () -> Unit,
+  onSaved: () -> Unit = {},
+  onBookClick: ((BookId) -> Unit)? = null,
+) {
   val layer = rememberGraphicsLayer()
   val frame = rememberExportFrame()
-  val save = rememberChartSaver(onDone = done)
-  val book = state.pace.books.single().book
+  val save = rememberChartSaver(onDone = onSaved)
+  val book = pace.books.single().book
   AlertDialog(
-    onDismissRequest = done,
-    title = { Text(stringResource(StringsR.string.finished_chart_title)) },
+    onDismissRequest = onDismiss,
+    title = title?.let { { Text(it) } },
     text = {
       Column(Modifier.verticalScroll(rememberScrollState())) {
-        Text(stringResource(StringsR.string.finished_chart_message))
-        Spacer(Modifier.height(16.dp))
+        if (message != null) {
+          Text(message)
+          Spacer(Modifier.height(16.dp))
+        }
         PaceCard(
-          pace = state.pace,
+          pace = pace,
           title = book.name,
-          onBookClick = null,
+          onBookClick = onBookClick,
           modifier = Modifier.recordInto(layer, frame),
         )
       }
@@ -134,11 +191,7 @@ fun FinishedBookChartPrompt() {
         Text(stringResource(StringsR.string.common_action_save))
       }
     },
-    dismissButton = {
-      TextButton(onClick = done) {
-        Text(stringResource(StringsR.string.review_prompt_action_later))
-      }
-    },
+    dismissButton = { TextButton(onClick = onDismiss) { Text(dismissText) } },
   )
 }
 

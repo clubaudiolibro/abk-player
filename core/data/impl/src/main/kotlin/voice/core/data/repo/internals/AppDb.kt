@@ -55,6 +55,7 @@ import voice.core.data.repo.internals.migrations.Migration66
       AutoMigration(from = 69, to = 70),
       AutoMigration(from = 70, to = 71),
       AutoMigration(from = 71, to = 72),
+      AutoMigration(from = 72, to = 73),
     ],
 )
 @TypeConverters(Converters::class)
@@ -79,7 +80,7 @@ public abstract class AppDb : RoomDatabase() {
   public abstract fun listeningArchiveDao(): ListeningArchiveDao
 
   internal companion object {
-    const val VERSION = 72
+    const val VERSION = 73
     const val DATABASE_NAME = "autoBookDB"
 
     // the last app with an older database shipped in September 2022

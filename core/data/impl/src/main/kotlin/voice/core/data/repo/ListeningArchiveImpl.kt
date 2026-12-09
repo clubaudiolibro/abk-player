@@ -35,14 +35,18 @@ internal constructor(
     val books = bookRepo.all().associateBy { it.id }
     dao.listenedBookIds().forEach { id ->
       val known = kept[id]
-      if (known?.cover != null) return@forEach
       val book = books[id]
+      val duration = known?.durationMillis ?: book?.duration?.takeIf { it > 0 }
+      if (known?.cover != null && known.durationMillis == duration) return@forEach
       val content = if (book == null) contentRepo.get(id) else null
-      val name = book?.name ?: content?.metadata?.name ?: return@forEach
-      val cover = book?.cover ?: content?.metadata?.cover
-      val thumbnail = cover?.let { withContext(Dispatchers.IO) { thumbnail(it) } }
-      if (known == null || thumbnail != null) {
-        dao.save(StatsBook(id, name, thumbnail))
+      val name = book?.name ?: content?.metadata?.name ?: known?.name ?: return@forEach
+      val thumbnail =
+        known?.cover
+          ?: (book?.cover ?: content?.metadata?.cover)?.let {
+            withContext(Dispatchers.IO) { thumbnail(it) }
+          }
+      if (known == null || thumbnail != known.cover || duration != known.durationMillis) {
+        dao.save(StatsBook(id, name, thumbnail, duration))
       }
     }
   }

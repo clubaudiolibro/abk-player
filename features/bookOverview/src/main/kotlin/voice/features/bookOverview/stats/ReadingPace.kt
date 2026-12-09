@@ -73,7 +73,8 @@ internal data class PaceAxis(
 }
 
 private class Run(
-  val book: Book,
+  val book: StatsBookViewState,
+  val duration: Long,
   val sessions: List<ListeningSession>,
   val endPosition: Long,
 )
@@ -91,26 +92,32 @@ internal fun readingPace(
         val own = byBook[book.id]?.sortedBy { it.startedAtMillis } ?: return@mapNotNull null
         // a book heard again starts a new line after its last end
         val moving = own.drop(own.indexOfLast { it.reachedEnd } + 1).filter { it.audioMillis > 0 }
-        Run(book, moving, book.position).takeIf { moving.isNotEmpty() }
+        Run(book.toStatsBook(), book.duration, moving, book.position).takeIf { moving.isNotEmpty() }
       }
-      .sortedByDescending { it.endPosition.toFloat() / it.book.duration }
+      .sortedByDescending { it.endPosition.toFloat() / it.duration }
   return pace(runs, endDay = today, forecast = true)
 }
 
+// the line of a book up to the day it finished, also after its files are gone
 internal fun finishedPace(
-  book: Book,
+  book: StatsBookViewState,
+  durationMillis: Long,
   sessions: List<ListeningSession>,
-  finishedAtMillis: Long,
+  finishDay: LocalDate,
 ): PaceViewState? {
-  if (book.duration <= 0) return null
+  if (durationMillis <= 0) return null
   val own =
     sessions
-      .filter { it.bookId == book.id && it.startedAtMillis < finishedAtMillis }
+      .filter { it.bookId == book.id && it.day() <= finishDay }
       .sortedBy { it.startedAtMillis }
   val moving =
     own.drop(own.dropLast(1).indexOfLast { it.reachedEnd } + 1).filter { it.audioMillis > 0 }
   if (moving.isEmpty()) return null
-  return pace(listOf(Run(book, moving, book.duration)), endDay = null, forecast = false)
+  return pace(
+    listOf(Run(book, durationMillis, moving, durationMillis)),
+    endDay = null,
+    forecast = false,
+  )
 }
 
 private fun pace(
@@ -143,7 +150,7 @@ private fun pace(
 
 // at the pace of the last 14 days, as the forecast in the facts
 private fun Run.finishDay(today: LocalDate): LocalDate? {
-  val left = book.duration - endPosition
+  val left = duration - endPosition
   if (left <= 0) return null
   val from = maxOf(sessions.minOf { it.day() }, today.minusDays(13))
   val days = ChronoUnit.DAYS.between(from, today) + 1
@@ -153,8 +160,7 @@ private fun Run.finishDay(today: LocalDate): LocalDate? {
   return today.plusDays(away).takeIf { away in 1..FORECAST_DAYS }
 }
 
-private fun Run.progress(position: Long): Float =
-  (position.toFloat() / book.duration).coerceIn(0F, 1F)
+private fun Run.progress(position: Long): Float = (position.toFloat() / duration).coerceIn(0F, 1F)
 
 // sessions keep how far each one moved the book, not where it was, so the line goes back from the
 // place at the end
@@ -169,7 +175,7 @@ private fun Run.dayLine(lastDay: LocalDate): BookPaceViewState {
     position = (position - (moved[day] ?: 0L)).coerceAtLeast(0L)
     day = day.minusDays(1)
   }
-  return BookPaceViewState(book.toStatsBook(), points.asReversed())
+  return BookPaceViewState(book, points.asReversed())
 }
 
 private fun Run.sessionLine(): BookPaceViewState {
@@ -181,7 +187,7 @@ private fun Run.sessionLine(): BookPaceViewState {
     position = (position - session.audioMillis).coerceAtLeast(0L)
     points += PacePoint(session.startedAtMillis + offset, progress(position))
   }
-  return BookPaceViewState(book.toStatsBook(), points.asReversed())
+  return BookPaceViewState(book, points.asReversed())
 }
 
 private fun LocalDate.noon(): Long = toEpochDay() * DAY_MILLIS + DAY_MILLIS / 2
