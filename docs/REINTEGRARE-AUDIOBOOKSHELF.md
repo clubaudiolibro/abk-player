@@ -25,7 +25,7 @@ Se vuoi dargli un nome comodo, crea un tag `audiobookshelf-completo` su quel com
 | --- | --- |
 | `settings.gradle.kts` | `:core:audiobookshelf:impl` e `:features:audiobookshelf` commentati; aggiunto `:core:audiobookshelf:noop` |
 | `app/build.gradle.kts` | al posto di `core.audiobookshelf.impl` e `features.audiobookshelf` c'è `core.audiobookshelf.noop` |
-| `core/audiobookshelf/noop/` | modulo nuovo e minuscolo: risponde sempre "nessun server collegato" |
+| `core/audiobookshelf/noop/` | modulo nuovo e minuscolo: risponde sempre "nessun server collegato" e registra due schermate vuote al posto di quelle di accesso e impostazioni del server |
 | `core/audiobookshelf/api/.../AudiobookshelfFeature.kt` | interruttore `enabled = false` che nasconde le voci nell'interfaccia |
 | `features/settings/.../LibrarySection.kt` | la riga "Audiobookshelf" nelle Impostazioni appare solo se `AudiobookshelfFeature.enabled` |
 | `features/folderPicker/.../ContentTypeChoices.kt` | il pulsante per collegare un server appare solo se `AudiobookshelfFeature.enabled` |
