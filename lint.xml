@@ -12,7 +12,10 @@
   <issue id="RestrictedApi" severity="informational" />
   <issue id="VectorRaster" severity="ignore" />
   <issue id="VectorPath" severity="informational" />
-  <issue id="UnusedResources" severity="error" />
+  <issue id="UnusedResources" severity="error">
+    <!-- ABK Player: used only by the unplugged Audiobookshelf modules -->
+    <ignore regexp="audiobookshelf_|ic_download_done|ic_logout|ic_network_cell" />
+  </issue>
   <!-- renovate takes care of this -->
   <issue id="NewerVersionAvailable" severity="informational" />
   <!-- renovate takes care of this -->

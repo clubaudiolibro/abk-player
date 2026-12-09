@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import voice.core.audiobookshelf.AudiobookshelfFeature
 import voice.core.logging.api.Logger
 import voice.core.strings.R as StringsR
 import voice.core.ui.OnboardingButton
@@ -54,11 +55,13 @@ internal fun ColumnScope.ContentTypeChoices(
     },
     modifier = Modifier.testTag("choose_folder"),
   )
-  OnboardingButton(
-    text = stringResource(StringsR.string.folder_add_action_audiobookshelf),
-    onClick = onConnectAudiobookshelf,
-    primary = false,
-  )
+  if (AudiobookshelfFeature.enabled) {
+    OnboardingButton(
+      text = stringResource(StringsR.string.folder_add_action_audiobookshelf),
+      onClick = onConnectAudiobookshelf,
+      primary = false,
+    )
+  }
   TextButton(
     modifier = Modifier.fillMaxWidth(),
     onClick = {

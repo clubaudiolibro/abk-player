@@ -139,9 +139,12 @@ include(":core:kioskmode")
 
 include(":core:audiobookshelf:api")
 
-include(":core:audiobookshelf:impl")
+// ABK Player: Audiobookshelf is unplugged, see docs/REINTEGRARE-AUDIOBOOKSHELF.md
+// include(":core:audiobookshelf:impl")
 
-include(":features:audiobookshelf")
+// include(":features:audiobookshelf")
+
+include(":core:audiobookshelf:noop")
 
 include(":core:foldersync")
 
