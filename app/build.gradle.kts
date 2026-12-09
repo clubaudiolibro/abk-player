@@ -204,9 +204,8 @@ dependencies {
   implementation(projects.features.bookmark)
   implementation(projects.features.widget)
   implementation(projects.core.audiobookshelf.api)
-  implementation(projects.core.audiobookshelf.impl)
+  implementation(projects.core.audiobookshelf.noop)
   implementation(projects.core.foldersync)
-  implementation(projects.features.audiobookshelf)
 
   implementation(libs.appCompat)
   implementation(libs.lifecycle.compose)

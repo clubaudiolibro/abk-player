@@ -27,6 +27,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import voice.core.audiobookshelf.AudiobookshelfFeature
 import voice.core.strings.R as StringsR
 import voice.core.ui.AttentionBadge
 import voice.core.ui.R as UiR
@@ -77,7 +78,9 @@ internal fun LibrarySection(
       },
       summary = { FolderNames(folderNames) },
     )
-    AudiobookshelfRow(audiobookshelfServer, onAudiobookshelfClick)
+    if (AudiobookshelfFeature.enabled) {
+      AudiobookshelfRow(audiobookshelfServer, onAudiobookshelfClick)
+    }
     Spacer(Modifier.height(8.dp))
     IslandChoices(
       options =
