@@ -541,14 +541,16 @@ class SettingsViewModelTest {
       }
       .filterNotNull()
       .test {
-        assertEquals(emptySet(), awaitItem().hiddenToolbarActions)
+        // seven actions, so the last one is past the limit of six
+        val pastLimit = setOf(PlayerToolbarAction.KeepScreenOn)
+        assertEquals(pastLimit, awaitItem().hiddenToolbarActions)
 
         viewModel.toggleToolbarAction(PlayerToolbarAction.Notes)
-        assertEquals(setOf(PlayerToolbarAction.Notes), awaitItem().hiddenToolbarActions)
-        assertEquals(setOf(PlayerToolbarAction.Notes), hiddenToolbarActionsStore.data.first())
+        assertEquals(pastLimit + PlayerToolbarAction.Notes, awaitItem().hiddenToolbarActions)
+        assertEquals(pastLimit + PlayerToolbarAction.Notes, hiddenToolbarActionsStore.data.first())
 
         viewModel.toggleToolbarAction(PlayerToolbarAction.Notes)
-        assertEquals(emptySet(), awaitItem().hiddenToolbarActions)
+        assertEquals(pastLimit, awaitItem().hiddenToolbarActions)
       }
   }
 

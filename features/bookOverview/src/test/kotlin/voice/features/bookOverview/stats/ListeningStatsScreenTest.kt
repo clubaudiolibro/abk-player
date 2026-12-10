@@ -10,9 +10,12 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ComposeUiTestConfig
 import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -211,20 +214,35 @@ class ListeningStatsScreenTest {
   fun `2 books in progress, open the screen, a line and a legend entry for each book, with its progress`() {
     setContent(week.copy(pace = pace))
 
-    compose.onNodeWithText("Books in progress").performScrollTo().assertIsDisplayed()
+    compose.onNodeWithText("Reading progress").performScrollTo().assertIsDisplayed()
     compose.onNodeWithContentDescription("Save as image").assertIsDisplayed()
     compose.onNode(hasText("Emma") and hasText("40%")).performScrollTo().assertIsDisplayed()
     compose.onNode(hasText("Dune") and hasText("10%")).performScrollTo().assertIsDisplayed()
   }
 
   @Test
-  fun `books in progress, tap a book in the legend, the book opens`() {
+  fun `books in progress, tap a book's cover in the legend, the book opens`() {
     var opened: BookId? = null
     setContent(week.copy(pace = pace, finished = emptyList()), onBookClick = { opened = it })
 
-    compose.onNodeWithText("Emma").performScrollTo().performClick()
+    compose.onNodeWithContentDescription("Emma").performScrollTo().performClick()
 
     assertEquals(expected = BookId("emma"), actual = opened)
+  }
+
+  @Test
+  fun `2 books in progress, tap one in the legend, it hides, the last one shown stays`() {
+    var opened: BookId? = null
+    setContent(week.copy(pace = pace, finished = emptyList()), onBookClick = { opened = it })
+    val emma = hasText("Emma") and isToggleable()
+    val dune = hasText("Dune") and isToggleable()
+
+    compose.onNode(emma).performScrollTo().assertIsOn().performClick()
+    compose.onNode(emma).assertIsOff()
+    compose.onNode(dune).performClick()
+    compose.onNode(dune).assertIsOn()
+
+    assertEquals(expected = null, actual = opened)
   }
 
   @Test
