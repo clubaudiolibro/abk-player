@@ -607,7 +607,10 @@
     <string name="settings.playback.long_seek_time.title">Dlhý skok o</string>
     <string name="settings.playback.seek_time.summary">Ako ďaleko skáče pretáčanie dozadu a dopredu</string>
     <string name="settings.playback.seek_time.title">Preskočiť o</string>
-    <string name="settings.player_toolbar.summary">Vyberte, ktoré tlačidlá sa zobrazia pod prehrávačom</string>
+    <string name="settings.player_toolbar.move_down">Posunúť nadol</string>
+    <string name="settings.player_toolbar.move_up">Posunúť nahor</string>
+    <string name="settings.player_toolbar.reorder">Presunutím zmeníte poradie</string>
+    <string name="settings.player_toolbar.summary">Vyberte, ktoré tlačidlá sa zobrazia pod prehrávačom. Presunutím zmeníte ich poradie.</string>
     <string name="settings.player_toolbar.title">Tlačidlá prehrávača</string>
     <string name="settings.subtitle">Prispôsobte si ABK Player</string>
     <string name="settings.support.faq.title">Často kladené otázky</string>

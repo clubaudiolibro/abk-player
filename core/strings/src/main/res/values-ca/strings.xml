@@ -576,7 +576,10 @@
     <string name="settings.playback.long_seek_time.title">Durada del salt llarg</string>
     <string name="settings.playback.seek_time.summary">Quant salten el rebobinat i l\'avançament ràpid</string>
     <string name="settings.playback.seek_time.title">Durada del salt</string>
-    <string name="settings.player_toolbar.summary">Trieu quins botons es mostren sota el reproductor</string>
+    <string name="settings.player_toolbar.move_down">Mou avall</string>
+    <string name="settings.player_toolbar.move_up">Mou amunt</string>
+    <string name="settings.player_toolbar.reorder">Arrossegueu per reordenar</string>
+    <string name="settings.player_toolbar.summary">Trieu quins botons es mostren sota el reproductor. Arrossegueu-los per canviar-ne l\'ordre.</string>
     <string name="settings.player_toolbar.title">Botons del reproductor</string>
     <string name="settings.subtitle">Deixeu ABK Player al vostre gust</string>
     <string name="settings.support.faq.title">Preguntes freqüents</string>

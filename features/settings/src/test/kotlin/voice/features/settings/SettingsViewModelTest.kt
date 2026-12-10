@@ -54,6 +54,7 @@ import voice.core.playback.LockScreenSliderStore
 import voice.core.playback.LongSeekTimeStore
 import voice.core.playback.PlayerToolbarAction
 import voice.core.playback.SeekTimeStore
+import voice.core.playback.ToolbarActionOrderStore
 import voice.core.sleeptimer.SleepTimerPreference
 import voice.core.sleeptimer.SleepTimerPreferenceStore
 import voice.core.ui.CoverColorsStore
@@ -82,6 +83,7 @@ class SettingsViewModelTest {
   private val chapterRemainingAtSpeedStore = MemoryDataStore(true)
   private val bookProgressDecimalsStore = MemoryDataStore(0)
   private val hiddenToolbarActionsStore = MemoryDataStore(emptySet<PlayerToolbarAction>())
+  private val toolbarActionOrderStore = MemoryDataStore(emptyList<PlayerToolbarAction>())
   private val gridModeStore = MemoryDataStore(GridMode.GRID)
   private val sleepTimerPreferenceStore = MemoryDataStore(SleepTimerPreference.Default)
   private val analyticsConsentStore = MemoryDataStore(false)
@@ -131,6 +133,7 @@ class SettingsViewModelTest {
       chapterRemainingAtSpeedStore = ChapterRemainingAtSpeedStore(chapterRemainingAtSpeedStore),
       bookProgressDecimalsStore = BookProgressDecimalsStore(bookProgressDecimalsStore),
       hiddenToolbarActionsStore = HiddenToolbarActionsStore(hiddenToolbarActionsStore),
+      toolbarActionOrderStore = ToolbarActionOrderStore(toolbarActionOrderStore),
       navigator = navigator,
       appInfoProvider = appInfoProvider,
       gridModeStore = GridModeStore(gridModeStore),
@@ -543,6 +546,49 @@ class SettingsViewModelTest {
 
         viewModel.toggleToolbarAction(PlayerToolbarAction.Notes)
         assertEquals(emptySet(), awaitItem().hiddenToolbarActions)
+      }
+  }
+
+  @Test
+  fun `the toolbar actions keep the order they were dragged into`() = scope.runTest {
+    backgroundScope
+      .launchMolecule(RecompositionMode.Immediate) {
+        viewModel.viewState()
+      }
+      .filterNotNull()
+      .test {
+        assertEquals(PlayerToolbarAction.entries, awaitItem().toolbarActions)
+
+        val reordered = listOf(PlayerToolbarAction.KeepScreenOn) + PlayerToolbarAction.entries
+        viewModel.reorderToolbarActions(reordered.distinct())
+        assertEquals(reordered.distinct(), awaitItem().toolbarActions)
+        assertEquals(reordered.distinct(), toolbarActionOrderStore.data.first())
+      }
+  }
+
+  @Test
+  fun `toolbar actions missing from the saved order go at the end`() = scope.runTest {
+    toolbarActionOrderStore.updateData {
+      listOf(PlayerToolbarAction.Notes, PlayerToolbarAction.SleepTimer)
+    }
+    backgroundScope
+      .launchMolecule(RecompositionMode.Immediate) {
+        viewModel.viewState()
+      }
+      .filterNotNull()
+      .test {
+        assertEquals(
+          listOf(
+            PlayerToolbarAction.Notes,
+            PlayerToolbarAction.SleepTimer,
+            PlayerToolbarAction.Speed,
+            PlayerToolbarAction.Bookmarks,
+            PlayerToolbarAction.SkipSilence,
+            PlayerToolbarAction.VolumeBoost,
+            PlayerToolbarAction.KeepScreenOn,
+          ),
+          awaitItem().toolbarActions,
+        )
       }
   }
 

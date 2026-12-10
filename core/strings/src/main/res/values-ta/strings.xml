@@ -545,7 +545,10 @@
     <string name="settings.playback.long_seek_time.title">நீண்ட தாவும் நேரம்</string>
     <string name="settings.playback.seek_time.summary">பின்னோக்கியும் முன்னோக்கியும் எவ்வளவு தாவும்</string>
     <string name="settings.playback.seek_time.title">தாவும் நேரம்</string>
-    <string name="settings.player_toolbar.summary">பிளேயருக்குக் கீழே எந்தப் பொத்தான்கள் தெரிய வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="settings.player_toolbar.move_down">கீழே நகர்த்து</string>
+    <string name="settings.player_toolbar.move_up">மேலே நகர்த்து</string>
+    <string name="settings.player_toolbar.reorder">வரிசைப்படுத்த இழுக்கவும்</string>
+    <string name="settings.player_toolbar.summary">பிளேயருக்குக் கீழே எந்தப் பொத்தான்கள் தெரிய வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும். வரிசையை மாற்ற அவற்றை இழுக்கவும்.</string>
     <string name="settings.player_toolbar.title">பிளேயர் பொத்தான்கள்</string>
     <string name="settings.subtitle">ABK Player-ஐ உங்களுடையதாக்குங்கள்</string>
     <string name="settings.support.faq.title">கேள்விகள்</string>

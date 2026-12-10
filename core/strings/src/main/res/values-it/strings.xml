@@ -576,7 +576,10 @@
     <string name="settings.playback.long_seek_time.title">Durata del salto lungo</string>
     <string name="settings.playback.seek_time.summary">Di quanto saltano il riavvolgimento e l\'avanzamento veloce</string>
     <string name="settings.playback.seek_time.title">Durata del salto</string>
-    <string name="settings.player_toolbar.summary">Scegli quali comandi mostrare sotto il player</string>
+    <string name="settings.player_toolbar.move_down">Sposta giù</string>
+    <string name="settings.player_toolbar.move_up">Sposta su</string>
+    <string name="settings.player_toolbar.reorder">Trascina per riordinare</string>
+    <string name="settings.player_toolbar.summary">Scegli quali comandi mostrare sotto il player. Trascinali per cambiarne l\'ordine.</string>
     <string name="settings.player_toolbar.title">Comandi del player</string>
     <string name="settings.subtitle">Rendi ABK Player tuo</string>
     <string name="settings.support.faq.title">Domande frequenti</string>

@@ -55,9 +55,11 @@ import voice.core.playback.LastPlaybackSpeedStore
 import voice.core.playback.LongSeekTimeStore
 import voice.core.playback.PlayerController
 import voice.core.playback.SeekTimeStore
+import voice.core.playback.ToolbarActionOrderStore
 import voice.core.playback.history.Jump
 import voice.core.playback.history.ListeningHistoryRecorder
 import voice.core.playback.misc.Decibel
+import voice.core.playback.orderedToolbarActions
 import voice.core.playback.overlay
 import voice.core.playback.playstate.PlayStateManager
 import voice.core.playback.withDefaultSpeed
@@ -90,6 +92,7 @@ class BookPlayViewModel(
   private val chapterRemainingAtSpeedStore: ChapterRemainingAtSpeedStore,
   private val bookProgressDecimalsStore: BookProgressDecimalsStore,
   private val hiddenToolbarActionsStore: HiddenToolbarActionsStore,
+  private val toolbarActionOrderStore: ToolbarActionOrderStore,
   private val keepScreenOnStore: KeepScreenOnStore,
   private val kioskModeFeatureFlag: KioskModeFeatureFlag,
   private val historyRecorder: ListeningHistoryRecorder,
@@ -167,6 +170,8 @@ class BookPlayViewModel(
       remember { bookProgressDecimalsStore.data }.collectAsState(initial = null).value ?: 0
     val hiddenToolbarActions =
       remember { hiddenToolbarActionsStore.data }.collectAsState(initial = null).value ?: emptySet()
+    val toolbarActionOrder =
+      remember { toolbarActionOrderStore.data }.collectAsState(initial = null).value ?: emptyList()
     val keepScreenOn =
       remember { keepScreenOnStore.data }.collectAsState(initial = null).value ?: false
     val chapterCount = book.chapters.sumOf { it.chapterMarks.count() }
@@ -219,6 +224,7 @@ class BookPlayViewModel(
       chapterRemainingSpeed = if (chapterRemainingAtSpeed) book.content.playbackSpeed else 1F,
       bookProgressDecimals = bookProgressDecimals,
       hiddenToolbarActions = hiddenToolbarActions,
+      toolbarActions = orderedToolbarActions(toolbarActionOrder),
       keepScreenOn = keepScreenOn,
       jumpBack = lastJump?.let { jumpBackViewState(book, it, chapterNumber) },
       unavailable = book.id in unavailableBooks,
@@ -475,6 +481,10 @@ class BookPlayViewModel(
 
   fun onBookmarkClick() {
     navigator.goTo(Destination.Bookmarks(bookId))
+  }
+
+  fun onStatsClick() {
+    navigator.goTo(Destination.ListeningStats)
   }
 
   fun onNotesClick() {

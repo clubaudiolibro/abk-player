@@ -545,7 +545,10 @@
     <string name="settings.playback.long_seek_time.title">Hosszú kihagyás mértéke</string>
     <string name="settings.playback.seek_time.summary">Mennyit ugrik a visszatekerés és az előretekerés</string>
     <string name="settings.playback.seek_time.title">Kihagyás mértéke</string>
-    <string name="settings.player_toolbar.summary">Válassza ki, mely gombok jelenjenek meg a lejátszó alatt</string>
+    <string name="settings.player_toolbar.move_down">Mozgatás le</string>
+    <string name="settings.player_toolbar.move_up">Mozgatás fel</string>
+    <string name="settings.player_toolbar.reorder">Húzza az átrendezéshez</string>
+    <string name="settings.player_toolbar.summary">Válassza ki, mely gombok jelenjenek meg a lejátszó alatt. Húzza őket a sorrend módosításához.</string>
     <string name="settings.player_toolbar.title">Lejátszó gombjai</string>
     <string name="settings.subtitle">Tegye a ABK Player-t a sajátjává</string>
     <string name="settings.support.faq.title">GYIK</string>

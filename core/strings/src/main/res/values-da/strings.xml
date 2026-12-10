@@ -545,7 +545,10 @@
     <string name="settings.playback.long_seek_time.title">Langt springinterval</string>
     <string name="settings.playback.seek_time.summary">Hvor langt der springes tilbage og frem</string>
     <string name="settings.playback.seek_time.title">Springinterval</string>
-    <string name="settings.player_toolbar.summary">Vælg hvilke knapper der vises under afspilleren</string>
+    <string name="settings.player_toolbar.move_down">Flyt ned</string>
+    <string name="settings.player_toolbar.move_up">Flyt op</string>
+    <string name="settings.player_toolbar.reorder">Træk for at ændre rækkefølge</string>
+    <string name="settings.player_toolbar.summary">Vælg hvilke knapper der vises under afspilleren. Træk dem for at ændre rækkefølgen.</string>
     <string name="settings.player_toolbar.title">Afspillerknapper</string>
     <string name="settings.subtitle">Gør ABK Player til din egen</string>
     <string name="settings.support.faq.title">Ofte stillede spørgsmål</string>

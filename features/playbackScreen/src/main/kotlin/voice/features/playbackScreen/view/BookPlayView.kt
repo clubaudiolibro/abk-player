@@ -48,6 +48,7 @@ internal fun BookPlayView(
   onSkipToPrevious: () -> Unit,
   onCloseClick: () -> Unit,
   onBookActionsClick: () -> Unit,
+  onStatsClick: () -> Unit,
   onAuthorClick: (String) -> Unit,
   onCurrentChapterClick: () -> Unit,
   onJumpBack: (id: Long) -> Unit,
@@ -77,6 +78,7 @@ internal fun BookPlayView(
           PlaybackTopBar(
             onCloseClick = onCloseClick,
             onBookActionsClick = onBookActionsClick,
+            onStatsClick = onStatsClick,
           )
         }
       },
@@ -110,6 +112,7 @@ internal fun BookPlayView(
             onKeepScreenOnClick = onKeepScreenOnClick,
             onCloseClick = onCloseClick,
             onBookActionsClick = onBookActionsClick,
+            onStatsClick = onStatsClick,
             onAuthorClick = onAuthorClick,
             onJumpBack = onJumpBack,
             onJumpBackExpire = onJumpBackExpire,
@@ -148,6 +151,7 @@ private fun BookPlayPreview(
         onSkipToPrevious = {},
         onCloseClick = {},
         onBookActionsClick = {},
+        onStatsClick = {},
         onAuthorClick = {},
         onCurrentChapterClick = {},
         onJumpBack = {},

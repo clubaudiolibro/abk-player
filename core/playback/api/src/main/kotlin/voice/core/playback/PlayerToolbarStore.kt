@@ -5,6 +5,7 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.SetSerializer
 import voice.core.datastore.VoiceDataStoreFactory
 
@@ -35,3 +36,27 @@ class HiddenToolbarActionsStore(store: DataStore<Set<PlayerToolbarAction>>) :
     ),
   )
 }
+
+/**
+ * The order the listener dragged the toolbar actions into. An action that isn't in it, such as one
+ * added later, goes at the end.
+ */
+@SingleIn(AppScope::class)
+class ToolbarActionOrderStore(store: DataStore<List<PlayerToolbarAction>>) :
+  DataStore<List<PlayerToolbarAction>> by store {
+
+  @Inject
+  constructor(
+    factory: VoiceDataStoreFactory,
+  ) : this(
+    factory.create(
+      serializer = ListSerializer(PlayerToolbarAction.serializer()),
+      fileName = "toolbarActionOrder",
+      defaultValue = emptyList(),
+    ),
+  )
+}
+
+/** All toolbar actions, in [savedOrder] first and the rest in their default order. */
+fun orderedToolbarActions(savedOrder: List<PlayerToolbarAction>): List<PlayerToolbarAction> =
+  (savedOrder + PlayerToolbarAction.entries).distinct()

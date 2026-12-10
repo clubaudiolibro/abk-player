@@ -87,6 +87,7 @@ fun BookPlayScreen(bookId: BookId) {
       onSpeedChangeClick = viewModel::onPlaybackSpeedIconClick,
       onCloseClick = viewModel::onCloseClick,
       onBookActionsClick = viewModel::onBookActionsClick,
+      onStatsClick = viewModel::onStatsClick,
       onAuthorClick = viewModel::onAuthorClick,
       onSkipToNext = viewModel::next,
       onSkipToPrevious = viewModel::previous,

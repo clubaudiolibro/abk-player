@@ -545,7 +545,10 @@
     <string name="settings.playback.long_seek_time.title">Lange spoelafstand</string>
     <string name="settings.playback.seek_time.summary">Hoe ver terugspoelen en vooruitspoelen springen</string>
     <string name="settings.playback.seek_time.title">Spoelafstand</string>
-    <string name="settings.player_toolbar.summary">Kies welke knoppen je onder de speler ziet</string>
+    <string name="settings.player_toolbar.move_down">Omlaag</string>
+    <string name="settings.player_toolbar.move_up">Omhoog</string>
+    <string name="settings.player_toolbar.reorder">Sleep om te herschikken</string>
+    <string name="settings.player_toolbar.summary">Kies welke knoppen je onder de speler ziet. Sleep ze om de volgorde te wijzigen.</string>
     <string name="settings.player_toolbar.title">Spelerknoppen</string>
     <string name="settings.subtitle">Maak ABK Player helemaal van jou</string>
     <string name="settings.support.faq.title">Veelgestelde vragen</string>

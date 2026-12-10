@@ -37,6 +37,8 @@ interface SettingsListener {
 
   fun toggleToolbarAction(action: PlayerToolbarAction)
 
+  fun reorderToolbarActions(order: List<PlayerToolbarAction>)
+
   fun getSupport()
 
   fun suggestIdea()
@@ -95,6 +97,8 @@ interface SettingsListener {
         override fun setBookProgressDecimals(decimals: Int) {}
 
         override fun toggleToolbarAction(action: PlayerToolbarAction) {}
+
+        override fun reorderToolbarActions(order: List<PlayerToolbarAction>) {}
 
         override fun getSupport() {}
 

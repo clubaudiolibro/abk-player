@@ -545,7 +545,10 @@
     <string name="settings.playback.long_seek_time.title">Uzun atlama süresi</string>
     <string name="settings.playback.seek_time.summary">Geri ve ileri sarmanın ne kadar atlayacağı</string>
     <string name="settings.playback.seek_time.title">Atlama süresi</string>
-    <string name="settings.player_toolbar.summary">Oynatıcının altında hangi düğmelerin görüneceğini seçin</string>
+    <string name="settings.player_toolbar.move_down">Aşağı taşı</string>
+    <string name="settings.player_toolbar.move_up">Yukarı taşı</string>
+    <string name="settings.player_toolbar.reorder">Yeniden sıralamak için sürükleyin</string>
+    <string name="settings.player_toolbar.summary">Oynatıcının altında hangi düğmelerin görüneceğini seçin. Sıralamayı değiştirmek için sürükleyin.</string>
     <string name="settings.player_toolbar.title">Oynatıcı düğmeleri</string>
     <string name="settings.subtitle">ABK Player\'u kendinize göre ayarlayın</string>
     <string name="settings.support.faq.title">SSS</string>

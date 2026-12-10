@@ -61,6 +61,7 @@ import voice.core.playback.LivePlaybackState
 import voice.core.playback.LongSeekTimeStore
 import voice.core.playback.PlayerController
 import voice.core.playback.SeekTimeStore
+import voice.core.playback.ToolbarActionOrderStore
 import voice.core.playback.history.ListeningHistoryRecorder
 import voice.core.playback.history.PlaybackPosition
 import voice.core.playback.overlay
@@ -177,6 +178,7 @@ class BookPlayViewModelTest {
       chapterRemainingAtSpeedStore = ChapterRemainingAtSpeedStore(MemoryDataStore(true)),
       bookProgressDecimalsStore = BookProgressDecimalsStore(MemoryDataStore(0)),
       hiddenToolbarActionsStore = HiddenToolbarActionsStore(MemoryDataStore(emptySet())),
+      toolbarActionOrderStore = ToolbarActionOrderStore(MemoryDataStore(emptyList())),
       keepScreenOnStore = KeepScreenOnStore(MemoryDataStore(false)),
       bookId = book.id,
       dispatcherProvider =
@@ -1128,6 +1130,7 @@ class BookPlayViewModelTest {
         ChapterRemainingAtSpeedStore(MemoryDataStore(chapterRemainingAtSpeed)),
       bookProgressDecimalsStore = BookProgressDecimalsStore(MemoryDataStore(0)),
       hiddenToolbarActionsStore = HiddenToolbarActionsStore(MemoryDataStore(emptySet())),
+      toolbarActionOrderStore = ToolbarActionOrderStore(MemoryDataStore(emptyList())),
       keepScreenOnStore = KeepScreenOnStore(MemoryDataStore(false)),
       bookId = book.id,
       dispatcherProvider =

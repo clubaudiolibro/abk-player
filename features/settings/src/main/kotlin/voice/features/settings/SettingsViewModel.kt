@@ -37,6 +37,8 @@ import voice.core.playback.LockScreenSliderStore
 import voice.core.playback.LongSeekTimeStore
 import voice.core.playback.PlayerToolbarAction
 import voice.core.playback.SeekTimeStore
+import voice.core.playback.ToolbarActionOrderStore
+import voice.core.playback.orderedToolbarActions
 import voice.core.sleeptimer.SleepTimerPreferenceStore
 import voice.core.ui.CoverColorsStore
 import voice.core.ui.DynamicColorAvailability
@@ -65,6 +67,7 @@ class SettingsViewModel(
   private val chapterRemainingAtSpeedStore: ChapterRemainingAtSpeedStore,
   private val bookProgressDecimalsStore: BookProgressDecimalsStore,
   private val hiddenToolbarActionsStore: HiddenToolbarActionsStore,
+  private val toolbarActionOrderStore: ToolbarActionOrderStore,
   private val navigator: Navigator,
   private val appInfoProvider: AppInfoProvider,
   private val gridModeStore: GridModeStore,
@@ -128,6 +131,11 @@ class SettingsViewModel(
     }
       .collectAsState(initial = null)
       .value
+    val toolbarActionOrder = remember {
+      toolbarActionOrderStore.data
+    }
+      .collectAsState(initial = null)
+      .value
     val gridMode = remember { gridModeStore.data }.collectAsState(initial = null).value
     val autoSleepTimer = remember {
       sleepTimerPreferenceStore.data
@@ -180,6 +188,7 @@ class SettingsViewModel(
         chapterRemainingAtSpeed == null ||
         bookProgressDecimals == null ||
         hiddenToolbarActions == null ||
+        toolbarActionOrder == null ||
         gridMode == null ||
         autoSleepTimer == null ||
         analyticsEnabled == null ||
@@ -204,6 +213,7 @@ class SettingsViewModel(
       chapterRemainingAtSpeed = chapterRemainingAtSpeed,
       bookProgressDecimals = bookProgressDecimals,
       hiddenToolbarActions = hiddenToolbarActions,
+      toolbarActions = orderedToolbarActions(toolbarActionOrder),
       appVersion = appInfoProvider.versionName,
       useGrid =
         when (gridMode) {
@@ -345,6 +355,12 @@ class SettingsViewModel(
   override fun toggleToolbarAction(action: PlayerToolbarAction) {
     mainScope.launch {
       hiddenToolbarActionsStore.updateData { if (action in it) it - action else it + action }
+    }
+  }
+
+  override fun reorderToolbarActions(order: List<PlayerToolbarAction>) {
+    mainScope.launch {
+      toolbarActionOrderStore.updateData { order }
     }
   }
 

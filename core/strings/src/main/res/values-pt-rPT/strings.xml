@@ -576,7 +576,10 @@
     <string name="settings.playback.long_seek_time.title">Duração do salto longo</string>
     <string name="settings.playback.seek_time.summary">Quanto tempo saltar ao recuar e avançar</string>
     <string name="settings.playback.seek_time.title">Duração do salto</string>
-    <string name="settings.player_toolbar.summary">Escolha que botões aparecem por baixo do leitor</string>
+    <string name="settings.player_toolbar.move_down">Mover para baixo</string>
+    <string name="settings.player_toolbar.move_up">Mover para cima</string>
+    <string name="settings.player_toolbar.reorder">Arraste para reordenar</string>
+    <string name="settings.player_toolbar.summary">Escolha que botões aparecem por baixo do leitor. Arraste-os para mudar a ordem.</string>
     <string name="settings.player_toolbar.title">Botões do leitor</string>
     <string name="settings.subtitle">Torne o ABK Player seu</string>
     <string name="settings.support.faq.title">Perguntas frequentes</string>
