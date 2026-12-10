@@ -388,7 +388,7 @@
     <string name="listening_stats.longest.weekday">%s</string>
     <string name="listening_stats.month">Kuu</string>
     <string name="listening_stats.most_listened">Enim kuulatud</string>
-    <string name="listening_stats.pace">Pooleli raamatud</string>
+    <string name="listening_stats.pace">Lugemise edenemine</string>
     <string name="listening_stats.pace_export">Salvesta pildina</string>
     <string name="listening_stats.pace_finish">Eeldatav lõpp: %s</string>
     <string name="listening_stats.pace_save_failed">Diagrammi ei õnnestunud salvestada</string>
@@ -548,7 +548,8 @@
     <string name="settings.player_toolbar.move_down">Liiguta alla</string>
     <string name="settings.player_toolbar.move_up">Liiguta üles</string>
     <string name="settings.player_toolbar.reorder">Lohista järjestamiseks</string>
-    <string name="settings.player_toolbar.summary">Vali, millised nupud mängija all näha on. Lohista neid, et järjekorda muuta.</string>
+    <string name="settings.player_toolbar.limit">Vali, millised nupud mängija all näha on (kuni %1$d).</string>
+    <string name="settings.player_toolbar.summary">Lohista neid, et järjekorda muuta.</string>
     <string name="settings.player_toolbar.title">Mängija nupud</string>
     <string name="settings.subtitle">Tee ABK Player enda omaks</string>
     <string name="settings.support.faq.title">KKK</string>

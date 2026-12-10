@@ -438,7 +438,7 @@
     <string name="listening_stats.longest.weekday">%s</string>
     <string name="listening_stats.month">Месяц</string>
     <string name="listening_stats.most_listened">Больше всего слушали</string>
-    <string name="listening_stats.pace">Книги в процессе</string>
+    <string name="listening_stats.pace">Ход чтения</string>
     <string name="listening_stats.pace_export">Сохранить как изображение</string>
     <string name="listening_stats.pace_finish">Ожидаемое окончание: %s</string>
     <string name="listening_stats.pace_save_failed">Не удалось сохранить график</string>
@@ -610,7 +610,8 @@
     <string name="settings.player_toolbar.move_down">Переместить вниз</string>
     <string name="settings.player_toolbar.move_up">Переместить вверх</string>
     <string name="settings.player_toolbar.reorder">Перетащите, чтобы изменить порядок</string>
-    <string name="settings.player_toolbar.summary">Выберите, какие кнопки показывать под плеером. Перетаскивайте их, чтобы изменить порядок.</string>
+    <string name="settings.player_toolbar.limit">Выберите, какие кнопки показывать под плеером (не более %1$d).</string>
+    <string name="settings.player_toolbar.summary">Перетаскивайте их, чтобы изменить порядок.</string>
     <string name="settings.player_toolbar.title">Кнопки плеера</string>
     <string name="settings.subtitle">Сделайте ABK Player своим</string>
     <string name="settings.support.faq.title">Частые вопросы</string>

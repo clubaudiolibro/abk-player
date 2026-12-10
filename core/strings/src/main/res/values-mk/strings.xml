@@ -388,7 +388,7 @@
     <string name="listening_stats.longest.weekday">во %s</string>
     <string name="listening_stats.month">Месец</string>
     <string name="listening_stats.most_listened">Најслушана</string>
-    <string name="listening_stats.pace">Книги во тек</string>
+    <string name="listening_stats.pace">Тек на читањето</string>
     <string name="listening_stats.pace_export">Зачувај како слика</string>
     <string name="listening_stats.pace_finish">Очекуван крај: %s</string>
     <string name="listening_stats.pace_save_failed">Графиконот не можеше да се зачува</string>
@@ -548,7 +548,8 @@
     <string name="settings.player_toolbar.move_down">Помести надолу</string>
     <string name="settings.player_toolbar.move_up">Помести нагоре</string>
     <string name="settings.player_toolbar.reorder">Повлечете за прередување</string>
-    <string name="settings.player_toolbar.summary">Изберете кои копчиња се прикажуваат под плеерот. Повлечете ги за да го смените редоследот.</string>
+    <string name="settings.player_toolbar.limit">Изберете кои копчиња се прикажуваат под плеерот (најмногу %1$d).</string>
+    <string name="settings.player_toolbar.summary">Повлечете ги за да го смените редоследот.</string>
     <string name="settings.player_toolbar.title">Копчиња на плеерот</string>
     <string name="settings.subtitle">Направете го ABK Player свој</string>
     <string name="settings.support.faq.title">ЧПП</string>

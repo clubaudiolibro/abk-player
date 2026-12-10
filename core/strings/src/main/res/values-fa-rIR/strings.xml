@@ -388,7 +388,7 @@
     <string name="listening_stats.longest.weekday">روز %s</string>
     <string name="listening_stats.month">ماه</string>
     <string name="listening_stats.most_listened">بیشترین گوش دادن</string>
-    <string name="listening_stats.pace">کتاب‌های در حال شنیدن</string>
+    <string name="listening_stats.pace">روند خواندن</string>
     <string name="listening_stats.pace_export">ذخیره به‌صورت تصویر</string>
     <string name="listening_stats.pace_finish">پایان پیش‌بینی‌شده: %s</string>
     <string name="listening_stats.pace_save_failed">ذخیرهٔ نمودار ممکن نشد</string>
@@ -548,7 +548,8 @@
     <string name="settings.player_toolbar.move_down">انتقال به پایین</string>
     <string name="settings.player_toolbar.move_up">انتقال به بالا</string>
     <string name="settings.player_toolbar.reorder">برای تغییر ترتیب بکشید</string>
-    <string name="settings.player_toolbar.summary">انتخاب کنید کدام دکمه‌ها زیر پخش‌کننده نشان داده شوند. برای تغییر ترتیب، آن‌ها را بکشید.</string>
+    <string name="settings.player_toolbar.limit">انتخاب کنید کدام دکمه‌ها زیر پخش‌کننده نشان داده شوند (حداکثر %1$d).</string>
+    <string name="settings.player_toolbar.summary">برای تغییر ترتیب، آن‌ها را بکشید.</string>
     <string name="settings.player_toolbar.title">دکمه‌های پخش‌کننده</string>
     <string name="settings.subtitle">ABK Player را مال خودتان کنید</string>
     <string name="settings.support.faq.title">سوالات متداول</string>

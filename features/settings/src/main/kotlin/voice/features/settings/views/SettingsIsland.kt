@@ -41,6 +41,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
@@ -183,13 +184,20 @@ internal fun IslandCheckboxRow(
   onCheckedChange: (Boolean) -> Unit,
   leading: @Composable () -> Unit,
   modifier: Modifier = Modifier,
+  enabled: Boolean = true,
 ) {
   IslandRowLayout(
     modifier =
       modifier
         .padding(horizontal = 12.dp)
         .clip(MaterialTheme.shapes.largeIncreased)
-        .toggleable(value = checked, role = Role.Checkbox, onValueChange = onCheckedChange),
+        .toggleable(
+          value = checked,
+          enabled = enabled,
+          role = Role.Checkbox,
+          onValueChange = onCheckedChange,
+        )
+        .alpha(if (enabled) 1F else 0.38F),
     title = title,
     titleStyle = MaterialTheme.typography.titleMedium,
     leading = leading,

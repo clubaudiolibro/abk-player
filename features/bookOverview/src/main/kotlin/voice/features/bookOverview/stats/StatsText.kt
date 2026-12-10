@@ -279,8 +279,6 @@ private fun LocalDate.epochMillis(): Long = atStartOfDay().toInstant(ZoneOffset.
 
 @Composable internal fun shortDayText(day: LocalDate): String = dayText(day, skeleton = "dMMM")
 
-@Composable internal fun longDayText(day: LocalDate): String = dayText(day, skeleton = "dMMMMyyyy")
-
 @Composable
 internal fun timeText(time: LocalTime): String {
   val locale = locale()

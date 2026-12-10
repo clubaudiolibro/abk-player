@@ -388,7 +388,7 @@
     <string name="listening_stats.longest.weekday">%s günü</string>
     <string name="listening_stats.month">Ay</string>
     <string name="listening_stats.most_listened">En çok dinlenen</string>
-    <string name="listening_stats.pace">Devam eden kitaplar</string>
+    <string name="listening_stats.pace">Okuma ilerlemesi</string>
     <string name="listening_stats.pace_export">Resim olarak kaydet</string>
     <string name="listening_stats.pace_finish">Tahmini bitiş: %s</string>
     <string name="listening_stats.pace_save_failed">Grafik kaydedilemedi</string>
@@ -548,7 +548,8 @@
     <string name="settings.player_toolbar.move_down">Aşağı taşı</string>
     <string name="settings.player_toolbar.move_up">Yukarı taşı</string>
     <string name="settings.player_toolbar.reorder">Yeniden sıralamak için sürükleyin</string>
-    <string name="settings.player_toolbar.summary">Oynatıcının altında hangi düğmelerin görüneceğini seçin. Sıralamayı değiştirmek için sürükleyin.</string>
+    <string name="settings.player_toolbar.limit">Oynatıcının altında hangi düğmelerin görüneceğini seçin (en fazla %1$d).</string>
+    <string name="settings.player_toolbar.summary">Sıralamayı değiştirmek için sürükleyin.</string>
     <string name="settings.player_toolbar.title">Oynatıcı düğmeleri</string>
     <string name="settings.subtitle">ABK Player\'u kendinize göre ayarlayın</string>
     <string name="settings.support.faq.title">SSS</string>

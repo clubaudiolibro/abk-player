@@ -413,7 +413,7 @@
     <string name="listening_stats.longest.weekday">%s</string>
     <string name="listening_stats.month">Mois</string>
     <string name="listening_stats.most_listened">Le plus écouté</string>
-    <string name="listening_stats.pace">Livres en cours</string>
+    <string name="listening_stats.pace">Progression de lecture</string>
     <string name="listening_stats.pace_export">Enregistrer comme image</string>
     <string name="listening_stats.pace_finish">Fin prévue : %s</string>
     <string name="listening_stats.pace_save_failed">Impossible d\'enregistrer le graphique</string>
@@ -579,7 +579,8 @@
     <string name="settings.player_toolbar.move_down">Descendre</string>
     <string name="settings.player_toolbar.move_up">Monter</string>
     <string name="settings.player_toolbar.reorder">Faire glisser pour réorganiser</string>
-    <string name="settings.player_toolbar.summary">Choisissez les boutons affichés sous le lecteur. Faites-les glisser pour changer leur ordre.</string>
+    <string name="settings.player_toolbar.limit">Choisissez les boutons affichés sous le lecteur (%1$d maximum).</string>
+    <string name="settings.player_toolbar.summary">Faites-les glisser pour changer leur ordre.</string>
     <string name="settings.player_toolbar.title">Boutons du lecteur</string>
     <string name="settings.subtitle">Faites de ABK Player le vôtre</string>
     <string name="settings.support.faq.title">FAQ</string>

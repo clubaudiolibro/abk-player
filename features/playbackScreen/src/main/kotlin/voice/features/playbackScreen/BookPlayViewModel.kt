@@ -56,6 +56,7 @@ import voice.core.playback.LongSeekTimeStore
 import voice.core.playback.PlayerController
 import voice.core.playback.SeekTimeStore
 import voice.core.playback.ToolbarActionOrderStore
+import voice.core.playback.effectiveHiddenToolbarActions
 import voice.core.playback.history.Jump
 import voice.core.playback.history.ListeningHistoryRecorder
 import voice.core.playback.misc.Decibel
@@ -223,7 +224,8 @@ class BookPlayViewModel(
       longSkipAmount = longSkipAmount,
       chapterRemainingSpeed = if (chapterRemainingAtSpeed) book.content.playbackSpeed else 1F,
       bookProgressDecimals = bookProgressDecimals,
-      hiddenToolbarActions = hiddenToolbarActions,
+      hiddenToolbarActions =
+        effectiveHiddenToolbarActions(toolbarActionOrder, hiddenToolbarActions),
       toolbarActions = orderedToolbarActions(toolbarActionOrder),
       keepScreenOn = keepScreenOn,
       jumpBack = lastJump?.let { jumpBackViewState(book, it, chapterNumber) },

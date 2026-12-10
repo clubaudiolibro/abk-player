@@ -363,7 +363,7 @@
     <string name="listening_stats.longest.weekday">%s</string>
     <string name="listening_stats.month">月</string>
     <string name="listening_stats.most_listened">聽得最多</string>
-    <string name="listening_stats.pace">正在聽的書</string>
+    <string name="listening_stats.pace">閱讀進度</string>
     <string name="listening_stats.pace_export">儲存為圖片</string>
     <string name="listening_stats.pace_finish">預計完成：%s</string>
     <string name="listening_stats.pace_save_failed">無法儲存圖表</string>
@@ -517,7 +517,8 @@
     <string name="settings.player_toolbar.move_down">下移</string>
     <string name="settings.player_toolbar.move_up">上移</string>
     <string name="settings.player_toolbar.reorder">拖曳以重新排序</string>
-    <string name="settings.player_toolbar.summary">選擇要在播放器下方顯示哪些按鈕。拖曳即可調整順序。</string>
+    <string name="settings.player_toolbar.limit">選擇要在播放器下方顯示哪些按鈕（最多 %1$d 個）。</string>
+    <string name="settings.player_toolbar.summary">拖曳即可調整順序。</string>
     <string name="settings.player_toolbar.title">播放器按鈕</string>
     <string name="settings.subtitle">打造屬於你的 ABK Player</string>
     <string name="settings.support.faq.title">常見問題</string>

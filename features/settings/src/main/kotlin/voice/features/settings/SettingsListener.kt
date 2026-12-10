@@ -21,13 +21,9 @@ interface SettingsListener {
 
   fun seekAmountChanged(amount: Duration)
 
-  fun seekAmountStepped(step: Duration)
-
   fun longSeekAmountChanged(amount: Duration)
 
   fun autoRewindAmountChanged(amount: Duration)
-
-  fun autoRewindAmountStepped(step: Duration)
 
   fun toggleLockScreenSlider()
 
@@ -82,13 +78,9 @@ interface SettingsListener {
 
         override fun seekAmountChanged(amount: Duration) {}
 
-        override fun seekAmountStepped(step: Duration) {}
-
         override fun longSeekAmountChanged(amount: Duration) {}
 
         override fun autoRewindAmountChanged(amount: Duration) {}
-
-        override fun autoRewindAmountStepped(step: Duration) {}
 
         override fun toggleLockScreenSlider() {}
 

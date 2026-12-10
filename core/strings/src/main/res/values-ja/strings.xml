@@ -363,7 +363,7 @@
     <string name="listening_stats.longest.weekday">%s</string>
     <string name="listening_stats.month">月</string>
     <string name="listening_stats.most_listened">いちばん聴いた本</string>
-    <string name="listening_stats.pace">聴いている途中の本</string>
+    <string name="listening_stats.pace">読書の進み具合</string>
     <string name="listening_stats.pace_export">画像として保存</string>
     <string name="listening_stats.pace_finish">終了予定: %s</string>
     <string name="listening_stats.pace_save_failed">グラフを保存できませんでした</string>
@@ -517,7 +517,8 @@
     <string name="settings.player_toolbar.move_down">下へ移動</string>
     <string name="settings.player_toolbar.move_up">上へ移動</string>
     <string name="settings.player_toolbar.reorder">ドラッグして並べ替え</string>
-    <string name="settings.player_toolbar.summary">プレーヤーの下に表示するボタンを選びます。ドラッグして並べ替えられます。</string>
+    <string name="settings.player_toolbar.limit">プレーヤーの下に表示するボタンを選びます（最大%1$d個）。</string>
+    <string name="settings.player_toolbar.summary">ドラッグして並べ替えられます。</string>
     <string name="settings.player_toolbar.title">プレーヤーのボタン</string>
     <string name="settings.subtitle">ABK Player を自分好みに</string>
     <string name="settings.support.faq.title">よくある質問</string>

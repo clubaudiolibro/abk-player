@@ -438,7 +438,7 @@
     <string name="listening_stats.longest.weekday">%s</string>
     <string name="listening_stats.month">Měsíc</string>
     <string name="listening_stats.most_listened">Nejposlouchanější</string>
-    <string name="listening_stats.pace">Rozposlouchané knihy</string>
+    <string name="listening_stats.pace">Průběh čtení</string>
     <string name="listening_stats.pace_export">Uložit jako obrázek</string>
     <string name="listening_stats.pace_finish">Předpokládaný konec: %s</string>
     <string name="listening_stats.pace_save_failed">Graf se nepodařilo uložit</string>
@@ -610,7 +610,8 @@
     <string name="settings.player_toolbar.move_down">Posunout dolů</string>
     <string name="settings.player_toolbar.move_up">Posunout nahoru</string>
     <string name="settings.player_toolbar.reorder">Přetažením změníte pořadí</string>
-    <string name="settings.player_toolbar.summary">Vyberte, která tlačítka se zobrazí pod přehrávačem. Přetažením změníte jejich pořadí.</string>
+    <string name="settings.player_toolbar.limit">Vyberte, která tlačítka se zobrazí pod přehrávačem (nejvýše %1$d).</string>
+    <string name="settings.player_toolbar.summary">Přetažením změníte jejich pořadí.</string>
     <string name="settings.player_toolbar.title">Tlačítka přehrávače</string>
     <string name="settings.subtitle">Udělejte si ABK Player po svém</string>
     <string name="settings.support.faq.title">Často kladené dotazy (FAQ)</string>

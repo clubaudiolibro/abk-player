@@ -388,7 +388,7 @@
     <string name="listening_stats.longest.weekday">%s</string>
     <string name="listening_stats.month">Mese</string>
     <string name="listening_stats.most_listened">Su prus ascurtadu</string>
-    <string name="listening_stats.pace">Libros in cursu</string>
+    <string name="listening_stats.pace">Andamentu de sa letura</string>
     <string name="listening_stats.pace_export">Sarva comente immàgine</string>
     <string name="listening_stats.pace_finish">Fine prevista: %s</string>
     <string name="listening_stats.pace_save_failed">No est istadu possìbile sarvare su gràficu</string>
@@ -548,7 +548,8 @@
     <string name="settings.player_toolbar.move_down">Mòe a giosso</string>
     <string name="settings.player_toolbar.move_up">Mòe a susu</string>
     <string name="settings.player_toolbar.reorder">Trìsina pro torrare a ordinare</string>
-    <string name="settings.player_toolbar.summary">Sèbera cales butones ammustrare suta de su riproduidore. Trìsina·los pro cambiare s\'òrdine.</string>
+    <string name="settings.player_toolbar.limit">Sèbera cales butones ammustrare suta de su riproduidore (màssimu %1$d).</string>
+    <string name="settings.player_toolbar.summary">Trìsina·los pro cambiare s\'òrdine.</string>
     <string name="settings.player_toolbar.title">Butones de su riproduidore</string>
     <string name="settings.subtitle">Cunfigura ABK Player a gèniu tuo</string>
     <string name="settings.support.faq.title">Preguntas fitianas</string>

@@ -40,8 +40,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
+import voice.core.playback.MAX_TOOLBAR_ACTIONS
 import voice.core.playback.PlayerToolbarAction
 import voice.core.strings.R as StringsR
 import voice.core.ui.R as UiR
@@ -76,9 +81,17 @@ internal fun PlayerToolbarSection(
     title = stringResource(StringsR.string.settings_player_toolbar_title),
     containerColor = colors.surfaceContainerHigh,
   ) {
+    val limit = stringResource(StringsR.string.settings_player_toolbar_limit, MAX_TOOLBAR_ACTIONS)
+    val summary = stringResource(StringsR.string.settings_player_toolbar_summary)
+    val full = order.count { it !in hiddenActions } >= MAX_TOOLBAR_ACTIONS
     Text(
       modifier = Modifier.padding(horizontal = IslandContentPadding),
-      text = stringResource(StringsR.string.settings_player_toolbar_summary),
+      text =
+        buildAnnotatedString {
+          withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(limit) }
+          append(" ")
+          append(summary)
+        },
       style = MaterialTheme.typography.bodyMedium,
       color = colors.onSurfaceVariant,
     )
@@ -108,6 +121,7 @@ internal fun PlayerToolbarSection(
             modifier = Modifier.weight(1F),
             title = stringResource(action.title),
             checked = action !in hiddenActions,
+            enabled = !full || action !in hiddenActions,
             onCheckedChange = { onToggle(action) },
             leading = {
               ShapedIcon(

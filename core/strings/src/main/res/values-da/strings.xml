@@ -388,7 +388,7 @@
     <string name="listening_stats.longest.weekday">%s</string>
     <string name="listening_stats.month">Måned</string>
     <string name="listening_stats.most_listened">Mest lyttet til</string>
-    <string name="listening_stats.pace">Bøger i gang</string>
+    <string name="listening_stats.pace">Læsefremskridt</string>
     <string name="listening_stats.pace_export">Gem som billede</string>
     <string name="listening_stats.pace_finish">Forventet færdig: %s</string>
     <string name="listening_stats.pace_save_failed">Kunne ikke gemme diagrammet</string>
@@ -548,7 +548,8 @@
     <string name="settings.player_toolbar.move_down">Flyt ned</string>
     <string name="settings.player_toolbar.move_up">Flyt op</string>
     <string name="settings.player_toolbar.reorder">Træk for at ændre rækkefølge</string>
-    <string name="settings.player_toolbar.summary">Vælg hvilke knapper der vises under afspilleren. Træk dem for at ændre rækkefølgen.</string>
+    <string name="settings.player_toolbar.limit">Vælg hvilke knapper der vises under afspilleren (højst %1$d).</string>
+    <string name="settings.player_toolbar.summary">Træk dem for at ændre rækkefølgen.</string>
     <string name="settings.player_toolbar.title">Afspillerknapper</string>
     <string name="settings.subtitle">Gør ABK Player til din egen</string>
     <string name="settings.support.faq.title">Ofte stillede spørgsmål</string>

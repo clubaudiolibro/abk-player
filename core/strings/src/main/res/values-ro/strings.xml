@@ -413,7 +413,7 @@
     <string name="listening_stats.longest.weekday">%s</string>
     <string name="listening_stats.month">Lună</string>
     <string name="listening_stats.most_listened">Cea mai ascultată</string>
-    <string name="listening_stats.pace">Cărți în curs</string>
+    <string name="listening_stats.pace">Progresul lecturii</string>
     <string name="listening_stats.pace_export">Salvează ca imagine</string>
     <string name="listening_stats.pace_finish">Final estimat: %s</string>
     <string name="listening_stats.pace_save_failed">Graficul nu a putut fi salvat</string>
@@ -579,7 +579,8 @@
     <string name="settings.player_toolbar.move_down">Mută în jos</string>
     <string name="settings.player_toolbar.move_up">Mută în sus</string>
     <string name="settings.player_toolbar.reorder">Trage pentru a reordona</string>
-    <string name="settings.player_toolbar.summary">Alege ce butoane apar sub player. Trage-le pentru a schimba ordinea.</string>
+    <string name="settings.player_toolbar.limit">Alege ce butoane apar sub player (maximum %1$d).</string>
+    <string name="settings.player_toolbar.summary">Trage-le pentru a schimba ordinea.</string>
     <string name="settings.player_toolbar.title">Butoanele playerului</string>
     <string name="settings.subtitle">Fă ABK Player al tău</string>
     <string name="settings.support.faq.title">Întrebări frecvente</string>

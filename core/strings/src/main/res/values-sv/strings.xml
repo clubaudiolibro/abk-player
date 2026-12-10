@@ -388,7 +388,7 @@
     <string name="listening_stats.longest.weekday">%s</string>
     <string name="listening_stats.month">Månad</string>
     <string name="listening_stats.most_listened">Mest lyssnat på</string>
-    <string name="listening_stats.pace">Böcker du lyssnar på</string>
+    <string name="listening_stats.pace">Läsförlopp</string>
     <string name="listening_stats.pace_export">Spara som bild</string>
     <string name="listening_stats.pace_finish">Klar runt %s</string>
     <string name="listening_stats.pace_save_failed">Det gick inte att spara diagrammet</string>
@@ -548,7 +548,8 @@
     <string name="settings.player_toolbar.move_down">Flytta ned</string>
     <string name="settings.player_toolbar.move_up">Flytta upp</string>
     <string name="settings.player_toolbar.reorder">Dra för att ändra ordning</string>
-    <string name="settings.player_toolbar.summary">Välj vilka knappar som visas under spelaren. Dra dem för att ändra ordningen.</string>
+    <string name="settings.player_toolbar.limit">Välj vilka knappar som visas under spelaren (högst %1$d).</string>
+    <string name="settings.player_toolbar.summary">Dra dem för att ändra ordningen.</string>
     <string name="settings.player_toolbar.title">Spelarknappar</string>
     <string name="settings.subtitle">Gör ABK Player till ditt eget</string>
     <string name="settings.support.faq.title">Vanliga frågor</string>
