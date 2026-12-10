@@ -197,6 +197,7 @@ class BookPlayViewTest {
               onSkipToPrevious = {},
               onCloseClick = {},
               onBookActionsClick = {},
+              onStatsClick = {},
               onAuthorClick = {},
               onCurrentChapterClick = {},
               onJumpBack = {},
