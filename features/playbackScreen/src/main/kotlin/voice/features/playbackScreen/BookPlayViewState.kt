@@ -33,6 +33,7 @@ data class BookPlayViewState(
   /** Decimals of the listened percentage. */
   val bookProgressDecimals: Int = 0,
   val hiddenToolbarActions: Set<PlayerToolbarAction> = emptySet(),
+  val toolbarActions: List<PlayerToolbarAction> = PlayerToolbarAction.entries,
   val keepScreenOn: Boolean = false,
   val jumpBack: JumpBackViewState?,
   /** A server book that isn't downloaded while the server can't be reached. */

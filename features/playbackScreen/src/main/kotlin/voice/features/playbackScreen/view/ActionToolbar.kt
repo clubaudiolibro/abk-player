@@ -44,6 +44,7 @@ import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -80,6 +81,7 @@ internal fun ActionToolbar(
   skipSilence: Boolean,
   volumeBoostActive: Boolean,
   keepScreenOn: Boolean,
+  actions: List<PlayerToolbarAction>,
   hiddenActions: Set<PlayerToolbarAction>,
   onSleepTimerClick: () -> Unit,
   onSpeedClick: () -> Unit,
@@ -99,80 +101,92 @@ internal fun ActionToolbar(
     colors = FloatingToolbarDefaults.vibrantFloatingToolbarColors(),
   ) {
     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-      if (PlayerToolbarAction.SleepTimer !in hiddenActions) {
-        val sleepTimerActive = sleepTimerState is BookPlayViewState.SleepTimerViewState.Enabled
-        ToolbarAction(
-          active = sleepTimerActive,
-          // a click cancels a running timer
-          icon = if (sleepTimerActive) UiR.drawable.ic_bedtime_off else UiR.drawable.ic_bedtime,
-          contentDescription = stringResource(R.string.sleep_timer_action_open),
-          label =
-            (sleepTimerState as? BookPlayViewState.SleepTimerViewState.Enabled.WithDuration)?.let {
-              formatTime(it.leftDuration.inWholeMilliseconds)
-            },
-          // it counts down every second, rolling would keep it moving the whole time
-          rollLabel = false,
-          onClick = onSleepTimerClick,
-          modifier = Modifier.testTag("sleep_timer"),
-        )
-      }
-      if (PlayerToolbarAction.Speed !in hiddenActions) {
-        val speedChanged = playbackSpeed !in 0.99F..1.01F
-        ToolbarAction(
-          active = speedChanged,
-          icon = UiR.drawable.ic_speed,
-          contentDescription = stringResource(R.string.playback_speed_title),
-          label = if (speedChanged) speedFormat.format(playbackSpeed) + "×" else null,
-          onClick = onSpeedClick,
-        )
-      }
-      if (PlayerToolbarAction.Bookmarks !in hiddenActions) {
-        BookmarkAction(
-          onClick = onBookmarkClick,
-          onLongClick = onBookmarkLongClick,
-        )
-      }
-      if (PlayerToolbarAction.SkipSilence !in hiddenActions) {
-        ToolbarAction(
-          active = skipSilence,
-          icon = UiR.drawable.ic_content_cut,
-          contentDescription = stringResource(R.string.playback_option_skip_silence),
-          onClick = onSkipSilenceClick,
-          toggle = true,
-          // the only option that doesn't open a titled screen, and its icon alone is ambiguous
-          showTooltipOnClick = true,
-        )
-      }
-      if (PlayerToolbarAction.VolumeBoost !in hiddenActions) {
-        ToolbarAction(
-          active = volumeBoostActive,
-          icon = UiR.drawable.ic_volume_up,
-          contentDescription = stringResource(R.string.playback_option_volume_boost),
-          onClick = onVolumeBoostClick,
-        )
-      }
-      if (PlayerToolbarAction.Notes !in hiddenActions) {
-        ToolbarAction(
-          active = false,
-          icon = UiR.drawable.ic_edit_note,
-          contentDescription = stringResource(R.string.notes_title),
-          onClick = onNotesClick,
-          selectable = false,
-          modifier = Modifier.testTag("notes"),
-        )
-      }
-      if (PlayerToolbarAction.KeepScreenOn !in hiddenActions) {
-        ToolbarAction(
-          active = keepScreenOn,
-          icon = UiR.drawable.ic_lightbulb,
-          contentDescription = stringResource(R.string.playback_option_keep_screen_on),
-          onClick = onKeepScreenOnClick,
-          toggle = true,
-          // like skip silence, it opens nothing that would name it
-          showTooltipOnClick = true,
-          modifier = Modifier.testTag("keep_screen_on"),
-        )
-      }
+      actions
+        .filter { it !in hiddenActions }
+        .forEach { action ->
+          key(action) {
+            when (action) {
+              PlayerToolbarAction.SleepTimer -> {
+                val sleepTimerActive =
+                  sleepTimerState is BookPlayViewState.SleepTimerViewState.Enabled
+                ToolbarAction(
+                  active = sleepTimerActive,
+                  // a click cancels a running timer
+                  icon =
+                    if (sleepTimerActive) UiR.drawable.ic_bedtime_off else UiR.drawable.ic_bedtime,
+                  contentDescription = stringResource(R.string.sleep_timer_action_open),
+                  label =
+                    (sleepTimerState as? BookPlayViewState.SleepTimerViewState.Enabled.WithDuration)
+                      ?.let {
+                        formatTime(it.leftDuration.inWholeMilliseconds)
+                      },
+                  // it counts down every second, rolling would keep it moving the whole time
+                  rollLabel = false,
+                  onClick = onSleepTimerClick,
+                  modifier = Modifier.testTag("sleep_timer"),
+                )
+              }
+              PlayerToolbarAction.Speed -> {
+                val speedChanged = playbackSpeed !in 0.99F..1.01F
+                ToolbarAction(
+                  active = speedChanged,
+                  icon = UiR.drawable.ic_speed,
+                  contentDescription = stringResource(R.string.playback_speed_title),
+                  label = if (speedChanged) speedFormat.format(playbackSpeed) + "×" else null,
+                  onClick = onSpeedClick,
+                )
+              }
+              PlayerToolbarAction.Bookmarks -> {
+                BookmarkAction(
+                  onClick = onBookmarkClick,
+                  onLongClick = onBookmarkLongClick,
+                )
+              }
+              PlayerToolbarAction.SkipSilence -> {
+                ToolbarAction(
+                  active = skipSilence,
+                  icon = UiR.drawable.ic_content_cut,
+                  contentDescription = stringResource(R.string.playback_option_skip_silence),
+                  onClick = onSkipSilenceClick,
+                  toggle = true,
+                  // the only option that doesn't open a titled screen, and its icon alone is
+                  // ambiguous
+                  showTooltipOnClick = true,
+                )
+              }
+              PlayerToolbarAction.VolumeBoost -> {
+                ToolbarAction(
+                  active = volumeBoostActive,
+                  icon = UiR.drawable.ic_volume_up,
+                  contentDescription = stringResource(R.string.playback_option_volume_boost),
+                  onClick = onVolumeBoostClick,
+                )
+              }
+              PlayerToolbarAction.Notes -> {
+                ToolbarAction(
+                  active = false,
+                  icon = UiR.drawable.ic_edit_note,
+                  contentDescription = stringResource(R.string.notes_title),
+                  onClick = onNotesClick,
+                  selectable = false,
+                  modifier = Modifier.testTag("notes"),
+                )
+              }
+              PlayerToolbarAction.KeepScreenOn -> {
+                ToolbarAction(
+                  active = keepScreenOn,
+                  icon = UiR.drawable.ic_lightbulb,
+                  contentDescription = stringResource(R.string.playback_option_keep_screen_on),
+                  onClick = onKeepScreenOnClick,
+                  toggle = true,
+                  // like skip silence, it opens nothing that would name it
+                  showTooltipOnClick = true,
+                  modifier = Modifier.testTag("keep_screen_on"),
+                )
+              }
+            }
+          }
+        }
     }
   }
 }

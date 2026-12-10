@@ -607,7 +607,10 @@
     <string name="settings.playback.long_seek_time.title">Długie przewijanie o</string>
     <string name="settings.playback.seek_time.summary">O ile przewijają przyciski do tyłu i do przodu</string>
     <string name="settings.playback.seek_time.title">Przewiń o</string>
-    <string name="settings.player_toolbar.summary">Wybierz, które przyciski pokazać pod odtwarzaczem</string>
+    <string name="settings.player_toolbar.move_down">Przesuń w dół</string>
+    <string name="settings.player_toolbar.move_up">Przesuń w górę</string>
+    <string name="settings.player_toolbar.reorder">Przeciągnij, aby zmienić kolejność</string>
+    <string name="settings.player_toolbar.summary">Wybierz, które przyciski pokazać pod odtwarzaczem. Przeciągnij je, aby zmienić kolejność.</string>
     <string name="settings.player_toolbar.title">Przyciski odtwarzacza</string>
     <string name="settings.subtitle">ABK Player na twoją modłę</string>
     <string name="settings.support.faq.title">Najczęściej zadawane pytania (FAQ)</string>

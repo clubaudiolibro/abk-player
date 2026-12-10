@@ -217,8 +217,10 @@ private fun LazyListScope.sections(
   section("playerToolbar") { modifier ->
     PlayerToolbarSection(
       modifier = modifier,
+      actions = viewState.toolbarActions,
       hiddenActions = viewState.hiddenToolbarActions,
       onToggle = listener::toggleToolbarAction,
+      onReorder = listener::reorderToolbarActions,
     )
   }
   section("sleepTimer") { modifier ->

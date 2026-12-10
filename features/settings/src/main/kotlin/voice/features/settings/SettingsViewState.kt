@@ -24,6 +24,7 @@ data class SettingsViewState(
   /** Decimals of the listened percentage on the playback screen. */
   val bookProgressDecimals: Int,
   val hiddenToolbarActions: Set<PlayerToolbarAction>,
+  val toolbarActions: List<PlayerToolbarAction>,
   val appVersion: String,
   val useGrid: Boolean,
   val autoSleepTimer: AutoSleepTimerViewState,
@@ -53,6 +54,7 @@ data class SettingsViewState(
         chapterRemainingAtSpeed = true,
         bookProgressDecimals = 0,
         hiddenToolbarActions = setOf(PlayerToolbarAction.SkipSilence),
+        toolbarActions = PlayerToolbarAction.entries,
         appVersion = "1.2.3",
         useGrid = true,
         autoSleepTimer = AutoSleepTimerViewState.preview(),

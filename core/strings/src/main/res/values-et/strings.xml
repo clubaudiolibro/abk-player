@@ -545,7 +545,10 @@
     <string name="settings.playback.long_seek_time.title">Pikk kerimise samm</string>
     <string name="settings.playback.seek_time.summary">Kui kaugele tagasi- ja edasikerimine hüppavad</string>
     <string name="settings.playback.seek_time.title">Kerimise samm</string>
-    <string name="settings.player_toolbar.summary">Vali, millised nupud mängija all näha on</string>
+    <string name="settings.player_toolbar.move_down">Liiguta alla</string>
+    <string name="settings.player_toolbar.move_up">Liiguta üles</string>
+    <string name="settings.player_toolbar.reorder">Lohista järjestamiseks</string>
+    <string name="settings.player_toolbar.summary">Vali, millised nupud mängija all näha on. Lohista neid, et järjekorda muuta.</string>
     <string name="settings.player_toolbar.title">Mängija nupud</string>
     <string name="settings.subtitle">Tee ABK Player enda omaks</string>
     <string name="settings.support.faq.title">KKK</string>

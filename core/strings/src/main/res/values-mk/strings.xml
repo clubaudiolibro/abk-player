@@ -545,7 +545,10 @@
     <string name="settings.playback.long_seek_time.title">Долг чекор на премотување</string>
     <string name="settings.playback.seek_time.summary">Колку далеку скокаат враќањето и брзото премотување</string>
     <string name="settings.playback.seek_time.title">Чекор на премотување</string>
-    <string name="settings.player_toolbar.summary">Изберете кои копчиња се прикажуваат под плеерот</string>
+    <string name="settings.player_toolbar.move_down">Помести надолу</string>
+    <string name="settings.player_toolbar.move_up">Помести нагоре</string>
+    <string name="settings.player_toolbar.reorder">Повлечете за прередување</string>
+    <string name="settings.player_toolbar.summary">Изберете кои копчиња се прикажуваат под плеерот. Повлечете ги за да го смените редоследот.</string>
     <string name="settings.player_toolbar.title">Копчиња на плеерот</string>
     <string name="settings.subtitle">Направете го ABK Player свој</string>
     <string name="settings.support.faq.title">ЧПП</string>

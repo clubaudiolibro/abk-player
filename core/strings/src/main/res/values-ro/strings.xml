@@ -576,7 +576,10 @@
     <string name="settings.playback.long_seek_time.title">Pas lung de derulare</string>
     <string name="settings.playback.seek_time.summary">Cât de mult sar derularea înapoi și înainte</string>
     <string name="settings.playback.seek_time.title">Pas derulare</string>
-    <string name="settings.player_toolbar.summary">Alege ce butoane apar sub player</string>
+    <string name="settings.player_toolbar.move_down">Mută în jos</string>
+    <string name="settings.player_toolbar.move_up">Mută în sus</string>
+    <string name="settings.player_toolbar.reorder">Trage pentru a reordona</string>
+    <string name="settings.player_toolbar.summary">Alege ce butoane apar sub player. Trage-le pentru a schimba ordinea.</string>
     <string name="settings.player_toolbar.title">Butoanele playerului</string>
     <string name="settings.subtitle">Fă ABK Player al tău</string>
     <string name="settings.support.faq.title">Întrebări frecvente</string>

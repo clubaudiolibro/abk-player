@@ -72,6 +72,7 @@ internal fun BookPlayContent(
   onKeepScreenOnClick: () -> Unit,
   onCloseClick: () -> Unit,
   onBookActionsClick: () -> Unit,
+  onStatsClick: () -> Unit,
   onAuthorClick: (String) -> Unit,
   onJumpBack: (id: Long) -> Unit,
   onJumpBackExpire: (id: Long) -> Unit,
@@ -191,6 +192,7 @@ internal fun BookPlayContent(
           skipSilence = viewState.skipSilence,
           volumeBoostActive = viewState.volumeBoostActive,
           keepScreenOn = viewState.keepScreenOn,
+          actions = viewState.toolbarActions,
           hiddenActions = viewState.hiddenToolbarActions,
           onSleepTimerClick = onSleepTimerClick,
           onSpeedClick = onSpeedChangeClick,
@@ -222,6 +224,7 @@ internal fun BookPlayContent(
           if (viewState.showPreviousNextButtons) {
             ChaptersButton(onClick = onCurrentChapterClick)
           }
+          StatsButton(onClick = onStatsClick)
           BookActionsButton(onClick = onBookActionsClick)
         }
         cover(

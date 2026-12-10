@@ -545,7 +545,10 @@
     <string name="settings.playback.long_seek_time.title">Pitkän siirtymän pituus</string>
     <string name="settings.playback.seek_time.summary">Kuinka pitkälle taakse- ja eteenpäinkelaus hyppäävät</string>
     <string name="settings.playback.seek_time.title">Siirtymän pituus</string>
-    <string name="settings.player_toolbar.summary">Valitse, mitkä painikkeet näkyvät soittimen alla</string>
+    <string name="settings.player_toolbar.move_down">Siirrä alas</string>
+    <string name="settings.player_toolbar.move_up">Siirrä ylös</string>
+    <string name="settings.player_toolbar.reorder">Järjestä vetämällä</string>
+    <string name="settings.player_toolbar.summary">Valitse, mitkä painikkeet näkyvät soittimen alla. Vedä niitä muuttaaksesi järjestystä.</string>
     <string name="settings.player_toolbar.title">Soittimen painikkeet</string>
     <string name="settings.subtitle">Tee ABK Playerista omasi</string>
     <string name="settings.support.faq.title">UKK</string>

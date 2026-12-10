@@ -514,7 +514,10 @@
     <string name="settings.playback.long_seek_time.title">长跳过时间</string>
     <string name="settings.playback.seek_time.summary">快退和快进跳转的时长</string>
     <string name="settings.playback.seek_time.title">跳过时间</string>
-    <string name="settings.player_toolbar.summary">选择在播放器下方显示哪些按钮</string>
+    <string name="settings.player_toolbar.move_down">下移</string>
+    <string name="settings.player_toolbar.move_up">上移</string>
+    <string name="settings.player_toolbar.reorder">拖动以重新排序</string>
+    <string name="settings.player_toolbar.summary">选择在播放器下方显示哪些按钮。拖动即可调整顺序。</string>
     <string name="settings.player_toolbar.title">播放器按钮</string>
     <string name="settings.subtitle">打造专属于您的 ABK Player</string>
     <string name="settings.support.faq.title">常见问题</string>

@@ -545,7 +545,10 @@
     <string name="settings.playback.long_seek_time.title">Tempus de brincu longu</string>
     <string name="settings.playback.seek_time.summary">Cantu brincant su torrare in segus e s\'andare a in antis</string>
     <string name="settings.playback.seek_time.title">Tempus de brincare</string>
-    <string name="settings.player_toolbar.summary">Sèbera cales butones ammustrare suta de su riproduidore</string>
+    <string name="settings.player_toolbar.move_down">Mòe a giosso</string>
+    <string name="settings.player_toolbar.move_up">Mòe a susu</string>
+    <string name="settings.player_toolbar.reorder">Trìsina pro torrare a ordinare</string>
+    <string name="settings.player_toolbar.summary">Sèbera cales butones ammustrare suta de su riproduidore. Trìsina·los pro cambiare s\'òrdine.</string>
     <string name="settings.player_toolbar.title">Butones de su riproduidore</string>
     <string name="settings.subtitle">Cunfigura ABK Player a gèniu tuo</string>
     <string name="settings.support.faq.title">Preguntas fitianas</string>
