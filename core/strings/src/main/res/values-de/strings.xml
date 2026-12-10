@@ -388,7 +388,7 @@
     <string name="listening_stats.longest.weekday">am %s</string>
     <string name="listening_stats.month">Monat</string>
     <string name="listening_stats.most_listened">Am meisten gehört</string>
-    <string name="listening_stats.pace">Bücher in Arbeit</string>
+    <string name="listening_stats.pace">Lesefortschritt</string>
     <string name="listening_stats.pace_export">Als Bild speichern</string>
     <string name="listening_stats.pace_finish">Voraussichtlich fertig am %s</string>
     <string name="listening_stats.pace_save_failed">Diagramm konnte nicht gespeichert werden</string>
@@ -548,7 +548,8 @@
     <string name="settings.player_toolbar.move_down">Nach unten</string>
     <string name="settings.player_toolbar.move_up">Nach oben</string>
     <string name="settings.player_toolbar.reorder">Ziehen zum Sortieren</string>
-    <string name="settings.player_toolbar.summary">Wähle, welche Tasten unter dem Player erscheinen. Zieh sie, um die Reihenfolge zu ändern.</string>
+    <string name="settings.player_toolbar.limit">Wähle, welche Tasten unter dem Player erscheinen (höchstens %1$d).</string>
+    <string name="settings.player_toolbar.summary">Zieh sie, um die Reihenfolge zu ändern.</string>
     <string name="settings.player_toolbar.title">Player-Tasten</string>
     <string name="settings.subtitle">Mach ABK Player zu Deinem</string>
     <string name="settings.support.faq.title">Häufige Fragen</string>

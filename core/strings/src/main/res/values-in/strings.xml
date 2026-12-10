@@ -363,7 +363,7 @@
     <string name="listening_stats.longest.weekday">pada hari %s</string>
     <string name="listening_stats.month">Bulan</string>
     <string name="listening_stats.most_listened">Paling banyak didengarkan</string>
-    <string name="listening_stats.pace">Buku yang sedang didengarkan</string>
+    <string name="listening_stats.pace">Progres membaca</string>
     <string name="listening_stats.pace_export">Simpan sebagai gambar</string>
     <string name="listening_stats.pace_finish">Perkiraan selesai: %s</string>
     <string name="listening_stats.pace_save_failed">Tidak dapat menyimpan grafik</string>
@@ -517,7 +517,8 @@
     <string name="settings.player_toolbar.move_down">Pindah ke bawah</string>
     <string name="settings.player_toolbar.move_up">Pindah ke atas</string>
     <string name="settings.player_toolbar.reorder">Seret untuk mengurutkan</string>
-    <string name="settings.player_toolbar.summary">Pilih tombol yang tampil di bawah pemutar. Seret untuk mengubah urutannya.</string>
+    <string name="settings.player_toolbar.limit">Pilih tombol yang tampil di bawah pemutar (maksimal %1$d).</string>
+    <string name="settings.player_toolbar.summary">Seret untuk mengubah urutannya.</string>
     <string name="settings.player_toolbar.title">Tombol pemutar</string>
     <string name="settings.subtitle">Jadikan ABK Player milik Anda</string>
     <string name="settings.support.faq.title">FAQ</string>

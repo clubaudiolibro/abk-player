@@ -60,3 +60,13 @@ class ToolbarActionOrderStore(store: DataStore<List<PlayerToolbarAction>>) :
 /** All toolbar actions, in [savedOrder] first and the rest in their default order. */
 fun orderedToolbarActions(savedOrder: List<PlayerToolbarAction>): List<PlayerToolbarAction> =
   (savedOrder + PlayerToolbarAction.entries).distinct()
+
+/** The most actions the toolbar under the player shows. */
+const val MAX_TOOLBAR_ACTIONS = 6
+
+/** The hidden actions plus any shown past [MAX_TOOLBAR_ACTIONS], such as one added later. */
+fun effectiveHiddenToolbarActions(
+  savedOrder: List<PlayerToolbarAction>,
+  hidden: Set<PlayerToolbarAction>,
+): Set<PlayerToolbarAction> =
+  hidden + orderedToolbarActions(savedOrder).filter { it !in hidden }.drop(MAX_TOOLBAR_ACTIONS)

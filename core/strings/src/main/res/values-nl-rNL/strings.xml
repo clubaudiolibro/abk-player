@@ -388,7 +388,7 @@
     <string name="listening_stats.longest.weekday">op %s</string>
     <string name="listening_stats.month">Maand</string>
     <string name="listening_stats.most_listened">Meest geluisterd</string>
-    <string name="listening_stats.pace">Boeken die je nu luistert</string>
+    <string name="listening_stats.pace">Leesvoortgang</string>
     <string name="listening_stats.pace_export">Opslaan als afbeelding</string>
     <string name="listening_stats.pace_finish">Verwacht klaar: %s</string>
     <string name="listening_stats.pace_save_failed">Kan de grafiek niet opslaan</string>
@@ -548,7 +548,8 @@
     <string name="settings.player_toolbar.move_down">Omlaag</string>
     <string name="settings.player_toolbar.move_up">Omhoog</string>
     <string name="settings.player_toolbar.reorder">Sleep om te herschikken</string>
-    <string name="settings.player_toolbar.summary">Kies welke knoppen je onder de speler ziet. Sleep ze om de volgorde te wijzigen.</string>
+    <string name="settings.player_toolbar.limit">Kies welke knoppen je onder de speler ziet (maximaal %1$d).</string>
+    <string name="settings.player_toolbar.summary">Sleep ze om de volgorde te wijzigen.</string>
     <string name="settings.player_toolbar.title">Spelerknoppen</string>
     <string name="settings.subtitle">Maak ABK Player helemaal van jou</string>
     <string name="settings.support.faq.title">Veelgestelde vragen</string>

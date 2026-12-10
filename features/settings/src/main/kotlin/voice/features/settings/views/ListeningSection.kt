@@ -2,15 +2,7 @@
 
 package voice.features.settings.views
 
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.SizeTransform
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -19,14 +11,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledIconButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
@@ -38,18 +26,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -62,24 +45,19 @@ import voice.core.playback.BookProgressDecimalsStore
 import voice.core.strings.R as StringsR
 import voice.core.ui.R as UiR
 import voice.core.ui.ShapedIcon
-import voice.features.settings.AUTO_REWIND_RANGE
-import voice.features.settings.SEEK_TIME_RANGE
 
 private val SEEK_TIME_PRESETS = listOf(10, 15, 20, 30, 60).map { it.seconds }
 private val LONG_SEEK_TIME_PRESETS = listOf(15.seconds, 30.seconds, 1.minutes, 2.minutes)
 private val AUTO_REWIND_PRESETS = listOf(0, 2, 5, 10, 20).map { it.seconds }
-private val STEP = 1.seconds
 
 @Composable
 internal fun ListeningSection(
   seekTime: Duration,
   autoRewind: Duration,
   onSeekTimeChange: (Duration) -> Unit,
-  onSeekTimeStep: (Duration) -> Unit,
   longSeekTime: Duration,
   onLongSeekTimeChange: (Duration) -> Unit,
   onAutoRewindChange: (Duration) -> Unit,
-  onAutoRewindStep: (Duration) -> Unit,
   lockScreenSlider: Boolean,
   onLockScreenSliderToggle: () -> Unit,
   chapterRemainingAtSpeed: Boolean,
@@ -97,10 +75,8 @@ internal fun ListeningSection(
       title = stringResource(StringsR.string.settings_playback_seek_time_title),
       summary = stringResource(StringsR.string.settings_playback_seek_time_summary),
       value = seekTime,
-      range = SEEK_TIME_RANGE,
       presets = SEEK_TIME_PRESETS,
       onValueChange = onSeekTimeChange,
-      onStep = onSeekTimeStep,
     )
     Spacer(Modifier.height(SettingGap))
     LongSeekTimeSetting(
@@ -112,10 +88,8 @@ internal fun ListeningSection(
       title = stringResource(StringsR.string.settings_playback_auto_rewind_title),
       summary = stringResource(StringsR.string.settings_playback_auto_rewind_summary),
       value = autoRewind,
-      range = AUTO_REWIND_RANGE,
       presets = AUTO_REWIND_PRESETS,
       onValueChange = onAutoRewindChange,
-      onStep = onAutoRewindStep,
     )
     Spacer(Modifier.height(SettingGap))
     BookProgressDecimalsSetting(
@@ -222,40 +196,15 @@ private fun SecondsSetting(
   title: String,
   summary: String,
   value: Duration,
-  range: ClosedRange<Duration>,
   presets: List<Duration>,
   onValueChange: (Duration) -> Unit,
-  onStep: (Duration) -> Unit,
 ) {
   Column {
-    Row(
-      modifier = Modifier.padding(start = IslandContentPadding, end = 12.dp),
-      verticalAlignment = Alignment.CenterVertically,
-    ) {
-      SettingHeader(
-        modifier = Modifier.weight(1F),
-        title = title,
-        summary = summary,
-      )
-      Stepper(
-        increase = false,
-        settingTitle = title,
-        enabled = value > range.start,
-        onClick = { onStep(-STEP) },
-      )
-      Box(
-        modifier = Modifier.width(64.dp),
-        contentAlignment = Alignment.Center,
-      ) {
-        SecondsValue(value)
-      }
-      Stepper(
-        increase = true,
-        settingTitle = title,
-        enabled = value < range.endInclusive,
-        onClick = { onStep(STEP) },
-      )
-    }
+    SettingHeader(
+      modifier = Modifier.padding(horizontal = IslandContentPadding),
+      title = title,
+      summary = summary,
+    )
     Spacer(Modifier.height(8.dp))
     SecondsPresets(
       value = value,
@@ -325,74 +274,12 @@ private fun LongSeekTimeSetting(
 }
 
 @Composable
-private fun Stepper(
-  increase: Boolean,
-  settingTitle: String,
-  enabled: Boolean,
-  onClick: () -> Unit,
-) {
-  val action =
-    stringResource(
-      if (increase) StringsR.string.sleep_timer_dialog_action_increment
-      else StringsR.string.sleep_timer_dialog_action_decrement,
-    )
-  FilledIconButton(
-    onClick = onClick,
-    shapes = IconButtonDefaults.shapes(),
-    enabled = enabled,
-    colors =
-      IconButtonDefaults.filledIconButtonColors(
-        containerColor = MaterialTheme.colorScheme.secondary,
-        contentColor = MaterialTheme.colorScheme.onSecondary,
-      ),
-  ) {
-    Icon(
-      painter = painterResource(if (increase) UiR.drawable.ic_add else UiR.drawable.ic_remove),
-      // both settings have steppers, so say which one this is
-      contentDescription = "$action, $settingTitle",
-    )
-  }
-}
-
-@Composable
 private fun secondsText(value: Duration): String {
   val seconds = value.inWholeSeconds.toInt()
   return if (seconds == 0) {
     stringResource(StringsR.string.settings_playback_auto_rewind_off)
   } else {
     pluralStringResource(StringsR.plurals.duration_seconds, seconds, seconds)
-  }
-}
-
-@Composable
-private fun SecondsValue(value: Duration) {
-  val text = secondsText(value)
-  AnimatedContent(
-    // while rolling, both the old and the new value are shown, but only the new one is announced
-    modifier =
-      Modifier.clearAndSetSemantics {
-        contentDescription = text
-        liveRegion = LiveRegionMode.Polite
-      },
-    targetState = value,
-    transitionSpec = {
-      val up = targetState > initialState
-      (slideInVertically { if (up) it else -it } + fadeIn()) togetherWith
-        (slideOutVertically { if (up) -it else it } + fadeOut()) using
-        SizeTransform(clip = false)
-    },
-    label = "secondsValue",
-  ) { shown ->
-    Text(
-      text = secondsText(shown),
-      style = MaterialTheme.typography.titleMediumEmphasized,
-      maxLines = 1,
-      autoSize =
-        TextAutoSize.StepBased(
-          minFontSize = 12.sp,
-          maxFontSize = MaterialTheme.typography.titleMediumEmphasized.fontSize,
-        ),
-    )
   }
 }
 

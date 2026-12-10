@@ -488,7 +488,7 @@
     <string name="listening_stats.longest.weekday">يوم %s</string>
     <string name="listening_stats.month">شهر</string>
     <string name="listening_stats.most_listened">الأكثر استماعًا</string>
-    <string name="listening_stats.pace">كتب قيد الاستماع</string>
+    <string name="listening_stats.pace">تقدّم القراءة</string>
     <string name="listening_stats.pace_export">حفظ كصورة</string>
     <string name="listening_stats.pace_finish">الانتهاء المتوقع في %s</string>
     <string name="listening_stats.pace_save_failed">تعذّر حفظ الرسم البياني</string>
@@ -672,7 +672,8 @@
     <string name="settings.player_toolbar.move_down">نقل لأسفل</string>
     <string name="settings.player_toolbar.move_up">نقل لأعلى</string>
     <string name="settings.player_toolbar.reorder">اسحب لإعادة الترتيب</string>
-    <string name="settings.player_toolbar.summary">اختيار الأزرار التي تظهر أسفل المشغّل. اسحبها لتغيير ترتيبها.</string>
+    <string name="settings.player_toolbar.limit">اختيار الأزرار التي تظهر أسفل المشغّل (بحد أقصى %1$d).</string>
+    <string name="settings.player_toolbar.summary">اسحبها لتغيير ترتيبها.</string>
     <string name="settings.player_toolbar.title">أزرار المشغّل</string>
     <string name="settings.subtitle">تطبيق ABK Player على طريقتك</string>
     <string name="settings.support.faq.title">الأسئلة الشائعة</string>

@@ -413,7 +413,7 @@
     <string name="listening_stats.longest.weekday">%s</string>
     <string name="listening_stats.month">Mes</string>
     <string name="listening_stats.most_listened">El més escoltat</string>
-    <string name="listening_stats.pace">Llibres en curs</string>
+    <string name="listening_stats.pace">Progrés de lectura</string>
     <string name="listening_stats.pace_export">Desa com a imatge</string>
     <string name="listening_stats.pace_finish">Final previst: %s</string>
     <string name="listening_stats.pace_save_failed">No s\'ha pogut desar el gràfic</string>
@@ -579,7 +579,8 @@
     <string name="settings.player_toolbar.move_down">Mou avall</string>
     <string name="settings.player_toolbar.move_up">Mou amunt</string>
     <string name="settings.player_toolbar.reorder">Arrossegueu per reordenar</string>
-    <string name="settings.player_toolbar.summary">Trieu quins botons es mostren sota el reproductor. Arrossegueu-los per canviar-ne l\'ordre.</string>
+    <string name="settings.player_toolbar.limit">Trieu quins botons es mostren sota el reproductor (màxim %1$d).</string>
+    <string name="settings.player_toolbar.summary">Arrossegueu-los per canviar-ne l\'ordre.</string>
     <string name="settings.player_toolbar.title">Botons del reproductor</string>
     <string name="settings.subtitle">Deixeu ABK Player al vostre gust</string>
     <string name="settings.support.faq.title">Preguntes freqüents</string>

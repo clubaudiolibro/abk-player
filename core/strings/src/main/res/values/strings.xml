@@ -659,7 +659,7 @@
     <!-- Listening stats: label above the book with the most listening time in the period. -->
     <string name="listening_stats.most_listened">Most listened</string>
     <!-- Listening stats: title of the chart with one line for each book in progress, which shows how far along each book was on each day. -->
-    <string name="listening_stats.pace">Books in progress</string>
+    <string name="listening_stats.pace">Reading progress</string>
     <!-- Listening stats: description of the button that saves the chart of the books in progress as an image in the phone's pictures. -->
     <string name="listening_stats.pace_export">Save as image</string>
     <!-- Listening stats: below a book in progress in the chart legend. %s is a short date like "Dec 14", the day the listener likely finishes the book at their recent pace. -->
@@ -960,7 +960,8 @@
     <!-- Settings: description of the handle that is dragged to change the order of the toolbar buttons below the player. -->
     <string name="settings.player_toolbar.reorder">Drag to reorder</string>
     <!-- Settings: explains the checklist of buttons for the toolbar below the player, which can also be dragged into a new order. -->
-    <string name="settings.player_toolbar.summary">Pick which buttons show below the player. Drag them to change the order.</string>
+    <string name="settings.player_toolbar.limit">Pick which buttons show below the player (up to %1$d).</string>
+    <string name="settings.player_toolbar.summary">Drag them to change the order.</string>
     <!-- Settings: title of the checklist that picks the buttons in the toolbar below the player. -->
     <string name="settings.player_toolbar.title">Player buttons</string>
     <!-- Playful subtitle below the settings title. -->

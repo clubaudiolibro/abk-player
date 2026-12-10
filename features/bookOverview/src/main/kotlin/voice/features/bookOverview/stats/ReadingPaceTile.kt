@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -45,6 +46,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
@@ -57,7 +59,6 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
-import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.layer.GraphicsLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -70,16 +71,13 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextLayoutResult
-import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
-import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.toSize
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneOffset
@@ -92,6 +90,7 @@ import voice.core.strings.R as StringsR
 import voice.core.ui.R as UiR
 import voice.core.ui.animationsEnabled
 import voice.core.ui.bookText
+import voice.features.bookOverview.views.CoverShape
 
 @Composable
 internal fun ReadingPaceTile(
@@ -100,16 +99,28 @@ internal fun ReadingPaceTile(
 ) {
   val layer = rememberGraphicsLayer()
   val save = rememberChartSaver()
-  val frame = rememberExportFrame()
+  var hidden by remember(pace.books.map { it.book.id }) { mutableStateOf(emptySet<BookId>()) }
   Box {
     PaceCard(
       pace = pace,
       title = stringResource(StringsR.string.listening_stats_pace),
       onBookClick = onBookClick,
-      modifier = Modifier.recordInto(layer, frame),
+      hidden = hidden,
+      // with more than one book, a tap on a book's row shows or hides its line, but one always
+      // stays
+      onToggle =
+        if (pace.books.size > 1) {
+          { id ->
+            val next = if (id in hidden) hidden - id else hidden + id
+            if (next.size < pace.books.size) hidden = next
+          }
+        } else {
+          null
+        },
+      modifier = Modifier.recordInto(layer),
     )
     IconButton(
-      onClick = { save(layer, "abk-player-libri-in-corso") },
+      onClick = { save(layer, "abk-player-andamento-lettura") },
       modifier = Modifier.align(Alignment.TopEnd).padding(4.dp),
     ) {
       Icon(
@@ -120,47 +131,10 @@ internal fun ReadingPaceTile(
   }
 }
 
-internal class ExportFrame(
-  val background: Color,
-  val margin: Float,
-  val footer: TextLayoutResult,
-)
-
-@Composable
-internal fun rememberExportFrame(): ExportFrame {
-  val measurer = rememberTextMeasurer()
-  val footer = "ABK Player · ${longDayText(LocalDate.now())}"
-  val style =
-    MaterialTheme.typography.labelLarge.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
-  val background = MaterialTheme.colorScheme.surface
-  val margin = with(LocalDensity.current) { 16.dp.toPx() }
-  return remember(footer, style, background, margin) {
-    ExportFrame(background, margin, measurer.measure(footer, style))
-  }
-}
-
-// the saved image gets a margin, a plain background and a footer that the screen does not show
-internal fun Modifier.recordInto(
-  layer: GraphicsLayer,
-  frame: ExportFrame,
-): Modifier = drawWithContent {
+// the saved image is the card alone, as the screen shows it
+internal fun Modifier.recordInto(layer: GraphicsLayer): Modifier = drawWithContent {
   drawContent()
-  val content = size
-  val margin = frame.margin
-  val footer = frame.footer.size
-  val whole =
-    IntSize(
-      (content.width + margin * 2).roundToInt(),
-      (content.height + margin * 3 + footer.height).roundToInt(),
-    )
-  layer.record(size = whole) {
-    drawRect(frame.background, size = whole.toSize())
-    translate(margin, margin) { this@drawWithContent.drawContent() }
-    drawText(
-      frame.footer,
-      topLeft = Offset(whole.width - margin - footer.width, margin * 2 + content.height),
-    )
-  }
+  layer.record { this@drawWithContent.drawContent() }
 }
 
 @Composable
@@ -225,6 +199,8 @@ internal fun PaceCard(
   title: String,
   onBookClick: ((BookId) -> Unit)?,
   modifier: Modifier = Modifier,
+  hidden: Set<BookId> = emptySet(),
+  onToggle: ((BookId) -> Unit)? = null,
 ) {
   val colors = paceColors()
   Surface(
@@ -241,10 +217,16 @@ internal fun PaceCard(
         modifier = Modifier.padding(start = 20.dp, end = 56.dp).semantics { heading() },
       )
       Spacer(Modifier.height(12.dp))
-      PaceChart(pace, colors, Modifier.padding(horizontal = 20.dp))
+      PaceChart(pace, colors, hidden, Modifier.padding(horizontal = 20.dp))
       Spacer(Modifier.height(8.dp))
       pace.books.forEachIndexed { index, line ->
-        PaceLegend(line, colors[index % colors.size], onBookClick)
+        PaceLegend(
+          line = line,
+          color = colors[index % colors.size],
+          shown = line.book.id !in hidden,
+          onBookClick = onBookClick,
+          onToggle = onToggle,
+        )
       }
     }
   }
@@ -267,6 +249,7 @@ private fun paceColors(): List<Color> {
 private fun PaceChart(
   pace: PaceViewState,
   colors: List<Color>,
+  hidden: Set<BookId>,
   modifier: Modifier = Modifier,
 ) {
   val quiet = MaterialTheme.colorScheme.onSurfaceVariant
@@ -349,6 +332,7 @@ private fun PaceChart(
                 }
               }
             pace.books.forEachIndexed { index, line ->
+              if (line.book.id in hidden) return@forEachIndexed
               val color = colors[index % colors.size]
               val area =
                 Path().apply {
@@ -367,6 +351,7 @@ private fun PaceChart(
               )
             }
             pace.books.forEachIndexed { index, line ->
+              if (line.book.id in hidden) return@forEachIndexed
               val color = colors[index % colors.size]
               line.finish?.let { finish ->
                 val dash = 5.dp.toPx()
@@ -403,6 +388,7 @@ private fun PaceChart(
             val x = axis.fraction(at) * size.width
             drawLine(quiet, Offset(x, 0F), Offset(x, size.height), gridStroke)
             pace.books.forEachIndexed { index, line ->
+              if (line.book.id in hidden) return@forEachIndexed
               line.progressAt(at)?.let { progress ->
                 drawCircle(
                   colors[index % colors.size],
@@ -416,7 +402,7 @@ private fun PaceChart(
         selected?.let { fraction ->
           val at = axis.at(fraction)
           Layout(
-            content = { PaceTooltip(pace, at, colors) },
+            content = { PaceTooltip(pace, at, colors, hidden) },
             modifier = Modifier.matchParentSize(),
           ) { measurables, constraints ->
             val tooltip =
@@ -466,6 +452,7 @@ private fun PaceTooltip(
   pace: PaceViewState,
   at: Long,
   colors: List<Color>,
+  hidden: Set<BookId>,
 ) {
   Surface(
     shape = MaterialTheme.shapes.small,
@@ -480,6 +467,7 @@ private fun PaceTooltip(
         style = MaterialTheme.typography.labelMedium,
       )
       pace.books.forEachIndexed { index, line ->
+        if (line.book.id in hidden) return@forEachIndexed
         val progress = line.progressAt(at) ?: return@forEachIndexed
         Row(verticalAlignment = Alignment.CenterVertically) {
           Box(Modifier.size(8.dp).clip(CircleShape).background(colors[index % colors.size]))
@@ -533,25 +521,44 @@ private fun AxisLabels(
 private fun PaceLegend(
   line: BookPaceViewState,
   color: Color,
+  shown: Boolean,
   onBookClick: ((BookId) -> Unit)?,
+  onToggle: ((BookId) -> Unit)?,
 ) {
   val book = line.book
+  val openBook = if (book.inLibrary && onBookClick != null) onBookClick else null
   Row(
     Modifier.fillMaxWidth()
       .then(
-        if (book.inLibrary && onBookClick != null) {
-          Modifier.clickable(role = Role.Button) { onBookClick(book.id) }
-        } else {
-          Modifier
+        when {
+          onToggle != null ->
+            Modifier.toggleable(value = shown, role = Role.Checkbox) { onToggle(book.id) }
+          openBook != null -> Modifier.clickable(role = Role.Button) { openBook(book.id) }
+          else -> Modifier
         },
       )
+      .alpha(if (shown) 1F else 0.38F)
       .padding(horizontal = 20.dp, vertical = 6.dp)
       .semantics(mergeDescendants = true) {},
     verticalAlignment = Alignment.CenterVertically,
   ) {
     Box(Modifier.size(12.dp).clip(CircleShape).background(color))
     Spacer(Modifier.width(12.dp))
-    BookCover(book, Modifier.size(36.dp))
+    BookCover(
+      book,
+      Modifier.size(36.dp)
+        .then(
+          if (onToggle != null && openBook != null) {
+            Modifier.clip(CoverShape)
+              .clickable(role = Role.Button) { openBook(book.id) }
+              .semantics {
+                contentDescription = book.name
+              }
+          } else {
+            Modifier
+          },
+        ),
+    )
     Spacer(Modifier.width(12.dp))
     Column(Modifier.weight(1F)) {
       Text(

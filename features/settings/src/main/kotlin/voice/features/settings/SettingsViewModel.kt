@@ -35,9 +35,11 @@ import voice.core.playback.ChapterRemainingAtSpeedStore
 import voice.core.playback.HiddenToolbarActionsStore
 import voice.core.playback.LockScreenSliderStore
 import voice.core.playback.LongSeekTimeStore
+import voice.core.playback.MAX_TOOLBAR_ACTIONS
 import voice.core.playback.PlayerToolbarAction
 import voice.core.playback.SeekTimeStore
 import voice.core.playback.ToolbarActionOrderStore
+import voice.core.playback.effectiveHiddenToolbarActions
 import voice.core.playback.orderedToolbarActions
 import voice.core.sleeptimer.SleepTimerPreferenceStore
 import voice.core.ui.CoverColorsStore
@@ -212,7 +214,8 @@ class SettingsViewModel(
       lockScreenSlider = lockScreenSlider,
       chapterRemainingAtSpeed = chapterRemainingAtSpeed,
       bookProgressDecimals = bookProgressDecimals,
-      hiddenToolbarActions = hiddenToolbarActions,
+      hiddenToolbarActions =
+        effectiveHiddenToolbarActions(toolbarActionOrder, hiddenToolbarActions),
       toolbarActions = orderedToolbarActions(toolbarActionOrder),
       appVersion = appInfoProvider.versionName,
       useGrid =
@@ -307,13 +310,6 @@ class SettingsViewModel(
     }
   }
 
-  override fun seekAmountStepped(step: Duration) {
-    mainScope.launch {
-      // relative to the stored amount, so quick taps add up before the screen catches up
-      seekTimeStore.updateData { (it + step).coerceIn(SEEK_TIME_RANGE) }
-    }
-  }
-
   override fun longSeekAmountChanged(amount: Duration) {
     mainScope.launch {
       longSeekTimeStore.updateData { amount }
@@ -323,12 +319,6 @@ class SettingsViewModel(
   override fun autoRewindAmountChanged(amount: Duration) {
     mainScope.launch {
       autoRewindAmountStore.updateData { amount.coerceIn(AUTO_REWIND_RANGE) }
-    }
-  }
-
-  override fun autoRewindAmountStepped(step: Duration) {
-    mainScope.launch {
-      autoRewindAmountStore.updateData { (it + step).coerceIn(AUTO_REWIND_RANGE) }
     }
   }
 
@@ -354,7 +344,16 @@ class SettingsViewModel(
 
   override fun toggleToolbarAction(action: PlayerToolbarAction) {
     mainScope.launch {
-      hiddenToolbarActionsStore.updateData { if (action in it) it - action else it + action }
+      val order = toolbarActionOrderStore.data.first()
+      hiddenToolbarActionsStore.updateData { saved ->
+        val hidden = effectiveHiddenToolbarActions(order, saved)
+        val shown = PlayerToolbarAction.entries.size - hidden.size
+        when {
+          action !in hidden -> hidden + action
+          shown < MAX_TOOLBAR_ACTIONS -> hidden - action
+          else -> hidden
+        }
+      }
     }
   }
 

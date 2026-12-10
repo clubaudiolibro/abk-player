@@ -388,7 +388,7 @@
     <string name="listening_stats.longest.weekday">%s</string>
     <string name="listening_stats.month">Hónap</string>
     <string name="listening_stats.most_listened">Legtöbbet hallgatott</string>
-    <string name="listening_stats.pace">Folyamatban lévő könyvek</string>
+    <string name="listening_stats.pace">Olvasási előrehaladás</string>
     <string name="listening_stats.pace_export">Mentés képként</string>
     <string name="listening_stats.pace_finish">Várható befejezés: %s</string>
     <string name="listening_stats.pace_save_failed">Nem sikerült menteni a diagramot</string>
@@ -548,7 +548,8 @@
     <string name="settings.player_toolbar.move_down">Mozgatás le</string>
     <string name="settings.player_toolbar.move_up">Mozgatás fel</string>
     <string name="settings.player_toolbar.reorder">Húzza az átrendezéshez</string>
-    <string name="settings.player_toolbar.summary">Válassza ki, mely gombok jelenjenek meg a lejátszó alatt. Húzza őket a sorrend módosításához.</string>
+    <string name="settings.player_toolbar.limit">Válassza ki, mely gombok jelenjenek meg a lejátszó alatt (legfeljebb %1$d).</string>
+    <string name="settings.player_toolbar.summary">Húzza őket a sorrend módosításához.</string>
     <string name="settings.player_toolbar.title">Lejátszó gombjai</string>
     <string name="settings.subtitle">Tegye a ABK Player-t a sajátjává</string>
     <string name="settings.support.faq.title">GYIK</string>

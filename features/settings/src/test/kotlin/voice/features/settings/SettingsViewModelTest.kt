@@ -446,31 +446,34 @@ class SettingsViewModelTest {
   }
 
   @Test
-  fun `quick steps of the skip amount add up and stay within its range`() = scope.runTest {
-    viewModel.seekAmountStepped(1.seconds)
-    viewModel.seekAmountStepped(1.seconds)
+  fun `no more than six toolbar actions can be shown`() = scope.runTest {
+    hiddenToolbarActionsStore.updateData { setOf(PlayerToolbarAction.SkipSilence) }
+    viewModel.toggleToolbarAction(PlayerToolbarAction.SkipSilence)
     runCurrent()
-    assertEquals(expected = 32.seconds, actual = seekTimeStore.data.first())
+    assertEquals(
+      expected = setOf(PlayerToolbarAction.SkipSilence),
+      actual = hiddenToolbarActionsStore.data.first(),
+    )
 
-    seekTimeStore.updateData { 59.seconds }
-    viewModel.seekAmountStepped(1.seconds)
-    viewModel.seekAmountStepped(1.seconds)
+    viewModel.toggleToolbarAction(PlayerToolbarAction.Notes)
     runCurrent()
-    assertEquals(expected = 60.seconds, actual = seekTimeStore.data.first())
+    viewModel.toggleToolbarAction(PlayerToolbarAction.SkipSilence)
+    runCurrent()
+    assertEquals(
+      expected = setOf(PlayerToolbarAction.Notes),
+      actual = hiddenToolbarActionsStore.data.first(),
+    )
   }
 
   @Test
-  fun `quick steps of auto rewind add up and stay within its range`() = scope.runTest {
-    viewModel.autoRewindAmountStepped(-1.seconds)
-    viewModel.autoRewindAmountStepped(-1.seconds)
+  fun `with every toolbar action shown, the last one counts as hidden`() = scope.runTest {
+    hiddenToolbarActionsStore.updateData { emptySet() }
+    viewModel.toggleToolbarAction(PlayerToolbarAction.entries.last())
     runCurrent()
-    assertEquals(expected = 8.seconds, actual = autoRewindAmountStore.data.first())
-
-    autoRewindAmountStore.updateData { 1.seconds }
-    viewModel.autoRewindAmountStepped(-1.seconds)
-    viewModel.autoRewindAmountStepped(-1.seconds)
-    runCurrent()
-    assertEquals(expected = 0.seconds, actual = autoRewindAmountStore.data.first())
+    assertEquals(
+      expected = setOf(PlayerToolbarAction.entries.last()),
+      actual = hiddenToolbarActionsStore.data.first(),
+    )
   }
 
   @Test
@@ -538,14 +541,16 @@ class SettingsViewModelTest {
       }
       .filterNotNull()
       .test {
-        assertEquals(emptySet(), awaitItem().hiddenToolbarActions)
+        // seven actions, so the last one is past the limit of six
+        val pastLimit = setOf(PlayerToolbarAction.KeepScreenOn)
+        assertEquals(pastLimit, awaitItem().hiddenToolbarActions)
 
         viewModel.toggleToolbarAction(PlayerToolbarAction.Notes)
-        assertEquals(setOf(PlayerToolbarAction.Notes), awaitItem().hiddenToolbarActions)
-        assertEquals(setOf(PlayerToolbarAction.Notes), hiddenToolbarActionsStore.data.first())
+        assertEquals(pastLimit + PlayerToolbarAction.Notes, awaitItem().hiddenToolbarActions)
+        assertEquals(pastLimit + PlayerToolbarAction.Notes, hiddenToolbarActionsStore.data.first())
 
         viewModel.toggleToolbarAction(PlayerToolbarAction.Notes)
-        assertEquals(emptySet(), awaitItem().hiddenToolbarActions)
+        assertEquals(pastLimit, awaitItem().hiddenToolbarActions)
       }
   }
 

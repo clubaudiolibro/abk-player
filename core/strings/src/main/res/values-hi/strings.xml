@@ -388,7 +388,7 @@
     <string name="listening_stats.longest.weekday">%s को</string>
     <string name="listening_stats.month">महीना</string>
     <string name="listening_stats.most_listened">सबसे ज़्यादा सुनी गई</string>
-    <string name="listening_stats.pace">चल रही किताबें</string>
+    <string name="listening_stats.pace">पढ़ने की प्रगति</string>
     <string name="listening_stats.pace_export">इमेज के रूप में सहेजें</string>
     <string name="listening_stats.pace_finish">अनुमानित समाप्ति: %s</string>
     <string name="listening_stats.pace_save_failed">चार्ट सहेजा नहीं जा सका</string>
@@ -548,7 +548,8 @@
     <string name="settings.player_toolbar.move_down">नीचे ले जाएँ</string>
     <string name="settings.player_toolbar.move_up">ऊपर ले जाएँ</string>
     <string name="settings.player_toolbar.reorder">क्रम बदलने के लिए खींचें</string>
-    <string name="settings.player_toolbar.summary">चुनें कि प्लेयर के नीचे कौन-से बटन दिखें. क्रम बदलने के लिए उन्हें खींचें।</string>
+    <string name="settings.player_toolbar.limit">चुनें कि प्लेयर के नीचे कौन-से बटन दिखें (अधिकतम %1$d)।</string>
+    <string name="settings.player_toolbar.summary">क्रम बदलने के लिए उन्हें खींचें।</string>
     <string name="settings.player_toolbar.title">प्लेयर बटन</string>
     <string name="settings.subtitle">ABK Player को अपना बनाएँ</string>
     <string name="settings.support.faq.title">आम सवाल</string>

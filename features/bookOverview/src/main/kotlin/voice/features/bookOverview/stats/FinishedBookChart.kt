@@ -166,7 +166,6 @@ internal fun FinishedChartDialog(
   onBookClick: ((BookId) -> Unit)? = null,
 ) {
   val layer = rememberGraphicsLayer()
-  val frame = rememberExportFrame()
   val save = rememberChartSaver(onDone = onSaved)
   val book = pace.books.single().book
   AlertDialog(
@@ -182,7 +181,7 @@ internal fun FinishedChartDialog(
           pace = pace,
           title = book.name,
           onBookClick = onBookClick,
-          modifier = Modifier.recordInto(layer, frame),
+          modifier = Modifier.recordInto(layer),
         )
       }
     },

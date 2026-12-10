@@ -388,7 +388,7 @@
     <string name="listening_stats.longest.weekday">%s</string>
     <string name="listening_stats.month">Kuukausi</string>
     <string name="listening_stats.most_listened">Eniten kuunneltu</string>
-    <string name="listening_stats.pace">Kesken olevat kirjat</string>
+    <string name="listening_stats.pace">Lukemisen eteneminen</string>
     <string name="listening_stats.pace_export">Tallenna kuvana</string>
     <string name="listening_stats.pace_finish">Arvioitu loppu: %s</string>
     <string name="listening_stats.pace_save_failed">Kaaviota ei voitu tallentaa</string>
@@ -548,7 +548,8 @@
     <string name="settings.player_toolbar.move_down">Siirrä alas</string>
     <string name="settings.player_toolbar.move_up">Siirrä ylös</string>
     <string name="settings.player_toolbar.reorder">Järjestä vetämällä</string>
-    <string name="settings.player_toolbar.summary">Valitse, mitkä painikkeet näkyvät soittimen alla. Vedä niitä muuttaaksesi järjestystä.</string>
+    <string name="settings.player_toolbar.limit">Valitse, mitkä painikkeet näkyvät soittimen alla (enintään %1$d).</string>
+    <string name="settings.player_toolbar.summary">Vedä niitä muuttaaksesi järjestystä.</string>
     <string name="settings.player_toolbar.title">Soittimen painikkeet</string>
     <string name="settings.subtitle">Tee ABK Playerista omasi</string>
     <string name="settings.support.faq.title">UKK</string>
