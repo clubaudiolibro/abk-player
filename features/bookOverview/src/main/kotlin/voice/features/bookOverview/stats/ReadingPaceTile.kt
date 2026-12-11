@@ -18,7 +18,6 @@ import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -426,22 +425,14 @@ private fun PaceChart(
           modifier = Modifier.weight(1F),
         )
       } else {
-        BoxWithConstraints(Modifier.weight(1F)) {
-          val texts = axis.days.map { shortDayText(it) }
-          val widest =
-            with(LocalDensity.current) {
-              texts.maxOf { measurer.measure(it, labelStyle).size.width }.toDp() + 8.dp
-            }
-          val gaps = axis.days.lastIndex.coerceAtLeast(1)
-          val step =
-            LABEL_STEPS.firstOrNull { maxWidth * it / gaps >= widest } ?: LABEL_STEPS.last()
-          val shown = labelledDays(axis.days.size, step)
-          AxisLabels(
-            texts = shown.map { texts[it] },
-            fractions = shown.map { it.toFloat() / gaps },
-            color = quiet,
-          )
-        }
+        val gaps = axis.days.lastIndex.coerceAtLeast(1)
+        val shown = labelledDays(axis.days.size)
+        AxisLabels(
+          texts = shown.map { shortDayText(axis.days[it]) },
+          fractions = shown.map { it.toFloat() / gaps },
+          color = quiet,
+          modifier = Modifier.weight(1F),
+        )
       }
     }
   }
