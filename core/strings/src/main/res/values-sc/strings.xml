@@ -420,6 +420,12 @@
     <string name="media_session.library.root">Totu sos audiolibros</string>
     <string name="notes.hint">Iscrie inoghe su chi cheres</string>
     <string name="notes.title">Sos apuntos meos</string>
+    <string name="quotes.title">Tzitatziones</string>
+    <string name="quotes.hint">Cumintzu de sa tzitatzione…</string>
+    <string name="quotes.marked">Signadas (%1$d)</string>
+    <string name="quotes.empty">Iscrie su cumintzu de una tzitatzione pro la torrare a agatare e la signare in su libru de paperi.</string>
+    <string name="quotes.chapter">Cap. %1$d</string>
+    <string name="quotes.deleted">Tzitatzione cantzellada</string>
     <string name="onboarding.action.next">Sighi</string>
     <string name="onboarding.analytics_consent.action.disable">Sighi chene analìtica</string>
     <string name="onboarding.analytics_consent.action.enable">Sighi cun analìtica</string>

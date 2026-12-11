@@ -528,6 +528,12 @@
     <string name="media_session.library.root">كل الكتب الصوتية</string>
     <string name="notes.hint">مساحة لكتابة أي شيء</string>
     <string name="notes.title">ملاحظاتي</string>
+    <string name="quotes.title">اقتباسات</string>
+    <string name="quotes.hint">بداية الاقتباس…</string>
+    <string name="quotes.marked">المُعلَّمة (%1$d)</string>
+    <string name="quotes.empty">اكتب بداية اقتباس لتجده وتعلّمه في الكتاب الورقي.</string>
+    <string name="quotes.chapter">الفصل %1$d</string>
+    <string name="quotes.deleted">حُذف الاقتباس</string>
     <string name="onboarding.action.next">التالي</string>
     <string name="onboarding.analytics_consent.action.disable">المتابعة بدون تحليلات</string>
     <string name="onboarding.analytics_consent.action.enable">المتابعة مع التحليلات</string>

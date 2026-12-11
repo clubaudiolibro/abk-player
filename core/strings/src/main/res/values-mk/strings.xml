@@ -420,6 +420,12 @@
     <string name="media_session.library.root">Сите аудио книги</string>
     <string name="notes.hint">Напишете тука што сакате</string>
     <string name="notes.title">Мои белешки</string>
+    <string name="quotes.title">Цитати</string>
+    <string name="quotes.hint">Почеток на цитатот…</string>
+    <string name="quotes.marked">Означени (%1$d)</string>
+    <string name="quotes.empty">Запишете го почетокот на цитатот за да го најдете и означите во печатената книга.</string>
+    <string name="quotes.chapter">Гл. %1$d</string>
+    <string name="quotes.deleted">Цитатот е избришан</string>
     <string name="onboarding.action.next">Следно</string>
     <string name="onboarding.analytics_consent.action.disable">Продолжи без аналитика</string>
     <string name="onboarding.analytics_consent.action.enable">Продолжи со аналитика</string>

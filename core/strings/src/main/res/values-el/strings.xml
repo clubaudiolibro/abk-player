@@ -420,6 +420,12 @@
     <string name="media_session.library.root">Όλα τα ηχητικά βιβλία</string>
     <string name="notes.hint">Γράψτε εδώ ό,τι θέλετε</string>
     <string name="notes.title">Οι σημειώσεις μου</string>
+    <string name="quotes.title">Αποσπάσματα</string>
+    <string name="quotes.hint">Αρχή του αποσπάσματος…</string>
+    <string name="quotes.marked">Σημειωμένα (%1$d)</string>
+    <string name="quotes.empty">Γράψτε την αρχή ενός αποσπάσματος για να το βρείτε και να το σημειώσετε στο έντυπο βιβλίο.</string>
+    <string name="quotes.chapter">Κεφ. %1$d</string>
+    <string name="quotes.deleted">Το απόσπασμα διαγράφηκε</string>
     <string name="onboarding.action.next">Επόμενο</string>
     <string name="onboarding.analytics_consent.action.disable">Συνέχεια χωρίς στατιστικά</string>
     <string name="onboarding.analytics_consent.action.enable">Συνέχεια με στατιστικά</string>

@@ -420,6 +420,12 @@
     <string name="media_session.library.root">Kõik heliraamatud</string>
     <string name="notes.hint">Kirjuta siia, mida soovid</string>
     <string name="notes.title">Minu märkmed</string>
+    <string name="quotes.title">Tsitaadid</string>
+    <string name="quotes.hint">Tsitaadi algus…</string>
+    <string name="quotes.marked">Märgitud (%1$d)</string>
+    <string name="quotes.empty">Kirjuta üles tsitaadi algus, et see paberraamatust üles leida ja märkida.</string>
+    <string name="quotes.chapter">Ptk %1$d</string>
+    <string name="quotes.deleted">Tsitaat kustutatud</string>
     <string name="onboarding.action.next">Edasi</string>
     <string name="onboarding.analytics_consent.action.disable">Jätka ilma analüütikata</string>
     <string name="onboarding.analytics_consent.action.enable">Jätka analüütikaga</string>

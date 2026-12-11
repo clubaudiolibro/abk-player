@@ -716,6 +716,12 @@
     <string name="notes.hint">Write anything you like here</string>
     <!-- Title of the notepad, and the button in the player toolbar that opens it. -->
     <string name="notes.title">My notes</string>
+    <string name="quotes.title">Quotes</string>
+    <string name="quotes.hint">Start of the quote…</string>
+    <string name="quotes.marked">Marked (%1$d)</string>
+    <string name="quotes.empty">Write down the start of a quote to find and mark it in the printed book.</string>
+    <string name="quotes.chapter">Ch. %1$d</string>
+    <string name="quotes.deleted">Quote deleted</string>
     <!-- Button label for advancing to the next onboarding step. -->
     <string name="onboarding.action.next">Next</string>
     <!-- Button label for continuing with analytics disabled. -->

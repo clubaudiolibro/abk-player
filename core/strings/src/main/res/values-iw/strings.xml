@@ -447,6 +447,12 @@
     <string name="media_session.library.root">כל הקולספרים</string>
     <string name="notes.hint">כאן אפשר לכתוב כל דבר</string>
     <string name="notes.title">ההערות שלי</string>
+    <string name="quotes.title">ציטוטים</string>
+    <string name="quotes.hint">תחילת הציטוט…</string>
+    <string name="quotes.marked">מסומנים (%1$d)</string>
+    <string name="quotes.empty">אפשר לרשום את תחילת הציטוט כדי למצוא ולסמן אותו בספר המודפס.</string>
+    <string name="quotes.chapter">פרק %1$d</string>
+    <string name="quotes.deleted">הציטוט נמחק</string>
     <string name="onboarding.action.next">הבא</string>
     <string name="onboarding.analytics_consent.action.disable">המשך ללא ניתוח נתונים</string>
     <string name="onboarding.analytics_consent.action.enable">המשך עם ניתוח נתונים</string>

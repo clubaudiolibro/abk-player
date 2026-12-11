@@ -474,6 +474,12 @@
     <string name="media_session.library.root">Všechny audioknihy</string>
     <string name="notes.hint">Napište sem, co chcete</string>
     <string name="notes.title">Moje poznámky</string>
+    <string name="quotes.title">Citáty</string>
+    <string name="quotes.hint">Začátek citátu…</string>
+    <string name="quotes.marked">Označené (%1$d)</string>
+    <string name="quotes.empty">Zapište si začátek citátu, abyste ho našli a označili v tištěné knize.</string>
+    <string name="quotes.chapter">Kap. %1$d</string>
+    <string name="quotes.deleted">Citát smazán</string>
     <string name="onboarding.action.next">Další</string>
     <string name="onboarding.analytics_consent.action.disable">Pokračovat bez analytiky</string>
     <string name="onboarding.analytics_consent.action.enable">Pokračovat s analytikou</string>

@@ -420,6 +420,12 @@
     <string name="media_session.library.root">Alle lydbøker</string>
     <string name="notes.hint">Skriv hva du vil her</string>
     <string name="notes.title">Mine notater</string>
+    <string name="quotes.title">Sitater</string>
+    <string name="quotes.hint">Starten av sitatet…</string>
+    <string name="quotes.marked">Markert (%1$d)</string>
+    <string name="quotes.empty">Skriv ned starten av et sitat for å finne og markere det i den trykte boken.</string>
+    <string name="quotes.chapter">Kap. %1$d</string>
+    <string name="quotes.deleted">Sitat slettet</string>
     <string name="onboarding.action.next">Neste</string>
     <string name="onboarding.analytics_consent.action.disable">Fortsett uten analyse</string>
     <string name="onboarding.analytics_consent.action.enable">Fortsett med analyse</string>

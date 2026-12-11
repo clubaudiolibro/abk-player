@@ -393,6 +393,12 @@
     <string name="media_session.library.root">Semua buku audio</string>
     <string name="notes.hint">Tulis apa saja di sini</string>
     <string name="notes.title">Catatan saya</string>
+    <string name="quotes.title">Kutipan</string>
+    <string name="quotes.hint">Awal kutipan…</string>
+    <string name="quotes.marked">Ditandai (%1$d)</string>
+    <string name="quotes.empty">Tulis awal kutipan untuk menemukan dan menandainya di buku cetak.</string>
+    <string name="quotes.chapter">Bab %1$d</string>
+    <string name="quotes.deleted">Kutipan dihapus</string>
     <string name="onboarding.action.next">Berikutnya</string>
     <string name="onboarding.analytics_consent.action.disable">Lanjutkan tanpa analitik</string>
     <string name="onboarding.analytics_consent.action.enable">Lanjutkan dengan analitik</string>

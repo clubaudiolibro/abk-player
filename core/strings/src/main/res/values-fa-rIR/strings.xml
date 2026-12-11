@@ -420,6 +420,12 @@
     <string name="media_session.library.root">همه کتاب های صوتی</string>
     <string name="notes.hint">هر چه می‌خواهید اینجا بنویسید</string>
     <string name="notes.title">یادداشت‌های من</string>
+    <string name="quotes.title">نقل‌قول‌ها</string>
+    <string name="quotes.hint">آغاز نقل‌قول…</string>
+    <string name="quotes.marked">علامت‌خورده (%1$d)</string>
+    <string name="quotes.empty">آغاز یک نقل‌قول را بنویسید تا آن را در کتاب چاپی پیدا و علامت‌گذاری کنید.</string>
+    <string name="quotes.chapter">فصل %1$d</string>
+    <string name="quotes.deleted">نقل‌قول حذف شد</string>
     <string name="onboarding.action.next">بعدی</string>
     <string name="onboarding.analytics_consent.action.disable">قبول نکردن تجزیه‌وتحلیل آماری</string>
     <string name="onboarding.analytics_consent.action.enable">قبول کردن تجزیه‌وتحلیل آماری</string>

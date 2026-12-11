@@ -7,11 +7,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.Inject
+import kotlin.time.Clock
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.drop
@@ -19,7 +21,12 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import voice.core.common.DispatcherProvider
 import voice.core.common.MainScope
+import voice.core.data.Book
+import voice.core.data.store.CurrentBookStore
 import voice.core.data.store.NotesStore
+import voice.core.data.store.Quote
+import voice.core.data.store.QuotesStore
+import voice.core.playback.CurrentBookResolver
 import voice.core.playback.PlayerController
 import voice.core.playback.playstate.PlayStateManager
 import voice.navigation.Navigator
@@ -27,6 +34,10 @@ import voice.navigation.Navigator
 @Inject
 class NotesViewModel(
   private val notesStore: NotesStore,
+  private val quotesStore: QuotesStore,
+  private val currentBookStore: CurrentBookStore,
+  private val currentBookResolver: CurrentBookResolver,
+  private val clock: Clock,
   private val navigator: Navigator,
   private val player: PlayerController,
   private val playStateManager: PlayStateManager,
@@ -63,6 +74,62 @@ class NotesViewModel(
   }
 
   @Composable
+  internal fun quotes(): List<Quote>? = remember {
+    quotesStore.data
+  }
+    .collectAsState(initial = null)
+    .value
+
+  internal fun addQuote(text: String) {
+    val trimmed = text.trim()
+    if (trimmed.isEmpty()) return
+    scope.launch {
+      val book = currentBookStore.data.first()?.let { currentBookResolver.book(it) }
+      val quote =
+        Quote(
+          id = clock.now().toEpochMilliseconds(),
+          text = trimmed,
+          bookName = book?.name,
+          chapter = book?.chapterNumber(),
+        )
+      quotesStore.updateData { it + quote }
+    }
+  }
+
+  internal fun toggleQuote(id: Long) {
+    scope.launch {
+      quotesStore.updateData { quotes ->
+        quotes.map { if (it.id == id) it.copy(marked = !it.marked) else it }
+      }
+    }
+  }
+
+  internal fun editQuote(
+    id: Long,
+    text: String,
+  ) {
+    val trimmed = text.trim()
+    if (trimmed.isEmpty()) return
+    scope.launch {
+      quotesStore.updateData { quotes ->
+        quotes.map { if (it.id == id) it.copy(text = trimmed) else it }
+      }
+    }
+  }
+
+  internal fun deleteQuote(id: Long) {
+    scope.launch { quotesStore.updateData { quotes -> quotes.filter { it.id != id } } }
+  }
+
+  internal fun restoreQuote(quote: Quote) {
+    scope.launch {
+      quotesStore.updateData { quotes ->
+        if (quotes.any { it.id == quote.id }) quotes else quotes + quote
+      }
+    }
+  }
+
+  @Composable
   internal fun playing(): Boolean {
     val playState by playStateManager.playStateFlow.collectAsState()
     return playState is PlayStateManager.PlayState.Playing
@@ -95,4 +162,13 @@ class NotesViewModel(
   private companion object {
     const val SAVE_DELAY_MS = 300L
   }
+}
+
+// the number counts the chapter marks, as the player shows it
+private fun Book.chapterNumber(): Int? {
+  val count = chapters.sumOf { it.chapterMarks.count() }
+  if (count <= 1) return null
+  return chapters.take(content.currentChapterIndex).sumOf { it.chapterMarks.count() } +
+    currentChapter.chapterMarks.indexOf(currentMark) +
+    1
 }

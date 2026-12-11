@@ -420,6 +420,12 @@
     <string name="media_session.library.root">Alle Hörbücher</string>
     <string name="notes.hint">Schreib hier, was Du willst</string>
     <string name="notes.title">Meine Notizen</string>
+    <string name="quotes.title">Zitate</string>
+    <string name="quotes.hint">Anfang des Zitats…</string>
+    <string name="quotes.marked">Markiert (%1$d)</string>
+    <string name="quotes.empty">Notiere den Anfang eines Zitats, um es im gedruckten Buch zu finden und zu markieren.</string>
+    <string name="quotes.chapter">Kap. %1$d</string>
+    <string name="quotes.deleted">Zitat gelöscht</string>
     <string name="onboarding.action.next">Weiter</string>
     <string name="onboarding.analytics_consent.action.disable">Ohne Datenfreigabe fortfahren</string>
     <string name="onboarding.analytics_consent.action.enable">Mit Datenfreigabe fortfahren</string>

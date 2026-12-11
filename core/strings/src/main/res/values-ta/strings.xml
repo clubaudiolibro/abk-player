@@ -420,6 +420,12 @@
     <string name="media_session.library.root">அனைத்து ஆடியோபுக்குகள்</string>
     <string name="notes.hint">இங்கே நீங்கள் விரும்பியதை எழுதுங்கள்</string>
     <string name="notes.title">என் குறிப்புகள்</string>
+    <string name="quotes.title">மேற்கோள்கள்</string>
+    <string name="quotes.hint">மேற்கோளின் தொடக்கம்…</string>
+    <string name="quotes.marked">குறிக்கப்பட்டவை (%1$d)</string>
+    <string name="quotes.empty">அச்சுப் புத்தகத்தில் கண்டுபிடித்துக் குறிக்க ஒரு மேற்கோளின் தொடக்கத்தை எழுதவும்.</string>
+    <string name="quotes.chapter">அத். %1$d</string>
+    <string name="quotes.deleted">மேற்கோள் நீக்கப்பட்டது</string>
     <string name="onboarding.action.next">அடுத்து</string>
     <string name="onboarding.analytics_consent.action.disable">பகுப்பாய்வு இல்லாமல் தொடரவும்</string>
     <string name="onboarding.analytics_consent.action.enable">பகுப்பாய்வுடன் தொடரவும்</string>

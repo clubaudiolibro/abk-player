@@ -474,6 +474,12 @@
     <string name="media_session.library.root">Все аудиокниги</string>
     <string name="notes.hint">Пишите здесь что угодно</string>
     <string name="notes.title">Мои заметки</string>
+    <string name="quotes.title">Цитаты</string>
+    <string name="quotes.hint">Начало цитаты…</string>
+    <string name="quotes.marked">Отмеченные (%1$d)</string>
+    <string name="quotes.empty">Запишите начало цитаты, чтобы найти и отметить её в бумажной книге.</string>
+    <string name="quotes.chapter">Гл. %1$d</string>
+    <string name="quotes.deleted">Цитата удалена</string>
     <string name="onboarding.action.next">Далее</string>
     <string name="onboarding.analytics_consent.action.disable">Продолжить без отправки аналитики</string>
     <string name="onboarding.analytics_consent.action.enable">Продолжить с отправкой аналитики</string>

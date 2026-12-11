@@ -420,6 +420,12 @@
     <string name="media_session.library.root">Alle luisterboeken</string>
     <string name="notes.hint">Schrijf hier wat je wilt</string>
     <string name="notes.title">Mijn notities</string>
+    <string name="quotes.title">Citaten</string>
+    <string name="quotes.hint">Begin van het citaat…</string>
+    <string name="quotes.marked">Gemarkeerd (%1$d)</string>
+    <string name="quotes.empty">Schrijf het begin van een citaat op om het in het papieren boek te vinden en te markeren.</string>
+    <string name="quotes.chapter">Hfst. %1$d</string>
+    <string name="quotes.deleted">Citaat verwijderd</string>
     <string name="onboarding.action.next">Volgende</string>
     <string name="onboarding.analytics_consent.action.disable">Doorgaan zonder analysegegevens</string>
     <string name="onboarding.analytics_consent.action.enable">Doorgaan met analysegegevens</string>

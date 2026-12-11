@@ -447,6 +447,12 @@
     <string name="media_session.library.root">Toate cărțile audio</string>
     <string name="notes.hint">Scrie aici ce vrei</string>
     <string name="notes.title">Notițele mele</string>
+    <string name="quotes.title">Citate</string>
+    <string name="quotes.hint">Începutul citatului…</string>
+    <string name="quotes.marked">Marcate (%1$d)</string>
+    <string name="quotes.empty">Notează începutul unui citat ca să-l găsești și să-l marchezi în cartea tipărită.</string>
+    <string name="quotes.chapter">Cap. %1$d</string>
+    <string name="quotes.deleted">Citat șters</string>
     <string name="onboarding.action.next">Mai departe</string>
     <string name="onboarding.analytics_consent.action.disable">Continuă fără statistici</string>
     <string name="onboarding.analytics_consent.action.enable">Continuă cu statistici</string>
