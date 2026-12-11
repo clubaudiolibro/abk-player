@@ -393,6 +393,12 @@
     <string name="media_session.library.root">所有有声书</string>
     <string name="notes.hint">在这里随意书写</string>
     <string name="notes.title">我的笔记</string>
+    <string name="quotes.title">摘录</string>
+    <string name="quotes.hint">摘录开头…</string>
+    <string name="quotes.marked">已标记（%1$d）</string>
+    <string name="quotes.empty">写下摘录的开头，方便在纸质书中找到并标记。</string>
+    <string name="quotes.chapter">第 %1$d 章</string>
+    <string name="quotes.deleted">已删除摘录</string>
     <string name="onboarding.action.next">下一步</string>
     <string name="onboarding.analytics_consent.action.disable">继续，不启用分析</string>
     <string name="onboarding.analytics_consent.action.enable">继续并启用分析</string>

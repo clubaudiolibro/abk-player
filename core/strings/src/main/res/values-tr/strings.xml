@@ -420,6 +420,12 @@
     <string name="media_session.library.root">Tüm sesli kitaplar</string>
     <string name="notes.hint">Buraya istediğinizi yazın</string>
     <string name="notes.title">Notlarım</string>
+    <string name="quotes.title">Alıntılar</string>
+    <string name="quotes.hint">Alıntının başı…</string>
+    <string name="quotes.marked">İşaretlenenler (%1$d)</string>
+    <string name="quotes.empty">Basılı kitapta bulup işaretlemek için bir alıntının başını yazın.</string>
+    <string name="quotes.chapter">Böl. %1$d</string>
+    <string name="quotes.deleted">Alıntı silindi</string>
     <string name="onboarding.action.next">Sonraki</string>
     <string name="onboarding.analytics_consent.action.disable">Analitiksiz devam et</string>
     <string name="onboarding.analytics_consent.action.enable">Analitiğe izin ver</string>

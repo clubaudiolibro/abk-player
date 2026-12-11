@@ -474,6 +474,12 @@
     <string name="media_session.library.root">Wszystkie audiobooki</string>
     <string name="notes.hint">Napisz tu, co chcesz</string>
     <string name="notes.title">Moje notatki</string>
+    <string name="quotes.title">Cytaty</string>
+    <string name="quotes.hint">Początek cytatu…</string>
+    <string name="quotes.marked">Zaznaczone (%1$d)</string>
+    <string name="quotes.empty">Zapisz początek cytatu, aby znaleźć go i zaznaczyć w papierowej książce.</string>
+    <string name="quotes.chapter">Rozdz. %1$d</string>
+    <string name="quotes.deleted">Usunięto cytat</string>
     <string name="onboarding.action.next">Dalej</string>
     <string name="onboarding.analytics_consent.action.disable">Kontynuuj bez analityki</string>
     <string name="onboarding.analytics_consent.action.enable">Kontynuuj z analityką</string>

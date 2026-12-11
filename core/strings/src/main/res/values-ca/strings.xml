@@ -447,6 +447,12 @@
     <string name="media_session.library.root">Tots els audiollibres</string>
     <string name="notes.hint">Escriviu aquí el que vulgueu</string>
     <string name="notes.title">Les meves notes</string>
+    <string name="quotes.title">Cites</string>
+    <string name="quotes.hint">Inici de la cita…</string>
+    <string name="quotes.marked">Marcades (%1$d)</string>
+    <string name="quotes.empty">Escriviu l\'inici d\'una cita per trobar-la i marcar-la al llibre en paper.</string>
+    <string name="quotes.chapter">Cap. %1$d</string>
+    <string name="quotes.deleted">Cita eliminada</string>
     <string name="onboarding.action.next">Següent</string>
     <string name="onboarding.analytics_consent.action.disable">Continua sense estadístiques</string>
     <string name="onboarding.analytics_consent.action.enable">Continua amb estadístiques</string>

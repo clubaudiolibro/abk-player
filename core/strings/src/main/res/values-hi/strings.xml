@@ -420,6 +420,12 @@
     <string name="media_session.library.root">सभी ऑडियोबुक</string>
     <string name="notes.hint">यहाँ जो चाहें लिखें</string>
     <string name="notes.title">मेरे नोट्स</string>
+    <string name="quotes.title">उद्धरण</string>
+    <string name="quotes.hint">उद्धरण की शुरुआत…</string>
+    <string name="quotes.marked">चिह्नित (%1$d)</string>
+    <string name="quotes.empty">छपी किताब में ढूँढकर चिह्नित करने के लिए उद्धरण की शुरुआत लिखें।</string>
+    <string name="quotes.chapter">अध्याय %1$d</string>
+    <string name="quotes.deleted">उद्धरण हटाया गया</string>
     <string name="onboarding.action.next">अगला</string>
     <string name="onboarding.analytics_consent.action.disable">एनालिटिक्स के बिना जारी रखें</string>
     <string name="onboarding.analytics_consent.action.enable">एनालिटिक्स के साथ जारी रखें</string>

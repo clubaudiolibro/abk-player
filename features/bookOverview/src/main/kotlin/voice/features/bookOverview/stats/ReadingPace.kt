@@ -6,6 +6,7 @@ import java.time.LocalDateTime
 import java.time.ZoneOffset
 import java.time.temporal.ChronoUnit
 import kotlin.math.ceil
+import kotlin.math.roundToInt
 import voice.core.data.Book
 import voice.core.data.BookCategory
 import voice.core.data.ListeningSession
@@ -196,9 +197,13 @@ private fun Long.localDateTime(): LocalDateTime =
   LocalDateTime.ofEpochSecond(Math.floorDiv(this, 1000L), 0, ZoneOffset.UTC)
 
 // from the last day, so that it always has its label
+/** The days that get a date on the axis: the first, the last and evenly spaced ones between. */
 internal fun labelledDays(
   days: Int,
-  step: Int,
-): List<Int> = (days - 1 downTo 0 step step).toList().asReversed()
-
-internal val LABEL_STEPS = listOf(1, 2, 3, 7, 14, 30, 60, 90, 180, 365)
+  labels: Int = 4,
+): List<Int> =
+  if (days <= labels) {
+    List(days) { it }
+  } else {
+    List(labels) { (it * (days - 1).toFloat() / (labels - 1)).roundToInt() }.distinct()
+  }

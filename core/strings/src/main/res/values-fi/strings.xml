@@ -420,6 +420,12 @@
     <string name="media_session.library.root">Kaikki äänikirjat</string>
     <string name="notes.hint">Kirjoita tähän mitä haluat</string>
     <string name="notes.title">Omat muistiinpanot</string>
+    <string name="quotes.title">Lainaukset</string>
+    <string name="quotes.hint">Lainauksen alku…</string>
+    <string name="quotes.marked">Merkityt (%1$d)</string>
+    <string name="quotes.empty">Kirjoita lainauksen alku, niin löydät ja merkitset sen painetusta kirjasta.</string>
+    <string name="quotes.chapter">Luku %1$d</string>
+    <string name="quotes.deleted">Lainaus poistettu</string>
     <string name="onboarding.action.next">Seuraava</string>
     <string name="onboarding.analytics_consent.action.disable">Jatka ilman analytiikkaa</string>
     <string name="onboarding.analytics_consent.action.enable">Jatka analytiikan kanssa</string>

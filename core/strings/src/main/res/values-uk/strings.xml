@@ -474,6 +474,12 @@
     <string name="media_session.library.root">Всі аудіокниги</string>
     <string name="notes.hint">Пишіть тут що завгодно</string>
     <string name="notes.title">Мої нотатки</string>
+    <string name="quotes.title">Цитати</string>
+    <string name="quotes.hint">Початок цитати…</string>
+    <string name="quotes.marked">Позначені (%1$d)</string>
+    <string name="quotes.empty">Запишіть початок цитати, щоб знайти й позначити її в паперовій книжці.</string>
+    <string name="quotes.chapter">Розд. %1$d</string>
+    <string name="quotes.deleted">Цитату видалено</string>
     <string name="onboarding.action.next">Далі</string>
     <string name="onboarding.analytics_consent.action.disable">Продовжити без збирання даних</string>
     <string name="onboarding.analytics_consent.action.enable">Продовжити зі збиранням даних</string>

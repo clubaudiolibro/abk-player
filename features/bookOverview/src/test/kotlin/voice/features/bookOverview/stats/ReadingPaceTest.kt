@@ -148,8 +148,13 @@ class ReadingPaceTest {
   }
 
   @Test
-  fun `30 days, a label each 7 days, the last day has its label`() {
-    assertEquals(expected = listOf(1, 8, 15, 22, 29), actual = labelledDays(days = 30, step = 7))
+  fun `30 days, 4 evenly spaced labels, the first and the last day have one`() {
+    assertEquals(expected = listOf(0, 10, 19, 29), actual = labelledDays(days = 30))
+  }
+
+  @Test
+  fun `3 days, every day has a label`() {
+    assertEquals(expected = listOf(0, 1, 2), actual = labelledDays(days = 3))
   }
 
   @Test

@@ -21,6 +21,9 @@ import voice.core.data.StatsBook
 import voice.core.data.repo.ListeningArchive
 import voice.core.data.repo.ListeningStatsRepo
 import voice.core.data.store.NotesStore
+import voice.core.data.store.Quote
+import voice.core.data.store.QuotesStore
+import voice.core.data.store.mergeQuotes
 import voice.core.foldersync.FolderSync
 
 @Inject
@@ -29,6 +32,7 @@ class StatsBackup(
   private val statsRepo: ListeningStatsRepo,
   private val archive: ListeningArchive,
   private val notesStore: NotesStore,
+  private val quotesStore: QuotesStore,
   private val folderSync: FolderSync,
   private val dispatcherProvider: DispatcherProvider,
 ) {
@@ -45,6 +49,7 @@ class StatsBackup(
         tallies = archive.tallies().map { it.toEntry() },
         books = archive.books().first().filter { it.bookId in bookIds }.map { it.toEntry() },
         notes = notesStore.data.first().ifBlank { null },
+        quotes = quotesStore.data.first().ifEmpty { null },
         library = folderSync.backup(),
       )
     return withContext(dispatcherProvider.io) {
@@ -85,6 +90,9 @@ class StatsBackup(
     file.notes?.let { imported ->
       notesStore.updateData { current -> mergeNotes(current, imported) }
     }
+    file.quotes?.let { imported ->
+      quotesStore.updateData { current -> mergeQuotes(current, imported) }
+    }
     return try {
       archive.merge(
         sessions = file.sessions.map { it.toSession() },
@@ -106,6 +114,7 @@ internal data class StatsBackupFile(
   val tallies: List<TallyEntry>,
   val books: List<BookEntry>,
   val notes: String? = null,
+  val quotes: List<Quote>? = null,
   // places, names, hidden books and bookmarks, so a new phone continues where the old one was
   val library: JsonElement? = null,
 )

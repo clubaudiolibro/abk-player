@@ -447,6 +447,12 @@
     <string name="media_session.library.root">Tous les livres audio</string>
     <string name="notes.hint">Écrivez ici ce que vous voulez</string>
     <string name="notes.title">Mes notes</string>
+    <string name="quotes.title">Citations</string>
+    <string name="quotes.hint">Début de la citation…</string>
+    <string name="quotes.marked">Notées (%1$d)</string>
+    <string name="quotes.empty">Notez le début d\'une citation pour la retrouver et la marquer dans le livre papier.</string>
+    <string name="quotes.chapter">Chap. %1$d</string>
+    <string name="quotes.deleted">Citation supprimée</string>
     <string name="onboarding.action.next">Suivant</string>
     <string name="onboarding.analytics_consent.action.disable">Continuer sans les analyses</string>
     <string name="onboarding.analytics_consent.action.enable">Continuer avec les analyses</string>

@@ -393,6 +393,12 @@
     <string name="media_session.library.root">すべてのオーディオブック</string>
     <string name="notes.hint">ここに自由に書けます</string>
     <string name="notes.title">マイメモ</string>
+    <string name="quotes.title">引用</string>
+    <string name="quotes.hint">引用の書き出し…</string>
+    <string name="quotes.marked">印を付けた引用（%1$d）</string>
+    <string name="quotes.empty">引用の書き出しを書いておけば、紙の本で探して印を付けられます。</string>
+    <string name="quotes.chapter">第%1$d章</string>
+    <string name="quotes.deleted">引用を削除しました</string>
     <string name="onboarding.action.next">次へ</string>
     <string name="onboarding.analytics_consent.action.disable">分析なしで続行</string>
     <string name="onboarding.analytics_consent.action.enable">分析を有効にして続行</string>

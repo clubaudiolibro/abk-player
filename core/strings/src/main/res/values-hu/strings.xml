@@ -420,6 +420,12 @@
     <string name="media_session.library.root">Összes hangoskönyv</string>
     <string name="notes.hint">Írjon ide bármit</string>
     <string name="notes.title">Jegyzeteim</string>
+    <string name="quotes.title">Idézetek</string>
+    <string name="quotes.hint">Az idézet eleje…</string>
+    <string name="quotes.marked">Megjelölt (%1$d)</string>
+    <string name="quotes.empty">Írja le egy idézet elejét, hogy megtalálja és megjelölje a nyomtatott könyvben.</string>
+    <string name="quotes.chapter">%1$d. fejezet</string>
+    <string name="quotes.deleted">Idézet törölve</string>
     <string name="onboarding.action.next">Tovább</string>
     <string name="onboarding.analytics_consent.action.disable">Folytatás analitika nélkül</string>
     <string name="onboarding.analytics_consent.action.enable">Folytatás analitikával</string>
