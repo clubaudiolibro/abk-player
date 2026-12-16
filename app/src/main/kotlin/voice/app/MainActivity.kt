@@ -41,8 +41,10 @@ import voice.core.analytics.api.Analytics
 import voice.core.common.rootGraphAs
 import voice.core.logging.api.Logger
 import voice.core.playback.KeepScreenOnStore
+import voice.core.ui.AmbientCoverColorsStore
 import voice.core.ui.CoverColorsStore
 import voice.core.ui.CoverSeedColors
+import voice.core.ui.LocalAmbientCoverSeedColors
 import voice.core.ui.LocalCoverSeedColors
 import voice.core.ui.LocalPlayerDrag
 import voice.core.ui.LocalSharedTransitionScope
@@ -84,6 +86,8 @@ class MainActivity : AppCompatActivity() {
 
   @Inject private lateinit var coverColorsStore: CoverColorsStore
 
+  @Inject private lateinit var ambientCoverColorsStore: AmbientCoverColorsStore
+
   @Inject private lateinit var coverSeedColors: CoverSeedColors
 
   @Inject private lateinit var keepScreenOnStore: KeepScreenOnStore
@@ -112,6 +116,7 @@ class MainActivity : AppCompatActivity() {
       val themeColorScheme = themeColorSchemeStore.data.collectAsState(initial = null).value
       val pureBlack = pureBlackStore.data.collectAsState(initial = null).value
       val coverColors = coverColorsStore.data.collectAsState(initial = null).value
+      val ambientCoverColors = ambientCoverColorsStore.data.collectAsState(initial = null).value
       val coverSeedColorsRestored =
         produceState(initialValue = false) {
             coverSeedColors.restore()
@@ -123,6 +128,7 @@ class MainActivity : AppCompatActivity() {
           themeColorScheme == null ||
           pureBlack == null ||
           coverColors == null ||
+          ambientCoverColors == null ||
           !coverSeedColorsRestored
       ) {
         return@setContent
@@ -156,6 +162,7 @@ class MainActivity : AppCompatActivity() {
             LocalSharesCovers provides ::sharesCovers,
             LocalSharesSeriesCovers provides ::sharesSeriesCovers,
             LocalCoverSeedColors provides coverSeedColors.takeIf { coverColors },
+            LocalAmbientCoverSeedColors provides coverSeedColors.takeIf { ambientCoverColors },
             LocalSplashScreenHolds provides splashScreenHolds,
             LocalPlayerDrag provides playerDrag,
           ) {

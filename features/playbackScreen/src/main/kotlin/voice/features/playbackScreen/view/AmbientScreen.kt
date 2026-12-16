@@ -64,12 +64,10 @@ import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.delay
 import voice.core.strings.R
+import voice.core.ui.AmbientCoverTheme
 import voice.core.ui.AuroraBackground
 import voice.core.ui.R as UiR
-import voice.core.ui.VoiceBlue
-import voice.core.ui.coverColorScheme
 import voice.core.ui.formatTime
-import voice.core.ui.rememberCoverSeedColor
 import voice.core.ui.rememberFullSizeCoverRequest
 import voice.features.playbackScreen.BookPlayViewState
 
@@ -103,12 +101,11 @@ internal fun AmbientScreen(
   }
   val density = LocalDensity.current
 
-  val seed = rememberCoverSeedColor(viewState.cover) ?: VoiceBlue
-  val colors = remember(seed) { coverColorScheme(seed, dark = true) }
   val clock by rememberWaveClock(slow = dimmed)
   val sparkleAlpha by animateFloatAsState(if (dimmed) 0F else 1F, tween(3000), label = "sparkles")
 
-  MaterialTheme(colorScheme = colors) {
+  AmbientCoverTheme(cover = viewState.cover) {
+    val colors = MaterialTheme.colorScheme
     Box(
       modifier =
         Modifier.fillMaxSize().background(colors.surface).pointerInput(onDismiss) {
@@ -177,7 +174,7 @@ private fun AmbientTitle(
     viewState.author?.let { author ->
       Text(
         text = author.uppercase(),
-        color = Color.White.copy(alpha = 0.85F),
+        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85F),
         style =
           TextStyle(
             fontSize = 11.sp,
@@ -192,7 +189,7 @@ private fun AmbientTitle(
     val titleSize = if (viewState.title.length > 28) 40.sp else 56.sp
     Text(
       text = viewState.title,
-      color = Color.White,
+      color = MaterialTheme.colorScheme.onSurface,
       style =
         TextStyle(
           fontFamily = FontFamily.Serif,
@@ -229,7 +226,7 @@ private fun AmbientProgress(
         val chapter = stringResource(R.string.playback_chapter_unnamed, viewState.chapterNumber)
         Text(
           text = listOfNotNull(chapter, viewState.chapterName).joinToString(" · "),
-          color = Color.White.copy(alpha = 0.85F),
+          color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85F),
           style = small,
           maxLines = 1,
           overflow = TextOverflow.Ellipsis,
@@ -243,7 +240,7 @@ private fun AmbientProgress(
             viewState.playedTime.inWholeMilliseconds,
             viewState.duration.inWholeMilliseconds,
           ) + " / " + formatTime(viewState.duration.inWholeMilliseconds),
-        color = Color.White.copy(alpha = 0.65F),
+        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65F),
         style = small.copy(fontFeatureSettings = "tnum"),
         maxLines = 1,
       )
@@ -257,7 +254,7 @@ private fun AmbientProgress(
             append(percent.drop(wholeEnd))
           }
         },
-      color = Color.White,
+      color = MaterialTheme.colorScheme.onSurface,
       style =
         TextStyle(
           fontFamily = FontFamily.Serif,
@@ -269,7 +266,7 @@ private fun AmbientProgress(
     )
     Text(
       text = stringResource(R.string.playback_ambient_book_progress).uppercase(),
-      color = Color.White.copy(alpha = 0.65F),
+      color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65F),
       style = TextStyle(fontSize = 11.sp, letterSpacing = 0.2.em),
     )
   }
@@ -281,7 +278,12 @@ private fun ChapterLine(
   accent: Color,
   modifier: Modifier = Modifier,
 ) {
-  Box(modifier.fillMaxWidth().height(4.dp).background(Color.White.copy(alpha = 0.18F))) {
+  Box(
+    modifier
+      .fillMaxWidth()
+      .height(4.dp)
+      .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.18F)),
+  ) {
     Box(Modifier.fillMaxWidth(progress).height(4.dp).background(accent))
   }
 }

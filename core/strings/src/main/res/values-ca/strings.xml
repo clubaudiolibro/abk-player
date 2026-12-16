@@ -553,6 +553,8 @@
     <string name="settings.appearance.color_scheme.sunset">Posta de sol</string>
     <string name="settings.appearance.color_scheme.berry">Baia</string>
     <string name="settings.appearance.color_scheme.lavender">Lavanda</string>
+    <string name="settings.appearance.ambient_cover_colors.summary">La pantalla estètica pren els colors de la portada. Desactivat, fa servir els colors de l\'aplicació.</string>
+    <string name="settings.appearance.ambient_cover_colors.title">Colors de la portada a la pantalla estètica</string>
     <string name="settings.appearance.cover_colors.summary">El reproductor i els ginys prenen els colors de la portada del llibre.</string>
     <string name="settings.appearance.cover_colors.title">Colors de la portada</string>
     <string name="settings.appearance.pure_black.summary">Estalvia bateria a les pantalles OLED amb el tema fosc.</string>

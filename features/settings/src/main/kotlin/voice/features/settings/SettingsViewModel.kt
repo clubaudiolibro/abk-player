@@ -42,6 +42,7 @@ import voice.core.playback.ToolbarActionOrderStore
 import voice.core.playback.effectiveHiddenToolbarActions
 import voice.core.playback.orderedToolbarActions
 import voice.core.sleeptimer.SleepTimerPreferenceStore
+import voice.core.ui.AmbientCoverColorsStore
 import voice.core.ui.CoverColorsStore
 import voice.core.ui.DynamicColorAvailability
 import voice.core.ui.GridCount
@@ -62,6 +63,7 @@ class SettingsViewModel(
   private val themeColorSchemeStore: ThemeColorSchemeStore,
   private val pureBlackStore: PureBlackStore,
   private val coverColorsStore: CoverColorsStore,
+  private val ambientCoverColorsStore: AmbientCoverColorsStore,
   private val autoRewindAmountStore: AutoRewindAmountStore,
   private val seekTimeStore: SeekTimeStore,
   private val longSeekTimeStore: LongSeekTimeStore,
@@ -106,6 +108,11 @@ class SettingsViewModel(
       .value
     val pureBlack = remember { pureBlackStore.data }.collectAsState(initial = null).value
     val coverColors = remember { coverColorsStore.data }.collectAsState(initial = null).value
+    val ambientCoverColors = remember {
+      ambientCoverColorsStore.data
+    }
+      .collectAsState(initial = null)
+      .value
     val autoRewindAmount = remember {
       autoRewindAmountStore.data
     }
@@ -183,6 +190,7 @@ class SettingsViewModel(
         themeColorScheme == null ||
         pureBlack == null ||
         coverColors == null ||
+        ambientCoverColors == null ||
         autoRewindAmount == null ||
         seekTime == null ||
         longSeekTime == null ||
@@ -207,6 +215,7 @@ class SettingsViewModel(
       themeColorScheme = themeColorScheme,
       pureBlack = pureBlack,
       coverColors = coverColors,
+      ambientCoverColors = ambientCoverColors,
       dynamicColorAvailable = dynamicColorAvailable,
       seekTime = seekTime,
       longSeekTime = longSeekTime,
@@ -293,6 +302,12 @@ class SettingsViewModel(
   override fun toggleCoverColors() {
     mainScope.launch {
       coverColorsStore.updateData { !it }
+    }
+  }
+
+  override fun toggleAmbientCoverColors() {
+    mainScope.launch {
+      ambientCoverColorsStore.updateData { !it }
     }
   }
 

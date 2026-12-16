@@ -57,6 +57,7 @@ import voice.core.playback.SeekTimeStore
 import voice.core.playback.ToolbarActionOrderStore
 import voice.core.sleeptimer.SleepTimerPreference
 import voice.core.sleeptimer.SleepTimerPreferenceStore
+import voice.core.ui.AmbientCoverColorsStore
 import voice.core.ui.CoverColorsStore
 import voice.core.ui.DynamicColorAvailability
 import voice.core.ui.GridCount
@@ -126,6 +127,7 @@ class SettingsViewModelTest {
       themeColorSchemeStore = ThemeColorSchemeStore(themeColorSchemeStore),
       pureBlackStore = PureBlackStore(pureBlackStore),
       coverColorsStore = CoverColorsStore(coverColorsStore),
+      ambientCoverColorsStore = AmbientCoverColorsStore(MemoryDataStore(true)),
       autoRewindAmountStore = AutoRewindAmountStore(autoRewindAmountStore),
       seekTimeStore = SeekTimeStore(seekTimeStore),
       longSeekTimeStore = LongSeekTimeStore(MemoryDataStore(1.minutes)),

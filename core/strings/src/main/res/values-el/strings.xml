@@ -522,6 +522,8 @@
     <string name="settings.appearance.color_scheme.sunset">Ηλιοβασίλεμα</string>
     <string name="settings.appearance.color_scheme.berry">Μούρο</string>
     <string name="settings.appearance.color_scheme.lavender">Λεβάντα</string>
+    <string name="settings.appearance.ambient_cover_colors.summary">Η αισθητική οθόνη παίρνει τα χρώματα του εξωφύλλου. Όταν είναι ανενεργό, χρησιμοποιεί τα χρώματα της εφαρμογής.</string>
+    <string name="settings.appearance.ambient_cover_colors.title">Χρώματα εξωφύλλου στην αισθητική οθόνη</string>
     <string name="settings.appearance.cover_colors.summary">Η οθόνη αναπαραγωγής και τα γραφικά στοιχεία παίρνουν τα χρώματα του εξωφύλλου.</string>
     <string name="settings.appearance.cover_colors.title">Χρώματα εξωφύλλου</string>
     <string name="settings.appearance.pure_black.summary">Εξοικονομεί μπαταρία σε οθόνες OLED με το σκούρο θέμα.</string>

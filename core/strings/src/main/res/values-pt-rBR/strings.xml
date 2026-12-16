@@ -548,6 +548,8 @@
     <string name="settings.appearance.color_scheme.forest">Floresta</string>
     <string name="settings.appearance.color_scheme.lagoon">Lagoa</string>
     <string name="settings.appearance.color_scheme.lavender">Lavanda</string>
+    <string name="settings.appearance.ambient_cover_colors.summary">A tela estética usa as cores da capa do livro. Desativado, usa as cores do app.</string>
+    <string name="settings.appearance.ambient_cover_colors.title">Cores da capa na tela estética</string>
     <string name="settings.appearance.cover_colors.summary">O player e os widgets usam as cores da capa do livro.</string>
     <string name="settings.appearance.cover_colors.title">Cores da capa</string>
     <string name="settings.appearance.color_scheme.sunset">Pôr do sol</string>

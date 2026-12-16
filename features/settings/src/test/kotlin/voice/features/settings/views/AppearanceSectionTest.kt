@@ -33,11 +33,13 @@ class AppearanceSectionTest {
           themeColorScheme = ThemeColorScheme.VoiceBlue,
           pureBlack = false,
           coverColors = false,
+          ambientCoverColors = true,
           dynamicColorAvailable = true,
           onThemeModeSelect = {},
           onThemeColorSchemeSelect = {},
           onPureBlackToggle = {},
           onCoverColorsToggle = {},
+          onAmbientCoverColorsToggle = {},
         )
       }
     }

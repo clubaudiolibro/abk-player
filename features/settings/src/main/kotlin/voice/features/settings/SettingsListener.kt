@@ -17,6 +17,8 @@ interface SettingsListener {
 
   fun toggleCoverColors()
 
+  fun toggleAmbientCoverColors()
+
   fun setUseGrid(useGrid: Boolean)
 
   fun seekAmountChanged(amount: Duration)
@@ -73,6 +75,8 @@ interface SettingsListener {
         override fun togglePureBlack() {}
 
         override fun toggleCoverColors() {}
+
+        override fun toggleAmbientCoverColors() {}
 
         override fun setUseGrid(useGrid: Boolean) {}
 

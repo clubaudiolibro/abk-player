@@ -517,6 +517,8 @@
     <string name="settings.appearance.color_scheme.forest">جنگل</string>
     <string name="settings.appearance.color_scheme.lagoon">تالاب</string>
     <string name="settings.appearance.color_scheme.lavender">اسطوخودوس</string>
+    <string name="settings.appearance.ambient_cover_colors.summary">صفحهٔ زیبا رنگ‌های کاور کتاب را می‌گیرد. در حالت خاموش، رنگ‌های برنامه را به کار می‌برد.</string>
+    <string name="settings.appearance.ambient_cover_colors.title">رنگ‌های کاور در صفحهٔ زیبا</string>
     <string name="settings.appearance.cover_colors.summary">پخش‌کننده و ویجت‌ها رنگ‌های کاور کتاب را به خود می‌گیرند.</string>
     <string name="settings.appearance.cover_colors.title">رنگ‌های کاور</string>
     <string name="settings.appearance.color_scheme.sunset">غروب</string>
