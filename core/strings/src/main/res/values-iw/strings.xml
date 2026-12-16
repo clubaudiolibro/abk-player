@@ -472,6 +472,8 @@
     <string name="playback.action.pause">השהיה</string>
     <string name="playback.action.play">הפעלה</string>
     <string name="playback.action.rewind">הרצה אחורה</string>
+    <string name="playback.ambient.book_progress">מהספר</string>
+    <string name="playback.ambient.title">מסך אווירה</string>
     <string name="playback.battery_optimization.action">כיבוי</string>
     <string name="playback.battery_optimization.rationale">אופטימיזציה של הסוללה עלולה לעצור את ההשמעה ברקע.</string>
     <string name="playback.book_progress.read">%1$s הושמעו</string>

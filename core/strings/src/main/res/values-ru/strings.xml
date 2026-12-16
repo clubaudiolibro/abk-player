@@ -499,6 +499,8 @@
     <string name="playback.action.pause">Пауза</string>
     <string name="playback.action.play">Воспроизведение</string>
     <string name="playback.action.rewind">Перемотать назад</string>
+    <string name="playback.ambient.book_progress">книги</string>
+    <string name="playback.ambient.title">Эстетичный экран</string>
     <string name="playback.battery_optimization.action">Отключить</string>
     <string name="playback.battery_optimization.rationale">Оптимизация батареи может остановить воспроизведение в фоновом режиме.</string>
     <string name="playback.book_progress.read">%1$s прослушано</string>

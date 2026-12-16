@@ -445,6 +445,8 @@
     <string name="playback.action.pause">Pause</string>
     <string name="playback.action.play">Abspielen</string>
     <string name="playback.action.rewind">Zurückspulen</string>
+    <string name="playback.ambient.book_progress">des Buchs</string>
+    <string name="playback.ambient.title">Stimmungsbildschirm</string>
     <string name="playback.battery_optimization.action">Ausschalten</string>
     <string name="playback.battery_optimization.rationale">Die Akkuoptimierung kann die Wiedergabe im Hintergrund stoppen.</string>
     <string name="playback.book_progress.read">%1$s gehört</string>

@@ -8,7 +8,11 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
@@ -58,6 +62,7 @@ internal fun BookPlayView(
 ) {
   val clock = rememberAnimationClock(running = viewState.playing)
   val dragDownToClose = rememberDragDownToCloseState()
+  var showAmbient by rememberSaveable { mutableStateOf(false) }
   BoxWithConstraints(Modifier.fillMaxSize().dragDownToClose(dragDownToClose)) {
     // split screen panes are often wider than tall, but too narrow or too short for a cover next to
     // the controls
@@ -79,6 +84,7 @@ internal fun BookPlayView(
             onCloseClick = onCloseClick,
             onBookActionsClick = onBookActionsClick,
             onStatsClick = onStatsClick,
+            onAmbientClick = { showAmbient = true },
           )
         }
       },
@@ -113,6 +119,7 @@ internal fun BookPlayView(
             onCloseClick = onCloseClick,
             onBookActionsClick = onBookActionsClick,
             onStatsClick = onStatsClick,
+            onAmbientClick = { showAmbient = true },
             onAuthorClick = onAuthorClick,
             onJumpBack = onJumpBack,
             onJumpBackExpire = onJumpBackExpire,
@@ -121,6 +128,9 @@ internal fun BookPlayView(
         }
       },
     )
+    if (showAmbient) {
+      AmbientScreen(viewState = viewState, onDismiss = { showAmbient = false })
+    }
   }
 }
 

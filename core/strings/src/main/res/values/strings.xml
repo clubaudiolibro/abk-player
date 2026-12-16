@@ -760,6 +760,10 @@
     <string name="playback.action.play">Play</string>
     <!-- Label for the playback action that skips backward. -->
     <string name="playback.action.rewind">Rewind</string>
+    <!-- Label below the big percentage on the ambient screen: how much of the whole book was listened to, e.g. "37%" above "of the book". Keep it short. -->
+    <string name="playback.ambient.book_progress">of the book</string>
+    <!-- Content description of the player button that opens the ambient screen: a full-screen view with the cover, title, author and progress that stays on while the book plays. Tap it to go back. -->
+    <string name="playback.ambient.title">Ambient screen</string>
     <!-- Button of the snackbar on the player about battery optimization. Turns battery optimization off for ABK Player: it opens Android's dialog that asks whether ABK Player may always run in the background. Keep it short, it sits next to the snackbar text. -->
     <string name="playback.battery_optimization.action">Turn off</string>
     <!-- Snackbar on the player after pressing play, on phones where Android's battery optimization is on for ABK Player. It can stop playback while ABK Player is in the background, for example with the screen off. Use Android's word for battery optimization. -->

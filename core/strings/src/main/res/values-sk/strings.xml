@@ -499,6 +499,8 @@
     <string name="playback.action.pause">Pozastaviť</string>
     <string name="playback.action.play">Prehrať</string>
     <string name="playback.action.rewind">Dozadu</string>
+    <string name="playback.ambient.book_progress">knihy</string>
+    <string name="playback.ambient.title">Estetická obrazovka</string>
     <string name="playback.battery_optimization.action">Vypnúť</string>
     <string name="playback.battery_optimization.rationale">Optimalizácia batérie môže zastaviť prehrávanie na pozadí.</string>
     <string name="playback.book_progress.read">%1$s vypočutých</string>

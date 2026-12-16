@@ -445,6 +445,8 @@
     <string name="playback.action.pause">Pause</string>
     <string name="playback.action.play">Afspil</string>
     <string name="playback.action.rewind">Spol tilbage</string>
+    <string name="playback.ambient.book_progress">af bogen</string>
+    <string name="playback.ambient.title">Stemningsskærm</string>
     <string name="playback.battery_optimization.action">Slå fra</string>
     <string name="playback.battery_optimization.rationale">Batterioptimering kan stoppe afspilningen i baggrunden.</string>
     <string name="playback.book_progress.read">%1$s lyttet</string>

@@ -553,6 +553,8 @@
     <string name="playback.action.pause">إيقاف مؤقت</string>
     <string name="playback.action.play">تشغيل</string>
     <string name="playback.action.rewind">إرجاع</string>
+    <string name="playback.ambient.book_progress">من الكتاب</string>
+    <string name="playback.ambient.title">شاشة جمالية</string>
     <string name="playback.battery_optimization.action">إيقاف</string>
     <string name="playback.battery_optimization.rationale">قد يوقف تحسين البطارية التشغيل في الخلفية.</string>
     <string name="playback.book_progress.read">%1$s مسموع</string>

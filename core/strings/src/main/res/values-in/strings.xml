@@ -418,6 +418,8 @@
     <string name="playback.action.pause">Jeda</string>
     <string name="playback.action.play">Putar</string>
     <string name="playback.action.rewind">Mundur</string>
+    <string name="playback.ambient.book_progress">dari buku</string>
+    <string name="playback.ambient.title">Layar estetis</string>
     <string name="playback.battery_optimization.action">Matikan</string>
     <string name="playback.battery_optimization.rationale">Pengoptimalan baterai dapat menghentikan pemutaran di latar belakang.</string>
     <string name="playback.book_progress.read">%1$s didengarkan</string>

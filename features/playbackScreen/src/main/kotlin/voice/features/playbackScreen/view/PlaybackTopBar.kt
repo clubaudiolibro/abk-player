@@ -33,6 +33,7 @@ internal fun PlaybackTopBar(
   onCloseClick: () -> Unit,
   onBookActionsClick: () -> Unit,
   onStatsClick: () -> Unit,
+  onAmbientClick: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
   Row(
@@ -47,6 +48,7 @@ internal fun PlaybackTopBar(
   ) {
     CloseButton(onClick = onCloseClick)
     Spacer(Modifier.weight(1F))
+    AmbientButton(onClick = onAmbientClick)
     StatsButton(onClick = onStatsClick)
     BookActionsButton(onClick = onBookActionsClick)
   }
@@ -75,6 +77,19 @@ internal fun StatsButton(
     contentDescription = stringResource(R.string.listening_stats_title),
     onClick = onClick,
     modifier = modifier.testTag("stats"),
+  )
+}
+
+@Composable
+internal fun AmbientButton(
+  onClick: () -> Unit,
+  modifier: Modifier = Modifier,
+) {
+  TopBarButton(
+    icon = UiR.drawable.ic_wallpaper,
+    contentDescription = stringResource(R.string.playback_ambient_title),
+    onClick = onClick,
+    modifier = modifier.testTag("ambient"),
   )
 }
 

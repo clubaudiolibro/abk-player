@@ -472,6 +472,8 @@
     <string name="playback.action.pause">Pause</string>
     <string name="playback.action.play">Lecture</string>
     <string name="playback.action.rewind">Revenir en arrière</string>
+    <string name="playback.ambient.book_progress">du livre</string>
+    <string name="playback.ambient.title">Écran d’ambiance</string>
     <string name="playback.battery_optimization.action">Désactiver</string>
     <string name="playback.battery_optimization.rationale">L\'optimisation de la batterie peut interrompre la lecture en arrière-plan.</string>
     <string name="playback.book_progress.read">%1$s écouté</string>

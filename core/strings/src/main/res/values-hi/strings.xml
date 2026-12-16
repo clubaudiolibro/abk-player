@@ -445,6 +445,8 @@
     <string name="playback.action.pause">रोकें</string>
     <string name="playback.action.play">चलाएँ</string>
     <string name="playback.action.rewind">रिवाइंड</string>
+    <string name="playback.ambient.book_progress">किताब का</string>
+    <string name="playback.ambient.title">सौंदर्य स्क्रीन</string>
     <string name="playback.battery_optimization.action">बंद करें</string>
     <string name="playback.battery_optimization.rationale">बैटरी ऑप्टिमाइज़ेशन की वजह से बैकग्राउंड में प्लेबैक रुक सकता है।</string>
     <string name="playback.book_progress.read">%1$s सुना गया</string>
