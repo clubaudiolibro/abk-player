@@ -8,39 +8,38 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
@@ -56,26 +55,18 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import androidx.core.graphics.ColorUtils
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import coil3.compose.AsyncImage
-import coil3.imageLoader
-import coil3.request.CachePolicy
-import coil3.request.ImageRequest
-import coil3.request.SuccessResult
-import coil3.request.allowHardware
-import coil3.toBitmap
 import kotlin.random.Random
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.withContext
 import voice.core.strings.R
 import voice.core.ui.R as UiR
-import voice.core.ui.coverColorScheme
 import voice.core.ui.formatTime
 import voice.core.ui.rememberCoverSeedColor
 import voice.core.ui.rememberFullSizeCoverRequest
@@ -84,9 +75,6 @@ import voice.features.playbackScreen.BookPlayViewState
 private val Scrim = Color(0xFF060514)
 private const val DIM_ALPHA = 0.35F
 private const val MAX_SHIFT_DP = 6
-private const val BRIGHTNESS_SAMPLE_PX = 48
-private const val LIGHT_COVER_LUMINANCE = 0.45F
-private val Ink = Color(0xFF14131A)
 
 @Composable
 internal fun AmbientScreen(
@@ -115,9 +103,11 @@ internal fun AmbientScreen(
   }
   val density = LocalDensity.current
 
-  BoxWithConstraints(
+  val background = rememberCoverSeedColor(viewState.cover)?.let(::darkTone) ?: Scrim
+
+  Box(
     modifier =
-      Modifier.fillMaxSize().background(Scrim).pointerInput(onDismiss) {
+      Modifier.fillMaxSize().background(background).pointerInput(onDismiss) {
         awaitEachGesture {
           awaitFirstDown().consume()
           do {
@@ -128,156 +118,69 @@ internal fun AmbientScreen(
         }
       },
   ) {
-    val brightness = rememberCoverBrightness(viewState.cover, visibleWidth = maxWidth / maxHeight)
-    val seed = rememberCoverSeedColor(viewState.cover)
-    val topInk = ambientInk(brightness?.top, seed)
-    val bottomInk = ambientInk(brightness?.bottom, seed)
-    AsyncImage(
-      model = rememberFullSizeCoverRequest(viewState.cover),
-      contentDescription = null,
-      contentScale = ContentScale.Crop,
-      error = painterResource(UiR.drawable.album_art),
-      modifier = Modifier.fillMaxSize(),
-    )
-    Box(
-      Modifier.fillMaxSize()
-        .background(
-          Brush.verticalGradient(
-            0F to topInk.scrim,
-            0.36F to Color.Transparent,
-            0.6F to Color.Transparent,
-            1F to bottomInk.scrim,
-          ),
-        ),
-    )
-    Box(
-      Modifier.fillMaxSize()
-        .windowInsetsPadding(WindowInsets.displayCutout)
-        .padding(horizontal = 30.dp, vertical = 48.dp)
-        .graphicsLayer {
-          translationX = with(density) { shiftX.dp.toPx() }
-          translationY = with(density) { shiftY.dp.toPx() }
-        },
-    ) {
-      AmbientTitle(viewState, topInk, Modifier.align(Alignment.TopStart))
-      AmbientProgress(viewState, bottomInk, Modifier.align(Alignment.BottomStart))
+    Column(Modifier.fillMaxSize()) {
+      Box(Modifier.fillMaxWidth().aspectRatio(1F)) {
+        AsyncImage(
+          model = rememberFullSizeCoverRequest(viewState.cover),
+          contentDescription = null,
+          contentScale = ContentScale.Crop,
+          error = painterResource(UiR.drawable.album_art),
+          modifier = Modifier.fillMaxSize(),
+        )
+        Box(
+          Modifier.fillMaxSize()
+            .background(
+              Brush.verticalGradient(0.68F to Color.Transparent, 1F to background),
+            ),
+        )
+      }
+      Column(
+        Modifier.weight(1F)
+          .fillMaxWidth()
+          .windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal))
+          .padding(start = 30.dp, end = 30.dp, top = 24.dp, bottom = 48.dp)
+          .graphicsLayer {
+            translationX = with(density) { shiftX.dp.toPx() }
+            translationY = with(density) { shiftY.dp.toPx() }
+          },
+      ) {
+        AmbientTitle(viewState)
+        Spacer(Modifier.weight(1F).heightIn(min = 16.dp))
+        AmbientProgress(viewState)
+      }
     }
     ChapterLine(
       progress = chapterProgress(viewState),
-      ink = bottomInk,
       modifier = Modifier.align(Alignment.BottomStart),
     )
     Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = dim)))
   }
 }
 
-/** The colors for text over one part of the cover: dark text on light covers, white on dark. */
-@Immutable
-private data class AmbientInk(
-  val text: Color,
-  val accent: Color,
-  val scrim: Color,
-  val shadow: Shadow,
-)
-
-@Composable
-private fun ambientInk(
-  coverLuminance: Float?,
-  seed: Color?,
-): AmbientInk {
-  val light = coverLuminance != null && coverLuminance > LIGHT_COVER_LUMINANCE
-  return remember(light, seed) {
-    val text = if (light) Ink else Color.White
-    val glow = if (light) Color.White else Color.Black
-    AmbientInk(
-      text = text,
-      // the tone of a dark scheme's primary is light, and the other way round
-      accent = seed?.let { coverColorScheme(it, dark = !light).primary } ?: text,
-      scrim = if (light) Color.White.copy(alpha = 0.7F) else Scrim.copy(alpha = 0.8F),
-      shadow = Shadow(color = glow.copy(alpha = 0.55F), blurRadius = 18F),
-    )
-  }
-}
-
-private class CoverBrightness(
-  val top: Float,
-  val bottom: Float,
-)
-
-@Composable
-private fun rememberCoverBrightness(
-  cover: String?,
-  visibleWidth: Float,
-): CoverBrightness? {
-  val context = LocalContext.current
-  val brightness by
-    produceState<CoverBrightness?>(null, cover, visibleWidth) {
-      if (cover == null) return@produceState
-      val request =
-        ImageRequest.Builder(context)
-          .data(cover)
-          .size(BRIGHTNESS_SAMPLE_PX)
-          .allowHardware(false)
-          .memoryCachePolicy(CachePolicy.DISABLED)
-          .build()
-      val result = context.imageLoader.execute(request) as? SuccessResult ?: return@produceState
-      value =
-        withContext(Dispatchers.Default) {
-          val bitmap = result.image.toBitmap()
-          val pixels = IntArray(bitmap.width * bitmap.height)
-          bitmap.getPixels(pixels, 0, bitmap.width, 0, 0, bitmap.width, bitmap.height)
-          coverBrightness(pixels, bitmap.width, bitmap.height, visibleWidth)
-        }
-    }
-  return brightness
-}
-
-/**
- * The cover fills the screen cropped to its middle, so only the visible band of [visibleWidth]
- * (screen width / height) counts. The text sits in the top and bottom parts.
- */
-private fun coverBrightness(
-  pixels: IntArray,
-  width: Int,
-  height: Int,
-  visibleWidth: Float,
-): CoverBrightness {
-  val bandWidth = (height * visibleWidth).toInt().coerceIn(1, width)
-  val left = (width - bandWidth) / 2
-  fun average(fromY: Int, toY: Int): Float {
-    var sum = 0F
-    var count = 0
-    for (y in fromY until toY) {
-      for (x in left until left + bandWidth) {
-        sum += Color(pixels[y * width + x]).luminance()
-        count++
-      }
-    }
-    return if (count == 0) 0F else sum / count
-  }
-  return CoverBrightness(
-    top = average(0, (height * 0.36F).toInt()),
-    bottom = average((height * 0.6F).toInt(), height),
-  )
+/** The cover's main color, dark enough for white text on top. */
+private fun darkTone(seed: Color): Color {
+  val hsl = FloatArray(3)
+  ColorUtils.colorToHSL(seed.toArgb(), hsl)
+  hsl[1] = hsl[1].coerceAtMost(0.5F)
+  hsl[2] = 0.12F
+  return Color(ColorUtils.HSLToColor(hsl))
 }
 
 @Composable
 private fun AmbientTitle(
   viewState: BookPlayViewState,
-  ink: AmbientInk,
   modifier: Modifier = Modifier,
 ) {
   Column(modifier) {
     viewState.author?.let { author ->
       Text(
         text = author.uppercase(),
-        color = ink.text.copy(alpha = 0.85F),
+        color = Color.White.copy(alpha = 0.85F),
         style =
           TextStyle(
             fontSize = 11.sp,
             letterSpacing = 0.32.em,
             fontWeight = FontWeight.Medium,
-            shadow = ink.shadow,
           ),
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
@@ -287,7 +190,7 @@ private fun AmbientTitle(
     val titleSize = if (viewState.title.length > 28) 40.sp else 56.sp
     Text(
       text = viewState.title,
-      color = ink.text,
+      color = Color.White,
       style =
         TextStyle(
           fontFamily = FontFamily.Serif,
@@ -295,9 +198,8 @@ private fun AmbientTitle(
           fontWeight = FontWeight.Light,
           fontSize = titleSize,
           lineHeight = titleSize * 1.02F,
-          shadow = ink.shadow,
         ),
-      maxLines = 4,
+      maxLines = 3,
       overflow = TextOverflow.Ellipsis,
     )
   }
@@ -306,7 +208,6 @@ private fun AmbientTitle(
 @Composable
 private fun AmbientProgress(
   viewState: BookPlayViewState,
-  ink: AmbientInk,
   modifier: Modifier = Modifier,
 ) {
   val listened =
@@ -318,14 +219,14 @@ private fun AmbientProgress(
   val percent = listenedPercent(listened, viewState.bookProgressDecimals)
   val firstDigit = percent.indexOfFirst { it.isDigit() }.coerceAtLeast(0)
   val wholeEnd = firstDigit + percent.drop(firstDigit).takeWhile { it.isDigit() }.length
-  val small = TextStyle(fontSize = 12.sp, letterSpacing = 0.08.em, shadow = ink.shadow)
+  val small = TextStyle(fontSize = 12.sp, letterSpacing = 0.08.em)
   Column(modifier.fillMaxWidth()) {
     Row(verticalAlignment = Alignment.CenterVertically) {
       if (viewState.chapterCount > 1) {
         val chapter = stringResource(R.string.playback_chapter_unnamed, viewState.chapterNumber)
         Text(
           text = listOfNotNull(chapter, viewState.chapterName).joinToString(" · "),
-          color = ink.text.copy(alpha = 0.85F),
+          color = Color.White.copy(alpha = 0.85F),
           style = small,
           maxLines = 1,
           overflow = TextOverflow.Ellipsis,
@@ -339,7 +240,7 @@ private fun AmbientProgress(
             viewState.playedTime.inWholeMilliseconds,
             viewState.duration.inWholeMilliseconds,
           ) + " / " + formatTime(viewState.duration.inWholeMilliseconds),
-        color = ink.text.copy(alpha = 0.65F),
+        color = Color.White.copy(alpha = 0.65F),
         style = small.copy(fontFeatureSettings = "tnum"),
         maxLines = 1,
       )
@@ -349,25 +250,24 @@ private fun AmbientProgress(
       text =
         buildAnnotatedString {
           append(percent.take(wholeEnd))
-          withStyle(SpanStyle(fontSize = 40.sp, color = ink.accent)) {
+          withStyle(SpanStyle(fontSize = 40.sp, color = Color.White.copy(alpha = 0.7F))) {
             append(percent.drop(wholeEnd))
           }
         },
-      color = ink.text,
+      color = Color.White,
       style =
         TextStyle(
           fontFamily = FontFamily.Serif,
           fontWeight = FontWeight.Light,
           fontSize = 96.sp,
           lineHeight = 96.sp,
-          shadow = ink.shadow,
         ),
       maxLines = 1,
     )
     Text(
       text = stringResource(R.string.playback_ambient_book_progress).uppercase(),
-      color = ink.text.copy(alpha = 0.65F),
-      style = TextStyle(fontSize = 11.sp, letterSpacing = 0.2.em, shadow = ink.shadow),
+      color = Color.White.copy(alpha = 0.65F),
+      style = TextStyle(fontSize = 11.sp, letterSpacing = 0.2.em),
     )
   }
 }
@@ -375,11 +275,10 @@ private fun AmbientProgress(
 @Composable
 private fun ChapterLine(
   progress: Float,
-  ink: AmbientInk,
   modifier: Modifier = Modifier,
 ) {
-  Box(modifier.fillMaxWidth().height(4.dp).background(ink.text.copy(alpha = 0.18F))) {
-    Box(Modifier.fillMaxWidth(progress).height(4.dp).background(ink.accent))
+  Box(modifier.fillMaxWidth().height(4.dp).background(Color.White.copy(alpha = 0.18F))) {
+    Box(Modifier.fillMaxWidth(progress).height(4.dp).background(Color.White))
   }
 }
 
