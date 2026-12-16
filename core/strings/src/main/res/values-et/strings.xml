@@ -517,6 +517,8 @@
     <string name="settings.appearance.color_scheme.forest">Mets</string>
     <string name="settings.appearance.color_scheme.lagoon">Laguun</string>
     <string name="settings.appearance.color_scheme.lavender">Lavendel</string>
+    <string name="settings.appearance.ambient_cover_colors.summary">Meeleoluekraan võtab raamatu kaane värvid. Välja lülitatuna kasutab rakenduse värve.</string>
+    <string name="settings.appearance.ambient_cover_colors.title">Kaanepildi värvid meeleoluekraanil</string>
     <string name="settings.appearance.cover_colors.summary">Mängija ja vidinad võtavad üle raamatu kaanepildi värvid.</string>
     <string name="settings.appearance.cover_colors.title">Kaanepildi värvid</string>
     <string name="settings.appearance.color_scheme.sunset">Päikeseloojang</string>

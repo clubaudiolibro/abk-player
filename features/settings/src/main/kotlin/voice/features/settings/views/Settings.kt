@@ -188,11 +188,13 @@ private fun LazyListScope.sections(
       themeColorScheme = viewState.themeColorScheme,
       pureBlack = viewState.pureBlack,
       coverColors = viewState.coverColors,
+      ambientCoverColors = viewState.ambientCoverColors,
       dynamicColorAvailable = viewState.dynamicColorAvailable,
       onThemeModeSelect = listener::setThemeMode,
       onThemeColorSchemeSelect = listener::setThemeColorScheme,
       onPureBlackToggle = listener::togglePureBlack,
       onCoverColorsToggle = listener::toggleCoverColors,
+      onAmbientCoverColorsToggle = listener::toggleAmbientCoverColors,
     )
   }
   section("listening") { modifier ->

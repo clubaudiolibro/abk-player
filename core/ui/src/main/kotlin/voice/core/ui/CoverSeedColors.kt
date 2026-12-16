@@ -3,6 +3,8 @@
 package voice.core.ui
 
 import android.app.Application
+import androidx.compose.material3.ColorScheme
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
@@ -36,6 +38,12 @@ import voice.core.logging.api.Logger
  * re-theme anything.
  */
 val LocalCoverSeedColors = staticCompositionLocalOf<CoverSeedColors?> { null }
+
+/** Like [LocalCoverSeedColors], for the ambient screen, which has its own cover colors switch. */
+val LocalAmbientCoverSeedColors = staticCompositionLocalOf<CoverSeedColors?> { null }
+
+/** The app theme's colors, also inside a [CoverTheme]. */
+val LocalAppColorScheme = compositionLocalOf<ColorScheme?> { null }
 
 /**
  * The theme seed colors extracted from covers, keyed by cover url.

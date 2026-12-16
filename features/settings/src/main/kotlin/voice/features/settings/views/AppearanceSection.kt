@@ -71,11 +71,13 @@ internal fun AppearanceSection(
   themeColorScheme: ThemeColorScheme,
   pureBlack: Boolean,
   coverColors: Boolean,
+  ambientCoverColors: Boolean,
   dynamicColorAvailable: Boolean,
   onThemeModeSelect: (ThemeMode) -> Unit,
   onThemeColorSchemeSelect: (ThemeColorScheme) -> Unit,
   onPureBlackToggle: () -> Unit,
   onCoverColorsToggle: () -> Unit,
+  onAmbientCoverColorsToggle: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
   // a stored dynamic scheme falls back to Voice blue where it's not supported, so that's what shows
@@ -156,6 +158,24 @@ internal fun AppearanceSection(
         },
         summary = {
           Text(stringResource(StringsR.string.settings_appearance_cover_colors_summary))
+        },
+      )
+      IslandSwitchRow(
+        modifier = Modifier.padding(top = 4.dp),
+        title = stringResource(StringsR.string.settings_appearance_ambient_cover_colors_title),
+        checked = ambientCoverColors,
+        onCheckedChange = { onAmbientCoverColorsToggle() },
+        leading = {
+          ShapedIcon(
+            icon = UiR.drawable.ic_wallpaper,
+            shape = MaterialShapes.Flower,
+            containerColor = MaterialTheme.colorScheme.primary,
+            contentColor = MaterialTheme.colorScheme.onPrimary,
+            size = IslandIconSize,
+          )
+        },
+        summary = {
+          Text(stringResource(StringsR.string.settings_appearance_ambient_cover_colors_summary))
         },
       )
     }

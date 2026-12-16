@@ -7,6 +7,7 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -48,6 +49,27 @@ fun CoverTheme(
     typography = MaterialTheme.typography,
     content = content,
   )
+}
+
+/**
+ * The player's [CoverTheme] for the ambient screen: it starts from the app theme and follows the
+ * ambient screen's own cover colors switch.
+ */
+@Composable
+fun AmbientCoverTheme(
+  cover: String?,
+  content: @Composable () -> Unit,
+) {
+  MaterialExpressiveTheme(
+    colorScheme = LocalAppColorScheme.current ?: MaterialTheme.colorScheme,
+    motionScheme = MaterialTheme.motionScheme,
+    shapes = MaterialTheme.shapes,
+    typography = MaterialTheme.typography,
+  ) {
+    CompositionLocalProvider(LocalCoverSeedColors provides LocalAmbientCoverSeedColors.current) {
+      CoverTheme(cover = cover, content = content)
+    }
+  }
 }
 
 // a scheme takes long enough to drop frames, and screens of one cover often follow each other

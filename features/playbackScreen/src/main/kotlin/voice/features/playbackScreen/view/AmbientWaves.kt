@@ -1,7 +1,5 @@
 package voice.features.playbackScreen.view
 
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -32,18 +30,17 @@ private const val SLOW_SPEED = 0.15F
 private val WaveStep = 4.dp
 private val EdgeInset = 24.dp
 
-/** Seconds of wave motion. When [slow], it runs at a fraction of the speed and fewer frames. */
+/** Seconds of slowed down wave motion. When [slow], it draws fewer frames. */
 @Composable
 internal fun rememberWaveClock(slow: Boolean): State<Float> {
   val time = remember { mutableFloatStateOf(0F) }
-  val speed by animateFloatAsState(if (slow) SLOW_SPEED else 1F, tween(3000), label = "waveSpeed")
   val currentSlow by rememberUpdatedState(slow)
   LaunchedEffect(time) {
     var last = withFrameNanos { it }
     while (true) {
       if (currentSlow) delay(100)
       val frame = withFrameNanos { it }
-      time.floatValue += (frame - last) / 1_000_000_000F * speed
+      time.floatValue += (frame - last) / 1_000_000_000F * SLOW_SPEED
       last = frame
     }
   }
