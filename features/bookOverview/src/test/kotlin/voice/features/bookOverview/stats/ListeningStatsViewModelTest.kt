@@ -458,33 +458,22 @@ class ListeningStatsViewModelTest {
   }
 
   @Test
-  fun `a month with listening today, open the month, a calendar with today and its books`() =
-    runTest {
-      val dune = book(name = "Dune")
-      books.value = listOf(dune)
-      contents.value = listOf(dune.content)
-      sessions.value =
-        listOf(
-          session(monday.atHour(9), 2.hours),
-          session(today.atHour(8), 30.minutes, bookId = dune.id),
-          session(today.atHour(20), 15.minutes, bookId = dune.id),
-        )
-      viewModel.onKindClick(PeriodKind.Month)
+  fun `a month with listening, open the month, a calendar and no day selected`() = runTest {
+    sessions.value = listOf(session(monday.atHour(9), 2.hours), session(today.atHour(8), 1.hours))
+    viewModel.onKindClick(PeriodKind.Month)
 
-      val calendar = state().calendar!!
+    val state = state()
+    val calendar = state.calendar!!
 
-      assertEquals(expected = LocalDate.of(2026, 11, 1), actual = calendar.month)
-      assertEquals(expected = 30, actual = calendar.days.size)
-      assertEquals(expected = 2.hours, actual = calendar.days[monday.dayOfMonth - 1])
-      assertEquals(expected = today, actual = calendar.selected)
-      assertEquals(
-        expected = listOf(DayBookViewState(dune.toStatsBook(), 45.minutes)),
-        actual = calendar.books,
-      )
-    }
+    assertEquals(expected = LocalDate.of(2026, 11, 1), actual = calendar.month)
+    assertEquals(expected = 30, actual = calendar.days.size)
+    assertEquals(expected = 2.hours, actual = calendar.days[monday.dayOfMonth - 1])
+    assertNull(calendar.selected)
+    assertNull(state.selection)
+  }
 
   @Test
-  fun `a month with 2 books on Monday, tap Monday, the books with the most listened first`() =
+  fun `a week with 2 books on Monday, tap Monday's bar, the books with the most listened first`() =
     runTest {
       val dune = book(name = "Dune")
       val emma = book(name = "Emma")
@@ -497,34 +486,71 @@ class ListeningStatsViewModelTest {
           session(monday.atHour(11), 30.seconds, bookId = dune.id),
           session(today.atHour(8), 1.hours, bookId = dune.id),
         )
-      viewModel.onKindClick(PeriodKind.Month)
-      viewModel.onDayClick(monday)
+      viewModel.onBarClick(0)
 
-      val calendar = state().calendar!!
+      val selection = state().selection!!
 
-      assertEquals(expected = monday, actual = calendar.selected)
+      assertEquals(expected = monday, actual = selection.start)
+      assertFalse(selection.wholeMonth)
+      assertEquals(expected = 1.hours + 20.minutes + 30.seconds, actual = selection.listened)
       assertEquals(
         expected =
           listOf(
             DayBookViewState(emma.toStatsBook(), 1.hours),
             DayBookViewState(dune.toStatsBook(), 20.minutes + 30.seconds),
           ),
-        actual = calendar.books,
+        actual = selection.books,
       )
     }
 
   @Test
-  fun `the month before, open it, the last day with listening`() = runTest {
+  fun `a year, tap the bar of November, the books of the month`() = runTest {
+    val dune = book(name = "Dune")
+    books.value = listOf(dune)
+    contents.value = listOf(dune.content)
     sessions.value =
       listOf(
-        session(LocalDate.of(2026, 10, 3).atHour(9), 1.hours),
-        session(LocalDate.of(2026, 10, 21).atHour(9), 1.hours),
-        session(today.atHour(8), 1.hours),
+        session(LocalDate.of(2026, 10, 30).atHour(9), 3.hours, bookId = dune.id),
+        session(monday.atHour(9), 1.hours, bookId = dune.id),
+        session(today.atHour(8), 1.hours, bookId = dune.id),
       )
-    viewModel.onKindClick(PeriodKind.Month)
+    viewModel.onKindClick(PeriodKind.Year)
+    viewModel.onBarClick(10)
+
+    val selection = state().selection!!
+
+    assertEquals(expected = LocalDate.of(2026, 11, 1), actual = selection.start)
+    assertTrue(selection.wholeMonth)
+    assertEquals(
+      expected = listOf(DayBookViewState(dune.toStatsBook(), 2.hours)),
+      actual = selection.books,
+    )
+  }
+
+  @Test
+  fun `a month, tap Monday in the calendar, its bar selects, tap again, nothing selected`() =
+    runTest {
+      sessions.value = listOf(session(monday.atHour(9), 2.hours))
+      viewModel.onKindClick(PeriodKind.Month)
+
+      viewModel.onDayClick(monday)
+      assertEquals(expected = monday.dayOfMonth - 1, actual = state().selectedBar)
+      assertEquals(expected = monday, actual = state().calendar!!.selected)
+      assertEquals(expected = monday, actual = state().selection!!.start)
+
+      viewModel.onDayClick(monday)
+      assertNull(state().selectedBar)
+      assertNull(state().selection)
+    }
+
+  @Test
+  fun `a selected bar, go to the week before, nothing selected`() = runTest {
+    sessions.value =
+      listOf(session(monday.minusDays(7).atHour(9), 1.hours), session(monday.atHour(9), 1.hours))
+    viewModel.onBarClick(0)
     viewModel.onEarlierClick()
 
-    assertEquals(expected = LocalDate.of(2026, 10, 21), actual = state().calendar!!.selected)
+    assertNull(state().selection)
   }
 
   @Test

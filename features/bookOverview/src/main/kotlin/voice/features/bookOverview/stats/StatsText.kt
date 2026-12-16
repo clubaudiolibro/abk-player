@@ -285,6 +285,8 @@ internal fun timeText(time: LocalTime): String {
   return remember(time, locale) { time.format(bestPattern(locale, "jmm")) }
 }
 
+@Composable internal fun monthText(day: LocalDate): String = dayText(day, skeleton = "MMMMyyyy")
+
 @Composable
 internal fun calendarDayText(day: LocalDate): String = dayText(day, skeleton = "EEEEdMMMM")
 

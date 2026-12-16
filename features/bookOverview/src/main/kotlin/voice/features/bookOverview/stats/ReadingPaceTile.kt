@@ -292,7 +292,6 @@ private fun PaceChart(
                   haptics.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
                 }
               }
-              // the chart takes sideways drags, which elsewhere turn to the period before
               detectHorizontalDragGestures(onDragStart = { select(it.x) }) { change, _ ->
                 change.consume()
                 select(change.position.x)
