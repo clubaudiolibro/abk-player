@@ -100,6 +100,7 @@ const ICONS: [string, ...Option[]][] = [
   ["visibility_off"],
   ["volume_up", "mirrored"],
   ["volunteer_activism"],
+  ["wallpaper"],
 ];
 
 async function icon(name: string, options: Option[]) {
