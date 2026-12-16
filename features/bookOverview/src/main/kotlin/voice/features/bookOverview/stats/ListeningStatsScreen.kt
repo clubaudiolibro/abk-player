@@ -5,11 +5,13 @@ package voice.features.bookOverview.stats
 import android.content.res.Configuration
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -48,6 +50,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -57,9 +60,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.painter.ColorPainter
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -72,6 +78,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -85,6 +92,7 @@ import dev.zacsweers.metro.Provides
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.Month
+import kotlin.math.roundToInt
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
@@ -135,6 +143,7 @@ fun ListeningStatsScreen() {
     onBookClick = viewModel::onBookClick,
     onSupportClick = viewModel::onSupportClick,
     onDayClick = viewModel::onDayClick,
+    onBarClick = viewModel::onBarClick,
   )
 }
 
@@ -148,6 +157,7 @@ internal fun ListeningStatsScreen(
   onBookClick: (BookId) -> Unit,
   onSupportClick: () -> Unit,
   onDayClick: (LocalDate) -> Unit,
+  onBarClick: (Int?) -> Unit,
 ) {
   Scaffold(
     topBar = {
@@ -167,16 +177,16 @@ internal fun ListeningStatsScreen(
     CenteredContent(Modifier.padding(padding)) { horizontalPadding ->
       Column(
         Modifier.fillMaxSize()
-          .periodSwipe(viewState, onEarlierClick, onLaterClick)
           .verticalScroll(rememberScrollState())
           .padding(horizontal = horizontalPadding)
           .navigationBarsPadding(),
         verticalArrangement = Arrangement.spacedBy(8.dp),
       ) {
         KindChips(viewState.period.kind, onKindClick)
-        Hero(viewState, onEarlierClick, onLaterClick)
+        Hero(viewState, onEarlierClick, onLaterClick, onBarClick)
         if (!viewState.empty) {
-          viewState.calendar?.let { CalendarTile(it, onDayClick, onBookClick) }
+          viewState.selection?.let { BarSelectionTile(it, onBookClick) }
+          viewState.calendar?.let { CalendarTile(it, onDayClick) }
           SmallFactTiles(viewState.smallFacts, viewState.period.kind, viewState.current)
         }
         viewState.pace?.let { ReadingPaceTile(it, onBookClick) }
@@ -189,30 +199,6 @@ internal fun ListeningStatsScreen(
         }
         Spacer(Modifier.height(16.dp))
       }
-    }
-  }
-}
-
-@Composable
-private fun Modifier.periodSwipe(
-  viewState: ListeningStatsViewState,
-  onEarlierClick: () -> Unit,
-  onLaterClick: () -> Unit,
-): Modifier {
-  val threshold = with(LocalDensity.current) { 64.dp.toPx() }
-  val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-  return pointerInput(viewState.canGoBack, viewState.canGoForward, rtl) {
-    var total = 0F
-    detectHorizontalDragGestures(
-      onDragStart = { total = 0F },
-      onDragEnd = {
-        // like turning back a page, the earlier period comes from the start side
-        val towardsEnd = if (rtl) -total else total
-        if (towardsEnd > threshold && viewState.canGoBack) onEarlierClick()
-        if (towardsEnd < -threshold && viewState.canGoForward) onLaterClick()
-      },
-    ) { _, dragAmount ->
-      total += dragAmount
     }
   }
 }
@@ -241,12 +227,15 @@ private fun Hero(
   viewState: ListeningStatsViewState,
   onEarlierClick: () -> Unit,
   onLaterClick: () -> Unit,
+  onBarClick: (Int?) -> Unit,
 ) {
   val colors = MaterialTheme.colorScheme
+  // the primary is a light tone in the dark theme, which glares as a whole tile
+  val background =
+    if (colors.surface.luminance() < 0.5F) colors.primaryContainer else colors.primary
   Surface(
     shape = MaterialTheme.shapes.extraLargeIncreased,
-    // the primary is a light tone in the dark theme, which glares as a whole tile
-    color = if (colors.surface.luminance() < 0.5F) colors.primaryContainer else colors.primary,
+    color = background,
     modifier = Modifier.fillMaxWidth(),
   ) {
     Column(Modifier.padding(start = 24.dp, end = 12.dp, top = 12.dp, bottom = 20.dp)) {
@@ -299,13 +288,16 @@ private fun Hero(
               color = quiet,
             )
           }
-          if (viewState.bars.isNotEmpty() && viewState.calendar == null) {
-            Spacer(Modifier.height(20.dp))
+          if (viewState.bars.isNotEmpty()) {
+            Spacer(Modifier.height(8.dp))
             Bars(
               bars = viewState.bars,
               labels = barLabels(viewState.period),
               color = { LocalContentColor.current },
-              modifier = Modifier.height(112.dp),
+              modifier = Modifier.height(112.dp + TooltipHeight + 4.dp),
+              selected = viewState.selectedBar,
+              onSelect = onBarClick,
+              tooltipTextColor = background,
             )
           }
         }
@@ -350,56 +342,185 @@ private fun ListenedTime(listened: Duration) {
   )
 }
 
+private val TooltipHeight = 28.dp
+
 @Composable
 internal fun Bars(
   bars: List<Duration>,
   labels: List<String>,
   color: @Composable (Int) -> Color,
   modifier: Modifier = Modifier,
+  selected: Int? = null,
+  onSelect: ((Int?) -> Unit)? = null,
+  tooltipTextColor: Color = Color.Unspecified,
 ) {
   val max = bars.max().coerceAtLeast(1.minutes)
   val animate = animationsEnabled()
-  Row(
-    modifier.fillMaxWidth().clearAndSetSemantics {},
-    horizontalArrangement = Arrangement.spacedBy(if (bars.size > 12) 2.dp else 8.dp),
-    verticalAlignment = Alignment.Bottom,
-  ) {
-    bars.forEachIndexed { index, bar ->
-      val target = (bar / max).toFloat()
-      val height = remember(bars.size, index) { Animatable(if (animate) 0F else target) }
-      LaunchedEffect(height, target) {
-        if (height.value == 0F && animate) delay(index * 40L)
-        height.animateTo(
-          target,
-          spring(dampingRatio = Spring.DampingRatioLowBouncy, stiffness = Spring.StiffnessLow),
+  val gap = if (bars.size > 12) 2.dp else 8.dp
+  var scrub by remember(bars.size) { mutableStateOf<Int?>(null) }
+  val shown = scrub ?: selected
+  Column(modifier.fillMaxWidth().clearAndSetSemantics {}) {
+    if (onSelect != null) {
+      if (shown != null && shown in bars.indices) {
+        BarTooltip(
+          text = listenedText(bars[shown]),
+          index = shown,
+          count = bars.size,
+          gap = gap,
+          textColor = tooltipTextColor,
         )
+      } else {
+        Spacer(Modifier.height(TooltipHeight))
       }
-      Column(
-        Modifier.weight(1F).fillMaxHeight(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-      ) {
-        Box(Modifier.weight(1F).fillMaxWidth(), contentAlignment = Alignment.BottomCenter) {
-          Box(
-            Modifier.fillMaxWidth()
-              .fillMaxHeight(height.value.coerceIn(0.04F, 1F))
-              .clip(MaterialTheme.shapes.extraSmall)
-              .background(
-                if (bar > Duration.ZERO) color(index)
-                else LocalContentColor.current.copy(alpha = 0.16F),
-              ),
+      Spacer(Modifier.height(4.dp))
+    }
+    Row(
+      Modifier.weight(1F)
+        .fillMaxWidth()
+        .then(
+          if (onSelect != null) {
+            Modifier.barInput(bars.size, selected, onSelect, onScrub = { scrub = it })
+          } else {
+            Modifier
+          },
+        ),
+      horizontalArrangement = Arrangement.spacedBy(gap),
+      verticalAlignment = Alignment.Bottom,
+    ) {
+      bars.forEachIndexed { index, bar ->
+        val target = (bar / max).toFloat()
+        val height = remember(bars.size, index) { Animatable(if (animate) 0F else target) }
+        LaunchedEffect(height, target) {
+          if (height.value == 0F && animate) delay(index * 40L)
+          height.animateTo(
+            target,
+            spring(dampingRatio = Spring.DampingRatioLowBouncy, stiffness = Spring.StiffnessLow),
           )
         }
-        Spacer(Modifier.height(4.dp))
+        val alpha by animateFloatAsState(if (shown != null && shown != index) 0.35F else 1F)
+        Column(
+          Modifier.weight(1F).fillMaxHeight(),
+          horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+          Box(Modifier.weight(1F).fillMaxWidth(), contentAlignment = Alignment.BottomCenter) {
+            Box(
+              Modifier.fillMaxWidth()
+                .fillMaxHeight(height.value.coerceIn(0.04F, 1F))
+                .graphicsLayer { this.alpha = alpha }
+                .clip(MaterialTheme.shapes.extraSmall)
+                .background(
+                  if (bar > Duration.ZERO) color(index)
+                  else LocalContentColor.current.copy(alpha = 0.16F),
+                ),
+            )
+          }
+          Spacer(Modifier.height(4.dp))
+          Text(
+            text = labels[index],
+            style = MaterialTheme.typography.labelSmall,
+            color = LocalContentColor.current.copy(alpha = 0.8F),
+            maxLines = 1,
+            softWrap = false,
+            // a day like 29 is wider than the bar of a month
+            modifier = Modifier.wrapContentWidth(unbounded = true),
+          )
+        }
+      }
+    }
+  }
+}
+
+@Composable
+private fun Modifier.barInput(
+  count: Int,
+  selected: Int?,
+  onSelect: (Int?) -> Unit,
+  onScrub: (Int?) -> Unit,
+): Modifier {
+  val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+  val haptics = LocalHapticFeedback.current
+  val currentSelected by rememberUpdatedState(selected)
+  val currentOnSelect by rememberUpdatedState(onSelect)
+  val currentOnScrub by rememberUpdatedState(onScrub)
+  return pointerInput(count, rtl) {
+      detectTapGestures { offset ->
+        val index = barAt(offset.x, size.width, count, rtl)
+        currentOnSelect(index.takeIf { it != currentSelected })
+      }
+    }
+    .pointerInput(count, rtl) {
+      var scrubbed: Int? = null
+      fun scrubTo(x: Float) {
+        val index = barAt(x, size.width, count, rtl)
+        if (scrubbed != null && index != scrubbed) {
+          haptics.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
+        }
+        scrubbed = index
+        currentOnScrub(index)
+      }
+      detectHorizontalDragGestures(
+        onDragStart = { scrubTo(it.x) },
+        onDragEnd = {
+          scrubbed?.let(currentOnSelect)
+          scrubbed = null
+          currentOnScrub(null)
+        },
+        onDragCancel = {
+          scrubbed = null
+          currentOnScrub(null)
+        },
+      ) { change, _ ->
+        change.consume()
+        scrubTo(change.position.x)
+      }
+    }
+}
+
+private fun barAt(
+  x: Float,
+  width: Int,
+  count: Int,
+  rtl: Boolean,
+): Int {
+  val index = (x / width * count).toInt().coerceIn(0, count - 1)
+  return if (rtl) count - 1 - index else index
+}
+
+@Composable
+private fun BarTooltip(
+  text: String,
+  index: Int,
+  count: Int,
+  gap: Dp,
+  textColor: Color,
+) {
+  Layout(
+    content = {
+      Surface(
+        shape = MaterialTheme.shapes.small,
+        color = LocalContentColor.current,
+        contentColor = textColor,
+      ) {
         Text(
-          text = labels[index],
-          style = MaterialTheme.typography.labelSmall,
-          color = LocalContentColor.current.copy(alpha = 0.8F),
+          text = text,
+          style = MaterialTheme.typography.labelLarge,
           maxLines = 1,
-          softWrap = false,
-          // a day like 29 is wider than the bar of a month
-          modifier = Modifier.wrapContentWidth(unbounded = true),
+          modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
         )
       }
+    },
+    modifier = Modifier.fillMaxWidth().height(TooltipHeight),
+  ) { measurables, constraints ->
+    val tooltip = measurables.single().measure(constraints.copy(minWidth = 0, minHeight = 0))
+    val gapPx = gap.toPx()
+    val barWidth = (constraints.maxWidth - gapPx * (count - 1)) / count
+    val center = index * (barWidth + gapPx) + barWidth / 2
+    val x =
+      (center - tooltip.width / 2F)
+        .roundToInt()
+        .coerceIn(0, (constraints.maxWidth - tooltip.width).coerceAtLeast(0))
+    layout(constraints.maxWidth, constraints.maxHeight) {
+      tooltip.placeRelative(x, constraints.maxHeight - tooltip.height)
     }
   }
 }
@@ -731,6 +852,13 @@ private fun ListeningStatsMonthPreview() {
           weekStart = DayOfWeek.MONDAY,
           today = previewToday,
           selected = LocalDate.of(2026, 10, 14),
+        ),
+      selectedBar = 13,
+      selection =
+        BarSelectionViewState(
+          start = LocalDate.of(2026, 10, 14),
+          wholeMonth = false,
+          listened = 5.hours + 10.minutes,
           books =
             listOf(
               DayBookViewState(previewWeek.finished[1].book, 3.hours + 5.minutes),
@@ -813,6 +941,7 @@ private fun StatsPreview(viewState: ListeningStatsViewState) {
       onBookClick = {},
       onSupportClick = {},
       onDayClick = {},
+      onBarClick = {},
     )
   }
 }

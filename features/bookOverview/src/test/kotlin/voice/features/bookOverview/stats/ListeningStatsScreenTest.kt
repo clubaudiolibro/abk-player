@@ -25,7 +25,6 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
-import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -99,37 +98,55 @@ class ListeningStatsScreenTest {
   }
 
   @Test
-  fun `a week, swipe from left to right, the week before`() {
+  fun `a week, swipe from left to right, the week stays`() {
     var earlier = 0
     setContent(week.copy(canGoBack = true), onEarlierClick = { earlier++ })
 
     compose.onRoot().performTouchInput { swipeRight() }
 
-    assertEquals(expected = 1, actual = earlier)
+    assertEquals(expected = 0, actual = earlier)
   }
 
   @Test
-  fun `a week in a right-to-left language, swipe from right to left, the week before`() {
-    var earlier = 0
+  fun `a selected day with a book, open the screen, the day, its time and the book, tap it, the book opens`() {
+    var opened: BookId? = null
     setContent(
-      week.copy(canGoBack = true),
-      onEarlierClick = { earlier++ },
-      layoutDirection = LayoutDirection.Rtl,
+      week.copy(
+        finished = emptyList(),
+        selectedBar = 0,
+        selection =
+          BarSelectionViewState(
+            start = friday.minusDays(4),
+            wholeMonth = false,
+            listened = 2.hours,
+            books = listOf(DayBookViewState(dune, 2.hours)),
+          ),
+      ),
+      onBookClick = { opened = it },
     )
 
-    compose.onRoot().performTouchInput { swipeLeft() }
+    compose.onNodeWithText("Monday, November 16").performScrollTo().assertIsDisplayed()
+    compose.onNodeWithText("Dune").performScrollTo().performClick()
 
-    assertEquals(expected = 1, actual = earlier)
+    assertEquals(expected = dune.id, actual = opened)
   }
 
   @Test
-  fun `the week before, swipe from right to left, the week after`() {
-    var later = 0
-    setContent(week.copy(current = false, canGoForward = true), onLaterClick = { later++ })
+  fun `a selected day without listening, open the screen, no listening on this day`() {
+    setContent(
+      week.copy(
+        selectedBar = 1,
+        selection =
+          BarSelectionViewState(
+            start = friday.minusDays(3),
+            wholeMonth = false,
+            listened = Duration.ZERO,
+            books = emptyList(),
+          ),
+      ),
+    )
 
-    compose.onRoot().performTouchInput { swipeLeft() }
-
-    assertEquals(expected = 1, actual = later)
+    compose.onNodeWithText("No listening on this day").performScrollTo().assertIsDisplayed()
   }
 
   @Test
@@ -385,6 +402,7 @@ class ListeningStatsScreenTest {
             onBookClick = onBookClick,
             onSupportClick = {},
             onDayClick = {},
+            onBarClick = {},
           )
         }
       }

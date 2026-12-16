@@ -42,7 +42,7 @@ class ListeningStatsViewModel(
 
   private var kind by mutableStateOf(PeriodKind.Week)
   private var back by mutableIntStateOf(0)
-  private var selectedDay by mutableStateOf<LocalDate?>(null)
+  private var selectedBar by mutableStateOf<Int?>(null)
 
   init {
     reportPeriod()
@@ -151,9 +151,17 @@ class ListeningStatsViewModel(
           }
         },
       supporterBadge = supporter.badge,
+      selectedBar = selectedBar,
+      selection = selectedBar?.let { barSelection(period, it, stats.bars, sessions, ::book) },
       calendar =
         if (kind == PeriodKind.Month) {
-          calendar(period, stats.bars, sessions, selectedDay, today, weekStart, ::book)
+          CalendarViewState(
+            month = period.start,
+            days = stats.bars,
+            weekStart = weekStart,
+            today = today,
+            selected = selectedBar?.let { period.start.plusDays(it.toLong()) },
+          )
         } else {
           null
         },
@@ -164,22 +172,26 @@ class ListeningStatsViewModel(
     if (kind == this.kind) return
     this.kind = kind
     back = 0
-    selectedDay = null
+    selectedBar = null
     reportPeriod()
   }
 
   internal fun onEarlierClick() {
     back++
-    selectedDay = null
+    selectedBar = null
   }
 
   internal fun onLaterClick() {
     back--
-    selectedDay = null
+    selectedBar = null
+  }
+
+  internal fun onBarClick(index: Int?) {
+    selectedBar = index
   }
 
   internal fun onDayClick(day: LocalDate) {
-    selectedDay = day
+    selectedBar = (day.dayOfMonth - 1).takeIf { it != selectedBar }
   }
 
   internal fun onBookClick(id: BookId) {
@@ -220,6 +232,8 @@ internal data class ListeningStatsViewState(
   val pace: PaceViewState?,
   val finished: List<FinishedBookViewState>,
   val supporterBadge: SupporterBadge?,
+  val selectedBar: Int? = null,
+  val selection: BarSelectionViewState? = null,
   val calendar: CalendarViewState? = null,
 ) {
   val empty: Boolean
