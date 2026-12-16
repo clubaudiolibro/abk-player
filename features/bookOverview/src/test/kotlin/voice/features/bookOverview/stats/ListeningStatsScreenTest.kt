@@ -125,7 +125,7 @@ class ListeningStatsScreenTest {
       onBookClick = { opened = it },
     )
 
-    compose.onNodeWithText("Monday, November 16").assertIsDisplayed()
+    compose.onNodeWithText("Monday, November 16").performScrollTo().assertIsDisplayed()
     compose.onNodeWithText("Dune").performScrollTo().performClick()
 
     assertEquals(expected = dune.id, actual = opened)
