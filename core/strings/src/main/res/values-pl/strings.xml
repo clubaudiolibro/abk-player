@@ -499,6 +499,8 @@
     <string name="playback.action.pause">Wstrzymaj</string>
     <string name="playback.action.play">Odtwarzaj</string>
     <string name="playback.action.rewind">Przewiń do tyłu</string>
+    <string name="playback.ambient.book_progress">książki</string>
+    <string name="playback.ambient.title">Ekran nastrojowy</string>
     <string name="playback.battery_optimization.action">Wyłącz</string>
     <string name="playback.battery_optimization.rationale">Optymalizacja baterii może zatrzymać odtwarzanie w tle.</string>
     <string name="playback.book_progress.read">%1$s wysłuchane</string>

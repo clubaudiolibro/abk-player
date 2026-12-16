@@ -418,6 +418,8 @@
     <string name="playback.action.pause">暫停</string>
     <string name="playback.action.play">播放</string>
     <string name="playback.action.rewind">倒轉</string>
+    <string name="playback.ambient.book_progress">全書進度</string>
+    <string name="playback.ambient.title">氛圍螢幕</string>
     <string name="playback.battery_optimization.action">關閉</string>
     <string name="playback.battery_optimization.rationale">電池最佳化可能會讓背景播放停止。</string>
     <string name="playback.book_progress.read">已聽 %1$s</string>

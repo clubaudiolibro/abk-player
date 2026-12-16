@@ -445,6 +445,8 @@
     <string name="playback.action.pause">Duraklat</string>
     <string name="playback.action.play">Oynat</string>
     <string name="playback.action.rewind">Geri sar</string>
+    <string name="playback.ambient.book_progress">kitabın</string>
+    <string name="playback.ambient.title">Estetik ekran</string>
     <string name="playback.battery_optimization.action">Kapat</string>
     <string name="playback.battery_optimization.rationale">Pil optimizasyonu arka planda oynatmayı durdurabilir.</string>
     <string name="playback.book_progress.read">%1$s dinlendi</string>

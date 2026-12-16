@@ -445,6 +445,8 @@
     <string name="playback.action.pause">இடைநிறுத்து</string>
     <string name="playback.action.play">இயக்கு</string>
     <string name="playback.action.rewind">பின்னோக்கி</string>
+    <string name="playback.ambient.book_progress">புத்தகத்தில்</string>
+    <string name="playback.ambient.title">அழகியல் திரை</string>
     <string name="playback.battery_optimization.action">முடக்கு</string>
     <string name="playback.battery_optimization.rationale">பேட்டரி சேமிப்பு காரணமாகப் பின்னணியில் இயக்கம் நின்றுவிடக்கூடும்.</string>
     <string name="playback.book_progress.read">%1$s கேட்கப்பட்டது</string>

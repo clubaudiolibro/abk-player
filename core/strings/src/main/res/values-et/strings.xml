@@ -445,6 +445,8 @@
     <string name="playback.action.pause">Peata esitus</string>
     <string name="playback.action.play">Esita</string>
     <string name="playback.action.rewind">Keri tagasi</string>
+    <string name="playback.ambient.book_progress">raamatust</string>
+    <string name="playback.ambient.title">Meeleoluekraan</string>
     <string name="playback.battery_optimization.action">Lülita välja</string>
     <string name="playback.battery_optimization.rationale">Aku optimeerimine võib taasesituse taustal katkestada.</string>
     <string name="playback.book_progress.read">%1$s kuulatud</string>

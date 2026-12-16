@@ -472,6 +472,8 @@
     <string name="playback.action.pause">Pauză</string>
     <string name="playback.action.play">Redare</string>
     <string name="playback.action.rewind">Derulare înapoi</string>
+    <string name="playback.ambient.book_progress">din carte</string>
+    <string name="playback.ambient.title">Ecran estetic</string>
     <string name="playback.battery_optimization.action">Dezactivează</string>
     <string name="playback.battery_optimization.rationale">Optimizarea bateriei poate opri redarea în fundal.</string>
     <string name="playback.book_progress.read">%1$s ascultat</string>

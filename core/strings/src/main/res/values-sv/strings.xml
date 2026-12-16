@@ -445,6 +445,8 @@
     <string name="playback.action.pause">Pausa</string>
     <string name="playback.action.play">Spela</string>
     <string name="playback.action.rewind">Spola bakåt</string>
+    <string name="playback.ambient.book_progress">av boken</string>
+    <string name="playback.ambient.title">Stämningsskärm</string>
     <string name="playback.battery_optimization.action">Stäng av</string>
     <string name="playback.battery_optimization.rationale">Batterioptimering kan stoppa uppspelningen i bakgrunden.</string>
     <string name="playback.book_progress.read">%1$s lyssnat</string>

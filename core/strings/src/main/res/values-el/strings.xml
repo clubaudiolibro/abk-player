@@ -445,6 +445,8 @@
     <string name="playback.action.pause">Παύση</string>
     <string name="playback.action.play">Αναπαραγωγή</string>
     <string name="playback.action.rewind">Επαναφορά</string>
+    <string name="playback.ambient.book_progress">του βιβλίου</string>
+    <string name="playback.ambient.title">Αισθητική οθόνη</string>
     <string name="playback.battery_optimization.action">Απενεργοποίηση</string>
     <string name="playback.battery_optimization.rationale">Η βελτιστοποίηση μπαταρίας μπορεί να σταματήσει την αναπαραγωγή στο παρασκήνιο.</string>
     <string name="playback.book_progress.read">%1$s ακούστηκε</string>

@@ -73,6 +73,7 @@ internal fun BookPlayContent(
   onCloseClick: () -> Unit,
   onBookActionsClick: () -> Unit,
   onStatsClick: () -> Unit,
+  onAmbientClick: () -> Unit,
   onAuthorClick: (String) -> Unit,
   onJumpBack: (id: Long) -> Unit,
   onJumpBackExpire: (id: Long) -> Unit,
@@ -224,6 +225,7 @@ internal fun BookPlayContent(
           if (viewState.showPreviousNextButtons) {
             ChaptersButton(onClick = onCurrentChapterClick)
           }
+          AmbientButton(onClick = onAmbientClick)
           StatsButton(onClick = onStatsClick)
           BookActionsButton(onClick = onBookActionsClick)
         }

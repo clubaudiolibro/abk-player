@@ -472,6 +472,8 @@
     <string name="playback.action.pause">Pausar</string>
     <string name="playback.action.play">Reproducir</string>
     <string name="playback.action.rewind">Retroceder</string>
+    <string name="playback.ambient.book_progress">del libro</string>
+    <string name="playback.ambient.title">Pantalla estética</string>
     <string name="playback.battery_optimization.action">Desactivar</string>
     <string name="playback.battery_optimization.rationale">La optimización de batería puede detener la reproducción en segundo plano.</string>
     <string name="playback.book_progress.read">%1$s escuchado</string>

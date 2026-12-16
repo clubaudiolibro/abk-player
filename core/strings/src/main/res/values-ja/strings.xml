@@ -418,6 +418,8 @@
     <string name="playback.action.pause">一時停止</string>
     <string name="playback.action.play">再生</string>
     <string name="playback.action.rewind">巻き戻し</string>
+    <string name="playback.ambient.book_progress">（本全体）</string>
+    <string name="playback.ambient.title">アンビエント画面</string>
     <string name="playback.battery_optimization.action">オフにする</string>
     <string name="playback.battery_optimization.rationale">バッテリーの最適化により、バックグラウンドでの再生が停止することがあります。</string>
     <string name="playback.book_progress.read">%1$s 聴取済み</string>

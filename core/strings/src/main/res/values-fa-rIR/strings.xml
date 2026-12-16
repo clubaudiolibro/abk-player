@@ -445,6 +445,8 @@
     <string name="playback.action.pause">توقف</string>
     <string name="playback.action.play">پخش</string>
     <string name="playback.action.rewind">عقب بردن</string>
+    <string name="playback.ambient.book_progress">از کتاب</string>
+    <string name="playback.ambient.title">صفحهٔ زیبا</string>
     <string name="playback.battery_optimization.action">خاموش کردن</string>
     <string name="playback.battery_optimization.rationale">بهینه‌سازی مصرف باتری ممکن است پخش را در پس‌زمینه متوقف کند.</string>
     <string name="playback.book_progress.read">%1$s شنیده‌شده</string>

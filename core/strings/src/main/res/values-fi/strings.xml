@@ -445,6 +445,8 @@
     <string name="playback.action.pause">Tauko</string>
     <string name="playback.action.play">Toisto</string>
     <string name="playback.action.rewind">Takaisinkelaus</string>
+    <string name="playback.ambient.book_progress">kirjasta</string>
+    <string name="playback.ambient.title">Tunnelmanäyttö</string>
     <string name="playback.battery_optimization.action">Poista käytöstä</string>
     <string name="playback.battery_optimization.rationale">Akun optimointi voi pysäyttää toiston taustalla.</string>
     <string name="playback.book_progress.read">%1$s kuunneltu</string>
