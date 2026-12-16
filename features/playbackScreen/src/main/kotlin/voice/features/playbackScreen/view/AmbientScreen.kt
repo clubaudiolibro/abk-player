@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -35,8 +34,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
@@ -54,6 +55,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import androidx.core.graphics.ColorUtils
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -64,15 +66,13 @@ import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.delay
 import voice.core.strings.R
-import voice.core.ui.AuroraBackground
 import voice.core.ui.R as UiR
-import voice.core.ui.VoiceBlue
-import voice.core.ui.coverColorScheme
 import voice.core.ui.formatTime
 import voice.core.ui.rememberCoverSeedColor
 import voice.core.ui.rememberFullSizeCoverRequest
 import voice.features.playbackScreen.BookPlayViewState
 
+private val Scrim = Color(0xFF060514)
 private const val DIM_ALPHA = 0.35F
 private const val MAX_SHIFT_DP = 6
 
@@ -103,69 +103,67 @@ internal fun AmbientScreen(
   }
   val density = LocalDensity.current
 
-  val seed = rememberCoverSeedColor(viewState.cover) ?: VoiceBlue
-  val colors = remember(seed) { coverColorScheme(seed, dark = true) }
-  val clock by rememberWaveClock(slow = dimmed)
-  val sparkleAlpha by animateFloatAsState(if (dimmed) 0F else 1F, tween(3000), label = "sparkles")
+  val background = rememberCoverSeedColor(viewState.cover)?.let(::darkTone) ?: Scrim
 
-  MaterialTheme(colorScheme = colors) {
-    Box(
-      modifier =
-        Modifier.fillMaxSize().background(colors.surface).pointerInput(onDismiss) {
-          awaitEachGesture {
-            awaitFirstDown().consume()
-            do {
-              val event = awaitPointerEvent()
-              event.changes.forEach { it.consume() }
-            } while (event.changes.any { it.pressed })
-            onDismiss()
-          }
-        },
-    ) {
-      AuroraBackground(clock = { clock }, showStars = false, modifier = Modifier.fillMaxSize())
-      Column(Modifier.fillMaxSize()) {
+  Box(
+    modifier =
+      Modifier.fillMaxSize().background(background).pointerInput(onDismiss) {
+        awaitEachGesture {
+          awaitFirstDown().consume()
+          do {
+            val event = awaitPointerEvent()
+            event.changes.forEach { it.consume() }
+          } while (event.changes.any { it.pressed })
+          onDismiss()
+        }
+      },
+  ) {
+    Column(Modifier.fillMaxSize()) {
+      Box(Modifier.fillMaxWidth().aspectRatio(1F)) {
         AsyncImage(
           model = rememberFullSizeCoverRequest(viewState.cover),
           contentDescription = null,
           contentScale = ContentScale.Crop,
           error = painterResource(UiR.drawable.album_art),
-          modifier = Modifier.fillMaxWidth().aspectRatio(1F).waveEdge { clock },
+          modifier = Modifier.fillMaxSize(),
         )
-        Column(
-          Modifier.weight(1F)
-            .fillMaxWidth()
-            .windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal))
-            .padding(start = 30.dp, end = 30.dp, top = 24.dp, bottom = 48.dp)
-            .graphicsLayer {
-              translationX = with(density) { shiftX.dp.toPx() }
-              translationY = with(density) { shiftY.dp.toPx() }
-            },
-        ) {
-          AmbientTitle(viewState)
-          Spacer(Modifier.weight(1F).heightIn(min = 16.dp))
-          AmbientProgress(viewState, accent = colors.primary)
-        }
+        Box(
+          Modifier.fillMaxSize()
+            .background(
+              Brush.verticalGradient(0.68F to Color.Transparent, 1F to background),
+            ),
+        )
       }
-      AmbientWaves(
-        clock = { clock },
-        crest = colors.primary,
-        waveColors =
-          listOf(
-            colors.primary.copy(alpha = 0.16F),
-            colors.secondary.copy(alpha = 0.2F),
-            colors.tertiary.copy(alpha = 0.12F),
-          ),
-        sparkleAlpha = { sparkleAlpha },
-        modifier = Modifier.fillMaxSize(),
-      )
-      ChapterLine(
-        progress = chapterProgress(viewState),
-        accent = colors.primary,
-        modifier = Modifier.align(Alignment.BottomStart),
-      )
-      Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = dim)))
+      Column(
+        Modifier.weight(1F)
+          .fillMaxWidth()
+          .windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal))
+          .padding(start = 30.dp, end = 30.dp, top = 24.dp, bottom = 48.dp)
+          .graphicsLayer {
+            translationX = with(density) { shiftX.dp.toPx() }
+            translationY = with(density) { shiftY.dp.toPx() }
+          },
+      ) {
+        AmbientTitle(viewState)
+        Spacer(Modifier.weight(1F).heightIn(min = 16.dp))
+        AmbientProgress(viewState)
+      }
     }
+    ChapterLine(
+      progress = chapterProgress(viewState),
+      modifier = Modifier.align(Alignment.BottomStart),
+    )
+    Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = dim)))
   }
+}
+
+/** The cover's main color, dark enough for white text on top. */
+private fun darkTone(seed: Color): Color {
+  val hsl = FloatArray(3)
+  ColorUtils.colorToHSL(seed.toArgb(), hsl)
+  hsl[1] = hsl[1].coerceAtMost(0.5F)
+  hsl[2] = 0.12F
+  return Color(ColorUtils.HSLToColor(hsl))
 }
 
 @Composable
@@ -210,7 +208,6 @@ private fun AmbientTitle(
 @Composable
 private fun AmbientProgress(
   viewState: BookPlayViewState,
-  accent: Color,
   modifier: Modifier = Modifier,
 ) {
   val listened =
@@ -253,7 +250,7 @@ private fun AmbientProgress(
       text =
         buildAnnotatedString {
           append(percent.take(wholeEnd))
-          withStyle(SpanStyle(fontSize = 40.sp, color = accent)) {
+          withStyle(SpanStyle(fontSize = 40.sp, color = Color.White.copy(alpha = 0.7F))) {
             append(percent.drop(wholeEnd))
           }
         },
@@ -278,11 +275,10 @@ private fun AmbientProgress(
 @Composable
 private fun ChapterLine(
   progress: Float,
-  accent: Color,
   modifier: Modifier = Modifier,
 ) {
   Box(modifier.fillMaxWidth().height(4.dp).background(Color.White.copy(alpha = 0.18F))) {
-    Box(Modifier.fillMaxWidth(progress).height(4.dp).background(accent))
+    Box(Modifier.fillMaxWidth(progress).height(4.dp).background(Color.White))
   }
 }
 
