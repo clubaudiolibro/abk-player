@@ -130,6 +130,14 @@ private fun NotesScreen(
             )
           },
           actions = {
+            if (!showQuotes && state.undoState.canUndo) {
+              IconButton(onClick = { state.undoState.undo() }) {
+                Icon(
+                  painterResource(UiR.drawable.ic_undo),
+                  contentDescription = stringResource(StringsR.string.common_action_undo),
+                )
+              }
+            }
             // switches between the free notes and the checklist of quotes
             IconButton(onClick = { showQuotes = !showQuotes }) {
               Icon(
