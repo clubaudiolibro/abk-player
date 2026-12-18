@@ -519,6 +519,9 @@
     <string name="settings.appearance.color_scheme.lavender">Lavanta</string>
     <string name="settings.appearance.ambient_cover_colors.summary">Estetik ekran kitap kapağının renklerini alır. Kapalıyken uygulamanın renklerini kullanır.</string>
     <string name="settings.appearance.ambient_cover_colors.title">Estetik ekranda kapak renkleri</string>
+    <string name="settings.appearance.ambient_style.title">Estetik ekran stili</string>
+    <string name="settings.appearance.ambient_style.wave">Dalga</string>
+    <string name="settings.appearance.ambient_style.nebula">Bulutsu</string>
     <string name="settings.appearance.cover_colors.summary">Oynatıcı ve widget\'lar kitabın kapak renklerini alır.</string>
     <string name="settings.appearance.cover_colors.title">Kapak renkleri</string>
     <string name="settings.appearance.color_scheme.sunset">Gün batımı</string>

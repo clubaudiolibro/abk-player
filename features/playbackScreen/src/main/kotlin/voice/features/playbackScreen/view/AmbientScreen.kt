@@ -65,14 +65,16 @@ import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.delay
 import voice.core.strings.R
 import voice.core.ui.AmbientCoverTheme
+import voice.core.ui.AmbientStyle
 import voice.core.ui.AuroraBackground
+import voice.core.ui.LocalAmbientStyle
 import voice.core.ui.R as UiR
 import voice.core.ui.formatTime
 import voice.core.ui.rememberFullSizeCoverRequest
 import voice.features.playbackScreen.BookPlayViewState
 
-private const val DIM_ALPHA = 0.35F
-private const val MAX_SHIFT_DP = 6
+internal const val DIM_ALPHA = 0.35F
+internal const val MAX_SHIFT_DP = 6
 
 @Composable
 internal fun AmbientScreen(
@@ -81,7 +83,17 @@ internal fun AmbientScreen(
 ) {
   BackHandler(onBack = onDismiss)
   KeepScreenOnImmersive()
+  when (LocalAmbientStyle.current) {
+    AmbientStyle.Wave -> WaveAmbient(viewState, onDismiss)
+    AmbientStyle.Nebula -> NebulaAmbient(viewState, onDismiss)
+  }
+}
 
+@Composable
+private fun WaveAmbient(
+  viewState: BookPlayViewState,
+  onDismiss: () -> Unit,
+) {
   var dimmed by remember { mutableStateOf(false) }
   LaunchedEffect(Unit) {
     delay(15.seconds)
@@ -107,17 +119,7 @@ internal fun AmbientScreen(
   AmbientCoverTheme(cover = viewState.cover) {
     val colors = MaterialTheme.colorScheme
     Box(
-      modifier =
-        Modifier.fillMaxSize().background(colors.surface).pointerInput(onDismiss) {
-          awaitEachGesture {
-            awaitFirstDown().consume()
-            do {
-              val event = awaitPointerEvent()
-              event.changes.forEach { it.consume() }
-            } while (event.changes.any { it.pressed })
-            onDismiss()
-          }
-        },
+      modifier = Modifier.fillMaxSize().background(colors.surface).dismissOnTap(onDismiss),
     ) {
       AuroraBackground(clock = { clock }, showStars = false, modifier = Modifier.fillMaxSize())
       Column(Modifier.fillMaxSize()) {
@@ -290,6 +292,19 @@ private fun ChapterLine(
 
 private fun chapterProgress(viewState: BookPlayViewState): Float =
   (viewState.playedTime / viewState.duration).toFloat().coerceIn(0F, 1F)
+
+/** Any tap, also the end of a swipe, calls [onDismiss]; nothing below gets the touches. */
+internal fun Modifier.dismissOnTap(onDismiss: () -> Unit): Modifier =
+  pointerInput(onDismiss) {
+    awaitEachGesture {
+      awaitFirstDown().consume()
+      do {
+        val event = awaitPointerEvent()
+        event.changes.forEach { it.consume() }
+      } while (event.changes.any { it.pressed })
+      onDismiss()
+    }
+  }
 
 @Composable
 private fun KeepScreenOnImmersive() {

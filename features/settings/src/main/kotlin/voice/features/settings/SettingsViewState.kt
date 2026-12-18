@@ -7,6 +7,7 @@ import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 import voice.core.data.supporter.SupporterBadge
 import voice.core.playback.PlayerToolbarAction
+import voice.core.ui.AmbientStyle
 import voice.core.ui.ThemeColorScheme
 import voice.core.ui.ThemeMode
 
@@ -16,6 +17,7 @@ data class SettingsViewState(
   val pureBlack: Boolean,
   val coverColors: Boolean,
   val ambientCoverColors: Boolean,
+  val ambientStyle: AmbientStyle,
   val dynamicColorAvailable: Boolean,
   val seekTime: Duration,
   val longSeekTime: Duration,
@@ -48,6 +50,7 @@ data class SettingsViewState(
         pureBlack = false,
         coverColors = true,
         ambientCoverColors = true,
+        ambientStyle = AmbientStyle.Wave,
         dynamicColorAvailable = true,
         seekTime = 20.seconds,
         longSeekTime = 1.minutes,

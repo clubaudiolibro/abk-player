@@ -19,6 +19,8 @@ interface SettingsListener {
 
   fun toggleAmbientCoverColors()
 
+  fun setAmbientStyle(style: AmbientStyle)
+
   fun setUseGrid(useGrid: Boolean)
 
   fun seekAmountChanged(amount: Duration)
@@ -77,6 +79,8 @@ interface SettingsListener {
         override fun toggleCoverColors() {}
 
         override fun toggleAmbientCoverColors() {}
+
+        override fun setAmbientStyle(style: AmbientStyle) {}
 
         override fun setUseGrid(useGrid: Boolean) {}
 

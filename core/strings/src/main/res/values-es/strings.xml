@@ -550,6 +550,9 @@
     <string name="settings.appearance.color_scheme.lavender">Lavanda</string>
     <string name="settings.appearance.ambient_cover_colors.summary">La pantalla estética toma los colores de la portada. Desactivado, usa los colores de la app.</string>
     <string name="settings.appearance.ambient_cover_colors.title">Colores de la portada en la pantalla estética</string>
+    <string name="settings.appearance.ambient_style.title">Estilo de la pantalla estética</string>
+    <string name="settings.appearance.ambient_style.wave">Onda</string>
+    <string name="settings.appearance.ambient_style.nebula">Nebulosa</string>
     <string name="settings.appearance.cover_colors.summary">El reproductor y los widgets toman los colores de la portada del libro.</string>
     <string name="settings.appearance.cover_colors.title">Colores de la portada</string>
     <string name="settings.appearance.color_scheme.sunset">Atardecer</string>

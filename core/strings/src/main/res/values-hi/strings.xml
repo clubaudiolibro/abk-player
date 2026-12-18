@@ -524,6 +524,9 @@
     <string name="settings.appearance.color_scheme.lavender">लैवेंडर</string>
     <string name="settings.appearance.ambient_cover_colors.summary">सौंदर्य स्क्रीन किताब के कवर के रंग लेती है। बंद होने पर ऐप के रंग इस्तेमाल होते हैं।</string>
     <string name="settings.appearance.ambient_cover_colors.title">सौंदर्य स्क्रीन पर कवर के रंग</string>
+    <string name="settings.appearance.ambient_style.title">सौंदर्य स्क्रीन की शैली</string>
+    <string name="settings.appearance.ambient_style.wave">लहर</string>
+    <string name="settings.appearance.ambient_style.nebula">नीहारिका</string>
     <string name="settings.appearance.cover_colors.summary">प्लेयर और विजेट पुस्तक के कवर के रंग अपना लेते हैं।</string>
     <string name="settings.appearance.cover_colors.title">कवर के रंग</string>
     <string name="settings.appearance.pure_black.summary">डार्क थीम में OLED स्क्रीन पर बैटरी बचाता है।</string>

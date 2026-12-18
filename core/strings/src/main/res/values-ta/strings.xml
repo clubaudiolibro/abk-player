@@ -519,6 +519,9 @@
     <string name="settings.appearance.color_scheme.lavender">லாவெண்டர்</string>
     <string name="settings.appearance.ambient_cover_colors.summary">அழகியல் திரை புத்தக அட்டையின் நிறங்களை எடுக்கும். அணைத்தால் செயலியின் நிறங்களைப் பயன்படுத்தும்.</string>
     <string name="settings.appearance.ambient_cover_colors.title">அழகியல் திரையில் அட்டைப்பட நிறங்கள்</string>
+    <string name="settings.appearance.ambient_style.title">அழகியல் திரையின் பாணி</string>
+    <string name="settings.appearance.ambient_style.wave">அலை</string>
+    <string name="settings.appearance.ambient_style.nebula">நெபுலா</string>
     <string name="settings.appearance.cover_colors.summary">பிளேயரும் விட்ஜெட்டுகளும் புத்தகத்தின் அட்டைப்பட நிறங்களைப் பெறும்.</string>
     <string name="settings.appearance.cover_colors.title">அட்டைப்பட நிறங்கள்</string>
     <string name="settings.appearance.color_scheme.sunset">சூரிய அஸ்தமனம்</string>

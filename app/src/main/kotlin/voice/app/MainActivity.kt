@@ -42,9 +42,12 @@ import voice.core.common.rootGraphAs
 import voice.core.logging.api.Logger
 import voice.core.playback.KeepScreenOnStore
 import voice.core.ui.AmbientCoverColorsStore
+import voice.core.ui.AmbientStyle
+import voice.core.ui.AmbientStyleStore
 import voice.core.ui.CoverColorsStore
 import voice.core.ui.CoverSeedColors
 import voice.core.ui.LocalAmbientCoverSeedColors
+import voice.core.ui.LocalAmbientStyle
 import voice.core.ui.LocalCoverSeedColors
 import voice.core.ui.LocalPlayerDrag
 import voice.core.ui.LocalSharedTransitionScope
@@ -87,6 +90,8 @@ class MainActivity : AppCompatActivity() {
   @Inject private lateinit var coverColorsStore: CoverColorsStore
 
   @Inject private lateinit var ambientCoverColorsStore: AmbientCoverColorsStore
+
+  @Inject private lateinit var ambientStyleStore: AmbientStyleStore
 
   @Inject private lateinit var coverSeedColors: CoverSeedColors
 
@@ -134,6 +139,8 @@ class MainActivity : AppCompatActivity() {
         return@setContent
       }
       SideEffect { contentComposed = true }
+      // only read when the ambient screen opens, so it needn't hold the splash screen
+      val ambientStyle = ambientStyleStore.data.collectAsState(initial = AmbientStyle.Wave).value
       // the flag only holds while the app is in front
       val keepScreenOn = keepScreenOnStore.data.collectAsState(initial = false).value
       LaunchedEffect(keepScreenOn) {
@@ -163,6 +170,7 @@ class MainActivity : AppCompatActivity() {
             LocalSharesSeriesCovers provides ::sharesSeriesCovers,
             LocalCoverSeedColors provides coverSeedColors.takeIf { coverColors },
             LocalAmbientCoverSeedColors provides coverSeedColors.takeIf { ambientCoverColors },
+            LocalAmbientStyle provides ambientStyle,
             LocalSplashScreenHolds provides splashScreenHolds,
             LocalPlayerDrag provides playerDrag,
           ) {

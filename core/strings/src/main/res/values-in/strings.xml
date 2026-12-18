@@ -488,6 +488,9 @@
     <string name="settings.appearance.color_scheme.lavender">Lavender</string>
     <string name="settings.appearance.ambient_cover_colors.summary">Layar estetis memakai warna sampul buku. Jika nonaktif, memakai warna aplikasi.</string>
     <string name="settings.appearance.ambient_cover_colors.title">Warna sampul di layar estetis</string>
+    <string name="settings.appearance.ambient_style.title">Gaya layar estetis</string>
+    <string name="settings.appearance.ambient_style.wave">Gelombang</string>
+    <string name="settings.appearance.ambient_style.nebula">Nebula</string>
     <string name="settings.appearance.cover_colors.summary">Pemutar dan widget mengikuti warna sampul buku.</string>
     <string name="settings.appearance.cover_colors.title">Warna sampul</string>
     <string name="settings.appearance.color_scheme.sunset">Senja</string>

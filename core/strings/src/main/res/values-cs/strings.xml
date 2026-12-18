@@ -581,6 +581,9 @@
     <string name="settings.appearance.color_scheme.lavender">Levandule</string>
     <string name="settings.appearance.ambient_cover_colors.summary">Estetická obrazovka přebírá barvy obalu knihy. Když je vypnuto, použije barvy aplikace.</string>
     <string name="settings.appearance.ambient_cover_colors.title">Barvy obalu na estetické obrazovce</string>
+    <string name="settings.appearance.ambient_style.title">Styl estetické obrazovky</string>
+    <string name="settings.appearance.ambient_style.wave">Vlna</string>
+    <string name="settings.appearance.ambient_style.nebula">Mlhovina</string>
     <string name="settings.appearance.cover_colors.summary">Přehrávač a widgety převezmou barvy z obalu knihy.</string>
     <string name="settings.appearance.cover_colors.title">Barvy obalu</string>
     <string name="settings.appearance.color_scheme.sunset">Západ slunce</string>
