@@ -58,6 +58,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
 import androidx.graphics.shapes.Morph
 import voice.core.strings.R as StringsR
+import voice.core.ui.AmbientStyle
 import voice.core.ui.MorphShape
 import voice.core.ui.R as UiR
 import voice.core.ui.ShapedIcon
@@ -72,12 +73,14 @@ internal fun AppearanceSection(
   pureBlack: Boolean,
   coverColors: Boolean,
   ambientCoverColors: Boolean,
+  ambientStyle: AmbientStyle,
   dynamicColorAvailable: Boolean,
   onThemeModeSelect: (ThemeMode) -> Unit,
   onThemeColorSchemeSelect: (ThemeColorScheme) -> Unit,
   onPureBlackToggle: () -> Unit,
   onCoverColorsToggle: () -> Unit,
   onAmbientCoverColorsToggle: () -> Unit,
+  onAmbientStyleSelect: (AmbientStyle) -> Unit,
   modifier: Modifier = Modifier,
 ) {
   // a stored dynamic scheme falls back to Voice blue where it's not supported, so that's what shows
@@ -178,9 +181,27 @@ internal fun AppearanceSection(
           Text(stringResource(StringsR.string.settings_appearance_ambient_cover_colors_summary))
         },
       )
+      Spacer(Modifier.height(12.dp))
+      SectionLabel(stringResource(StringsR.string.settings_appearance_ambient_style_title))
+      IslandChoices(
+        options = AmbientStyle.entries.map { it.label() },
+        selectedIndex = AmbientStyle.entries.indexOf(ambientStyle),
+        onSelect = { onAmbientStyleSelect(AmbientStyle.entries[it]) },
+        checkedContainerColor = MaterialTheme.colorScheme.primary,
+        checkedContentColor = MaterialTheme.colorScheme.onPrimary,
+      )
     }
   }
 }
+
+@Composable
+private fun AmbientStyle.label(): String =
+  stringResource(
+    when (this) {
+      AmbientStyle.Wave -> StringsR.string.settings_appearance_ambient_style_wave
+      AmbientStyle.Nebula -> StringsR.string.settings_appearance_ambient_style_nebula
+    },
+  )
 
 @Composable
 private fun SectionLabel(text: String) {

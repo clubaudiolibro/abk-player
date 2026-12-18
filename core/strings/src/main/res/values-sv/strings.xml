@@ -519,6 +519,9 @@
     <string name="settings.appearance.color_scheme.lavender">Lavendel</string>
     <string name="settings.appearance.ambient_cover_colors.summary">Stämningsskärmen tar färgerna från bokens omslag. Av: den använder appens färger.</string>
     <string name="settings.appearance.ambient_cover_colors.title">Omslagsfärger på stämningsskärmen</string>
+    <string name="settings.appearance.ambient_style.title">Stämningsskärmens stil</string>
+    <string name="settings.appearance.ambient_style.wave">Våg</string>
+    <string name="settings.appearance.ambient_style.nebula">Nebulosa</string>
     <string name="settings.appearance.cover_colors.summary">Spelaren och widgetarna får färgerna från bokens omslag.</string>
     <string name="settings.appearance.cover_colors.title">Omslagsfärger</string>
     <string name="settings.appearance.color_scheme.sunset">Solnedgång</string>

@@ -12,6 +12,7 @@ import kotlin.test.assertEquals
 import org.junit.Rule
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
+import voice.core.ui.AmbientStyle
 import voice.core.ui.ThemeColorScheme
 import voice.core.ui.ThemeMode
 import voice.core.ui.VoiceTheme
@@ -34,12 +35,14 @@ class AppearanceSectionTest {
           pureBlack = false,
           coverColors = false,
           ambientCoverColors = true,
+          ambientStyle = AmbientStyle.Wave,
           dynamicColorAvailable = true,
           onThemeModeSelect = {},
           onThemeColorSchemeSelect = {},
           onPureBlackToggle = {},
           onCoverColorsToggle = {},
           onAmbientCoverColorsToggle = {},
+          onAmbientStyleSelect = {},
         )
       }
     }

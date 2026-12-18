@@ -550,6 +550,9 @@
     <string name="settings.appearance.color_scheme.lavender">לבנדר</string>
     <string name="settings.appearance.ambient_cover_colors.summary">מסך האווירה מקבל את צבעי עטיפת הספר. כשהאפשרות כבויה, הוא משתמש בצבעי האפליקציה.</string>
     <string name="settings.appearance.ambient_cover_colors.title">צבעי העטיפה במסך האווירה</string>
+    <string name="settings.appearance.ambient_style.title">סגנון מסך האווירה</string>
+    <string name="settings.appearance.ambient_style.wave">גל</string>
+    <string name="settings.appearance.ambient_style.nebula">ערפילית</string>
     <string name="settings.appearance.cover_colors.summary">הנגן והווידג׳טים מקבלים את הצבעים של עטיפת הספר.</string>
     <string name="settings.appearance.cover_colors.title">צבעי העטיפה</string>
     <string name="settings.appearance.color_scheme.sunset">שקיעה</string>

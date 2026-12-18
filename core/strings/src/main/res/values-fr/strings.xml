@@ -550,6 +550,9 @@
     <string name="settings.appearance.color_scheme.lavender">Lavande</string>
     <string name="settings.appearance.ambient_cover_colors.summary">L’écran d’ambiance prend les couleurs de la couverture. Désactivé, il utilise les couleurs de l’app.</string>
     <string name="settings.appearance.ambient_cover_colors.title">Couleurs de la couverture sur l’écran d’ambiance</string>
+    <string name="settings.appearance.ambient_style.title">Style de l’écran d’ambiance</string>
+    <string name="settings.appearance.ambient_style.wave">Vague</string>
+    <string name="settings.appearance.ambient_style.nebula">Nébuleuse</string>
     <string name="settings.appearance.cover_colors.summary">Le lecteur et les widgets prennent les couleurs de la couverture du livre.</string>
     <string name="settings.appearance.cover_colors.title">Couleurs de la couverture</string>
     <string name="settings.appearance.color_scheme.sunset">Coucher de soleil</string>

@@ -519,6 +519,9 @@
     <string name="settings.appearance.color_scheme.lavender">Lavendel</string>
     <string name="settings.appearance.ambient_cover_colors.summary">Het sfeerscherm neemt de kleuren van het boekomslag over. Uit: het gebruikt de kleuren van de app.</string>
     <string name="settings.appearance.ambient_cover_colors.title">Omslagkleuren op het sfeerscherm</string>
+    <string name="settings.appearance.ambient_style.title">Stijl van het sfeerscherm</string>
+    <string name="settings.appearance.ambient_style.wave">Golf</string>
+    <string name="settings.appearance.ambient_style.nebula">Nevel</string>
     <string name="settings.appearance.cover_colors.summary">De speler en widgets nemen de kleuren van het boekomslag over.</string>
     <string name="settings.appearance.cover_colors.title">Omslagkleuren</string>
     <string name="settings.appearance.color_scheme.sunset">Zonsondergang</string>

@@ -524,6 +524,9 @@
     <string name="settings.appearance.color_scheme.lavender">Лаванда</string>
     <string name="settings.appearance.ambient_cover_colors.summary">Естетскиот екран ги зема боите од корицата. Кога е исклучено, ги користи боите на апликацијата.</string>
     <string name="settings.appearance.ambient_cover_colors.title">Бои од корицата на естетскиот екран</string>
+    <string name="settings.appearance.ambient_style.title">Стил на естетскиот екран</string>
+    <string name="settings.appearance.ambient_style.wave">Бран</string>
+    <string name="settings.appearance.ambient_style.nebula">Маглина</string>
     <string name="settings.appearance.cover_colors.summary">Плеерот и виџетите ги добиваат боите од корицата на книгата.</string>
     <string name="settings.appearance.cover_colors.title">Бои од корицата</string>
     <string name="settings.appearance.pure_black.summary">Штеди батерија на OLED екрани во темната тема.</string>

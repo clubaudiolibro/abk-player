@@ -905,6 +905,12 @@
     <string name="settings.appearance.ambient_cover_colors.summary">The ambient screen takes on the colors of the book\'s cover. Off, it uses the app\'s color scheme.</string>
     <!-- Title of the switch for the cover colors on the ambient screen, below the switch for the player. -->
     <string name="settings.appearance.ambient_cover_colors.title">Cover colors on the ambient screen</string>
+    <!-- Label above the choice of how the ambient screen (the full-screen view with the cover and the progress that stays on) looks. -->
+    <string name="settings.appearance.ambient_style.title">Ambient screen style</string>
+    <!-- Ambient screen style: the cover on top with animated waves below it. One short word. -->
+    <string name="settings.appearance.ambient_style.wave">Wave</string>
+    <!-- Ambient screen style: the cover as a slowly turning disc in a dark nebula, with a star for each chapter around it. One short word. -->
+    <string name="settings.appearance.ambient_style.nebula">Nebula</string>
     <!-- Description of the switch that lets the player, the book sheets, the bookmarks, the Continue listening card and the widgets take their colors from the book's cover instead of the color scheme. -->
     <string name="settings.appearance.cover_colors.summary">The player and widgets take on the colors of the book\'s cover.</string>
     <!-- Title of the switch that lets the player, the book sheets, the bookmarks, the Continue listening card and the widgets take their colors from the book's cover instead of the color scheme. -->

@@ -43,6 +43,8 @@ import voice.core.playback.effectiveHiddenToolbarActions
 import voice.core.playback.orderedToolbarActions
 import voice.core.sleeptimer.SleepTimerPreferenceStore
 import voice.core.ui.AmbientCoverColorsStore
+import voice.core.ui.AmbientStyle
+import voice.core.ui.AmbientStyleStore
 import voice.core.ui.CoverColorsStore
 import voice.core.ui.DynamicColorAvailability
 import voice.core.ui.GridCount
@@ -64,6 +66,7 @@ class SettingsViewModel(
   private val pureBlackStore: PureBlackStore,
   private val coverColorsStore: CoverColorsStore,
   private val ambientCoverColorsStore: AmbientCoverColorsStore,
+  private val ambientStyleStore: AmbientStyleStore,
   private val autoRewindAmountStore: AutoRewindAmountStore,
   private val seekTimeStore: SeekTimeStore,
   private val longSeekTimeStore: LongSeekTimeStore,
@@ -113,6 +116,7 @@ class SettingsViewModel(
     }
       .collectAsState(initial = null)
       .value
+    val ambientStyle = remember { ambientStyleStore.data }.collectAsState(initial = null).value
     val autoRewindAmount = remember {
       autoRewindAmountStore.data
     }
@@ -191,6 +195,7 @@ class SettingsViewModel(
         pureBlack == null ||
         coverColors == null ||
         ambientCoverColors == null ||
+        ambientStyle == null ||
         autoRewindAmount == null ||
         seekTime == null ||
         longSeekTime == null ||
@@ -216,6 +221,7 @@ class SettingsViewModel(
       pureBlack = pureBlack,
       coverColors = coverColors,
       ambientCoverColors = ambientCoverColors,
+      ambientStyle = ambientStyle,
       dynamicColorAvailable = dynamicColorAvailable,
       seekTime = seekTime,
       longSeekTime = longSeekTime,
@@ -308,6 +314,12 @@ class SettingsViewModel(
   override fun toggleAmbientCoverColors() {
     mainScope.launch {
       ambientCoverColorsStore.updateData { !it }
+    }
+  }
+
+  override fun setAmbientStyle(style: AmbientStyle) {
+    mainScope.launch {
+      ambientStyleStore.updateData { style }
     }
   }
 

@@ -3,6 +3,7 @@ package voice.features.settings
 import java.time.LocalTime
 import kotlin.time.Duration
 import voice.core.playback.PlayerToolbarAction
+import voice.core.ui.AmbientStyle
 import voice.core.ui.ThemeColorScheme
 import voice.core.ui.ThemeMode
 
@@ -18,6 +19,8 @@ interface SettingsListener {
   fun toggleCoverColors()
 
   fun toggleAmbientCoverColors()
+
+  fun setAmbientStyle(style: AmbientStyle)
 
   fun setUseGrid(useGrid: Boolean)
 
@@ -77,6 +80,8 @@ interface SettingsListener {
         override fun toggleCoverColors() {}
 
         override fun toggleAmbientCoverColors() {}
+
+        override fun setAmbientStyle(style: AmbientStyle) {}
 
         override fun setUseGrid(useGrid: Boolean) {}
 
