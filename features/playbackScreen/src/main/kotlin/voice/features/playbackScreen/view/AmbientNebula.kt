@@ -28,7 +28,6 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
@@ -105,7 +104,7 @@ internal fun NebulaAmbient(
     dimmed = true
   }
   val dim by animateFloatAsState(if (dimmed) DIM_ALPHA else 0F, tween(3000), label = "nebulaDim")
-  val clock by rememberNebulaClock(slow = dimmed)
+  val clock by rememberNebulaClock()
 
   // moves the text a little now and then, so OLED screens don't burn it in
   var shiftX by remember { mutableFloatStateOf(0F) }
@@ -172,15 +171,13 @@ private fun NebulaContent(
   }
 }
 
-/** Seconds since the screen opened. When [slow], it draws about ten frames a second. */
+/** Seconds since the screen opened. */
 @Composable
-private fun rememberNebulaClock(slow: Boolean): State<Float> {
+private fun rememberNebulaClock(): State<Float> {
   val time = remember { mutableFloatStateOf(0F) }
-  val currentSlow by rememberUpdatedState(slow)
   LaunchedEffect(time) {
     var last = withFrameNanos { it }
     while (true) {
-      if (currentSlow) delay(100)
       val frame = withFrameNanos { it }
       time.floatValue += (frame - last) / 1_000_000_000F
       last = frame
