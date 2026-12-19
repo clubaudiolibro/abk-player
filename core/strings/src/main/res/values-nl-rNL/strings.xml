@@ -60,6 +60,11 @@
     <string name="audiobookshelf.status.syncing">Synchroniseren…</string>
     <string name="author.wikipedia">Lees meer op Wikipedia</string>
     <string name="auto_backup.done">Back-up opgeslagen</string>
+    <string name="auto_backup.drive">Back-up op Google Drive</string>
+    <string name="auto_backup.drive_failed">Kan geen verbinding maken met Google Drive</string>
+    <string name="auto_backup.drive_notice_message">Je posities, bladwijzers, statistieken en notities staan op Google Drive.</string>
+    <string name="auto_backup.drive_now">Nu back-up maken op Google Drive</string>
+    <string name="auto_backup.drive_summary">Eén keer per week, als je de app op wifi opent, worden je posities, bladwijzers, statistieken en notities op Google Drive opgeslagen</string>
     <string name="auto_backup.failed">Kan de back-up niet opslaan</string>
     <string name="auto_backup.folder">Wekelijkse back-up</string>
     <string name="auto_backup.folder_summary">Kies een map waarin je posities, bladwijzers, statistieken en notities elke week worden opgeslagen</string>

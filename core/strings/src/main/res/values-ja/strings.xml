@@ -57,6 +57,11 @@
     <string name="audiobookshelf.status.syncing">同期中…</string>
     <string name="author.wikipedia">ウィキペディアで続きを読む</string>
     <string name="auto_backup.done">バックアップを保存しました</string>
+    <string name="auto_backup.drive">Google ドライブにバックアップ</string>
+    <string name="auto_backup.drive_failed">Google ドライブに接続できませんでした</string>
+    <string name="auto_backup.drive_notice_message">再生位置、ブックマーク、統計、メモは Google ドライブに保存されています。</string>
+    <string name="auto_backup.drive_now">今すぐ Google ドライブにバックアップ</string>
+    <string name="auto_backup.drive_summary">週に 1 回、Wi‑Fi でアプリを開いたときに、再生位置、ブックマーク、統計、メモを Google ドライブに保存します</string>
     <string name="auto_backup.failed">バックアップを保存できませんでした</string>
     <string name="auto_backup.folder">毎週のバックアップ</string>
     <string name="auto_backup.folder_summary">再生位置、ブックマーク、統計、メモを毎週保存するフォルダを選んでください</string>

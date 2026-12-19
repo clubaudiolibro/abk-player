@@ -17,5 +17,7 @@ dependencies {
   implementation(projects.core.foldersync)
 
   implementation(libs.documentFile)
+  implementation(libs.okhttp)
+  implementation(libs.playServices.auth)
   implementation(libs.workManager)
 }

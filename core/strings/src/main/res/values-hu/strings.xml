@@ -60,6 +60,11 @@
     <string name="audiobookshelf.status.syncing">Szinkronizálás…</string>
     <string name="author.wikipedia">Bővebben a Wikipédián</string>
     <string name="auto_backup.done">Biztonsági mentés elmentve</string>
+    <string name="auto_backup.drive">Mentés a Google Drive-ra</string>
+    <string name="auto_backup.drive_failed">Nem sikerült csatlakozni a Google Drive-hoz</string>
+    <string name="auto_backup.drive_notice_message">Pozíciói, könyvjelzői, statisztikái és jegyzetei a Google Drive-on vannak.</string>
+    <string name="auto_backup.drive_now">Mentés a Google Drive-ra most</string>
+    <string name="auto_backup.drive_summary">Hetente egyszer, amikor Wi‑Fi-n megnyitja az alkalmazást, a pozíciók, könyvjelzők, statisztikák és jegyzetek a Google Drive-ra kerülnek</string>
     <string name="auto_backup.failed">A biztonsági mentés nem sikerült</string>
     <string name="auto_backup.folder">Heti biztonsági mentés</string>
     <string name="auto_backup.folder_summary">Válasszon mappát, ahová hetente mentjük pozícióit, könyvjelzőit, statisztikáit és jegyzeteit</string>

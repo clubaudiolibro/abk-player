@@ -30,6 +30,7 @@ class AutoBackups(
   private val statsBackup: StatsBackup,
   private val dispatcherProvider: DispatcherProvider,
   private val folderSyncEnabledStore: FolderSyncEnabledStore,
+  internal val drive: DriveBackups,
 ) {
 
   private val mutex = Mutex()

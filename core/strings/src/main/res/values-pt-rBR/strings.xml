@@ -63,6 +63,11 @@
     <string name="audiobookshelf.status.syncing">Sincronizando…</string>
     <string name="author.wikipedia">Leia mais na Wikipédia</string>
     <string name="auto_backup.done">Backup salvo</string>
+    <string name="auto_backup.drive">Backup no Google Drive</string>
+    <string name="auto_backup.drive_failed">Não foi possível conectar ao Google Drive</string>
+    <string name="auto_backup.drive_notice_message">Suas posições, marcadores, estatísticas e notas estão salvos no Google Drive.</string>
+    <string name="auto_backup.drive_now">Fazer backup no Google Drive agora</string>
+    <string name="auto_backup.drive_summary">Uma vez por semana, ao abrir o app no Wi‑Fi, salva suas posições, marcadores, estatísticas e notas no Google Drive</string>
     <string name="auto_backup.failed">Não foi possível salvar o backup</string>
     <string name="auto_backup.folder">Backup semanal</string>
     <string name="auto_backup.folder_summary">Escolha uma pasta para salvar toda semana suas posições, marcadores, estatísticas e notas</string>

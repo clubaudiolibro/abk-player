@@ -40,6 +40,22 @@ class StatsBackup(
   private val json = Json { ignoreUnknownKeys = true }
 
   internal suspend fun export(uri: Uri): Boolean {
+    val bytes = encode()
+    return withContext(dispatcherProvider.io) {
+      try {
+        val stream =
+          application.contentResolver.openOutputStream(uri, "wt") ?: return@withContext false
+        stream.use { it.write(bytes) }
+        true
+      } catch (_: IOException) {
+        false
+      } catch (_: SecurityException) {
+        false
+      }
+    }
+  }
+
+  internal suspend fun encode(): ByteArray {
     archive.keepBooks()
     val sessions = statsRepo.sessions().first()
     val bookIds = sessions.mapTo(mutableSetOf()) { it.bookId }
@@ -52,18 +68,7 @@ class StatsBackup(
         quotes = quotesStore.data.first().ifEmpty { null },
         library = folderSync.backup(),
       )
-    return withContext(dispatcherProvider.io) {
-      try {
-        val stream =
-          application.contentResolver.openOutputStream(uri, "wt") ?: return@withContext false
-        stream.use { it.write(json.encodeToString(file).toByteArray()) }
-        true
-      } catch (_: IOException) {
-        false
-      } catch (_: SecurityException) {
-        false
-      }
-    }
+    return json.encodeToString(file).toByteArray()
   }
 
   // null when the file is no stats backup

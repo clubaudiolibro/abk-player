@@ -60,6 +60,11 @@
     <string name="audiobookshelf.status.syncing">Се синхронизира…</string>
     <string name="author.wikipedia">Прочитај повеќе на Википедија</string>
     <string name="auto_backup.done">Резервната копија е зачувана</string>
+    <string name="auto_backup.drive">Резервна копија на Google Drive</string>
+    <string name="auto_backup.drive_failed">Не може да се поврзе со Google Drive</string>
+    <string name="auto_backup.drive_notice_message">Вашите позиции, обележувачи, статистики и белешки се зачувани на Google Drive.</string>
+    <string name="auto_backup.drive_now">Направи копија на Google Drive сега</string>
+    <string name="auto_backup.drive_summary">Еднаш неделно, кога ја отворате апликацијата на Wi‑Fi, ги зачувува позициите, обележувачите, статистиките и белешките на Google Drive</string>
     <string name="auto_backup.failed">Резервната копија не може да се зачува</string>
     <string name="auto_backup.folder">Неделна резервна копија</string>
     <string name="auto_backup.folder_summary">Изберете фолдер каде секоја недела ќе се зачувуваат вашите позиции, обележувачи, статистики и белешки</string>

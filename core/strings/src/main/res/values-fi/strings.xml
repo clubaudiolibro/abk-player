@@ -60,6 +60,11 @@
     <string name="audiobookshelf.status.syncing">Synkronoidaan…</string>
     <string name="author.wikipedia">Lue lisää Wikipediasta</string>
     <string name="auto_backup.done">Varmuuskopio tallennettu</string>
+    <string name="auto_backup.drive">Varmuuskopio Google Driveen</string>
+    <string name="auto_backup.drive_failed">Yhteys Google Driveen epäonnistui</string>
+    <string name="auto_backup.drive_notice_message">Kuuntelukohtasi, kirjanmerkkisi, tilastosi ja muistiinpanosi on tallennettu Google Driveen.</string>
+    <string name="auto_backup.drive_now">Varmuuskopioi Google Driveen nyt</string>
+    <string name="auto_backup.drive_summary">Kerran viikossa, kun avaat sovelluksen Wi‑Fi-yhteydellä, kuuntelukohdat, kirjanmerkit, tilastot ja muistiinpanot tallennetaan Google Driveen</string>
     <string name="auto_backup.failed">Varmuuskopion tallennus epäonnistui</string>
     <string name="auto_backup.folder">Viikoittainen varmuuskopio</string>
     <string name="auto_backup.folder_summary">Valitse kansio, johon kuuntelukohtasi, kirjanmerkkisi, tilastosi ja muistiinpanosi tallennetaan joka viikko</string>

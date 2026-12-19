@@ -60,6 +60,11 @@
     <string name="audiobookshelf.status.syncing">Synkroniserar…</string>
     <string name="author.wikipedia">Läs mer på Wikipedia</string>
     <string name="auto_backup.done">Säkerhetskopia sparad</string>
+    <string name="auto_backup.drive">Säkerhetskopia på Google Drive</string>
+    <string name="auto_backup.drive_failed">Det gick inte att ansluta till Google Drive</string>
+    <string name="auto_backup.drive_notice_message">Dina lyssningsplatser, bokmärken, statistik och anteckningar är sparade på Google Drive.</string>
+    <string name="auto_backup.drive_now">Säkerhetskopiera till Google Drive nu</string>
+    <string name="auto_backup.drive_summary">En gång i veckan, när du öppnar appen på wifi, sparas lyssningsplatser, bokmärken, statistik och anteckningar på Google Drive</string>
     <string name="auto_backup.failed">Det gick inte att spara säkerhetskopian</string>
     <string name="auto_backup.folder">Veckovis säkerhetskopia</string>
     <string name="auto_backup.folder_summary">Välj en mapp där dina lyssningsplatser, bokmärken, statistik och anteckningar sparas varje vecka</string>

@@ -60,6 +60,11 @@
     <string name="audiobookshelf.status.syncing">Eşitleniyor…</string>
     <string name="author.wikipedia">Vikipedi\'de devamını oku</string>
     <string name="auto_backup.done">Yedek kaydedildi</string>
+    <string name="auto_backup.drive">Google Drive\'a yedekleme</string>
+    <string name="auto_backup.drive_failed">Google Drive\'a bağlanılamadı</string>
+    <string name="auto_backup.drive_notice_message">Konumlarınız, yer işaretleriniz, istatistikleriniz ve notlarınız Google Drive\'da kayıtlı.</string>
+    <string name="auto_backup.drive_now">Şimdi Google Drive\'a yedekle</string>
+    <string name="auto_backup.drive_summary">Haftada bir kez, uygulamayı Wi‑Fi\'da açtığınızda konumlarınızı, yer işaretlerinizi, istatistiklerinizi ve notlarınızı Google Drive\'a kaydeder</string>
     <string name="auto_backup.failed">Yedek kaydedilemedi</string>
     <string name="auto_backup.folder">Haftalık yedek</string>
     <string name="auto_backup.folder_summary">Konumlarınızın, yer işaretlerinizin, istatistiklerinizin ve notlarınızın her hafta kaydedileceği bir klasör seçin</string>

@@ -60,6 +60,11 @@
     <string name="audiobookshelf.status.syncing">Wird synchronisiert…</string>
     <string name="author.wikipedia">Mehr auf Wikipedia lesen</string>
     <string name="auto_backup.done">Backup gespeichert</string>
+    <string name="auto_backup.drive">Backup in Google Drive</string>
+    <string name="auto_backup.drive_failed">Verbindung mit Google Drive fehlgeschlagen</string>
+    <string name="auto_backup.drive_notice_message">Deine Hörstellen, Lesezeichen, Statistik und Notizen sind in Google Drive gespeichert.</string>
+    <string name="auto_backup.drive_now">Jetzt in Google Drive sichern</string>
+    <string name="auto_backup.drive_summary">Einmal pro Woche, wenn Du die App im WLAN öffnest, werden Deine Hörstellen, Lesezeichen, Statistik und Notizen in Google Drive gespeichert</string>
     <string name="auto_backup.failed">Backup konnte nicht gespeichert werden</string>
     <string name="auto_backup.folder">Wöchentliches Backup</string>
     <string name="auto_backup.folder_summary">Wähle einen Ordner, in dem Deine Hörstellen, Lesezeichen, Statistik und Notizen jede Woche gespeichert werden</string>

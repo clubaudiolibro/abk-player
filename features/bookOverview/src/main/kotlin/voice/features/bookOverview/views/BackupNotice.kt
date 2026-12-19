@@ -1,5 +1,6 @@
 package voice.features.bookOverview.views
 
+import androidx.annotation.StringRes
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -20,20 +21,31 @@ import voice.core.ui.VoiceTheme
 @Composable
 internal fun BackupNotice(store: AutoBackupStore) {
   val backup by store.data.collectAsState(initial = null)
-  if (backup?.showNotice != true) return
   val scope = rememberCoroutineScope()
-  BackupNoticeDialog(
-    onDismiss = { scope.launch { store.updateData { it.copy(showNotice = false) } } },
-  )
+  when {
+    backup?.showNotice == true ->
+      BackupNoticeDialog(
+        message = StringsR.string.auto_backup_notice_message,
+        onDismiss = { scope.launch { store.updateData { it.copy(showNotice = false) } } },
+      )
+    backup?.showDriveNotice == true ->
+      BackupNoticeDialog(
+        message = StringsR.string.auto_backup_drive_notice_message,
+        onDismiss = { scope.launch { store.updateData { it.copy(showDriveNotice = false) } } },
+      )
+  }
 }
 
 @Composable
-private fun BackupNoticeDialog(onDismiss: () -> Unit) {
+private fun BackupNoticeDialog(
+  @StringRes message: Int,
+  onDismiss: () -> Unit,
+) {
   AlertDialog(
     onDismissRequest = onDismiss,
     icon = { Icon(painterResource(UiR.drawable.ic_cloud_done), contentDescription = null) },
     title = { Text(stringResource(StringsR.string.auto_backup_notice_title)) },
-    text = { Text(stringResource(StringsR.string.auto_backup_notice_message)) },
+    text = { Text(stringResource(message)) },
     confirmButton = {
       TextButton(onClick = onDismiss) {
         Text(stringResource(StringsR.string.auto_backup_notice_ok))
@@ -46,6 +58,6 @@ private fun BackupNoticeDialog(onDismiss: () -> Unit) {
 @Preview
 private fun BackupNoticeDialogPreview() {
   VoiceTheme {
-    BackupNoticeDialog(onDismiss = {})
+    BackupNoticeDialog(message = StringsR.string.auto_backup_drive_notice_message, onDismiss = {})
   }
 }

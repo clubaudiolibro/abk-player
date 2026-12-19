@@ -63,6 +63,11 @@
     <string name="audiobookshelf.status.syncing">סנכרון…</string>
     <string name="author.wikipedia">קריאה נוספת בוויקיפדיה</string>
     <string name="auto_backup.done">הגיבוי נשמר</string>
+    <string name="auto_backup.drive">גיבוי ל-Google Drive</string>
+    <string name="auto_backup.drive_failed">לא ניתן להתחבר ל-Google Drive</string>
+    <string name="auto_backup.drive_notice_message">המיקומים, הסימניות, הסטטיסטיקות וההערות שלכם שמורים ב-Google Drive.</string>
+    <string name="auto_backup.drive_now">גיבוי ל-Google Drive עכשיו</string>
+    <string name="auto_backup.drive_summary">פעם בשבוע, כשפותחים את האפליקציה ב-Wi‑Fi, המיקומים, הסימניות, הסטטיסטיקות וההערות נשמרים ב-Google Drive</string>
     <string name="auto_backup.failed">לא ניתן לשמור את הגיבוי</string>
     <string name="auto_backup.folder">גיבוי שבועי</string>
     <string name="auto_backup.folder_summary">בחרו תיקייה שבה יישמרו בכל שבוע המיקומים, הסימניות, הסטטיסטיקות וההערות שלכם</string>

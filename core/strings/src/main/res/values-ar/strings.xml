@@ -72,6 +72,11 @@
     <string name="audiobookshelf.status.syncing">جارٍ المزامنة…</string>
     <string name="author.wikipedia">قراءة المزيد في ويكيبيديا</string>
     <string name="auto_backup.done">تم حفظ النسخة الاحتياطية</string>
+    <string name="auto_backup.drive">نسخ احتياطي على Google Drive</string>
+    <string name="auto_backup.drive_failed">تعذّر الاتصال بـ Google Drive</string>
+    <string name="auto_backup.drive_notice_message">تم حفظ مواضع الاستماع والإشارات المرجعية والإحصاءات والملاحظات في Google Drive.</string>
+    <string name="auto_backup.drive_now">نسخ احتياطي على Google Drive الآن</string>
+    <string name="auto_backup.drive_summary">مرة واحدة في الأسبوع، عند فتح التطبيق على شبكة Wi‑Fi، احفظ مواضع الاستماع والإشارات المرجعية والإحصاءات والملاحظات في Google Drive</string>
     <string name="auto_backup.failed">تعذّر حفظ النسخة الاحتياطية</string>
     <string name="auto_backup.folder">نسخة احتياطية أسبوعية</string>
     <string name="auto_backup.folder_summary">يمكنك اختيار مجلد لحفظ مواضع الاستماع والإشارات المرجعية والإحصاءات والملاحظات فيه كل أسبوع</string>

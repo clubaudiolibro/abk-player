@@ -57,6 +57,11 @@
     <string name="audiobookshelf.status.syncing">Menyinkronkan…</string>
     <string name="author.wikipedia">Baca selengkapnya di Wikipedia</string>
     <string name="auto_backup.done">Cadangan disimpan</string>
+    <string name="auto_backup.drive">Cadangan di Google Drive</string>
+    <string name="auto_backup.drive_failed">Tidak dapat terhubung ke Google Drive</string>
+    <string name="auto_backup.drive_notice_message">Posisi, penanda, statistik, dan catatan Anda tersimpan di Google Drive.</string>
+    <string name="auto_backup.drive_now">Cadangkan ke Google Drive sekarang</string>
+    <string name="auto_backup.drive_summary">Seminggu sekali, saat Anda membuka aplikasi dengan Wi‑Fi, simpan posisi, penanda, statistik, dan catatan ke Google Drive</string>
     <string name="auto_backup.failed">Tidak dapat menyimpan cadangan</string>
     <string name="auto_backup.folder">Cadangan mingguan</string>
     <string name="auto_backup.folder_summary">Pilih folder untuk menyimpan posisi, penanda, statistik, dan catatan Anda setiap minggu</string>

@@ -60,6 +60,11 @@
     <string name="audiobookshelf.status.syncing">ஒத்திசைக்கிறது…</string>
     <string name="author.wikipedia">விக்கிப்பீடியாவில் மேலும் படிக்கவும்</string>
     <string name="auto_backup.done">காப்புப்பிரதி சேமிக்கப்பட்டது</string>
+    <string name="auto_backup.drive">Google Drive காப்புப்பிரதி</string>
+    <string name="auto_backup.drive_failed">Google Drive உடன் இணைக்க முடியவில்லை</string>
+    <string name="auto_backup.drive_notice_message">உங்கள் நிலைகள், புக்மார்க்குகள், புள்ளிவிவரங்கள், குறிப்புகள் Google Drive இல் சேமிக்கப்பட்டுள்ளன.</string>
+    <string name="auto_backup.drive_now">இப்போது Google Drive இல் காப்புப்பிரதி எடு</string>
+    <string name="auto_backup.drive_summary">வாரம் ஒருமுறை, Wi‑Fi இல் ஆப்பைத் திறக்கும்போது, நிலைகள், புக்மார்க்குகள், புள்ளிவிவரங்கள், குறிப்புகளை Google Drive இல் சேமிக்கும்</string>
     <string name="auto_backup.failed">காப்புப்பிரதியைச் சேமிக்க முடியவில்லை</string>
     <string name="auto_backup.folder">வாராந்திர காப்புப்பிரதி</string>
     <string name="auto_backup.folder_summary">உங்கள் நிலைகள், புக்மார்க்குகள், புள்ளிவிவரங்கள், குறிப்புகளை ஒவ்வொரு வாரமும் சேமிக்க ஒரு கோப்புறையைத் தேர்ந்தெடுங்கள்</string>

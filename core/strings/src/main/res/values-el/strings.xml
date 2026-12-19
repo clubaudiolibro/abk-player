@@ -60,6 +60,11 @@
     <string name="audiobookshelf.status.syncing">Συγχρονισμός…</string>
     <string name="author.wikipedia">Περισσότερα στη Βικιπαίδεια</string>
     <string name="auto_backup.done">Το αντίγραφο ασφαλείας αποθηκεύτηκε</string>
+    <string name="auto_backup.drive">Αντίγραφο ασφαλείας στο Google Drive</string>
+    <string name="auto_backup.drive_failed">Δεν ήταν δυνατή η σύνδεση με το Google Drive</string>
+    <string name="auto_backup.drive_notice_message">Οι θέσεις, οι σελιδοδείκτες, τα στατιστικά και οι σημειώσεις σας είναι αποθηκευμένα στο Google Drive.</string>
+    <string name="auto_backup.drive_now">Δημιουργία αντιγράφου στο Google Drive τώρα</string>
+    <string name="auto_backup.drive_summary">Μία φορά την εβδομάδα, όταν ανοίγετε την εφαρμογή σε Wi‑Fi, αποθηκεύει θέσεις, σελιδοδείκτες, στατιστικά και σημειώσεις στο Google Drive</string>
     <string name="auto_backup.failed">Δεν ήταν δυνατή η αποθήκευση του αντιγράφου ασφαλείας</string>
     <string name="auto_backup.folder">Εβδομαδιαίο αντίγραφο ασφαλείας</string>
     <string name="auto_backup.folder_summary">Επιλέξτε έναν φάκελο για να αποθηκεύονται εκεί κάθε εβδομάδα οι θέσεις, οι σελιδοδείκτες, τα στατιστικά και οι σημειώσεις σας</string>

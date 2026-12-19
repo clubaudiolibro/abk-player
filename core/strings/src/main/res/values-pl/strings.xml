@@ -66,6 +66,11 @@
     <string name="audiobookshelf.status.syncing">Synchronizacja…</string>
     <string name="author.wikipedia">Czytaj więcej w Wikipedii</string>
     <string name="auto_backup.done">Kopia zapasowa zapisana</string>
+    <string name="auto_backup.drive">Kopia na Dysku Google</string>
+    <string name="auto_backup.drive_failed">Nie udało się połączyć z Dyskiem Google</string>
+    <string name="auto_backup.drive_notice_message">Twoje miejsca, zakładki, statystyki i notatki są zapisane na Dysku Google.</string>
+    <string name="auto_backup.drive_now">Utwórz kopię na Dysku Google teraz</string>
+    <string name="auto_backup.drive_summary">Raz w tygodniu, gdy otworzysz aplikację przez Wi‑Fi, zapisuje miejsca, zakładki, statystyki i notatki na Dysku Google</string>
     <string name="auto_backup.failed">Nie udało się zapisać kopii zapasowej</string>
     <string name="auto_backup.folder">Cotygodniowa kopia zapasowa</string>
     <string name="auto_backup.folder_summary">Wybierz folder, w którym co tydzień zapiszą się Twoje miejsca, zakładki, statystyki i notatki</string>

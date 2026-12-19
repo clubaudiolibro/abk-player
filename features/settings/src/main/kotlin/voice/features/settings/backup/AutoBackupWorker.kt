@@ -26,9 +26,21 @@ class AutoBackupWorker(
   }
 }
 
+class DriveBackupWorker(
+  context: Context,
+  params: WorkerParameters,
+) : CoroutineWorker(context, params) {
+
+  override suspend fun doWork(): Result {
+    rootGraphAs<AutoBackupGraph>().driveBackups.backUpIfDue()
+    return Result.success()
+  }
+}
+
 @ContributesTo(AppScope::class)
 interface AutoBackupGraph {
   val autoBackups: AutoBackups
+  val driveBackups: DriveBackups
 }
 
 @ContributesIntoSet(AppScope::class)

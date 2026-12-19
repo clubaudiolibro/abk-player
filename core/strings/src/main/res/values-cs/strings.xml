@@ -66,6 +66,11 @@
     <string name="audiobookshelf.status.syncing">Synchronizace…</string>
     <string name="author.wikipedia">Více na Wikipedii</string>
     <string name="auto_backup.done">Záloha uložena</string>
+    <string name="auto_backup.drive">Záloha na Google Drive</string>
+    <string name="auto_backup.drive_failed">Nepodařilo se připojit ke Google Drive</string>
+    <string name="auto_backup.drive_notice_message">Vaše pozice, záložky, statistiky a poznámky jsou uložené na Google Drive.</string>
+    <string name="auto_backup.drive_now">Zálohovat na Google Drive nyní</string>
+    <string name="auto_backup.drive_summary">Jednou týdně, když otevřete aplikaci na Wi‑Fi, uloží pozice, záložky, statistiky a poznámky na Google Drive</string>
     <string name="auto_backup.failed">Zálohu se nepodařilo uložit</string>
     <string name="auto_backup.folder">Týdenní záloha</string>
     <string name="auto_backup.folder_summary">Vyberte složku, do které se každý týden uloží vaše pozice, záložky, statistiky a poznámky</string>
