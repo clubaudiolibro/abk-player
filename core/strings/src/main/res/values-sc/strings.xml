@@ -60,6 +60,11 @@
     <string name="audiobookshelf.status.syncing">Sincronizende…</string>
     <string name="author.wikipedia">Leghe de prus in Wikipedia</string>
     <string name="auto_backup.done">Còpia de seguresa sarvada</string>
+    <string name="auto_backup.drive">Còpia in Google Drive</string>
+    <string name="auto_backup.drive_failed">Non est istadu possìbile collegare a Google Drive</string>
+    <string name="auto_backup.drive_notice_message">Sas positziones, sos sinnalibros, sas istatìsticas e sos apuntos tuos sunt sarvados in Google Drive.</string>
+    <string name="auto_backup.drive_now">Faghe sa còpia in Google Drive como</string>
+    <string name="auto_backup.drive_summary">Una borta a sa chida, cando aberis s\'aplicatzione cun su Wi‑Fi, sarvat positziones, sinnalibros, istatìsticas e apuntos in Google Drive</string>
     <string name="auto_backup.failed">Non est istadu possìbile sarvare sa còpia de seguresa</string>
     <string name="auto_backup.folder">Còpia de cada chida</string>
     <string name="auto_backup.folder_summary">Sèbera una cartella pro sarvare inie cada chida sas positziones, sos sinnalibros, sas istatìsticas e sos apuntos tuos</string>

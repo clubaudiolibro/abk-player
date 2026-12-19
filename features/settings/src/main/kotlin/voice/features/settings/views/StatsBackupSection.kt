@@ -6,6 +6,7 @@ import android.net.Uri
 import android.provider.DocumentsContract
 import android.text.format.DateUtils
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -32,6 +33,7 @@ import voice.core.strings.R as StringsR
 import voice.core.ui.R as UiR
 import voice.core.ui.ShapedIcon
 import voice.features.settings.backup.AutoBackups
+import voice.features.settings.backup.DriveAuthorization
 import voice.features.settings.backup.StatsBackup
 
 @Composable
@@ -78,6 +80,22 @@ internal fun StatsBackupSection(
           snackbarHostState.showSnackbar(if (autoBackups.setFolder(uri)) backedUp else backupFailed)
         }
       }
+    }
+  val driveFailed = stringResource(StringsR.string.auto_backup_drive_failed)
+  val drive = autoBackups.drive
+  suspend fun connectDrive(authorization: DriveAuthorization) {
+    val message =
+      when (authorization) {
+        is DriveAuthorization.Granted ->
+          if (drive.connect(authorization.token)) backedUp else backupFailed
+        else -> driveFailed
+      }
+    snackbarHostState.showSnackbar(message)
+  }
+  val consentLauncher =
+    rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result
+      ->
+      scope.launch { connectDrive(drive.consentResult(result.data)) }
     }
   var showImportHelp by remember { mutableStateOf(false) }
   if (showImportHelp) {
@@ -157,21 +175,69 @@ internal fun StatsBackupSection(
         },
         summary =
           if (lastBackup != null) {
-            {
-              val date =
-                DateUtils.formatDateTime(
-                  LocalContext.current,
-                  lastBackup,
-                  DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME,
-                )
-              Text(stringResource(StringsR.string.auto_backup_last, date))
-            }
+            { Text(stringResource(StringsR.string.auto_backup_last, formatDate(lastBackup))) }
           } else {
             null
           },
         leading = {
           ShapedIcon(
             icon = UiR.drawable.ic_history,
+            shape = MaterialShapes.Sunny,
+            containerColor = colors.primaryContainer,
+            contentColor = colors.onPrimaryContainer,
+            size = IslandIconSize,
+          )
+        },
+      )
+    }
+    val driveOn = autoBackup?.drive == true
+    IslandSwitchRow(
+      title = stringResource(StringsR.string.auto_backup_drive),
+      checked = driveOn,
+      onCheckedChange = { on ->
+        scope.launch {
+          if (!on) {
+            drive.disconnect()
+          } else {
+            when (val authorization = drive.authorize()) {
+              is DriveAuthorization.NeedsConsent ->
+                consentLauncher.launch(
+                  IntentSenderRequest.Builder(authorization.intent.intentSender).build(),
+                )
+              else -> connectDrive(authorization)
+            }
+          }
+        }
+      },
+      summary = { Text(stringResource(StringsR.string.auto_backup_drive_summary)) },
+      leading = {
+        ShapedIcon(
+          icon = UiR.drawable.ic_cloud,
+          shape = MaterialShapes.Cookie6Sided,
+          containerColor = colors.secondaryContainer,
+          contentColor = colors.onSecondaryContainer,
+          size = IslandIconSize,
+        )
+      },
+    )
+    if (driveOn) {
+      val lastDriveBackup = autoBackup?.lastDriveBackupMillis
+      IslandRow(
+        title = stringResource(StringsR.string.auto_backup_drive_now),
+        onClick = {
+          scope.launch {
+            snackbarHostState.showSnackbar(if (drive.backUpNow()) backedUp else backupFailed)
+          }
+        },
+        summary =
+          if (lastDriveBackup != null) {
+            { Text(stringResource(StringsR.string.auto_backup_last, formatDate(lastDriveBackup))) }
+          } else {
+            null
+          },
+        leading = {
+          ShapedIcon(
+            icon = UiR.drawable.ic_cloud_done,
             shape = MaterialShapes.Sunny,
             containerColor = colors.primaryContainer,
             contentColor = colors.onPrimaryContainer,
@@ -220,6 +286,14 @@ private fun ImportHelpDialog(
     },
   )
 }
+
+@Composable
+private fun formatDate(millis: Long): String =
+  DateUtils.formatDateTime(
+    LocalContext.current,
+    millis,
+    DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME,
+  )
 
 // "primary:Documents/Backup" reads as "Documents/Backup"
 private fun folderName(folder: Uri): String =

@@ -115,6 +115,16 @@
     <string name="author.wikipedia">Read more on Wikipedia</string>
     <!-- Auto backup: message after a backup was saved to the backup folder. -->
     <string name="auto_backup.done">Backup saved</string>
+    <!-- Auto backup: settings switch that saves a backup to Google Drive every week. Google Drive is a product name: use its official local name. -->
+    <string name="auto_backup.drive">Google Drive backup</string>
+    <!-- Auto backup: message when the app could not get access to Google Drive. -->
+    <string name="auto_backup.drive_failed">Couldn\'t connect to Google Drive</string>
+    <!-- Auto backup: text of the dialog on the library screen after an automatic backup to Google Drive. -->
+    <string name="auto_backup.drive_notice_message">Your places, bookmarks, stats and notes are saved in Google Drive.</string>
+    <!-- Auto backup: settings row that saves a backup to Google Drive right away. -->
+    <string name="auto_backup.drive_now">Back up to Google Drive now</string>
+    <!-- Auto backup: text under the Google Drive switch. -->
+    <string name="auto_backup.drive_summary">Once a week, when you open the app on Wi‑Fi, save your places, bookmarks, stats and notes to Google Drive</string>
     <!-- Auto backup: message when the backup could not be written to the backup folder. -->
     <string name="auto_backup.failed">Couldn\'t save the backup</string>
     <!-- Auto backup: settings row that picks the folder where the app saves a backup of places, bookmarks, stats and notes every week. -->

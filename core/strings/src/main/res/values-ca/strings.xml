@@ -63,6 +63,11 @@
     <string name="audiobookshelf.status.syncing">S\'està sincronitzant…</string>
     <string name="author.wikipedia">Llegeix-ne més a la Viquipèdia</string>
     <string name="auto_backup.done">Còpia de seguretat desada</string>
+    <string name="auto_backup.drive">Còpia a Google Drive</string>
+    <string name="auto_backup.drive_failed">No s\'ha pogut connectar amb Google Drive</string>
+    <string name="auto_backup.drive_notice_message">Les vostres posicions, marcadors, estadístiques i notes estan desats a Google Drive.</string>
+    <string name="auto_backup.drive_now">Fes una còpia a Google Drive ara</string>
+    <string name="auto_backup.drive_summary">Un cop per setmana, quan obriu l\'aplicació amb Wi‑Fi, desa les posicions, marcadors, estadístiques i notes a Google Drive</string>
     <string name="auto_backup.failed">No s\'ha pogut desar la còpia de seguretat</string>
     <string name="auto_backup.folder">Còpia setmanal</string>
     <string name="auto_backup.folder_summary">Trieu una carpeta on desar cada setmana les vostres posicions, marcadors, estadístiques i notes</string>

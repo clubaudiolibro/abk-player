@@ -60,6 +60,11 @@
     <string name="audiobookshelf.status.syncing">در حال همگام‌سازی…</string>
     <string name="author.wikipedia">خواندن بیشتر در ویکی‌پدیا</string>
     <string name="auto_backup.done">پشتیبان ذخیره شد</string>
+    <string name="auto_backup.drive">پشتیبان در Google Drive</string>
+    <string name="auto_backup.drive_failed">اتصال به Google Drive ممکن نشد</string>
+    <string name="auto_backup.drive_notice_message">جایگاه‌ها، نشانک‌ها، آمار و یادداشت‌های شما در Google Drive ذخیره شده است.</string>
+    <string name="auto_backup.drive_now">پشتیبان‌گیری در Google Drive اکنون</string>
+    <string name="auto_backup.drive_summary">هفته‌ای یک بار، وقتی برنامه را با Wi‑Fi باز می‌کنید، جایگاه‌ها، نشانک‌ها، آمار و یادداشت‌ها در Google Drive ذخیره می‌شوند</string>
     <string name="auto_backup.failed">ذخیرهٔ پشتیبان ممکن نشد</string>
     <string name="auto_backup.folder">پشتیبان هفتگی</string>
     <string name="auto_backup.folder_summary">پوشه‌ای انتخاب کنید تا جایگاه‌ها، نشانک‌ها، آمار و یادداشت‌های شما هر هفته در آن ذخیره شود</string>

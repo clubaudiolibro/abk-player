@@ -60,6 +60,11 @@
     <string name="audiobookshelf.status.syncing">Sünkroonimine…</string>
     <string name="author.wikipedia">Loe edasi Vikipeediast</string>
     <string name="auto_backup.done">Varukoopia salvestatud</string>
+    <string name="auto_backup.drive">Varukoopia Google Drive\'i</string>
+    <string name="auto_backup.drive_failed">Google Drive\'iga ei õnnestunud ühendust luua</string>
+    <string name="auto_backup.drive_notice_message">Sinu kuulamiskohad, järjehoidjad, statistika ja märkmed on salvestatud Google Drive\'i.</string>
+    <string name="auto_backup.drive_now">Tee varukoopia Google Drive\'i kohe</string>
+    <string name="auto_backup.drive_summary">Kord nädalas, kui avad rakenduse Wi‑Fi võrgus, salvestatakse kuulamiskohad, järjehoidjad, statistika ja märkmed Google Drive\'i</string>
     <string name="auto_backup.failed">Varukoopiat ei õnnestunud salvestada</string>
     <string name="auto_backup.folder">Iganädalane varukoopia</string>
     <string name="auto_backup.folder_summary">Vali kaust, kuhu sinu kuulamiskohad, järjehoidjad, statistika ja märkmed igal nädalal salvestatakse</string>

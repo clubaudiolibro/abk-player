@@ -60,6 +60,11 @@
     <string name="audiobookshelf.status.syncing">सिंक हो रहा है…</string>
     <string name="author.wikipedia">विकिपीडिया पर और पढ़ें</string>
     <string name="auto_backup.done">बैकअप सहेजा गया</string>
+    <string name="auto_backup.drive">Google Drive पर बैकअप</string>
+    <string name="auto_backup.drive_failed">Google Drive से कनेक्ट नहीं हो सका</string>
+    <string name="auto_backup.drive_notice_message">आपकी जगहें, बुकमार्क, आँकड़े और नोट्स Google Drive में सहेजे गए हैं।</string>
+    <string name="auto_backup.drive_now">अभी Google Drive पर बैकअप लें</string>
+    <string name="auto_backup.drive_summary">हफ़्ते में एक बार, जब आप Wi‑Fi पर ऐप खोलते हैं, आपकी जगहें, बुकमार्क, आँकड़े और नोट्स Google Drive में सहेजे जाते हैं</string>
     <string name="auto_backup.failed">बैकअप सहेजा नहीं जा सका</string>
     <string name="auto_backup.folder">साप्ताहिक बैकअप</string>
     <string name="auto_backup.folder_summary">एक फ़ोल्डर चुनें, जिसमें हर हफ़्ते आपकी जगहें, बुकमार्क, आँकड़े और नोट्स सहेजे जाएँ</string>

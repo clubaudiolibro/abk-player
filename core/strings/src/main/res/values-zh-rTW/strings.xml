@@ -57,6 +57,11 @@
     <string name="audiobookshelf.status.syncing">正在同步…</string>
     <string name="author.wikipedia">在維基百科上了解更多</string>
     <string name="auto_backup.done">備份已儲存</string>
+    <string name="auto_backup.drive">備份到 Google 雲端硬碟</string>
+    <string name="auto_backup.drive_failed">無法連線到 Google 雲端硬碟</string>
+    <string name="auto_backup.drive_notice_message">你的播放位置、書籤、統計和筆記已儲存在 Google 雲端硬碟中。</string>
+    <string name="auto_backup.drive_now">立即備份到 Google 雲端硬碟</string>
+    <string name="auto_backup.drive_summary">每週一次，在連上 Wi‑Fi 時開啟應用程式，將播放位置、書籤、統計和筆記儲存到 Google 雲端硬碟</string>
     <string name="auto_backup.failed">無法儲存備份</string>
     <string name="auto_backup.folder">每週備份</string>
     <string name="auto_backup.folder_summary">選擇一個資料夾，每週將你的播放位置、書籤、統計和筆記儲存在其中</string>

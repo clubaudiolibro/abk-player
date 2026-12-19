@@ -27,12 +27,14 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.core.net.toUri
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.scene.DialogSceneStrategy
 import androidx.navigation3.ui.NavDisplay
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.Inject
+import kotlinx.coroutines.launch
 import voice.app.navigation.BottomSheetSceneStrategy
 import voice.app.navigation.NavEntryResolver
 import voice.app.navigation.OverlaySceneStrategy
@@ -62,6 +64,7 @@ import voice.core.ui.ThemeModeStore
 import voice.core.ui.VoiceTheme
 import voice.features.bookOverview.stats.FinishedBookChartPrompt
 import voice.features.review.ReviewFeature
+import voice.features.settings.backup.DriveBackups
 import voice.navigation.Destination
 import voice.navigation.NavigationCommand
 import voice.navigation.Navigator
@@ -96,6 +99,8 @@ class MainActivity : AppCompatActivity() {
   @Inject private lateinit var coverSeedColors: CoverSeedColors
 
   @Inject private lateinit var keepScreenOnStore: KeepScreenOnStore
+
+  @Inject private lateinit var driveBackups: DriveBackups
 
   private val splashScreenHolds = SplashScreenHolds()
   private var contentComposed = false
@@ -272,6 +277,11 @@ class MainActivity : AppCompatActivity() {
 
     // also with saved state: after process death, the app cold starts with a splash screen too
     keepSplashScreenUntilContentIsReady()
+  }
+
+  override fun onStart() {
+    super.onStart()
+    lifecycleScope.launch { driveBackups.onAppOpened() }
   }
 
   /**

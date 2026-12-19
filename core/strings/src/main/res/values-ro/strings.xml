@@ -63,6 +63,11 @@
     <string name="audiobookshelf.status.syncing">Se sincronizează…</string>
     <string name="author.wikipedia">Citește mai mult pe Wikipedia</string>
     <string name="auto_backup.done">Copie de rezervă salvată</string>
+    <string name="auto_backup.drive">Copie de rezervă pe Google Drive</string>
+    <string name="auto_backup.drive_failed">Nu s-a putut conecta la Google Drive</string>
+    <string name="auto_backup.drive_notice_message">Pozițiile, marcajele, statisticile și notițele tale sunt salvate pe Google Drive.</string>
+    <string name="auto_backup.drive_now">Fă o copie pe Google Drive acum</string>
+    <string name="auto_backup.drive_summary">O dată pe săptămână, când deschizi aplicația pe Wi‑Fi, salvează pozițiile, marcajele, statisticile și notițele pe Google Drive</string>
     <string name="auto_backup.failed">Copia de rezervă nu a putut fi salvată</string>
     <string name="auto_backup.folder">Copie de rezervă săptămânală</string>
     <string name="auto_backup.folder_summary">Alege un dosar în care să se salveze în fiecare săptămână pozițiile, marcajele, statisticile și notițele tale</string>

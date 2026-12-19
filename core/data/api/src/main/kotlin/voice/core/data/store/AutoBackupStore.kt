@@ -13,6 +13,10 @@ public data class AutoBackup(
   val lastFile: String? = null,
   val lastBackupMillis: Long? = null,
   val showNotice: Boolean = false,
+  val drive: Boolean = false,
+  val driveFolderId: String? = null,
+  val lastDriveBackupMillis: Long? = null,
+  val showDriveNotice: Boolean = false,
 )
 
 @SingleIn(AppScope::class)

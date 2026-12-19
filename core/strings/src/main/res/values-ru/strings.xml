@@ -66,6 +66,11 @@
     <string name="audiobookshelf.status.syncing">Синхронизация…</string>
     <string name="author.wikipedia">Подробнее в Википедии</string>
     <string name="auto_backup.done">Резервная копия сохранена</string>
+    <string name="auto_backup.drive">Резервная копия на Google Диске</string>
+    <string name="auto_backup.drive_failed">Не удалось подключиться к Google Диску</string>
+    <string name="auto_backup.drive_notice_message">Ваши позиции, закладки, статистика и заметки сохранены на Google Диске.</string>
+    <string name="auto_backup.drive_now">Создать копию на Google Диске сейчас</string>
+    <string name="auto_backup.drive_summary">Раз в неделю, когда вы открываете приложение по Wi‑Fi, позиции, закладки, статистика и заметки сохраняются на Google Диске</string>
     <string name="auto_backup.failed">Не удалось сохранить резервную копию</string>
     <string name="auto_backup.folder">Еженедельная резервная копия</string>
     <string name="auto_backup.folder_summary">Выберите папку, куда каждую неделю будут сохраняться ваши позиции, закладки, статистика и заметки</string>
