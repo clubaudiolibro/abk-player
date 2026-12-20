@@ -115,7 +115,7 @@ internal fun cachedDiarioStats(
   rows: List<DiarioRow>,
   today: LocalDate,
 ): DiarioStats? =
-  cachedStats?.takeIf { it.today == today && (it.rows === rows || it.rows == rows) }?.stats
+  cachedStats?.takeIf { it.today.isEqual(today) && (it.rows === rows || it.rows == rows) }?.stats
 
 internal fun computeDiarioStats(
   rows: List<DiarioRow>,
