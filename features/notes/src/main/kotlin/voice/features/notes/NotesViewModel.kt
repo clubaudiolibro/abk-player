@@ -51,7 +51,8 @@ class NotesViewModel(
 
   private val deletedQuotes = mutableStateListOf<Quote>()
 
-  internal val canRestoreQuote: Boolean get() = deletedQuotes.isNotEmpty()
+  internal val canRestoreQuote: Boolean
+    get() = deletedQuotes.isNotEmpty()
 
   init {
     scope.launch { textFieldState = TextFieldState(notesStore.data.first()) }
