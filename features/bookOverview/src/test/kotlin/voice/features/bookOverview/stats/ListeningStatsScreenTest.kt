@@ -166,15 +166,15 @@ class ListeningStatsScreenTest {
     val year = state.copy(period = PeriodKind.Year.period(friday, back = 0, DayOfWeek.MONDAY))
 
     listOf(
-        Triple(week, SmallFact.Change(80.minutes), "+1h 20m" to "more than last week"),
-        Triple(week, SmallFact.Change(-1.hours), "−1h" to "less than last week"),
+        Triple(week, SmallFact.Change(80.minutes), "+1h 20m" to "More than last week"),
+        Triple(week, SmallFact.Change(-1.hours), "−1h" to "Less than last week"),
         Triple(
           week.copy(current = false),
           SmallFact.Change(-1.hours),
-          "−1h" to "less than the week before",
+          "−1h" to "Less than the week before",
         ),
-        Triple(november, SmallFact.Change(80.minutes), "+1h 20m" to "more than last month"),
-        Triple(year, SmallFact.Change(80.minutes), "+1h 20m" to "more than last year"),
+        Triple(november, SmallFact.Change(80.minutes), "+1h 20m" to "More than last month"),
+        Triple(year, SmallFact.Change(80.minutes), "+1h 20m" to "More than last year"),
         Triple(week, SmallFact.LongestDay(2.hours, friday.minusDays(1)), "2h" to "on Thursday"),
         Triple(
           november,
@@ -182,8 +182,8 @@ class ListeningStatsScreenTest {
           "2h" to "on Thu, Nov 19",
         ),
         Triple(year, SmallFact.LongestMonth(21.hours, Month.NOVEMBER), "21h" to "in November"),
-        Triple(week, SmallFact.Saved(1.hours, speed = 1.5F), "1h" to "saved at 1.5×"),
-        Triple(week, SmallFact.LongestStretch(135.minutes), "2h 15m" to "in one go"),
+        Triple(week, SmallFact.Saved(1.hours, speed = 1.5F), "1h" to "Saved at 1.5×"),
+        Triple(week, SmallFact.LongestStretch(135.minutes), "2h 15m" to "In one go"),
         Triple(
           week,
           SmallFact.Streak(current = 4, longest = 4),
@@ -336,7 +336,7 @@ class ListeningStatsScreenTest {
   }
 
   @Test
-  fun `a week with 3 finished books, open the week, a shelf with 3 covers and the number 3`() {
+  fun `a week with 3 finished books, open the week, the number 3, tap it, the 3 books`() {
     setContent(
       week.copy(
         finished =
@@ -349,6 +349,10 @@ class ListeningStatsScreenTest {
     scrollToEnd()
     compose.onNodeWithText("Books finished").assertIsDisplayed()
     compose.onNodeWithText("3").assertIsDisplayed()
+    listOf("Dune", "Emma", "Ulysses").forEach { compose.onNodeWithText(it).assertDoesNotExist() }
+
+    compose.onNodeWithText("Books finished").performClick()
+
     listOf("Dune", "Emma", "Ulysses").forEach {
       compose.onNodeWithText(it).performScrollTo().assertIsDisplayed()
     }
@@ -359,7 +363,7 @@ class ListeningStatsScreenTest {
     setContent(week.copy(supporterBadge = SupporterBadge.ThreeMonths))
 
     scrollToEnd()
-    compose.onNodeWithText("Dune").assertIsDisplayed()
+    compose.onNodeWithText("Books finished").assertIsDisplayed()
     compose.onNodeWithText("Support development").assertDoesNotExist()
     compose.onNodeWithText("Thanks for supporting ABK Player").assertDoesNotExist()
   }

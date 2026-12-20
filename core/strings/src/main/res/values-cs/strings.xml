@@ -452,6 +452,9 @@
     <string name="listening_stats.part.evening">Večer</string>
     <string name="listening_stats.part.morning">Ráno</string>
     <string name="listening_stats.part.night">Noc</string>
+    <string name="listening_stats.row_longest_day">Nejdelší den</string>
+    <string name="listening_stats.row_longest_month">Nejdelší měsíc</string>
+    <string name="listening_stats.row_streak">Série</string>
     <string name="listening_stats.saved_at">ušetřeno při %s</string>
     <plurals name="listening_stats.streak.days">
         <item quantity="one">%d den</item>

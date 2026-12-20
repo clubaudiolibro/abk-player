@@ -377,6 +377,9 @@
     <string name="listening_stats.part.evening">Petang</string>
     <string name="listening_stats.part.morning">Pagi</string>
     <string name="listening_stats.part.night">Malam</string>
+    <string name="listening_stats.row_longest_day">Hari terpanjang</string>
+    <string name="listening_stats.row_longest_month">Bulan terpanjang</string>
+    <string name="listening_stats.row_streak">Beruntun</string>
     <string name="listening_stats.saved_at">dihemat pada kecepatan %s</string>
     <plurals name="listening_stats.streak.days">
         <item quantity="other">%d hari</item>

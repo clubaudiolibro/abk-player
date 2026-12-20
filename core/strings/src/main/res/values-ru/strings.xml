@@ -452,6 +452,9 @@
     <string name="listening_stats.part.evening">Вечер</string>
     <string name="listening_stats.part.morning">Утро</string>
     <string name="listening_stats.part.night">Ночь</string>
+    <string name="listening_stats.row_longest_day">Самый долгий день</string>
+    <string name="listening_stats.row_longest_month">Самый долгий месяц</string>
+    <string name="listening_stats.row_streak">Серия</string>
     <string name="listening_stats.saved_at">сэкономлено на %s</string>
     <plurals name="listening_stats.streak.days">
         <item quantity="one">%d день</item>

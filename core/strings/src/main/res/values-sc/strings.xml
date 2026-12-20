@@ -402,6 +402,9 @@
     <string name="listening_stats.part.evening">Sero</string>
     <string name="listening_stats.part.morning">Mangianu</string>
     <string name="listening_stats.part.night">Note</string>
+    <string name="listening_stats.row_longest_day">Die prus longa</string>
+    <string name="listening_stats.row_longest_month">Mese prus longu</string>
+    <string name="listening_stats.row_streak">Serie</string>
     <string name="listening_stats.saved_at">aorradu a %s</string>
     <plurals name="listening_stats.streak.days">
         <item quantity="one">%d die</item>

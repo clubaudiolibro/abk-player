@@ -53,6 +53,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.asAndroidBitmap
@@ -76,6 +77,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -105,6 +107,7 @@ internal fun ReadingPaceTile(
       title = stringResource(StringsR.string.listening_stats_pace),
       onBookClick = onBookClick,
       hidden = hidden,
+      flat = true,
       // with more than one book, a tap on a book's row shows or hides its line, but one always
       // stays
       onToggle =
@@ -200,23 +203,36 @@ internal fun PaceCard(
   modifier: Modifier = Modifier,
   hidden: Set<BookId> = emptySet(),
   onToggle: ((BookId) -> Unit)? = null,
+  flat: Boolean = false,
 ) {
   val colors = paceColors()
+  val inset = if (flat) 0.dp else 20.dp
   Surface(
-    shape = MaterialTheme.shapes.extraLargeIncreased,
-    color = MaterialTheme.colorScheme.surfaceContainerHigh,
+    shape = if (flat) RectangleShape else MaterialTheme.shapes.extraLargeIncreased,
+    color =
+      if (flat) MaterialTheme.colorScheme.surface
+      else MaterialTheme.colorScheme.surfaceContainerHigh,
     modifier = modifier.fillMaxWidth(),
   ) {
-    Column(Modifier.padding(vertical = 16.dp)) {
+    Column(Modifier.padding(vertical = if (flat) 12.dp else 16.dp)) {
       Text(
         text = title,
-        style = MaterialTheme.typography.titleMediumEmphasized,
+        style =
+          if (flat) MaterialTheme.typography.bodyLarge
+          else MaterialTheme.typography.titleMediumEmphasized,
+        color = if (flat) MaterialTheme.colorScheme.onSurfaceVariant else Color.Unspecified,
         maxLines = 2,
         overflow = TextOverflow.Ellipsis,
-        modifier = Modifier.padding(start = 20.dp, end = 56.dp).semantics { heading() },
+        modifier = Modifier.padding(start = inset, end = 56.dp).semantics { heading() },
       )
-      Spacer(Modifier.height(12.dp))
-      PaceChart(pace, colors, hidden, Modifier.padding(horizontal = 20.dp))
+      Spacer(Modifier.height(if (flat) 8.dp else 12.dp))
+      PaceChart(
+        pace,
+        colors,
+        hidden,
+        Modifier.padding(horizontal = inset),
+        chartHeight = if (flat) 88.dp else 140.dp,
+      )
       Spacer(Modifier.height(8.dp))
       pace.books.forEachIndexed { index, line ->
         PaceLegend(
@@ -225,6 +241,8 @@ internal fun PaceCard(
           shown = line.book.id !in hidden,
           onBookClick = onBookClick,
           onToggle = onToggle,
+          inset = inset,
+          coverSize = if (flat) 28.dp else 36.dp,
         )
       }
     }
@@ -250,6 +268,7 @@ private fun PaceChart(
   colors: List<Color>,
   hidden: Set<BookId>,
   modifier: Modifier = Modifier,
+  chartHeight: Dp = 140.dp,
 ) {
   val quiet = MaterialTheme.colorScheme.onSurfaceVariant
   val grid = MaterialTheme.colorScheme.outlineVariant
@@ -267,7 +286,7 @@ private fun PaceChart(
       percents.maxOf { measurer.measure(it, labelStyle).size.width }.toDp() + 8.dp
     }
   Column(modifier.clearAndSetSemantics {}) {
-    Row(Modifier.height(140.dp)) {
+    Row(Modifier.height(chartHeight)) {
       Column(
         Modifier.width(yWidth).fillMaxHeight().padding(end = 8.dp),
         verticalArrangement = Arrangement.SpaceBetween,
@@ -514,6 +533,8 @@ private fun PaceLegend(
   shown: Boolean,
   onBookClick: ((BookId) -> Unit)?,
   onToggle: ((BookId) -> Unit)?,
+  inset: Dp,
+  coverSize: Dp,
 ) {
   val book = line.book
   val openBook = if (book.inLibrary && onBookClick != null) onBookClick else null
@@ -528,7 +549,7 @@ private fun PaceLegend(
         },
       )
       .alpha(if (shown) 1F else 0.38F)
-      .padding(horizontal = 20.dp, vertical = 6.dp)
+      .padding(horizontal = inset, vertical = if (inset == 0.dp) 3.dp else 6.dp)
       .semantics(mergeDescendants = true) {},
     verticalAlignment = Alignment.CenterVertically,
   ) {
@@ -536,7 +557,7 @@ private fun PaceLegend(
     Spacer(Modifier.width(12.dp))
     BookCover(
       book,
-      Modifier.size(36.dp)
+      Modifier.size(coverSize)
         .then(
           if (onToggle != null && openBook != null) {
             Modifier.clip(CoverShape)

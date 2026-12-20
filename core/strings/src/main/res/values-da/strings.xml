@@ -402,6 +402,9 @@
     <string name="listening_stats.part.evening">Aften</string>
     <string name="listening_stats.part.morning">Morgen</string>
     <string name="listening_stats.part.night">Nat</string>
+    <string name="listening_stats.row_longest_day">Længste dag</string>
+    <string name="listening_stats.row_longest_month">Længste måned</string>
+    <string name="listening_stats.row_streak">Stime</string>
     <string name="listening_stats.saved_at">sparet ved %s</string>
     <plurals name="listening_stats.streak.days">
         <item quantity="one">%d dag</item>

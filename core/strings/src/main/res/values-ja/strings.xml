@@ -377,6 +377,9 @@
     <string name="listening_stats.part.evening">夜</string>
     <string name="listening_stats.part.morning">朝</string>
     <string name="listening_stats.part.night">深夜</string>
+    <string name="listening_stats.row_longest_day">最長の日</string>
+    <string name="listening_stats.row_longest_month">最長の月</string>
+    <string name="listening_stats.row_streak">連続記録</string>
     <string name="listening_stats.saved_at">%s で節約</string>
     <plurals name="listening_stats.streak.days">
         <item quantity="other">%d 日</item>

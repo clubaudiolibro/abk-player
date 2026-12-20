@@ -1,4 +1,8 @@
-@file:OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@file:OptIn(
+  ExperimentalMaterial3Api::class,
+  ExperimentalMaterial3ExpressiveApi::class,
+  ExperimentalLayoutApi::class,
+)
 
 package voice.features.bookOverview.stats
 
@@ -9,13 +13,14 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -29,12 +34,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -47,7 +53,6 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -56,15 +61,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.painter.ColorPainter
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
@@ -72,11 +78,9 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
@@ -107,7 +111,6 @@ import voice.core.ui.R as UiR
 import voice.core.ui.SupporterBadgeIcon
 import voice.core.ui.VoiceTheme
 import voice.core.ui.animationsEnabled
-import voice.core.ui.bookText
 import voice.core.ui.label
 import voice.core.ui.rememberCoverThumbnailRequest
 import voice.features.bookOverview.views.CoverShape
@@ -180,20 +183,44 @@ internal fun ListeningStatsScreen(
           .verticalScroll(rememberScrollState())
           .padding(horizontal = horizontalPadding)
           .navigationBarsPadding(),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
       ) {
-        KindChips(viewState.period.kind, onKindClick)
+        PeriodTabs(viewState.period.kind, onKindClick)
+        Spacer(Modifier.height(12.dp))
         Hero(viewState, onEarlierClick, onLaterClick, onBarClick)
         if (!viewState.empty) {
-          viewState.selection?.let { BarSelectionTile(it, onBookClick) }
-          viewState.calendar?.let { CalendarTile(it, onDayClick) }
-          SmallFactTiles(viewState.smallFacts, viewState.period.kind, viewState.current)
+          viewState.selection?.let {
+            Spacer(Modifier.height(8.dp))
+            BarSelectionTile(it, onBookClick)
+          }
+          viewState.calendar?.let {
+            Spacer(Modifier.height(8.dp))
+            StatDivider()
+            CalendarTile(it, onDayClick)
+          }
+          Spacer(Modifier.height(8.dp))
+          viewState.smallFacts.forEach {
+            SmallFactRow(it, viewState.period.kind, viewState.current)
+            StatDivider()
+          }
+          viewState.wideFacts.filterIsInstance<WideFact.WhenYouListen>().forEach {
+            WideFactRow(it, onBookClick)
+            StatDivider()
+          }
         }
-        viewState.pace?.let { ReadingPaceTile(it, onBookClick) }
+        viewState.pace?.let {
+          ReadingPaceTile(it, onBookClick)
+          StatDivider()
+        }
         if (!viewState.empty) {
-          viewState.wideFacts.forEach { WideFactTile(it, onBookClick) }
-          Shelf(viewState.finished, viewState.period.kind, onBookClick)
+          viewState.wideFacts
+            .filterNot { it is WideFact.WhenYouListen }
+            .forEach {
+              WideFactRow(it, onBookClick)
+              StatDivider()
+            }
+          FinishedRow(viewState.finished, viewState.period.kind, onBookClick)
           if (FeedbackLinks.showSupport) {
+            Spacer(Modifier.height(8.dp))
             SupportLine(viewState.supporterBadge, onSupportClick)
           }
         }
@@ -204,20 +231,41 @@ internal fun ListeningStatsScreen(
 }
 
 @Composable
-private fun KindChips(
+private fun PeriodTabs(
   selected: PeriodKind,
   onKindClick: (PeriodKind) -> Unit,
 ) {
+  val colors = MaterialTheme.colorScheme
   Row(
-    Modifier.horizontalScroll(rememberScrollState()),
-    horizontalArrangement = Arrangement.spacedBy(8.dp),
+    Modifier.horizontalScroll(rememberScrollState()).selectableGroup(),
+    horizontalArrangement = Arrangement.spacedBy(20.dp),
   ) {
     PeriodKind.entries.forEach { kind ->
-      FilterChip(
-        selected = kind == selected,
-        onClick = { onKindClick(kind) },
-        label = { Text(kind.label()) },
-      )
+      val on = kind == selected
+      Box(
+        Modifier.heightIn(min = 40.dp).selectable(selected = on, role = Role.Tab) {
+          onKindClick(kind)
+        },
+        contentAlignment = Alignment.Center,
+      ) {
+        Text(
+          text = kind.label(),
+          style = MaterialTheme.typography.titleSmall,
+          color = if (on) colors.onSurface else colors.onSurfaceVariant.copy(alpha = 0.7F),
+          modifier =
+            Modifier.drawBehind {
+                if (on) {
+                  val stroke = 2.dp.toPx()
+                  drawRect(
+                    color = colors.primary,
+                    topLeft = Offset(0F, size.height + 4.dp.toPx()),
+                    size = Size(size.width, stroke),
+                  )
+                }
+              }
+              .padding(vertical = 4.dp),
+        )
+      }
     }
   }
 }
@@ -229,26 +277,26 @@ private fun Hero(
   onLaterClick: () -> Unit,
   onBarClick: (Int?) -> Unit,
 ) {
-  val colors = MaterialTheme.colorScheme
-  // the primary is a light tone in the dark theme, which glares as a whole tile
-  val background =
-    if (colors.surface.luminance() < 0.5F) colors.primaryContainer else colors.primary
+  val background = MaterialTheme.colorScheme.surfaceContainerLow
   Surface(
-    shape = MaterialTheme.shapes.extraLargeIncreased,
+    shape = MaterialTheme.shapes.extraLarge,
     color = background,
     modifier = Modifier.fillMaxWidth(),
   ) {
-    Column(Modifier.padding(start = 24.dp, end = 12.dp, top = 12.dp, bottom = 20.dp)) {
+    Column(Modifier.padding(start = 18.dp, end = 6.dp, top = 4.dp, bottom = 14.dp)) {
+      val quiet = MaterialTheme.colorScheme.onSurfaceVariant
       Row(Modifier.heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(
           text = periodText(viewState.period, viewState.current),
-          style = MaterialTheme.typography.titleMedium,
+          style = MaterialTheme.typography.bodyMedium,
+          color = quiet,
           modifier = Modifier.weight(1F),
         )
         if (viewState.period.kind != PeriodKind.AllTime) {
           val colors =
             IconButtonDefaults.iconButtonColors(
-              disabledContentColor = LocalContentColor.current.copy(alpha = 0.38F),
+              contentColor = quiet,
+              disabledContentColor = quiet.copy(alpha = 0.38F),
             )
           IconButton(onClick = onEarlierClick, enabled = viewState.canGoBack, colors = colors) {
             Icon(
@@ -270,31 +318,33 @@ private fun Hero(
             text = stringResource(StringsR.string.listening_stats_empty),
             style = MaterialTheme.typography.bodyLarge,
             textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth().padding(vertical = 40.dp),
+            modifier = Modifier.fillMaxWidth().padding(vertical = 32.dp),
           )
         } else {
-          ListenedTime(viewState.listened)
-          val quiet = LocalContentColor.current.copy(alpha = 0.8F)
-          Text(
-            text = daysText(viewState),
-            style = MaterialTheme.typography.titleMedium,
-            color = quiet,
-          )
+          FlowRow {
+            ListenedTime(viewState.listened, Modifier.alignByBaseline())
+            Spacer(Modifier.width(10.dp))
+            Text(
+              text = daysText(viewState),
+              style = MaterialTheme.typography.bodyMedium,
+              color = quiet,
+              modifier = Modifier.alignByBaseline(),
+            )
+          }
           if (viewState.countsSince != null) {
-            Spacer(Modifier.height(4.dp))
             Text(
               text = countsSinceText(viewState.countsSince),
-              style = MaterialTheme.typography.bodyMedium,
+              style = MaterialTheme.typography.bodySmall,
               color = quiet,
             )
           }
           if (viewState.bars.isNotEmpty()) {
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(4.dp))
             Bars(
               bars = viewState.bars,
               labels = barLabels(viewState.period),
-              color = { LocalContentColor.current },
-              modifier = Modifier.height(112.dp + TooltipHeight + 4.dp),
+              color = { MaterialTheme.colorScheme.primary },
+              modifier = Modifier.height(64.dp + TooltipHeight + 4.dp),
               selected = viewState.selectedBar,
               onSelect = onBarClick,
               tooltipTextColor = background,
@@ -323,7 +373,10 @@ private fun daysText(viewState: ListeningStatsViewState): String =
   }
 
 @Composable
-private fun ListenedTime(listened: Duration) {
+private fun ListenedTime(
+  listened: Duration,
+  modifier: Modifier = Modifier,
+) {
   val minutes = listened.inWholeMinutes.toFloat()
   val animate = animationsEnabled()
   val animated = remember { Animatable(if (animate) 0F else minutes) }
@@ -332,13 +385,15 @@ private fun ListenedTime(listened: Duration) {
   }
   Text(
     text = listenedText(animated.value.toLong().minutes),
-    style = MaterialTheme.typography.displayLargeEmphasized.copy(fontFamily = FontFamily.Default),
+    style = MaterialTheme.typography.displaySmall.copy(fontFamily = FontFamily.Default),
+    fontWeight = FontWeight.SemiBold,
     maxLines = 1,
     autoSize =
       TextAutoSize.StepBased(
-        minFontSize = 28.sp,
-        maxFontSize = MaterialTheme.typography.displayLargeEmphasized.fontSize,
+        minFontSize = 24.sp,
+        maxFontSize = MaterialTheme.typography.displaySmall.fontSize,
       ),
+    modifier = modifier,
   )
 }
 
@@ -522,125 +577,6 @@ private fun BarTooltip(
     layout(constraints.maxWidth, constraints.maxHeight) {
       tooltip.placeRelative(x, constraints.maxHeight - tooltip.height)
     }
-  }
-}
-
-@Composable
-private fun Shelf(
-  finished: List<FinishedBookViewState>,
-  kind: PeriodKind,
-  onBookClick: (BookId) -> Unit,
-) {
-  var opened by remember { mutableStateOf<PaceViewState?>(null) }
-  opened?.let { chart ->
-    FinishedChartDialog(
-      pace = chart,
-      title = null,
-      message = null,
-      dismissText = stringResource(StringsR.string.common_action_close),
-      onDismiss = { opened = null },
-      onBookClick = {
-        opened = null
-        onBookClick(it)
-      },
-    )
-  }
-  Surface(
-    shape = MaterialTheme.shapes.extraLargeIncreased,
-    color = MaterialTheme.colorScheme.surfaceContainerHigh,
-    modifier = Modifier.fillMaxWidth(),
-  ) {
-    Column(Modifier.padding(vertical = 20.dp)) {
-      Row(Modifier.padding(horizontal = 24.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(
-          text = stringResource(StringsR.string.listening_stats_books_finished),
-          style = MaterialTheme.typography.titleLargeEmphasized,
-          modifier = Modifier.weight(1F).semantics { heading() },
-        )
-        Text(
-          text = countText(finished.size),
-          style = MaterialTheme.typography.titleMedium,
-          color = MaterialTheme.colorScheme.onPrimary,
-          modifier =
-            Modifier.padding(start = 16.dp)
-              .background(MaterialTheme.colorScheme.primary, CircleShape)
-              .padding(horizontal = 14.dp, vertical = 4.dp),
-        )
-      }
-      if (finished.isNotEmpty()) {
-        Spacer(Modifier.height(16.dp))
-        Row(
-          Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 24.dp),
-          horizontalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-          finished.forEachIndexed { index, book ->
-            key(book.book.id) {
-              ShelfBook(book, kind, index, onBookClick, onChartClick = { opened = it })
-            }
-          }
-        }
-      }
-    }
-  }
-}
-
-@Composable
-private fun ShelfBook(
-  finished: FinishedBookViewState,
-  kind: PeriodKind,
-  index: Int,
-  onBookClick: (BookId) -> Unit,
-  onChartClick: (PaceViewState) -> Unit,
-) {
-  val book = finished.book
-  val chart = finished.chart
-  val animate = animationsEnabled()
-  val landing = remember { Animatable(if (animate) 0F else 1F) }
-  LaunchedEffect(landing) {
-    if (animate) delay(300L + index * 120L)
-    landing.animateTo(
-      1F,
-      spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow),
-    )
-  }
-  // large text needs room for more of the name. At 96 dp, a phone cuts the next cover, which shows
-  // that the shelf scrolls.
-  val width = if (LocalDensity.current.fontScale >= 1.5F) 136.dp else 96.dp
-  Column(
-    Modifier.width(width)
-      .clip(MaterialTheme.shapes.small)
-      .then(
-        when {
-          chart != null -> Modifier.clickable(role = Role.Button) { onChartClick(chart) }
-          book.inLibrary -> Modifier.clickable(role = Role.Button) { onBookClick(book.id) }
-          else -> Modifier
-        },
-      ),
-  ) {
-    BookCover(
-      book,
-      Modifier.size(width).graphicsLayer {
-        val progress = landing.value
-        translationY = (1F - progress) * -60F
-        scaleX = 0.6F + 0.4F * progress
-        scaleY = 0.6F + 0.4F * progress
-        alpha = progress.coerceIn(0F, 1F)
-      },
-    )
-    Spacer(Modifier.height(8.dp))
-    Text(
-      text = book.name,
-      style = MaterialTheme.typography.titleSmall.bookText(),
-      maxLines = 2,
-      overflow = TextOverflow.Ellipsis,
-    )
-    Text(
-      text = finishedDayText(finished.day, kind),
-      style = MaterialTheme.typography.bodySmall,
-      color = MaterialTheme.colorScheme.onSurfaceVariant,
-      maxLines = 1,
-      overflow = TextOverflow.Ellipsis,
-    )
   }
 }
 

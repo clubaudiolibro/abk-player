@@ -502,6 +502,9 @@
     <string name="listening_stats.part.evening">المساء</string>
     <string name="listening_stats.part.morning">الصباح</string>
     <string name="listening_stats.part.night">الليل</string>
+    <string name="listening_stats.row_longest_day">أطول يوم</string>
+    <string name="listening_stats.row_longest_month">أطول شهر</string>
+    <string name="listening_stats.row_streak">سلسلة الأيام</string>
     <string name="listening_stats.saved_at">توفير بسرعة %s</string>
     <plurals name="listening_stats.streak.days">
         <item quantity="zero">%d يوم</item>

@@ -402,6 +402,9 @@
     <string name="listening_stats.part.evening">மாலை</string>
     <string name="listening_stats.part.morning">காலை</string>
     <string name="listening_stats.part.night">இரவு</string>
+    <string name="listening_stats.row_longest_day">மிக நீண்ட நாள்</string>
+    <string name="listening_stats.row_longest_month">மிக நீண்ட மாதம்</string>
+    <string name="listening_stats.row_streak">தொடர் நாட்கள்</string>
     <string name="listening_stats.saved_at">%s வேகத்தில் மிச்சமானது</string>
     <plurals name="listening_stats.streak.days">
         <item quantity="one">%d நாள்</item>

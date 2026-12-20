@@ -427,6 +427,9 @@
     <string name="listening_stats.part.evening">ערב</string>
     <string name="listening_stats.part.morning">בוקר</string>
     <string name="listening_stats.part.night">לילה</string>
+    <string name="listening_stats.row_longest_day">היום הארוך ביותר</string>
+    <string name="listening_stats.row_longest_month">החודש הארוך ביותר</string>
+    <string name="listening_stats.row_streak">רצף</string>
     <string name="listening_stats.saved_at">נחסכו במהירות %s</string>
     <plurals name="listening_stats.streak.days">
         <item quantity="one">%d יום</item>

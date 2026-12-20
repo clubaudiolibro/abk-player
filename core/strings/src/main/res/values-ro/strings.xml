@@ -427,6 +427,9 @@
     <string name="listening_stats.part.evening">Seară</string>
     <string name="listening_stats.part.morning">Dimineață</string>
     <string name="listening_stats.part.night">Noapte</string>
+    <string name="listening_stats.row_longest_day">Cea mai lungă zi</string>
+    <string name="listening_stats.row_longest_month">Cea mai lungă lună</string>
+    <string name="listening_stats.row_streak">Serie</string>
     <string name="listening_stats.saved_at">economisite la %s</string>
     <plurals name="listening_stats.streak.days">
         <item quantity="one">%d zi</item>
