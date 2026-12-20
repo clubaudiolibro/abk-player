@@ -102,6 +102,26 @@ internal fun List<DiarioGroup>.ranked(metric: DiarioMetric): List<DiarioGroup> =
   }
 
 // The rules follow the Diario degli Audiolibri of the Toolbox, so both show the same numbers.
+private class CachedStats(
+  val rows: List<DiarioRow>,
+  val today: LocalDate,
+  val stats: DiarioStats,
+)
+
+@Volatile private var cachedStats: CachedStats? = null
+
+// kept for the whole app run, so opening the stats again needs no new pass over the rows
+internal fun cachedDiarioStats(
+  rows: List<DiarioRow>,
+  today: LocalDate,
+): DiarioStats? =
+  cachedStats?.takeIf { it.today == today && (it.rows === rows || it.rows == rows) }?.stats
+
+internal fun computeDiarioStats(
+  rows: List<DiarioRow>,
+  today: LocalDate,
+): DiarioStats = diarioStats(rows, today).also { cachedStats = CachedStats(rows, today, it) }
+
 internal fun diarioStats(
   rows: List<DiarioRow>,
   today: LocalDate,
@@ -320,6 +340,13 @@ private val markdownEscape = Regex("""\\([_*\[\]()#`~>|\\!])""")
 private val notionLink = Regex("""\s*\((?:https?://|www\.notion\.so)[^)]*\)""")
 private val spaces = Regex("""\s+""")
 private val listSeparator = Regex("""\s*[,;]\s*""")
+private val quotes = Regex("[’‘`´]")
+private val accents = Regex("\\p{Mn}+")
+private val degrees = Regex("[°º]")
+private val punctuation = Regex("""[_\-.:;,'’`"“”()\[\]#/\\]+""")
+private val rangeArrow = Regex("""\s*(?:→|->)\s*""")
+private val yearOnly = Regex("""^(\d{4})(?:\.0+)?$""")
+private val ratingScale = Regex("""\s*/\s*(5|10)\s*$""")
 
 internal fun cleanValue(raw: String): String =
   raw.replace(markdownEscape, "$1").replace(notionLink, "").replace(spaces, " ").trim()
@@ -329,17 +356,17 @@ private fun value(raw: String): String? =
 
 internal fun groupKey(text: String): String =
   Normalizer.normalize(text, Normalizer.Form.NFC)
-    .replace(Regex("[’‘`´]"), "'")
+    .replace(quotes, "'")
     .replace(spaces, " ")
     .trim()
     .lowercase()
 
 private fun normKey(text: String): String =
   Normalizer.normalize(text, Normalizer.Form.NFD)
-    .replace(Regex("\\p{Mn}+"), "")
+    .replace(accents, "")
     .lowercase()
-    .replace(Regex("[°º]"), "")
-    .replace(Regex("""[_\-.:;,'’`"“”()\[\]#/\\]+"""), " ")
+    .replace(degrees, "")
+    .replace(punctuation, " ")
     .replace(spaces, " ")
     .trim()
 
@@ -354,17 +381,25 @@ internal fun splitList(raw: String): List<String> {
     }
 }
 
-private fun status(text: String): DiarioStatus? {
-  val key = normKey(text)
-  return statusWords.entries.firstOrNull { (_, words) -> words.any { normKey(it) == key } }?.key
+private val statusKeys: Map<String, DiarioStatus> by lazy {
+  buildMap {
+    statusWords.forEach { (status, words) ->
+      words.forEach { word ->
+        val key = normKey(word)
+        if (key !in this) put(key, status)
+      }
+    }
+  }
 }
+
+private fun status(text: String): DiarioStatus? = statusKeys[normKey(text)]
 
 private val isoDate = Regex("""^(\d{4})[/.\-](\d{1,2})[/.\-](\d{1,2})(?:[ T].*)?$""")
 private val dayFirstDate = Regex("""^(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{4})(?:[ T].*)?$""")
 
 // a Notion range "A → B" counts from its first day
 internal fun parseDate(text: String): LocalDate? {
-  val first = text.split(Regex("""\s*(?:→|->)\s*""")).first().trim()
+  val first = text.split(rangeArrow).first().trim()
   val (year, month, day) =
     isoDate.matchEntire(first)?.destructured?.let { (y, m, d) -> Triple(y, m, d) }
       ?: dayFirstDate.matchEntire(first)?.destructured?.let { (d, m, y) -> Triple(y, m, d) }
@@ -380,7 +415,7 @@ private fun parseYear(
   text: String,
   today: LocalDate,
 ): Int? {
-  val year = Regex("""^(\d{4})(?:\.0+)?$""").matchEntire(text)?.groupValues?.get(1)?.toInt()
+  val year = yearOnly.matchEntire(text)?.groupValues?.get(1)?.toInt()
   return year?.takeIf { it in 1900..today.year }
 }
 
@@ -408,7 +443,6 @@ internal fun parseMinutes(text: String): Int? {
 internal fun parseRating(text: String): Double? {
   val stars = text.count { it == '⭐' || it == '★' }
   if (stars > 0 && text.none { it.isDigit() }) return stars + if ('½' in text) 0.5 else 0.0
-  val number =
-    text.trim().replace(Regex("""\s*/\s*(5|10)\s*$"""), "").replace(',', '.').toDoubleOrNull()
+  val number = text.trim().replace(ratingScale, "").replace(',', '.').toDoubleOrNull()
   return number?.takeIf { it in 0.0..MAX_RATING }
 }

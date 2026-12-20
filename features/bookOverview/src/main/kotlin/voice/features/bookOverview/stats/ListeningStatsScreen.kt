@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -33,12 +34,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.TextAutoSize
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -115,7 +116,9 @@ import voice.core.ui.VoiceTheme
 import voice.core.ui.animationsEnabled
 import voice.core.ui.label
 import voice.core.ui.rememberCoverThumbnailRequest
-import voice.features.bookOverview.stats.diario.DiarioArchive
+import voice.features.bookOverview.stats.diario.DiarioZoom
+import voice.features.bookOverview.stats.diario.diarioArchive
+import voice.features.bookOverview.stats.diario.rememberDiarioArchiveState
 import voice.features.bookOverview.views.CoverShape
 import voice.navigation.Destination
 import voice.navigation.NavEntryProvider
@@ -185,54 +188,60 @@ internal fun ListeningStatsScreen(
         )
       },
     ) { padding ->
+      val archive = rememberDiarioArchiveState()
       CenteredContent(Modifier.padding(padding)) { horizontalPadding ->
-        Column(
-          Modifier.fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = horizontalPadding)
-            .navigationBarsPadding(),
+        LazyColumn(
+          modifier = Modifier.fillMaxSize(),
+          contentPadding =
+            PaddingValues(start = horizontalPadding, end = horizontalPadding, bottom = 16.dp),
         ) {
-          PeriodTabs(viewState.period.kind, onKindClick)
-          Spacer(Modifier.height(12.dp))
-          Hero(viewState, onEarlierClick, onLaterClick, onBarClick)
-          if (!viewState.empty) {
-            viewState.selection?.let {
-              Spacer(Modifier.height(8.dp))
-              BarSelectionTile(it, onBookClick)
-            }
-            viewState.calendar?.let {
-              Spacer(Modifier.height(8.dp))
-              StatDivider()
-              CalendarTile(it, onDayClick)
-            }
-            Spacer(Modifier.height(8.dp))
-            viewState.smallFacts.forEach {
-              SmallFactRow(it, viewState.period.kind, viewState.current)
-              StatDivider()
+          item(key = "period") {
+            Column(Modifier.fillMaxWidth()) {
+              PeriodTabs(viewState.period.kind, onKindClick)
+              Spacer(Modifier.height(12.dp))
+              Hero(viewState, onEarlierClick, onLaterClick, onBarClick)
+              if (!viewState.empty) {
+                viewState.selection?.let {
+                  Spacer(Modifier.height(8.dp))
+                  BarSelectionTile(it, onBookClick)
+                }
+                viewState.calendar?.let {
+                  Spacer(Modifier.height(8.dp))
+                  StatDivider()
+                  CalendarTile(it, onDayClick)
+                }
+                Spacer(Modifier.height(8.dp))
+                viewState.smallFacts.forEach {
+                  SmallFactRow(it, viewState.period.kind, viewState.current)
+                  StatDivider()
+                }
+              }
+              viewState.pace?.let {
+                ReadingPaceTile(it, onBookClick)
+                StatDivider()
+              }
+              if (!viewState.empty) {
+                viewState.wideFacts.forEach {
+                  WideFactRow(it, onBookClick)
+                  StatDivider()
+                }
+                FinishedRow(viewState.finished, viewState.period.kind, onBookClick)
+              }
             }
           }
-          viewState.pace?.let {
-            ReadingPaceTile(it, onBookClick)
-            StatDivider()
-          }
-          if (!viewState.empty) {
-            viewState.wideFacts.forEach {
-              WideFactRow(it, onBookClick)
-              StatDivider()
-            }
-            FinishedRow(viewState.finished, viewState.period.kind, onBookClick)
-          }
-          viewState.diario?.let {
-            Spacer(Modifier.height(24.dp))
-            DiarioArchive(it)
-          }
+          viewState.diario?.let { diarioArchive(it, archive) }
           if (!viewState.empty && FeedbackLinks.showSupport) {
-            Spacer(Modifier.height(8.dp))
-            SupportLine(viewState.supporterBadge, onSupportClick)
+            item(key = "support") {
+              Column {
+                Spacer(Modifier.height(8.dp))
+                SupportLine(viewState.supporterBadge, onSupportClick)
+              }
+            }
           }
-          Spacer(Modifier.height(16.dp))
+          item(key = "end") { Spacer(Modifier.navigationBarsPadding()) }
         }
       }
+      viewState.diario?.let { DiarioZoom(it, archive) }
     }
   }
 }

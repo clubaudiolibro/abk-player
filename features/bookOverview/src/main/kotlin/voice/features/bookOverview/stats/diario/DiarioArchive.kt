@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -21,10 +23,11 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -48,6 +51,7 @@ import voice.features.bookOverview.stats.countText
 @Immutable
 internal data class DiarioViewState(
   val stats: DiarioStats?,
+  val loading: Boolean,
   val copiedAt: String?,
 )
 
@@ -81,76 +85,119 @@ private fun DiarioChart.hasData(stats: DiarioStats): Boolean =
     DiarioChart.Heat -> stats.heat.isNotEmpty()
   }
 
-@Composable
-internal fun DiarioArchive(state: DiarioViewState) {
-  val stats = state.stats
-  if (stats == null) {
-    Text(
-      text = stringResource(R.string.diario_connect),
-      style = MaterialTheme.typography.bodyMedium,
-      color = MaterialTheme.colorScheme.onSurfaceVariant,
-      modifier = Modifier.padding(vertical = 8.dp),
-    )
-    return
-  }
-  var zoomed by rememberSaveable { mutableStateOf<DiarioChart?>(null) }
-  var metrics by rememberSaveable { mutableStateOf(mapOf<DiarioChart, DiarioMetric>()) }
-  fun metricOf(chart: DiarioChart) = metrics[chart] ?: DiarioMetric.Books
+@Stable
+internal class DiarioArchiveState(
+  private val zoomedChart: MutableState<DiarioChart?>,
+  private val chosenMetrics: MutableState<Map<DiarioChart, DiarioMetric>>,
+) {
+  var zoomed: DiarioChart?
+    get() = zoomedChart.value
+    set(value) {
+      zoomedChart.value = value
+    }
+
+  fun metricOf(chart: DiarioChart): DiarioMetric = chosenMetrics.value[chart] ?: DiarioMetric.Books
+
   fun setMetric(
     chart: DiarioChart,
     metric: DiarioMetric,
   ) {
-    metrics = metrics + (chart to metric)
+    chosenMetrics.value += chart to metric
   }
-  Column(Modifier.fillMaxWidth()) {
-    Text(
-      text = stringResource(R.string.diario_archive),
-      style = MaterialTheme.typography.titleMedium,
-      modifier = Modifier.semantics { heading() },
-    )
-    state.copiedAt
-      ?.let { copiedText(it) }
-      ?.let {
-        Text(
-          text = stringResource(R.string.diario_copied, it),
-          style = MaterialTheme.typography.bodySmall,
-          color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-      }
-    Spacer(Modifier.height(4.dp))
-    StatRow(
-      title = stringResource(R.string.diario_listened_books),
-      value = countText(stats.listened.count),
-    )
-    StatDivider()
-    StatRow(
-      title = stringResource(R.string.diario_listened_hours),
-      value = hoursText(stats.listened.minutes),
-    )
-    Spacer(Modifier.height(8.dp))
-    DiarioChart.entries
-      .filter { it.hasData(stats) }
-      .forEach { chart ->
-        ChartCard(
-          chart = chart,
-          metric = metricOf(chart),
-          onMetric = { setMetric(chart, it) },
-          onZoom = { zoomed = chart },
-        ) {
-          ChartContent(chart, stats, metricOf(chart), expanded = false, onMore = { zoomed = chart })
+}
+
+@Composable
+internal fun rememberDiarioArchiveState(): DiarioArchiveState {
+  val zoomed = rememberSaveable { mutableStateOf<DiarioChart?>(null) }
+  val metrics = rememberSaveable { mutableStateOf(mapOf<DiarioChart, DiarioMetric>()) }
+  return remember(zoomed, metrics) { DiarioArchiveState(zoomed, metrics) }
+}
+
+// one list item per chart, so a chart is only drawn once it scrolls into view
+internal fun LazyListScope.diarioArchive(
+  state: DiarioViewState,
+  archive: DiarioArchiveState,
+) {
+  val stats = state.stats
+  if (stats == null && !state.loading) {
+    item(key = "diario_connect") {
+      Text(
+        text = stringResource(R.string.diario_connect),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(top = 24.dp, bottom = 8.dp),
+      )
+    }
+    return
+  }
+  item(key = "diario_head") {
+    Column(Modifier.fillMaxWidth()) {
+      Spacer(Modifier.height(24.dp))
+      Text(
+        text = stringResource(R.string.diario_archive),
+        style = MaterialTheme.typography.titleMedium,
+        modifier = Modifier.semantics { heading() },
+      )
+      state.copiedAt
+        ?.let { copiedText(it) }
+        ?.let {
+          Text(
+            text = stringResource(R.string.diario_copied, it),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+          )
         }
+      Spacer(Modifier.height(4.dp))
+      if (stats != null) {
+        StatRow(
+          title = stringResource(R.string.diario_listened_books),
+          value = countText(stats.listened.count),
+        )
+        StatDivider()
+        StatRow(
+          title = stringResource(R.string.diario_listened_hours),
+          value = hoursText(stats.listened.minutes),
+        )
         Spacer(Modifier.height(8.dp))
       }
-  }
-  zoomed?.let { chart ->
-    ZoomDialog(
-      chart = chart,
-      metric = metricOf(chart),
-      onMetric = { setMetric(chart, it) },
-      onDismiss = { zoomed = null },
-    ) {
-      ChartContent(chart, stats, metricOf(chart), expanded = true, onMore = {})
     }
+  }
+  if (stats == null) return
+  items(DiarioChart.entries.filter { it.hasData(stats) }, key = { "diario_${it.name}" }) { chart ->
+    Column(Modifier.fillMaxWidth()) {
+      ChartCard(
+        chart = chart,
+        metric = archive.metricOf(chart),
+        onMetric = { archive.setMetric(chart, it) },
+        onZoom = { archive.zoomed = chart },
+      ) {
+        ChartContent(
+          chart,
+          stats,
+          archive.metricOf(chart),
+          expanded = false,
+          onMore = { archive.zoomed = chart },
+        )
+      }
+      Spacer(Modifier.height(8.dp))
+    }
+  }
+}
+
+@Composable
+internal fun DiarioZoom(
+  state: DiarioViewState,
+  archive: DiarioArchiveState,
+) {
+  val stats = state.stats ?: return
+  val chart = archive.zoomed ?: return
+  ZoomDialog(
+    chart = chart,
+    metric = archive.metricOf(chart),
+    onMetric = { archive.setMetric(chart, it) },
+    onDismiss = { archive.zoomed = null },
+  ) {
+    ChartContent(chart, stats, archive.metricOf(chart), expanded = true, onMore = {})
   }
 }
 

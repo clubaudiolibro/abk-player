@@ -7,6 +7,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import dev.zacsweers.metro.AppScope
@@ -16,17 +17,22 @@ import java.time.LocalDate
 import java.time.ZoneId
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import voice.core.analytics.api.Analytics
 import voice.core.data.BookId
 import voice.core.data.repo.BookContentRepo
 import voice.core.data.repo.BookRepository
 import voice.core.data.repo.ListeningArchive
 import voice.core.data.repo.ListeningStatsRepo
+import voice.core.data.store.DiarioRow
 import voice.core.data.store.DiarioStore
 import voice.core.data.supporter.SupporterBadge
 import voice.core.data.supporter.SupporterStatusStore
+import voice.features.bookOverview.stats.diario.DiarioStats
 import voice.features.bookOverview.stats.diario.DiarioViewState
-import voice.features.bookOverview.stats.diario.diarioStats
+import voice.features.bookOverview.stats.diario.cachedDiarioStats
+import voice.features.bookOverview.stats.diario.computeDiarioStats
 import voice.navigation.Destination
 import voice.navigation.Navigator
 
@@ -78,6 +84,7 @@ class ListeningStatsViewModel(
     val firstDay = remember(sessions) { sessions.minOfOrNull { it.day() } }
     val finishes = remember(sessions, contents, zone) { finishes(sessions, contents, zone) }
     val weekStart = weekListening.weekStart()
+    val diarioStats = rememberDiarioStats(diario.rows, today)
     val period = kind.period(today, back, weekStart)
     val stats = remember(period, sessions, finishes) { period.stats(sessions, finishes) }
     val booksById = remember(books) { books.associateBy { it.id } }
@@ -173,10 +180,8 @@ class ListeningStatsViewModel(
       diario =
         if (kind == PeriodKind.AllTime) {
           DiarioViewState(
-            stats =
-              remember(diario.rows, today) {
-                diario.rows.takeIf { it.isNotEmpty() }?.let { diarioStats(it, today) }
-              },
+            stats = diarioStats,
+            loading = diarioStats == null && diario.rows.isNotEmpty(),
             copiedAt = diario.syncedAt,
           )
         } else {
@@ -264,3 +269,18 @@ internal data class FinishedBookViewState(
   val day: LocalDate,
   val chart: PaceViewState? = null,
 )
+
+// the archive can hold hundreds of rows: work it out off the main thread, once per copy and day
+@Composable
+private fun rememberDiarioStats(
+  rows: List<DiarioRow>,
+  today: LocalDate,
+): DiarioStats? =
+  produceState(cachedDiarioStats(rows, today), rows, today) {
+      value =
+        cachedDiarioStats(rows, today)
+          ?: rows
+            .takeIf { it.isNotEmpty() }
+            ?.let { withContext(Dispatchers.Default) { computeDiarioStats(it, today) } }
+    }
+    .value
