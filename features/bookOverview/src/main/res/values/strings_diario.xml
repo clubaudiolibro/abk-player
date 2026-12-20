@@ -24,10 +24,15 @@
     <string name="diario_status_discarded">Dropped</string>
     <string name="diario_status_none">No status</string>
     <string name="diario_not_given">Not given</string>
-    <string name="diario_rating">Rating %s</string>
-    <string name="diario_average">average %1$s of %2$d ratings</string>
+    <plurals name="diario_average">
+        <item quantity="one">average %1$s of %2$d rating</item>
+        <item quantity="other">average %1$s of %2$d ratings</item>
+    </plurals>
     <string name="diario_listened_share">%s listened</string>
-    <string name="diario_more">and %d more</string>
+    <plurals name="diario_more">
+        <item quantity="one">and %d more</item>
+        <item quantity="other">and %d more</item>
+    </plurals>
     <string name="diario_full_screen">Full screen</string>
     <plurals name="diario_books">
         <item quantity="one">%s book</item>

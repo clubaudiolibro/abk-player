@@ -51,6 +51,7 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -330,7 +331,7 @@ private fun MoreLine(
   onClick: () -> Unit,
 ) {
   Text(
-    text = stringResource(R.string.diario_more, more),
+    text = pluralStringResource(R.plurals.diario_more, more, more),
     style = MaterialTheme.typography.labelLarge,
     color = MaterialTheme.colorScheme.primary,
     modifier = Modifier.clickable(role = Role.Button, onClick = onClick).padding(vertical = 8.dp),
@@ -691,7 +692,10 @@ private fun SelectedBooks(
     shown.forEach { DiarioBookRow(it) }
     if (group.books.size > shown.size) {
       Text(
-        text = stringResource(R.string.diario_more, group.books.size - shown.size),
+        text =
+          (group.books.size - shown.size).let {
+            pluralStringResource(R.plurals.diario_more, it, it)
+          },
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(vertical = 4.dp),

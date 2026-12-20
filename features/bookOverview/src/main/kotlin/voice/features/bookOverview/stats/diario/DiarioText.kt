@@ -49,7 +49,14 @@ internal fun groupText(group: DiarioGroup): String {
     add(booksText(group.count))
     if (group.minutes > 0) add(hoursText(group.minutes))
     if (average != null) {
-      add(stringResource(R.string.diario_average, numberText(average, "0.##"), group.ratings))
+      add(
+        pluralStringResource(
+          R.plurals.diario_average,
+          group.ratings,
+          numberText(average, "0.##"),
+          group.ratings,
+        ),
+      )
     }
   }
   return parts.joinToString(" · ")

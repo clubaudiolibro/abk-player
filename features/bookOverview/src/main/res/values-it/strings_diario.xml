@@ -24,10 +24,17 @@
     <string name="diario_status_discarded">Scartato</string>
     <string name="diario_status_none">Senza stato</string>
     <string name="diario_not_given">Non indicato</string>
-    <string name="diario_rating">Voto %s</string>
-    <string name="diario_average">voto medio %1$s su %2$d voti</string>
+    <plurals name="diario_average">
+        <item quantity="one">voto medio %1$s su %2$d voto</item>
+        <item quantity="many">voto medio %1$s su %2$d di voti</item>
+        <item quantity="other">voto medio %1$s su %2$d voti</item>
+    </plurals>
     <string name="diario_listened_share">%s ascoltati</string>
-    <string name="diario_more">e altri %d</string>
+    <plurals name="diario_more">
+        <item quantity="one">e %d altro</item>
+        <item quantity="many">e altri %d</item>
+        <item quantity="other">e altri %d</item>
+    </plurals>
     <string name="diario_full_screen">Schermo intero</string>
     <plurals name="diario_books">
         <item quantity="one">%s libro</item>
