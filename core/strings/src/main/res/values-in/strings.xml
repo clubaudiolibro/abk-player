@@ -490,10 +490,6 @@
     <string name="settings.action.open">Setelan</string>
     <string name="settings.analytics_consent.description">Izinkan pengumpulan data penggunaan anonim untuk membantu meningkatkan aplikasi</string>
     <string name="settings.analytics_consent.title">Analitik</string>
-    <string name="settings.appearance.color_scheme.berry">Beri</string>
-    <string name="settings.appearance.color_scheme.forest">Hutan</string>
-    <string name="settings.appearance.color_scheme.lagoon">Laguna</string>
-    <string name="settings.appearance.color_scheme.lavender">Lavender</string>
     <string name="settings.appearance.ambient_cover_colors.summary">Layar estetis memakai warna sampul buku. Jika nonaktif, memakai warna aplikasi.</string>
     <string name="settings.appearance.ambient_cover_colors.title">Warna sampul di layar estetis</string>
     <string name="settings.appearance.ambient_style.title">Gaya layar estetis</string>
@@ -501,13 +497,9 @@
     <string name="settings.appearance.ambient_style.nebula">Nebula</string>
     <string name="settings.appearance.cover_colors.summary">Pemutar dan widget mengikuti warna sampul buku.</string>
     <string name="settings.appearance.cover_colors.title">Warna sampul</string>
-    <string name="settings.appearance.color_scheme.sunset">Senja</string>
     <string name="settings.appearance.color_scheme.title">Skema warna</string>
     <string name="settings.appearance.color_scheme.dynamic">Warna dinamis</string>
-    <string name="settings.appearance.color_scheme.dynamic.summary">Menggunakan warna dari wallpaper dan tema sistem Anda.</string>
     <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
-    <string name="settings.appearance.pure_black.summary">Menghemat baterai di layar OLED pada tema gelap.</string>
-    <string name="settings.appearance.pure_black.title">Hitam pekat</string>
     <string name="settings.appearance.theme.dark">Gelap</string>
     <string name="settings.appearance.theme.follow_system">Ikuti sistem</string>
     <string name="settings.appearance.theme.light">Terang</string>
@@ -521,6 +513,7 @@
     <string name="settings.library.folders.summary">Kelola folder yang dipindai untuk buku audio</string>
     <string name="settings.library.layout.grid">Kisi</string>
     <string name="settings.library.layout.list">Daftar</string>
+    <string name="settings.library.layout.title">Tampilan</string>
     <string name="settings.library.title">Pustaka</string>
     <string name="settings.listening.title">Mendengarkan</string>
     <string name="settings.playback.auto_rewind.off">Mati</string>

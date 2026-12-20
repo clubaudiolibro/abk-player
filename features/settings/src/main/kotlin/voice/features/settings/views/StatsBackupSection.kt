@@ -10,8 +10,6 @@ import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.MaterialShapes
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -30,8 +28,6 @@ import androidx.core.net.toUri
 import java.time.LocalDate
 import kotlinx.coroutines.launch
 import voice.core.strings.R as StringsR
-import voice.core.ui.R as UiR
-import voice.core.ui.ShapedIcon
 import voice.features.settings.backup.AutoBackups
 import voice.features.settings.backup.DriveAuthorization
 import voice.features.settings.backup.StatsBackup
@@ -107,37 +103,17 @@ internal fun StatsBackupSection(
       onDismiss = { showImportHelp = false },
     )
   }
-  val colors = MaterialTheme.colorScheme
   SettingsIsland(
     modifier = modifier,
     title = stringResource(StringsR.string.listening_stats_title),
-    containerColor = colors.surfaceContainerHigh,
   ) {
     IslandRow(
       title = stringResource(StringsR.string.listening_stats_backup_export),
       onClick = { exportLauncher.launch("abk-player-backup-${LocalDate.now()}.json") },
-      leading = {
-        ShapedIcon(
-          icon = UiR.drawable.ic_upload,
-          shape = MaterialShapes.Cookie4Sided,
-          containerColor = colors.primaryContainer,
-          contentColor = colors.onPrimaryContainer,
-          size = IslandIconSize,
-        )
-      },
     )
     IslandRow(
       title = stringResource(StringsR.string.listening_stats_backup_import),
       onClick = { showImportHelp = true },
-      leading = {
-        ShapedIcon(
-          icon = UiR.drawable.ic_download,
-          shape = MaterialShapes.Clover4Leaf,
-          containerColor = colors.tertiaryContainer,
-          contentColor = colors.onTertiaryContainer,
-          size = IslandIconSize,
-        )
-      },
     )
     val folder = autoBackup?.folder?.toUri()
     IslandRow(
@@ -150,15 +126,6 @@ internal fun StatsBackupSection(
           } else {
             stringResource(StringsR.string.auto_backup_folder_summary)
           },
-        )
-      },
-      leading = {
-        ShapedIcon(
-          icon = UiR.drawable.ic_folder,
-          shape = MaterialShapes.Pill,
-          containerColor = colors.secondaryContainer,
-          contentColor = colors.onSecondaryContainer,
-          size = IslandIconSize,
         )
       },
     )
@@ -179,15 +146,6 @@ internal fun StatsBackupSection(
           } else {
             null
           },
-        leading = {
-          ShapedIcon(
-            icon = UiR.drawable.ic_history,
-            shape = MaterialShapes.Sunny,
-            containerColor = colors.primaryContainer,
-            contentColor = colors.onPrimaryContainer,
-            size = IslandIconSize,
-          )
-        },
       )
     }
     val driveOn = autoBackup?.drive == true
@@ -210,15 +168,6 @@ internal fun StatsBackupSection(
         }
       },
       summary = { Text(stringResource(StringsR.string.auto_backup_drive_summary)) },
-      leading = {
-        ShapedIcon(
-          icon = UiR.drawable.ic_cloud,
-          shape = MaterialShapes.Cookie6Sided,
-          containerColor = colors.secondaryContainer,
-          contentColor = colors.onSecondaryContainer,
-          size = IslandIconSize,
-        )
-      },
     )
     if (driveOn) {
       val lastDriveBackup = autoBackup?.lastDriveBackupMillis
@@ -235,15 +184,6 @@ internal fun StatsBackupSection(
           } else {
             null
           },
-        leading = {
-          ShapedIcon(
-            icon = UiR.drawable.ic_cloud_done,
-            shape = MaterialShapes.Sunny,
-            containerColor = colors.primaryContainer,
-            contentColor = colors.onPrimaryContainer,
-            size = IslandIconSize,
-          )
-        },
       )
     }
     IslandSwitchRow(
@@ -251,15 +191,6 @@ internal fun StatsBackupSection(
       checked = folderSync,
       onCheckedChange = { scope.launch { autoBackups.setFolderSync(it) } },
       summary = { Text(stringResource(StringsR.string.folder_sync_summary)) },
-      leading = {
-        ShapedIcon(
-          icon = UiR.drawable.ic_sync,
-          shape = MaterialShapes.Cookie9Sided,
-          containerColor = colors.tertiaryContainer,
-          contentColor = colors.onTertiaryContainer,
-          size = IslandIconSize,
-        )
-      },
     )
   }
 }

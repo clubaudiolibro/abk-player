@@ -521,10 +521,6 @@
     <string name="settings.action.open">Asetukset</string>
     <string name="settings.analytics_consent.description">Salli anonyymien käyttötietojen kerääminen sovelluksen parantamiseksi</string>
     <string name="settings.analytics_consent.title">Analytiikka</string>
-    <string name="settings.appearance.color_scheme.berry">Marja</string>
-    <string name="settings.appearance.color_scheme.forest">Metsä</string>
-    <string name="settings.appearance.color_scheme.lagoon">Laguuni</string>
-    <string name="settings.appearance.color_scheme.lavender">Laventeli</string>
     <string name="settings.appearance.ambient_cover_colors.summary">Tunnelmanäyttö käyttää kirjan kannen värejä. Pois päältä se käyttää sovelluksen värejä.</string>
     <string name="settings.appearance.ambient_cover_colors.title">Kannen värit tunnelmanäytössä</string>
     <string name="settings.appearance.ambient_style.title">Tunnelmanäytön tyyli</string>
@@ -532,13 +528,9 @@
     <string name="settings.appearance.ambient_style.nebula">Tähtisumu</string>
     <string name="settings.appearance.cover_colors.summary">Soitin ja widgetit saavat värinsä kirjan kannesta.</string>
     <string name="settings.appearance.cover_colors.title">Kannen värit</string>
-    <string name="settings.appearance.color_scheme.sunset">Auringonlasku</string>
     <string name="settings.appearance.color_scheme.title">Väriteema</string>
     <string name="settings.appearance.color_scheme.dynamic">Dynaaminen väri</string>
-    <string name="settings.appearance.color_scheme.dynamic.summary">Käyttää taustakuvan ja järjestelmän teeman värejä.</string>
     <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
-    <string name="settings.appearance.pure_black.summary">Säästää akkua OLED-näytöillä tummassa teemassa.</string>
-    <string name="settings.appearance.pure_black.title">Puhdas musta</string>
     <string name="settings.appearance.theme.dark">Tumma</string>
     <string name="settings.appearance.theme.follow_system">Seuraa järjestelmää</string>
     <string name="settings.appearance.theme.light">Vaalea</string>
@@ -552,6 +544,7 @@
     <string name="settings.library.folders.summary">Hallitse kansioita, joista etsitään äänikirjoja</string>
     <string name="settings.library.layout.grid">Ruudukko</string>
     <string name="settings.library.layout.list">Luettelo</string>
+    <string name="settings.library.layout.title">Näkymä</string>
     <string name="settings.library.title">Kirjasto</string>
     <string name="settings.listening.title">Kuuntelu</string>
     <string name="settings.playback.auto_rewind.off">Pois</string>

@@ -65,7 +65,6 @@ import voice.core.ui.DynamicColorAvailability
 import voice.core.ui.GridCount
 import voice.core.ui.GridMode
 import voice.core.ui.GridModeStore
-import voice.core.ui.PureBlackStore
 import voice.core.ui.ThemeColorScheme
 import voice.core.ui.ThemeColorSchemeStore
 import voice.core.ui.ThemeMode
@@ -78,7 +77,6 @@ class SettingsViewModelTest {
   private val scope = TestScope()
   private val themeModeStore = MemoryDataStore(ThemeMode.FollowSystem)
   private val themeColorSchemeStore = MemoryDataStore(ThemeColorScheme.VoiceBlue)
-  private val pureBlackStore = MemoryDataStore(false)
   private val coverColorsStore = MemoryDataStore(true)
   private val autoRewindAmountStore = MemoryDataStore(10.seconds)
   private val seekTimeStore = MemoryDataStore(30.seconds)
@@ -127,7 +125,6 @@ class SettingsViewModelTest {
     SettingsViewModel(
       themeModeStore = ThemeModeStore(themeModeStore),
       themeColorSchemeStore = ThemeColorSchemeStore(themeColorSchemeStore),
-      pureBlackStore = PureBlackStore(pureBlackStore),
       coverColorsStore = CoverColorsStore(coverColorsStore),
       ambientCoverColorsStore = AmbientCoverColorsStore(MemoryDataStore(true)),
       ambientStyleStore = AmbientStyleStore(MemoryDataStore(AmbientStyle.Wave)),
@@ -618,25 +615,6 @@ class SettingsViewModelTest {
 
         viewModel.toggleLockScreenSlider()
         assertTrue(awaitItem().lockScreenSlider)
-      }
-  }
-
-  @Test
-  fun `pure black can be turned on and off again`() = scope.runTest {
-    backgroundScope
-      .launchMolecule(RecompositionMode.Immediate) {
-        viewModel.viewState()
-      }
-      .filterNotNull()
-      .test {
-        assertFalse(awaitItem().pureBlack)
-
-        viewModel.togglePureBlack()
-        assertTrue(awaitItem().pureBlack)
-        assertTrue(pureBlackStore.data.first())
-
-        viewModel.togglePureBlack()
-        assertFalse(awaitItem().pureBlack)
       }
   }
 

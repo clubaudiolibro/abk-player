@@ -583,10 +583,6 @@
     <string name="settings.action.open">Ustawienia</string>
     <string name="settings.analytics_consent.description">Zezwól na gromadzenie anonimowych danych dotyczących użytkowania, aby pomóc ulepszyć aplikację</string>
     <string name="settings.analytics_consent.title">Analityka</string>
-    <string name="settings.appearance.color_scheme.berry">Jagoda</string>
-    <string name="settings.appearance.color_scheme.forest">Las</string>
-    <string name="settings.appearance.color_scheme.lagoon">Laguna</string>
-    <string name="settings.appearance.color_scheme.lavender">Lawenda</string>
     <string name="settings.appearance.ambient_cover_colors.summary">Ekran nastrojowy przyjmuje kolory okładki książki. Po wyłączeniu używa kolorów aplikacji.</string>
     <string name="settings.appearance.ambient_cover_colors.title">Kolory okładki na ekranie nastrojowym</string>
     <string name="settings.appearance.ambient_style.title">Styl ekranu nastrojowego</string>
@@ -594,13 +590,9 @@
     <string name="settings.appearance.ambient_style.nebula">Mgławica</string>
     <string name="settings.appearance.cover_colors.summary">Odtwarzacz i widżety przyjmują kolory okładki książki.</string>
     <string name="settings.appearance.cover_colors.title">Kolory okładki</string>
-    <string name="settings.appearance.color_scheme.sunset">Zachód słońca</string>
     <string name="settings.appearance.color_scheme.title">Schemat kolorów</string>
     <string name="settings.appearance.color_scheme.dynamic">Kolor dynamiczny</string>
-    <string name="settings.appearance.color_scheme.dynamic.summary">Używa kolorów z tapety i motywu systemowego.</string>
     <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
-    <string name="settings.appearance.pure_black.summary">Oszczędza baterię na ekranach OLED w ciemnym motywie.</string>
-    <string name="settings.appearance.pure_black.title">Czysta czerń</string>
     <string name="settings.appearance.theme.dark">Ciemny</string>
     <string name="settings.appearance.theme.follow_system">Zgodnie z systemem</string>
     <string name="settings.appearance.theme.light">Jasny</string>
@@ -614,6 +606,7 @@
     <string name="settings.library.folders.summary">Zarządzaj folderami skanowanymi w poszukiwaniu audiobooków</string>
     <string name="settings.library.layout.grid">Siatka</string>
     <string name="settings.library.layout.list">Lista</string>
+    <string name="settings.library.layout.title">Widok</string>
     <string name="settings.library.title">Biblioteka</string>
     <string name="settings.listening.title">Słuchanie</string>
     <string name="settings.playback.auto_rewind.off">Wyłączone</string>

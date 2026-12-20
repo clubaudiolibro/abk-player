@@ -903,20 +903,8 @@
     <string name="settings.appearance.color_scheme.title">Color scheme</string>
     <!-- Label for selecting Android dynamic color as app color scheme. -->
     <string name="settings.appearance.color_scheme.dynamic">Dynamic color</string>
-    <!-- Description for Android dynamic color. -->
-    <string name="settings.appearance.color_scheme.dynamic.summary">Uses colors from your wallpaper and system theme.</string>
     <!-- Label for selecting ABK Player blue as app color scheme. -->
     <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
-    <!-- Label for selecting a teal, sea inspired app color scheme. -->
-    <string name="settings.appearance.color_scheme.lagoon">Lagoon</string>
-    <!-- Label for selecting a green, forest inspired app color scheme. -->
-    <string name="settings.appearance.color_scheme.forest">Forest</string>
-    <!-- Label for selecting an orange, sunset inspired app color scheme. -->
-    <string name="settings.appearance.color_scheme.sunset">Sunset</string>
-    <!-- Label for selecting a pink, berry inspired app color scheme. -->
-    <string name="settings.appearance.color_scheme.berry">Berry</string>
-    <!-- Label for selecting a purple, lavender inspired app color scheme. -->
-    <string name="settings.appearance.color_scheme.lavender">Lavender</string>
     <!-- Description of the switch that lets the ambient screen (the full-screen view with the cover and the progress that stays on) take its colors from the book's cover instead of the app's color scheme. -->
     <string name="settings.appearance.ambient_cover_colors.summary">The ambient screen takes on the colors of the book\'s cover. Off, it uses the app\'s color scheme.</string>
     <!-- Title of the switch for the cover colors on the ambient screen, below the switch for the player. -->
@@ -931,10 +919,6 @@
     <string name="settings.appearance.cover_colors.summary">The player and widgets take on the colors of the book\'s cover.</string>
     <!-- Title of the switch that lets the player, the book sheets, the bookmarks, the Continue listening card and the widgets take their colors from the book's cover instead of the color scheme. -->
     <string name="settings.appearance.cover_colors.title">Cover colors</string>
-    <!-- Description of the switch that turns the background of the dark theme black instead of dark gray. -->
-    <string name="settings.appearance.pure_black.summary">Saves battery on OLED screens in the dark theme.</string>
-    <!-- Title of the switch that turns the background of the dark theme black instead of dark gray. -->
-    <string name="settings.appearance.pure_black.title">Pure black</string>
     <!-- Label for forcing dark mode. -->
     <string name="settings.appearance.theme.dark">Dark</string>
     <!-- Label for following the system light or dark setting. -->
@@ -961,6 +945,8 @@
     <string name="settings.library.layout.grid">Grid</string>
     <!-- Button in the settings that shows the library as a list. -->
     <string name="settings.library.layout.list">List</string>
+    <!-- Title of the settings row that picks how the library shows the books: as a list or as a grid. -->
+    <string name="settings.library.layout.title">Layout</string>
     <!-- Title of the settings section for the audiobook folders and the library layout. -->
     <string name="settings.library.title">Library</string>
     <!-- Title of the settings section for the skip amount and auto rewind. -->

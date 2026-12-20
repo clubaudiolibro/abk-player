@@ -583,10 +583,6 @@
     <string name="settings.action.open">Nastavení</string>
     <string name="settings.analytics_consent.description">Povolit shromažďování anonymních údajů o používání pro zlepšení aplikace</string>
     <string name="settings.analytics_consent.title">Analytika</string>
-    <string name="settings.appearance.color_scheme.berry">Bobule</string>
-    <string name="settings.appearance.color_scheme.forest">Les</string>
-    <string name="settings.appearance.color_scheme.lagoon">Laguna</string>
-    <string name="settings.appearance.color_scheme.lavender">Levandule</string>
     <string name="settings.appearance.ambient_cover_colors.summary">Estetická obrazovka přebírá barvy obalu knihy. Když je vypnuto, použije barvy aplikace.</string>
     <string name="settings.appearance.ambient_cover_colors.title">Barvy obalu na estetické obrazovce</string>
     <string name="settings.appearance.ambient_style.title">Styl estetické obrazovky</string>
@@ -594,13 +590,9 @@
     <string name="settings.appearance.ambient_style.nebula">Mlhovina</string>
     <string name="settings.appearance.cover_colors.summary">Přehrávač a widgety převezmou barvy z obalu knihy.</string>
     <string name="settings.appearance.cover_colors.title">Barvy obalu</string>
-    <string name="settings.appearance.color_scheme.sunset">Západ slunce</string>
     <string name="settings.appearance.color_scheme.title">Barevné schéma</string>
     <string name="settings.appearance.color_scheme.dynamic">Dynamická barva</string>
-    <string name="settings.appearance.color_scheme.dynamic.summary">Používá barvy z tapety a systémového motivu.</string>
     <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
-    <string name="settings.appearance.pure_black.summary">Šetří baterii na displejích OLED v tmavém motivu.</string>
-    <string name="settings.appearance.pure_black.title">Čistě černá</string>
     <string name="settings.appearance.theme.dark">Tmavý</string>
     <string name="settings.appearance.theme.follow_system">Podle systému</string>
     <string name="settings.appearance.theme.light">Světlý</string>
@@ -614,6 +606,7 @@
     <string name="settings.library.folders.summary">Spravovat složky pro prohledávání audioknih</string>
     <string name="settings.library.layout.grid">Mřížka</string>
     <string name="settings.library.layout.list">Seznam</string>
+    <string name="settings.library.layout.title">Zobrazení</string>
     <string name="settings.library.title">Knihovna</string>
     <string name="settings.listening.title">Poslech</string>
     <string name="settings.playback.auto_rewind.off">Vypnuto</string>

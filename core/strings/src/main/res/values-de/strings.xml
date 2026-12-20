@@ -521,10 +521,6 @@
     <string name="settings.action.open">Einstellungen</string>
     <string name="settings.analytics_consent.description">Erlaube die Freigabe anonymer Nutzungsdaten zur Verbesserung der App</string>
     <string name="settings.analytics_consent.title">Nutzungsdaten</string>
-    <string name="settings.appearance.color_scheme.berry">Beere</string>
-    <string name="settings.appearance.color_scheme.forest">Wald</string>
-    <string name="settings.appearance.color_scheme.lagoon">Lagune</string>
-    <string name="settings.appearance.color_scheme.lavender">Lavendel</string>
     <string name="settings.appearance.ambient_cover_colors.summary">Der Stimmungsbildschirm übernimmt die Farben des Buchcovers. Aus: Er nutzt die Farben der App.</string>
     <string name="settings.appearance.ambient_cover_colors.title">Cover-Farben im Stimmungsbildschirm</string>
     <string name="settings.appearance.ambient_style.title">Stil des Stimmungsbildschirms</string>
@@ -532,13 +528,9 @@
     <string name="settings.appearance.ambient_style.nebula">Nebel</string>
     <string name="settings.appearance.cover_colors.summary">Player und Widgets übernehmen die Farben des Covers.</string>
     <string name="settings.appearance.cover_colors.title">Cover-Farben</string>
-    <string name="settings.appearance.color_scheme.sunset">Sonnenuntergang</string>
     <string name="settings.appearance.color_scheme.title">Farbschema</string>
     <string name="settings.appearance.color_scheme.dynamic">Dynamische Farben</string>
-    <string name="settings.appearance.color_scheme.dynamic.summary">Verwendet Farben aus Deinem Hintergrundbild und Systemdesign.</string>
     <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
-    <string name="settings.appearance.pure_black.summary">Spart Akku bei OLED-Displays im dunklen Design.</string>
-    <string name="settings.appearance.pure_black.title">Reines Schwarz</string>
     <string name="settings.appearance.theme.dark">Dunkel</string>
     <string name="settings.appearance.theme.follow_system">Wie System</string>
     <string name="settings.appearance.theme.light">Hell</string>
@@ -552,6 +544,7 @@
     <string name="settings.library.folders.summary">Ordner verwalten, die nach Hörbüchern durchsucht werden sollen</string>
     <string name="settings.library.layout.grid">Raster</string>
     <string name="settings.library.layout.list">Liste</string>
+    <string name="settings.library.layout.title">Ansicht</string>
     <string name="settings.library.title">Bibliothek</string>
     <string name="settings.listening.title">Wiedergabe</string>
     <string name="settings.playback.auto_rewind.off">Aus</string>

@@ -116,9 +116,8 @@ private fun Settings(
     ) { contentPadding ->
       LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding =
-          contentPadding + PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        contentPadding = contentPadding + PaddingValues(top = 4.dp, bottom = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
       ) {
         if (viewState != null && entrance != null) {
@@ -186,14 +185,12 @@ private fun LazyListScope.sections(
       modifier = modifier,
       themeMode = viewState.themeMode,
       themeColorScheme = viewState.themeColorScheme,
-      pureBlack = viewState.pureBlack,
       coverColors = viewState.coverColors,
       ambientCoverColors = viewState.ambientCoverColors,
       ambientStyle = viewState.ambientStyle,
       dynamicColorAvailable = viewState.dynamicColorAvailable,
       onThemeModeSelect = listener::setThemeMode,
       onThemeColorSchemeSelect = listener::setThemeColorScheme,
-      onPureBlackToggle = listener::togglePureBlack,
       onCoverColorsToggle = listener::toggleCoverColors,
       onAmbientCoverColorsToggle = listener::toggleAmbientCoverColors,
       onAmbientStyleSelect = listener::setAmbientStyle,
@@ -229,7 +226,6 @@ private fun LazyListScope.sections(
     AutoSleepTimerSection(
       modifier = modifier,
       viewState = viewState.autoSleepTimer,
-      themeColorScheme = viewState.themeColorScheme,
       onEnabledChange = listener::setAutoSleepTimer,
       onStartChange = listener::setAutoSleepTimerStart,
       onEndChange = listener::setAutoSleepTimerEnd,

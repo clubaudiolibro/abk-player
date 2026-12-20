@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -50,7 +49,6 @@ import voice.core.playback.MAX_TOOLBAR_ACTIONS
 import voice.core.playback.PlayerToolbarAction
 import voice.core.strings.R as StringsR
 import voice.core.ui.R as UiR
-import voice.core.ui.ShapedIcon
 
 @Composable
 internal fun PlayerToolbarSection(
@@ -79,7 +77,6 @@ internal fun PlayerToolbarSection(
   SettingsIsland(
     modifier = modifier,
     title = stringResource(StringsR.string.settings_player_toolbar_title),
-    containerColor = colors.surfaceContainerHigh,
   ) {
     val limit = stringResource(StringsR.string.settings_player_toolbar_limit, MAX_TOOLBAR_ACTIONS)
     val summary = stringResource(StringsR.string.settings_player_toolbar_summary)
@@ -92,7 +89,7 @@ internal fun PlayerToolbarSection(
           append(" ")
           append(summary)
         },
-      style = MaterialTheme.typography.bodyMedium,
+      style = MaterialTheme.typography.bodySmall,
       color = colors.onSurfaceVariant,
     )
     Spacer(Modifier.height(8.dp))
@@ -124,12 +121,11 @@ internal fun PlayerToolbarSection(
             enabled = !full || action !in hiddenActions,
             onCheckedChange = { onToggle(action) },
             leading = {
-              ShapedIcon(
-                icon = action.icon,
-                shape = MaterialShapes.Cookie4Sided,
-                containerColor = colors.primaryContainer,
-                contentColor = colors.onPrimaryContainer,
-                size = IslandIconSize,
+              Icon(
+                painter = painterResource(action.icon),
+                contentDescription = null,
+                tint = colors.primary,
+                modifier = Modifier.size(22.dp),
               )
             },
           )

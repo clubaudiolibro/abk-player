@@ -14,7 +14,6 @@ import voice.core.ui.ThemeMode
 data class SettingsViewState(
   val themeMode: ThemeMode,
   val themeColorScheme: ThemeColorScheme,
-  val pureBlack: Boolean,
   val coverColors: Boolean,
   val ambientCoverColors: Boolean,
   val ambientStyle: AmbientStyle,
@@ -47,7 +46,6 @@ data class SettingsViewState(
       return SettingsViewState(
         themeMode = ThemeMode.FollowSystem,
         themeColorScheme = ThemeColorScheme.VoiceBlue,
-        pureBlack = false,
         coverColors = true,
         ambientCoverColors = true,
         ambientStyle = AmbientStyle.Wave,

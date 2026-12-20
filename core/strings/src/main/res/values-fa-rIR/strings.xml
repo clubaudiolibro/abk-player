@@ -521,10 +521,6 @@
     <string name="settings.action.open">تنظیمات</string>
     <string name="settings.analytics_consent.description">اجازه بدهید برای بهبود دادن برنامه اطلاعات استفاده شما به شکل ناشناس گردآوری شود</string>
     <string name="settings.analytics_consent.title">تجزیه‌وتحلیل آماری</string>
-    <string name="settings.appearance.color_scheme.berry">توت</string>
-    <string name="settings.appearance.color_scheme.forest">جنگل</string>
-    <string name="settings.appearance.color_scheme.lagoon">تالاب</string>
-    <string name="settings.appearance.color_scheme.lavender">اسطوخودوس</string>
     <string name="settings.appearance.ambient_cover_colors.summary">صفحهٔ زیبا رنگ‌های کاور کتاب را می‌گیرد. در حالت خاموش، رنگ‌های برنامه را به کار می‌برد.</string>
     <string name="settings.appearance.ambient_cover_colors.title">رنگ‌های کاور در صفحهٔ زیبا</string>
     <string name="settings.appearance.ambient_style.title">سبک صفحهٔ زیبا</string>
@@ -532,13 +528,9 @@
     <string name="settings.appearance.ambient_style.nebula">سحابی</string>
     <string name="settings.appearance.cover_colors.summary">پخش‌کننده و ویجت‌ها رنگ‌های کاور کتاب را به خود می‌گیرند.</string>
     <string name="settings.appearance.cover_colors.title">رنگ‌های کاور</string>
-    <string name="settings.appearance.color_scheme.sunset">غروب</string>
     <string name="settings.appearance.color_scheme.title">طرح رنگ</string>
     <string name="settings.appearance.color_scheme.dynamic">رنگ پویا</string>
-    <string name="settings.appearance.color_scheme.dynamic.summary">از رنگ‌های تصویر زمینه و تم سیستم شما استفاده می‌کند.</string>
     <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
-    <string name="settings.appearance.pure_black.summary">در تم تیره، مصرف باتری را در صفحه‌نمایش‌های OLED کاهش می‌دهد.</string>
-    <string name="settings.appearance.pure_black.title">سیاه خالص</string>
     <string name="settings.appearance.theme.dark">تیره</string>
     <string name="settings.appearance.theme.follow_system">پیروی از سیستم</string>
     <string name="settings.appearance.theme.light">روشن</string>
@@ -552,6 +544,7 @@
     <string name="settings.library.folders.summary">مدیریت پوشه‌هایی که برای کتاب‌های صوتی اسکن می‌شوند</string>
     <string name="settings.library.layout.grid">شبکه</string>
     <string name="settings.library.layout.list">فهرست</string>
+    <string name="settings.library.layout.title">نما</string>
     <string name="settings.library.title">کتابخانه</string>
     <string name="settings.listening.title">گوش دادن</string>
     <string name="settings.playback.auto_rewind.off">خاموش</string>

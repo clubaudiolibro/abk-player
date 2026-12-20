@@ -50,6 +50,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -106,6 +107,7 @@ import voice.core.common.rootGraphAs
 import voice.core.data.BookId
 import voice.core.data.supporter.SupporterBadge
 import voice.core.strings.R as StringsR
+import voice.core.ui.AuroraBackground
 import voice.core.ui.CenteredContent
 import voice.core.ui.R as UiR
 import voice.core.ui.SupporterBadgeIcon
@@ -162,69 +164,75 @@ internal fun ListeningStatsScreen(
   onDayClick: (LocalDate) -> Unit,
   onBarClick: (Int?) -> Unit,
 ) {
-  Scaffold(
-    topBar = {
-      TopAppBar(
-        title = { Text(stringResource(StringsR.string.listening_stats_title)) },
-        navigationIcon = {
-          IconButton(onClick = onCloseClick) {
-            Icon(
-              painterResource(UiR.drawable.ic_arrow_back),
-              contentDescription = stringResource(StringsR.string.common_action_back),
-            )
-          }
-        },
-      )
-    },
-  ) { padding ->
-    CenteredContent(Modifier.padding(padding)) { horizontalPadding ->
-      Column(
-        Modifier.fillMaxSize()
-          .verticalScroll(rememberScrollState())
-          .padding(horizontal = horizontalPadding)
-          .navigationBarsPadding(),
-      ) {
-        PeriodTabs(viewState.period.kind, onKindClick)
-        Spacer(Modifier.height(12.dp))
-        Hero(viewState, onEarlierClick, onLaterClick, onBarClick)
-        if (!viewState.empty) {
-          viewState.selection?.let {
+  Box(Modifier.fillMaxSize()) {
+    // the same colors as the other screens, held still: here the numbers matter, not motion
+    AuroraBackground(clock = { 0F }, showStars = false, modifier = Modifier.fillMaxSize())
+    Scaffold(
+      containerColor = Color.Transparent,
+      topBar = {
+        TopAppBar(
+          title = { Text(stringResource(StringsR.string.listening_stats_title)) },
+          colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
+          navigationIcon = {
+            IconButton(onClick = onCloseClick) {
+              Icon(
+                painterResource(UiR.drawable.ic_arrow_back),
+                contentDescription = stringResource(StringsR.string.common_action_back),
+              )
+            }
+          },
+        )
+      },
+    ) { padding ->
+      CenteredContent(Modifier.padding(padding)) { horizontalPadding ->
+        Column(
+          Modifier.fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = horizontalPadding)
+            .navigationBarsPadding(),
+        ) {
+          PeriodTabs(viewState.period.kind, onKindClick)
+          Spacer(Modifier.height(12.dp))
+          Hero(viewState, onEarlierClick, onLaterClick, onBarClick)
+          if (!viewState.empty) {
+            viewState.selection?.let {
+              Spacer(Modifier.height(8.dp))
+              BarSelectionTile(it, onBookClick)
+            }
+            viewState.calendar?.let {
+              Spacer(Modifier.height(8.dp))
+              StatDivider()
+              CalendarTile(it, onDayClick)
+            }
             Spacer(Modifier.height(8.dp))
-            BarSelectionTile(it, onBookClick)
-          }
-          viewState.calendar?.let {
-            Spacer(Modifier.height(8.dp))
-            StatDivider()
-            CalendarTile(it, onDayClick)
-          }
-          Spacer(Modifier.height(8.dp))
-          viewState.smallFacts.forEach {
-            SmallFactRow(it, viewState.period.kind, viewState.current)
-            StatDivider()
-          }
-          viewState.wideFacts.filterIsInstance<WideFact.WhenYouListen>().forEach {
-            WideFactRow(it, onBookClick)
-            StatDivider()
-          }
-        }
-        viewState.pace?.let {
-          ReadingPaceTile(it, onBookClick)
-          StatDivider()
-        }
-        if (!viewState.empty) {
-          viewState.wideFacts
-            .filterNot { it is WideFact.WhenYouListen }
-            .forEach {
+            viewState.smallFacts.forEach {
+              SmallFactRow(it, viewState.period.kind, viewState.current)
+              StatDivider()
+            }
+            viewState.wideFacts.filterIsInstance<WideFact.WhenYouListen>().forEach {
               WideFactRow(it, onBookClick)
               StatDivider()
             }
-          FinishedRow(viewState.finished, viewState.period.kind, onBookClick)
-          if (FeedbackLinks.showSupport) {
-            Spacer(Modifier.height(8.dp))
-            SupportLine(viewState.supporterBadge, onSupportClick)
           }
+          viewState.pace?.let {
+            ReadingPaceTile(it, onBookClick)
+            StatDivider()
+          }
+          if (!viewState.empty) {
+            viewState.wideFacts
+              .filterNot { it is WideFact.WhenYouListen }
+              .forEach {
+                WideFactRow(it, onBookClick)
+                StatDivider()
+              }
+            FinishedRow(viewState.finished, viewState.period.kind, onBookClick)
+            if (FeedbackLinks.showSupport) {
+              Spacer(Modifier.height(8.dp))
+              SupportLine(viewState.supporterBadge, onSupportClick)
+            }
+          }
+          Spacer(Modifier.height(16.dp))
         }
-        Spacer(Modifier.height(16.dp))
       }
     }
   }

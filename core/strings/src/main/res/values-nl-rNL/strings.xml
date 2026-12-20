@@ -521,10 +521,6 @@
     <string name="settings.action.open">Instellingen</string>
     <string name="settings.analytics_consent.description">Anonieme gebruiksgegevens verzamelen toestaan om de app te verbeteren</string>
     <string name="settings.analytics_consent.title">Analyse</string>
-    <string name="settings.appearance.color_scheme.berry">Bes</string>
-    <string name="settings.appearance.color_scheme.forest">Bos</string>
-    <string name="settings.appearance.color_scheme.lagoon">Lagune</string>
-    <string name="settings.appearance.color_scheme.lavender">Lavendel</string>
     <string name="settings.appearance.ambient_cover_colors.summary">Het sfeerscherm neemt de kleuren van het boekomslag over. Uit: het gebruikt de kleuren van de app.</string>
     <string name="settings.appearance.ambient_cover_colors.title">Omslagkleuren op het sfeerscherm</string>
     <string name="settings.appearance.ambient_style.title">Stijl van het sfeerscherm</string>
@@ -532,13 +528,9 @@
     <string name="settings.appearance.ambient_style.nebula">Nevel</string>
     <string name="settings.appearance.cover_colors.summary">De speler en widgets nemen de kleuren van het boekomslag over.</string>
     <string name="settings.appearance.cover_colors.title">Omslagkleuren</string>
-    <string name="settings.appearance.color_scheme.sunset">Zonsondergang</string>
     <string name="settings.appearance.color_scheme.title">Kleurenschema</string>
     <string name="settings.appearance.color_scheme.dynamic">Dynamische kleur</string>
-    <string name="settings.appearance.color_scheme.dynamic.summary">Gebruikt kleuren van je achtergrond en systeemthema.</string>
     <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
-    <string name="settings.appearance.pure_black.summary">Bespaart batterij op OLED-schermen in het donkere thema.</string>
-    <string name="settings.appearance.pure_black.title">Puur zwart</string>
     <string name="settings.appearance.theme.dark">Donker</string>
     <string name="settings.appearance.theme.follow_system">Systeem volgen</string>
     <string name="settings.appearance.theme.light">Licht</string>
@@ -552,6 +544,7 @@
     <string name="settings.library.folders.summary">Beheer mappen die op luisterboeken worden gescand</string>
     <string name="settings.library.layout.grid">Raster</string>
     <string name="settings.library.layout.list">Lijst</string>
+    <string name="settings.library.layout.title">Weergave</string>
     <string name="settings.library.title">Bibliotheek</string>
     <string name="settings.listening.title">Luisteren</string>
     <string name="settings.playback.auto_rewind.off">Uit</string>

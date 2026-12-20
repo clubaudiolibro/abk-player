@@ -523,13 +523,7 @@
     <string name="settings.analytics_consent.title">Analìtica</string>
     <string name="settings.appearance.color_scheme.title">Ischema de colores</string>
     <string name="settings.appearance.color_scheme.dynamic">Colore dinàmicu</string>
-    <string name="settings.appearance.color_scheme.dynamic.summary">Impreat colores dae s\'isfundu e dae su tema de sistema.</string>
     <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
-    <string name="settings.appearance.color_scheme.lagoon">Laguna</string>
-    <string name="settings.appearance.color_scheme.forest">Padente</string>
-    <string name="settings.appearance.color_scheme.sunset">Intrinada</string>
-    <string name="settings.appearance.color_scheme.berry">Fràgula</string>
-    <string name="settings.appearance.color_scheme.lavender">Archemissa</string>
     <string name="settings.appearance.ambient_cover_colors.summary">S\'ischermu esteticu leat sos colores de sa cobertedda. Istudadu, impreat sos colores de s\'aplicatzione.</string>
     <string name="settings.appearance.ambient_cover_colors.title">Colores de sa cobertedda in s\'ischermu esteticu</string>
     <string name="settings.appearance.ambient_style.title">Istile de s’ischermu esteticu</string>
@@ -537,8 +531,6 @@
     <string name="settings.appearance.ambient_style.nebula">Nebulosa</string>
     <string name="settings.appearance.cover_colors.summary">S\'ischermu de riprodutzione e sos trastos leant sos colores de sa cobertedda de su libru.</string>
     <string name="settings.appearance.cover_colors.title">Colores de sa cobertedda</string>
-    <string name="settings.appearance.pure_black.summary">Consumit prus pagu bateria in sos ischermos OLED cun su tema iscuru.</string>
-    <string name="settings.appearance.pure_black.title">Nieddu puru</string>
     <string name="settings.appearance.theme.dark">Iscuru</string>
     <string name="settings.appearance.theme.follow_system">Sighi su sistema</string>
     <string name="settings.appearance.theme.light">Craru</string>
@@ -552,6 +544,7 @@
     <string name="settings.library.folders.summary">Manìgia sas cartellas in ue ABK Player chircat audiolibros</string>
     <string name="settings.library.layout.grid">Grìllia</string>
     <string name="settings.library.layout.list">Lista</string>
+    <string name="settings.library.layout.title">Visualizatzione</string>
     <string name="settings.library.title">Biblioteca</string>
     <string name="settings.listening.title">Ascurtu</string>
     <string name="settings.playback.auto_rewind.off">Disativadu</string>

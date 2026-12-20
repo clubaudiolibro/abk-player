@@ -59,6 +59,7 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.layer.GraphicsLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -78,6 +79,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -119,7 +121,13 @@ internal fun ReadingPaceTile(
         } else {
           null
         },
-      modifier = Modifier.recordInto(layer),
+      // on screen the card has no background of its own, the saved image gets one
+      modifier =
+        Modifier.recordInto(
+          layer,
+          background = MaterialTheme.colorScheme.surface,
+          margin = 12.dp,
+        ),
     )
     IconButton(
       onClick = { save(layer, "abk-player-andamento-lettura") },
@@ -134,9 +142,20 @@ internal fun ReadingPaceTile(
 }
 
 // the saved image is the card alone, as the screen shows it
-internal fun Modifier.recordInto(layer: GraphicsLayer): Modifier = drawWithContent {
+// a margin keeps the dots and labels at the edges whole in the saved image
+internal fun Modifier.recordInto(
+  layer: GraphicsLayer,
+  background: Color? = null,
+  margin: Dp = 0.dp,
+): Modifier = drawWithContent {
   drawContent()
-  layer.record { this@drawWithContent.drawContent() }
+  val edge = margin.toPx()
+  val recorded =
+    IntSize((size.width + edge * 2).roundToInt(), (size.height + edge * 2).roundToInt())
+  layer.record(size = recorded) {
+    if (background != null) drawRect(background)
+    translate(edge, edge) { this@drawWithContent.drawContent() }
+  }
 }
 
 @Composable
@@ -206,12 +225,10 @@ internal fun PaceCard(
   flat: Boolean = false,
 ) {
   val colors = paceColors()
-  val inset = if (flat) 0.dp else 20.dp
+  val inset = if (flat) 8.dp else 20.dp
   Surface(
     shape = if (flat) RectangleShape else MaterialTheme.shapes.extraLargeIncreased,
-    color =
-      if (flat) MaterialTheme.colorScheme.surface
-      else MaterialTheme.colorScheme.surfaceContainerHigh,
+    color = if (flat) Color.Transparent else MaterialTheme.colorScheme.surfaceContainerHigh,
     modifier = modifier.fillMaxWidth(),
   ) {
     Column(Modifier.padding(vertical = if (flat) 12.dp else 16.dp)) {
@@ -223,7 +240,10 @@ internal fun PaceCard(
         color = if (flat) MaterialTheme.colorScheme.onSurfaceVariant else Color.Unspecified,
         maxLines = 2,
         overflow = TextOverflow.Ellipsis,
-        modifier = Modifier.padding(start = inset, end = 56.dp).semantics { heading() },
+        modifier =
+          Modifier.padding(start = if (flat) 0.dp else inset, end = 56.dp).semantics {
+            heading()
+          },
       )
       Spacer(Modifier.height(if (flat) 8.dp else 12.dp))
       PaceChart(
@@ -549,7 +569,7 @@ private fun PaceLegend(
         },
       )
       .alpha(if (shown) 1F else 0.38F)
-      .padding(horizontal = inset, vertical = if (inset == 0.dp) 3.dp else 6.dp)
+      .padding(horizontal = inset, vertical = if (coverSize < 36.dp) 3.dp else 6.dp)
       .semantics(mergeDescendants = true) {},
     verticalAlignment = Alignment.CenterVertically,
   ) {

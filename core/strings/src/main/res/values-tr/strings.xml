@@ -521,10 +521,6 @@
     <string name="settings.action.open">Ayarlar</string>
     <string name="settings.analytics_consent.description">Uygulamayı iyileştirmeye katkı sağlaması için anonim kullanım verileri toplanmasına izin ver</string>
     <string name="settings.analytics_consent.title">Analitik</string>
-    <string name="settings.appearance.color_scheme.berry">Orman meyvesi</string>
-    <string name="settings.appearance.color_scheme.forest">Orman</string>
-    <string name="settings.appearance.color_scheme.lagoon">Lagün</string>
-    <string name="settings.appearance.color_scheme.lavender">Lavanta</string>
     <string name="settings.appearance.ambient_cover_colors.summary">Estetik ekran kitap kapağının renklerini alır. Kapalıyken uygulamanın renklerini kullanır.</string>
     <string name="settings.appearance.ambient_cover_colors.title">Estetik ekranda kapak renkleri</string>
     <string name="settings.appearance.ambient_style.title">Estetik ekran stili</string>
@@ -532,13 +528,9 @@
     <string name="settings.appearance.ambient_style.nebula">Bulutsu</string>
     <string name="settings.appearance.cover_colors.summary">Oynatıcı ve widget\'lar kitabın kapak renklerini alır.</string>
     <string name="settings.appearance.cover_colors.title">Kapak renkleri</string>
-    <string name="settings.appearance.color_scheme.sunset">Gün batımı</string>
     <string name="settings.appearance.color_scheme.title">Renk şeması</string>
     <string name="settings.appearance.color_scheme.dynamic">Dinamik renk</string>
-    <string name="settings.appearance.color_scheme.dynamic.summary">Duvar kağıdınızdan ve sistem temasından renkleri kullanır.</string>
     <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
-    <string name="settings.appearance.pure_black.summary">Koyu temada OLED ekranlarda pil tasarrufu sağlar.</string>
-    <string name="settings.appearance.pure_black.title">Saf siyah</string>
     <string name="settings.appearance.theme.dark">Koyu</string>
     <string name="settings.appearance.theme.follow_system">Sistemi takip et</string>
     <string name="settings.appearance.theme.light">Açık</string>
@@ -552,6 +544,7 @@
     <string name="settings.library.folders.summary">Sesli kitaplar için taranan klasörleri yönetin</string>
     <string name="settings.library.layout.grid">Izgara</string>
     <string name="settings.library.layout.list">Liste</string>
+    <string name="settings.library.layout.title">Görünüm</string>
     <string name="settings.library.title">Kitaplık</string>
     <string name="settings.listening.title">Dinleme</string>
     <string name="settings.playback.auto_rewind.off">Kapalı</string>

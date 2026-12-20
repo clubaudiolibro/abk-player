@@ -554,12 +554,7 @@
     <string name="settings.analytics_consent.title">Statistici de utilizare</string>
     <string name="settings.appearance.color_scheme.title">Schemă de culori</string>
     <string name="settings.appearance.color_scheme.dynamic">Culori dinamice</string>
-    <string name="settings.appearance.color_scheme.dynamic.summary">Folosește culorile din imaginea de fundal și din tema sistemului.</string>
     <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
-    <string name="settings.appearance.color_scheme.berry">Fructe de pădure</string>
-    <string name="settings.appearance.color_scheme.forest">Pădure</string>
-    <string name="settings.appearance.color_scheme.lagoon">Lagună</string>
-    <string name="settings.appearance.color_scheme.lavender">Lavandă</string>
     <string name="settings.appearance.ambient_cover_colors.summary">Ecranul estetic preia culorile copertei. Dezactivat, folosește culorile aplicației.</string>
     <string name="settings.appearance.ambient_cover_colors.title">Culorile copertei pe ecranul estetic</string>
     <string name="settings.appearance.ambient_style.title">Stilul ecranului estetic</string>
@@ -567,13 +562,10 @@
     <string name="settings.appearance.ambient_style.nebula">Nebuloasă</string>
     <string name="settings.appearance.cover_colors.summary">Playerul și widgeturile preiau culorile copertei cărții.</string>
     <string name="settings.appearance.cover_colors.title">Culorile copertei</string>
-    <string name="settings.appearance.pure_black.summary">Economisește bateria pe ecranele OLED în tema întunecată.</string>
-    <string name="settings.appearance.pure_black.title">Negru pur</string>
     <string name="settings.appearance.theme.dark">Întunecată</string>
     <string name="settings.appearance.theme.follow_system">Conform sistemului</string>
     <string name="settings.appearance.theme.light">Luminoasă</string>
     <string name="settings.appearance.theme.title">Temă</string>
-    <string name="settings.appearance.color_scheme.sunset">Apus</string>
     <string name="settings.appearance.title">Aspect</string>
     <string name="settings.auto_sleep_timer.end.label">Setează ora de final</string>
     <string name="settings.auto_sleep_timer.start.label">Setează ora de început</string>
@@ -583,6 +575,7 @@
     <string name="settings.library.folders.summary">Gestionează directoarele scanate pentru cărți audio</string>
     <string name="settings.library.layout.grid">Grilă</string>
     <string name="settings.library.layout.list">Listă</string>
+    <string name="settings.library.layout.title">Afișare</string>
     <string name="settings.library.title">Bibliotecă</string>
     <string name="settings.listening.title">Ascultare</string>
     <string name="settings.playback.auto_rewind.off">Dezactivat</string>

@@ -583,10 +583,6 @@
     <string name="settings.action.open">Настройки</string>
     <string name="settings.analytics_consent.description">Разрешить анонимный сбор данных об использовании, чтобы улучшить приложение</string>
     <string name="settings.analytics_consent.title">Аналитика</string>
-    <string name="settings.appearance.color_scheme.berry">Ягода</string>
-    <string name="settings.appearance.color_scheme.forest">Лес</string>
-    <string name="settings.appearance.color_scheme.lagoon">Лагуна</string>
-    <string name="settings.appearance.color_scheme.lavender">Лаванда</string>
     <string name="settings.appearance.ambient_cover_colors.summary">Эстетичный экран берёт цвета обложки книги. Если выключено, используются цвета приложения.</string>
     <string name="settings.appearance.ambient_cover_colors.title">Цвета обложки на эстетичном экране</string>
     <string name="settings.appearance.ambient_style.title">Стиль эстетичного экрана</string>
@@ -594,13 +590,9 @@
     <string name="settings.appearance.ambient_style.nebula">Туманность</string>
     <string name="settings.appearance.cover_colors.summary">Плеер и виджеты окрашиваются в цвета обложки книги.</string>
     <string name="settings.appearance.cover_colors.title">Цвета обложки</string>
-    <string name="settings.appearance.color_scheme.sunset">Закат</string>
     <string name="settings.appearance.color_scheme.title">Цветовая схема</string>
     <string name="settings.appearance.color_scheme.dynamic">Динамический цвет</string>
-    <string name="settings.appearance.color_scheme.dynamic.summary">Использует цвета ваших обоев и системной темы.</string>
     <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
-    <string name="settings.appearance.pure_black.summary">Экономит заряд батареи на OLED-экранах в тёмной теме.</string>
-    <string name="settings.appearance.pure_black.title">Полностью чёрный</string>
     <string name="settings.appearance.theme.dark">Тёмная</string>
     <string name="settings.appearance.theme.follow_system">Как в системе</string>
     <string name="settings.appearance.theme.light">Светлая</string>
@@ -614,6 +606,7 @@
     <string name="settings.library.folders.summary">Управление папками, в которых ABK Player ищет аудиокниги</string>
     <string name="settings.library.layout.grid">Сетка</string>
     <string name="settings.library.layout.list">Список</string>
+    <string name="settings.library.layout.title">Вид</string>
     <string name="settings.library.title">Библиотека</string>
     <string name="settings.listening.title">Прослушивание</string>
     <string name="settings.playback.auto_rewind.off">Выкл.</string>

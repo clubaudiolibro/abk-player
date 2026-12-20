@@ -57,7 +57,6 @@ import voice.core.ui.LocalSharesCovers
 import voice.core.ui.LocalSharesSeriesCovers
 import voice.core.ui.LocalSplashScreenHolds
 import voice.core.ui.PlayerDrag
-import voice.core.ui.PureBlackStore
 import voice.core.ui.SplashScreenHolds
 import voice.core.ui.ThemeColorSchemeStore
 import voice.core.ui.ThemeModeStore
@@ -87,8 +86,6 @@ class MainActivity : AppCompatActivity() {
   @Inject private lateinit var themeModeStore: ThemeModeStore
 
   @Inject private lateinit var themeColorSchemeStore: ThemeColorSchemeStore
-
-  @Inject private lateinit var pureBlackStore: PureBlackStore
 
   @Inject private lateinit var coverColorsStore: CoverColorsStore
 
@@ -124,7 +121,6 @@ class MainActivity : AppCompatActivity() {
       // all read at once, as every frame waited for here keeps the splash screen up
       val themeMode = themeModeStore.data.collectAsState(initial = null).value
       val themeColorScheme = themeColorSchemeStore.data.collectAsState(initial = null).value
-      val pureBlack = pureBlackStore.data.collectAsState(initial = null).value
       val coverColors = coverColorsStore.data.collectAsState(initial = null).value
       val ambientCoverColors = ambientCoverColorsStore.data.collectAsState(initial = null).value
       val coverSeedColorsRestored =
@@ -136,7 +132,6 @@ class MainActivity : AppCompatActivity() {
       if (
         themeMode == null ||
           themeColorScheme == null ||
-          pureBlack == null ||
           coverColors == null ||
           ambientCoverColors == null ||
           !coverSeedColorsRestored
@@ -158,7 +153,6 @@ class MainActivity : AppCompatActivity() {
       VoiceTheme(
         themeMode = themeMode,
         themeColorScheme = themeColorScheme,
-        pureBlack = pureBlack,
       ) {
         val bottomSheetStrategy = remember { BottomSheetSceneStrategy<Destination.Compose>() }
         val dialogStrategy = remember { DialogSceneStrategy<Destination.Compose>() }

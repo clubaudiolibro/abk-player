@@ -583,10 +583,6 @@
     <string name="settings.action.open">Налаштування</string>
     <string name="settings.analytics_consent.description">Дозволити анонімне збирання даних для покращення додатку</string>
     <string name="settings.analytics_consent.title">Аналітика</string>
-    <string name="settings.appearance.color_scheme.berry">Ягода</string>
-    <string name="settings.appearance.color_scheme.forest">Ліс</string>
-    <string name="settings.appearance.color_scheme.lagoon">Лагуна</string>
-    <string name="settings.appearance.color_scheme.lavender">Лаванда</string>
     <string name="settings.appearance.ambient_cover_colors.summary">Естетичний екран бере кольори обкладинки книги. Якщо вимкнено, використовує кольори застосунку.</string>
     <string name="settings.appearance.ambient_cover_colors.title">Кольори обкладинки на естетичному екрані</string>
     <string name="settings.appearance.ambient_style.title">Стиль естетичного екрана</string>
@@ -594,13 +590,9 @@
     <string name="settings.appearance.ambient_style.nebula">Туманність</string>
     <string name="settings.appearance.cover_colors.summary">Плеєр і віджети набувають кольорів обкладинки книги.</string>
     <string name="settings.appearance.cover_colors.title">Кольори обкладинки</string>
-    <string name="settings.appearance.color_scheme.sunset">Захід сонця</string>
     <string name="settings.appearance.color_scheme.title">Колірна схема</string>
     <string name="settings.appearance.color_scheme.dynamic">Динамічний колір</string>
-    <string name="settings.appearance.color_scheme.dynamic.summary">Використовує кольори з ваших шпалер і системної теми.</string>
     <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
-    <string name="settings.appearance.pure_black.summary">Заощаджує заряд батареї на OLED-екранах у темній темі.</string>
-    <string name="settings.appearance.pure_black.title">Повністю чорний</string>
     <string name="settings.appearance.theme.dark">Темна</string>
     <string name="settings.appearance.theme.follow_system">Як у системі</string>
     <string name="settings.appearance.theme.light">Світла</string>
@@ -614,6 +606,7 @@
     <string name="settings.library.folders.summary">Налаштування папок, які скануються для пошуку аудіокниг</string>
     <string name="settings.library.layout.grid">Сітка</string>
     <string name="settings.library.layout.list">Список</string>
+    <string name="settings.library.layout.title">Вигляд</string>
     <string name="settings.library.title">Бібліотека</string>
     <string name="settings.listening.title">Прослуховування</string>
     <string name="settings.playback.auto_rewind.off">Вимкнено</string>
