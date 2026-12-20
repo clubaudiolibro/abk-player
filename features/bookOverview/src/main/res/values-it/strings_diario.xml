@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diario_archive">Archivio del Diario</string>
+    <string name="diario_copied">Copia del Diario del %s</string>
+    <string name="diario_connect">Collega il Diario degli audiolibri nelle impostazioni per vedere qui tutto il tuo archivio.</string>
+    <string name="diario_listened_books">Audiolibri ascoltati</string>
+    <string name="diario_listened_hours">Ore ascoltate</string>
+    <string name="diario_by_year">Audiolibri ascoltati per anno</string>
+    <string name="diario_genres">Generi</string>
+    <string name="diario_authors">Autori</string>
+    <string name="diario_narrators">Narratori</string>
+    <string name="diario_ratings">Distribuzione dei voti</string>
+    <string name="diario_rating_years">Voto medio per anno</string>
+    <string name="diario_status">Stato del catalogo</string>
+    <string name="diario_physical">Copia fisica</string>
+    <string name="diario_sources">Provenienza dei consigli</string>
+    <string name="diario_heat">Continuità di ascolto</string>
+    <string name="diario_metric_books">Libri</string>
+    <string name="diario_metric_hours">Ore</string>
+    <string name="diario_metric_rating">Voto medio</string>
+    <string name="diario_status_listened">Ascoltato</string>
+    <string name="diario_status_listening">In ascolto</string>
+    <string name="diario_status_possible">Possibile ascolto</string>
+    <string name="diario_status_discarded">Scartato</string>
+    <string name="diario_status_none">Senza stato</string>
+    <string name="diario_not_given">Non indicato</string>
+    <plurals name="diario_average">
+        <item quantity="one">voto medio %1$s su %2$d voto</item>
+        <item quantity="many">voto medio %1$s su %2$d di voti</item>
+        <item quantity="other">voto medio %1$s su %2$d voti</item>
+    </plurals>
+    <string name="diario_listened_share">%s ascoltati</string>
+    <plurals name="diario_more">
+        <item quantity="one">e %d altro</item>
+        <item quantity="many">e altri %d</item>
+        <item quantity="other">e altri %d</item>
+    </plurals>
+    <string name="diario_full_screen">Schermo intero</string>
+    <plurals name="diario_books">
+        <item quantity="one">%s libro</item>
+        <item quantity="many">%s di libri</item>
+        <item quantity="other">%s libri</item>
+    </plurals>
+</resources>

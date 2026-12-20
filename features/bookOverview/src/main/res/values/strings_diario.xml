@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diario_archive">Journal archive</string>
+    <string name="diario_copied">Journal copy of %s</string>
+    <string name="diario_connect">Connect the audiobook journal in the settings to see your whole archive here.</string>
+    <string name="diario_listened_books">Audiobooks listened</string>
+    <string name="diario_listened_hours">Hours listened</string>
+    <string name="diario_by_year">Audiobooks per year</string>
+    <string name="diario_genres">Genres</string>
+    <string name="diario_authors">Authors</string>
+    <string name="diario_narrators">Narrators</string>
+    <string name="diario_ratings">Ratings</string>
+    <string name="diario_rating_years">Average rating per year</string>
+    <string name="diario_status">Catalog status</string>
+    <string name="diario_physical">Physical copy</string>
+    <string name="diario_sources">Where the tips come from</string>
+    <string name="diario_heat">Listening streaks</string>
+    <string name="diario_metric_books">Books</string>
+    <string name="diario_metric_hours">Hours</string>
+    <string name="diario_metric_rating">Rating</string>
+    <string name="diario_status_listened">Listened</string>
+    <string name="diario_status_listening">Listening</string>
+    <string name="diario_status_possible">Maybe later</string>
+    <string name="diario_status_discarded">Dropped</string>
+    <string name="diario_status_none">No status</string>
+    <string name="diario_not_given">Not given</string>
+    <plurals name="diario_average">
+        <item quantity="one">average %1$s of %2$d rating</item>
+        <item quantity="other">average %1$s of %2$d ratings</item>
+    </plurals>
+    <string name="diario_listened_share">%s listened</string>
+    <plurals name="diario_more">
+        <item quantity="one">and %d more</item>
+        <item quantity="other">and %d more</item>
+    </plurals>
+    <string name="diario_full_screen">Full screen</string>
+    <plurals name="diario_books">
+        <item quantity="one">%s book</item>
+        <item quantity="other">%s books</item>
+    </plurals>
+</resources>

@@ -373,10 +373,6 @@
     <string name="listening_stats.pace_finish">終了予定: %s</string>
     <string name="listening_stats.pace_save_failed">グラフを保存できませんでした</string>
     <string name="listening_stats.pace_saved">グラフを画像に保存しました</string>
-    <string name="listening_stats.part.afternoon">午後</string>
-    <string name="listening_stats.part.evening">夜</string>
-    <string name="listening_stats.part.morning">朝</string>
-    <string name="listening_stats.part.night">深夜</string>
     <string name="listening_stats.row_longest_day">最長の日</string>
     <string name="listening_stats.row_longest_month">最長の月</string>
     <string name="listening_stats.row_streak">連続記録</string>
@@ -395,7 +391,6 @@
     <string name="listening_stats.this_year">今年</string>
     <string name="listening_stats.title">リスニング記録</string>
     <string name="listening_stats.week">週</string>
-    <string name="listening_stats.when">聴く時間帯</string>
     <string name="listening_stats.year">年</string>
     <string name="media_session.library.recent">最近</string>
     <string name="media_session.library.root">すべてのオーディオブック</string>

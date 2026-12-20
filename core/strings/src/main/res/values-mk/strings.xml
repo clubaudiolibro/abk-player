@@ -398,10 +398,6 @@
     <string name="listening_stats.pace_finish">Очекуван крај: %s</string>
     <string name="listening_stats.pace_save_failed">Графиконот не можеше да се зачува</string>
     <string name="listening_stats.pace_saved">Графиконот е зачуван во твоите слики</string>
-    <string name="listening_stats.part.afternoon">Попладне</string>
-    <string name="listening_stats.part.evening">Вечер</string>
-    <string name="listening_stats.part.morning">Утро</string>
-    <string name="listening_stats.part.night">Ноќ</string>
     <string name="listening_stats.row_longest_day">Најдолг ден</string>
     <string name="listening_stats.row_longest_month">Најдолг месец</string>
     <string name="listening_stats.row_streak">Низа</string>
@@ -422,7 +418,6 @@
     <string name="listening_stats.this_year">Оваа година</string>
     <string name="listening_stats.title">Вашето слушање</string>
     <string name="listening_stats.week">Недела</string>
-    <string name="listening_stats.when">Кога слушате</string>
     <string name="listening_stats.year">Година</string>
     <string name="media_session.library.recent">Скорешни</string>
     <string name="media_session.library.root">Сите аудио книги</string>

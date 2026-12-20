@@ -398,10 +398,6 @@
     <string name="listening_stats.pace_finish">Eeldatav lõpp: %s</string>
     <string name="listening_stats.pace_save_failed">Diagrammi ei õnnestunud salvestada</string>
     <string name="listening_stats.pace_saved">Diagramm salvestati sinu piltidesse</string>
-    <string name="listening_stats.part.afternoon">Pärastlõuna</string>
-    <string name="listening_stats.part.evening">Õhtu</string>
-    <string name="listening_stats.part.morning">Hommik</string>
-    <string name="listening_stats.part.night">Öö</string>
     <string name="listening_stats.row_longest_day">Pikim päev</string>
     <string name="listening_stats.row_longest_month">Pikim kuu</string>
     <string name="listening_stats.row_streak">Seeria</string>
@@ -422,7 +418,6 @@
     <string name="listening_stats.this_year">See aasta</string>
     <string name="listening_stats.title">Sinu kuulamine</string>
     <string name="listening_stats.week">Nädal</string>
-    <string name="listening_stats.when">Millal sa kuulad</string>
     <string name="listening_stats.year">Aasta</string>
     <string name="media_session.library.recent">Viimati kuulatud</string>
     <string name="media_session.library.root">Kõik heliraamatud</string>

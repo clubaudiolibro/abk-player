@@ -398,10 +398,6 @@
     <string name="listening_stats.pace_finish">Tahmini bitiş: %s</string>
     <string name="listening_stats.pace_save_failed">Grafik kaydedilemedi</string>
     <string name="listening_stats.pace_saved">Grafik resimlerine kaydedildi</string>
-    <string name="listening_stats.part.afternoon">Öğleden sonra</string>
-    <string name="listening_stats.part.evening">Akşam</string>
-    <string name="listening_stats.part.morning">Sabah</string>
-    <string name="listening_stats.part.night">Gece</string>
     <string name="listening_stats.row_longest_day">En uzun gün</string>
     <string name="listening_stats.row_longest_month">En uzun ay</string>
     <string name="listening_stats.row_streak">Seri</string>
@@ -422,7 +418,6 @@
     <string name="listening_stats.this_year">Bu yıl</string>
     <string name="listening_stats.title">Dinlemeleriniz</string>
     <string name="listening_stats.week">Hafta</string>
-    <string name="listening_stats.when">Ne zaman dinliyorsunuz</string>
     <string name="listening_stats.year">Yıl</string>
     <string name="media_session.library.recent">Son açılanlar</string>
     <string name="media_session.library.root">Tüm sesli kitaplar</string>

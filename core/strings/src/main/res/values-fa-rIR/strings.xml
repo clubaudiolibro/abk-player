@@ -398,10 +398,6 @@
     <string name="listening_stats.pace_finish">پایان پیش‌بینی‌شده: %s</string>
     <string name="listening_stats.pace_save_failed">ذخیرهٔ نمودار ممکن نشد</string>
     <string name="listening_stats.pace_saved">نمودار در تصاویر شما ذخیره شد</string>
-    <string name="listening_stats.part.afternoon">بعدازظهر</string>
-    <string name="listening_stats.part.evening">سر شب</string>
-    <string name="listening_stats.part.morning">صبح</string>
-    <string name="listening_stats.part.night">آخر شب</string>
     <string name="listening_stats.row_longest_day">طولانی‌ترین روز</string>
     <string name="listening_stats.row_longest_month">طولانی‌ترین ماه</string>
     <string name="listening_stats.row_streak">روزهای پیاپی</string>
@@ -422,7 +418,6 @@
     <string name="listening_stats.this_year">امسال</string>
     <string name="listening_stats.title">گوش دادن شما</string>
     <string name="listening_stats.week">هفته</string>
-    <string name="listening_stats.when">چه وقت گوش می‌دهید</string>
     <string name="listening_stats.year">سال</string>
     <string name="media_session.library.recent">اخیراً پخش‌شده</string>
     <string name="media_session.library.root">همه کتاب های صوتی</string>

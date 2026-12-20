@@ -398,10 +398,6 @@
     <string name="listening_stats.pace_finish">Αναμενόμενο τέλος: %s</string>
     <string name="listening_stats.pace_save_failed">Δεν ήταν δυνατή η αποθήκευση του γραφήματος</string>
     <string name="listening_stats.pace_saved">Το γράφημα αποθηκεύτηκε στις εικόνες σου</string>
-    <string name="listening_stats.part.afternoon">Απόγευμα</string>
-    <string name="listening_stats.part.evening">Βράδυ</string>
-    <string name="listening_stats.part.morning">Πρωί</string>
-    <string name="listening_stats.part.night">Νύχτα</string>
     <string name="listening_stats.row_longest_day">Μεγαλύτερη μέρα</string>
     <string name="listening_stats.row_longest_month">Μεγαλύτερος μήνας</string>
     <string name="listening_stats.row_streak">Σερί</string>
@@ -422,7 +418,6 @@
     <string name="listening_stats.this_year">Φέτος</string>
     <string name="listening_stats.title">Η ακρόασή σας</string>
     <string name="listening_stats.week">Εβδομάδα</string>
-    <string name="listening_stats.when">Πότε ακούτε</string>
     <string name="listening_stats.year">Έτος</string>
     <string name="media_session.library.recent">Πρόσφατα</string>
     <string name="media_session.library.root">Όλα τα ηχητικά βιβλία</string>

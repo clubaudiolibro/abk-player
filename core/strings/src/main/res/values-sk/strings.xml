@@ -448,10 +448,6 @@
     <string name="listening_stats.pace_finish">Predpokladaný koniec: %s</string>
     <string name="listening_stats.pace_save_failed">Graf sa nepodarilo uložiť</string>
     <string name="listening_stats.pace_saved">Graf uložený do obrázkov</string>
-    <string name="listening_stats.part.afternoon">Popoludnie</string>
-    <string name="listening_stats.part.evening">Večer</string>
-    <string name="listening_stats.part.morning">Ráno</string>
-    <string name="listening_stats.part.night">Noc</string>
     <string name="listening_stats.row_longest_day">Najdlhší deň</string>
     <string name="listening_stats.row_longest_month">Najdlhší mesiac</string>
     <string name="listening_stats.row_streak">Séria</string>
@@ -476,7 +472,6 @@
     <string name="listening_stats.this_year">Tento rok</string>
     <string name="listening_stats.title">Vaše počúvanie</string>
     <string name="listening_stats.week">Týždeň</string>
-    <string name="listening_stats.when">Kedy počúvate</string>
     <string name="listening_stats.year">Rok</string>
     <string name="media_session.library.recent">Nedávne</string>
     <string name="media_session.library.root">Všetky zvukové knihy</string>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diario_title">Audiobook journal</string>
+    <string name="diario_connect_summary">Sign in with your Toolbox account to see your archive in the stats</string>
+    <string name="diario_signed_out">Your sign-in ran out. Tap to sign in again</string>
+    <string name="diario_update_now">Update now</string>
+    <string name="diario_updated_at">Updated %s</string>
+    <string name="diario_updated">Journal updated</string>
+    <string name="diario_failed">Couldn\'t reach the journal. Check your connection.</string>
+    <string name="diario_disconnect">Disconnect</string>
+    <string name="diario_disconnect_message">The archive leaves the stats. You can sign in again at any time.</string>
+    <string name="diario_sign_in">Sign in</string>
+    <string name="diario_email">Email</string>
+    <string name="diario_password">Password</string>
+    <string name="diario_wrong_credentials">Wrong email or password</string>
+</resources>

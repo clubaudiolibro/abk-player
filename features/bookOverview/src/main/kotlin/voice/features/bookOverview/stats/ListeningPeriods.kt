@@ -16,10 +16,10 @@ import voice.core.data.BookId
 import voice.core.data.ListeningSession
 
 enum class PeriodKind(internal val analyticsName: String) {
+  AllTime("all_time"),
   Week("week"),
   Month("month"),
   Year("year"),
-  AllTime("all_time"),
 }
 
 internal data class Period(
@@ -65,7 +65,6 @@ internal data class PeriodStats(
   val days: Int,
   val bars: List<Duration>,
   val finished: List<Finish>,
-  val hours: List<Duration>,
   val longestStretch: Duration,
   val books: Map<BookId, Duration>,
 ) {
@@ -125,30 +124,12 @@ internal fun Period.stats(
         .groupBy { it.bookId }
         .map { (_, finishes) -> finishes.maxBy { it.day } }
         .sortedByDescending { it.day },
-    hours = inPeriod.hours(),
     longestStretch = (inPeriod.maxOfOrNull { it.listenedMillis } ?: 0).milliseconds,
     books = inPeriod.groupBy { it.bookId }.mapValues { it.value.listened() },
   )
 }
 
 internal fun List<ListeningSession>.listened(): Duration = sumOf { it.listenedMillis }.milliseconds
-
-private const val HOUR_MILLIS = 3_600_000L
-
-private fun List<ListeningSession>.hours(): List<Duration> {
-  val hours = LongArray(24)
-  forEach { session ->
-    val start = session.startedAtMillis + session.utcOffsetSeconds * 1000L
-    val end = maxOf(start + 1, session.endedAtMillis + session.utcOffsetSeconds * 1000L)
-    var at = start
-    while (at < end) {
-      val next = minOf(end, (at / HOUR_MILLIS + 1) * HOUR_MILLIS)
-      hours[(at / HOUR_MILLIS % 24).toInt()] += session.listenedMillis * (next - at) / (end - start)
-      at = next
-    }
-  }
-  return hours.map { it.milliseconds }
-}
 
 private fun localDate(
   millis: Long,

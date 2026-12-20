@@ -448,10 +448,6 @@
     <string name="listening_stats.pace_finish">Очікуване завершення: %s</string>
     <string name="listening_stats.pace_save_failed">Не вдалося зберегти графік</string>
     <string name="listening_stats.pace_saved">Графік збережено в зображення</string>
-    <string name="listening_stats.part.afternoon">День</string>
-    <string name="listening_stats.part.evening">Вечір</string>
-    <string name="listening_stats.part.morning">Ранок</string>
-    <string name="listening_stats.part.night">Ніч</string>
     <string name="listening_stats.row_longest_day">Найдовший день</string>
     <string name="listening_stats.row_longest_month">Найдовший місяць</string>
     <string name="listening_stats.row_streak">Серія</string>
@@ -476,7 +472,6 @@
     <string name="listening_stats.this_year">Цей рік</string>
     <string name="listening_stats.title">Ваше слухання</string>
     <string name="listening_stats.week">Тиждень</string>
-    <string name="listening_stats.when">Коли ви слухаєте</string>
     <string name="listening_stats.year">Рік</string>
     <string name="media_session.library.recent">Нещодавні</string>
     <string name="media_session.library.root">Всі аудіокниги</string>

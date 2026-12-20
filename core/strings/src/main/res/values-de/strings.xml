@@ -398,10 +398,6 @@
     <string name="listening_stats.pace_finish">Voraussichtlich fertig am %s</string>
     <string name="listening_stats.pace_save_failed">Diagramm konnte nicht gespeichert werden</string>
     <string name="listening_stats.pace_saved">Diagramm in deinen Bildern gespeichert</string>
-    <string name="listening_stats.part.afternoon">Nachmittag</string>
-    <string name="listening_stats.part.evening">Abend</string>
-    <string name="listening_stats.part.morning">Morgen</string>
-    <string name="listening_stats.part.night">Nacht</string>
     <string name="listening_stats.row_longest_day">Längster Tag</string>
     <string name="listening_stats.row_longest_month">Längster Monat</string>
     <string name="listening_stats.row_streak">Serie</string>
@@ -422,7 +418,6 @@
     <string name="listening_stats.this_year">Dieses Jahr</string>
     <string name="listening_stats.title">Deine Hörzeit</string>
     <string name="listening_stats.week">Woche</string>
-    <string name="listening_stats.when">Wann Du hörst</string>
     <string name="listening_stats.year">Jahr</string>
     <string name="media_session.library.recent">Kürzlich</string>
     <string name="media_session.library.root">Alle Hörbücher</string>

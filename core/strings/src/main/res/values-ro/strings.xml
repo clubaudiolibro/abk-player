@@ -423,10 +423,6 @@
     <string name="listening_stats.pace_finish">Final estimat: %s</string>
     <string name="listening_stats.pace_save_failed">Graficul nu a putut fi salvat</string>
     <string name="listening_stats.pace_saved">Graficul a fost salvat în imaginile tale</string>
-    <string name="listening_stats.part.afternoon">După-amiază</string>
-    <string name="listening_stats.part.evening">Seară</string>
-    <string name="listening_stats.part.morning">Dimineață</string>
-    <string name="listening_stats.part.night">Noapte</string>
     <string name="listening_stats.row_longest_day">Cea mai lungă zi</string>
     <string name="listening_stats.row_longest_month">Cea mai lungă lună</string>
     <string name="listening_stats.row_streak">Serie</string>
@@ -449,7 +445,6 @@
     <string name="listening_stats.this_year">Anul acesta</string>
     <string name="listening_stats.title">Ascultarea ta</string>
     <string name="listening_stats.week">Săptămână</string>
-    <string name="listening_stats.when">Când asculți</string>
     <string name="listening_stats.year">An</string>
     <string name="media_session.library.recent">Recente</string>
     <string name="media_session.library.root">Toate cărțile audio</string>

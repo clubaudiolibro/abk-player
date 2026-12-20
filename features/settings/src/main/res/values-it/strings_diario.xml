@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diario_title">Diario degli audiolibri</string>
+    <string name="diario_connect_summary">Accedi con l\'account della Toolbox per vedere l\'archivio nelle statistiche</string>
+    <string name="diario_signed_out">L\'accesso è scaduto. Tocca per accedere di nuovo</string>
+    <string name="diario_update_now">Aggiorna ora</string>
+    <string name="diario_updated_at">Aggiornato: %s</string>
+    <string name="diario_updated">Diario aggiornato</string>
+    <string name="diario_failed">Diario non raggiungibile. Controlla la connessione.</string>
+    <string name="diario_disconnect">Scollega</string>
+    <string name="diario_disconnect_message">L\'archivio sparisce dalle statistiche. Puoi accedere di nuovo quando vuoi.</string>
+    <string name="diario_sign_in">Accedi</string>
+    <string name="diario_email">Email</string>
+    <string name="diario_password">Password</string>
+    <string name="diario_wrong_credentials">Email o password non corretti</string>
+</resources>

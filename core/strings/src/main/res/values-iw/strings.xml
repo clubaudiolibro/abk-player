@@ -423,10 +423,6 @@
     <string name="listening_stats.pace_finish">סיום צפוי: %s</string>
     <string name="listening_stats.pace_save_failed">לא ניתן לשמור את התרשים</string>
     <string name="listening_stats.pace_saved">התרשים נשמר בתמונות שלך</string>
-    <string name="listening_stats.part.afternoon">אחר הצהריים</string>
-    <string name="listening_stats.part.evening">ערב</string>
-    <string name="listening_stats.part.morning">בוקר</string>
-    <string name="listening_stats.part.night">לילה</string>
     <string name="listening_stats.row_longest_day">היום הארוך ביותר</string>
     <string name="listening_stats.row_longest_month">החודש הארוך ביותר</string>
     <string name="listening_stats.row_streak">רצף</string>
@@ -449,7 +445,6 @@
     <string name="listening_stats.this_year">השנה</string>
     <string name="listening_stats.title">ההאזנה שלכם</string>
     <string name="listening_stats.week">שבוע</string>
-    <string name="listening_stats.when">מתי אתם מאזינים</string>
     <string name="listening_stats.year">שנה</string>
     <string name="media_session.library.recent">אחרונים</string>
     <string name="media_session.library.root">כל הקולספרים</string>

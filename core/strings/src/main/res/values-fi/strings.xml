@@ -398,10 +398,6 @@
     <string name="listening_stats.pace_finish">Arvioitu loppu: %s</string>
     <string name="listening_stats.pace_save_failed">Kaaviota ei voitu tallentaa</string>
     <string name="listening_stats.pace_saved">Kaavio tallennettu kuviisi</string>
-    <string name="listening_stats.part.afternoon">Iltapäivä</string>
-    <string name="listening_stats.part.evening">Ilta</string>
-    <string name="listening_stats.part.morning">Aamu</string>
-    <string name="listening_stats.part.night">Yö</string>
     <string name="listening_stats.row_longest_day">Pisin päivä</string>
     <string name="listening_stats.row_longest_month">Pisin kuukausi</string>
     <string name="listening_stats.row_streak">Putki</string>
@@ -422,7 +418,6 @@
     <string name="listening_stats.this_year">Tämä vuosi</string>
     <string name="listening_stats.title">Kuuntelusi</string>
     <string name="listening_stats.week">Viikko</string>
-    <string name="listening_stats.when">Milloin kuuntelet</string>
     <string name="listening_stats.year">Vuosi</string>
     <string name="media_session.library.recent">Viimeksi kuunnellut</string>
     <string name="media_session.library.root">Kaikki äänikirjat</string>
