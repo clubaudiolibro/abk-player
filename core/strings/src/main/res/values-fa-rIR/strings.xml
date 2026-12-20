@@ -402,6 +402,9 @@
     <string name="listening_stats.part.evening">سر شب</string>
     <string name="listening_stats.part.morning">صبح</string>
     <string name="listening_stats.part.night">آخر شب</string>
+    <string name="listening_stats.row_longest_day">طولانی‌ترین روز</string>
+    <string name="listening_stats.row_longest_month">طولانی‌ترین ماه</string>
+    <string name="listening_stats.row_streak">روزهای پیاپی</string>
     <string name="listening_stats.saved_at">صرفه‌جویی با سرعت %s</string>
     <plurals name="listening_stats.streak.days">
         <item quantity="one">%d روز</item>

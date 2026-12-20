@@ -427,6 +427,9 @@
     <string name="listening_stats.part.evening">Vespre</string>
     <string name="listening_stats.part.morning">Matí</string>
     <string name="listening_stats.part.night">Nit</string>
+    <string name="listening_stats.row_longest_day">Dia més llarg</string>
+    <string name="listening_stats.row_longest_month">Mes més llarg</string>
+    <string name="listening_stats.row_streak">Ratxa</string>
     <string name="listening_stats.saved_at">d\'estalvi a %s</string>
     <plurals name="listening_stats.streak.days">
         <item quantity="one">%d dia</item>

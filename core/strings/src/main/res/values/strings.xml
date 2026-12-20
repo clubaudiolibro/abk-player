@@ -686,7 +686,13 @@
     <string name="listening_stats.part.morning">Morning</string>
     <!-- Listening stats: part of the day, below its share of the listening time. A short label, four of them stand side by side. -->
     <string name="listening_stats.part.night">Night</string>
-    <!-- Listening stats: small tile below a time like "3h 10m", the time that a faster playback speed saved. %s is the average speed like "1.6×". Lowercase, it reads on from the time. -->
+    <!-- Listening stats: name of a row. On its right is the most time listened on one day, like "2h". Below it is the day. -->
+    <string name="listening_stats.row_longest_day">Longest day</string>
+    <!-- Listening stats: name of a row. On its right is the most time listened in one month, like "21h". Below it is the month. -->
+    <string name="listening_stats.row_longest_month">Longest month</string>
+    <!-- Listening stats: name of a row. On its right is a number of days in a row with listening, like "4 days". -->
+    <string name="listening_stats.row_streak">Streak</string>
+    <!-- Listening stats: name of a row, the time that a faster playback speed saved is on its right, like "3h 10m". %s is the average speed like "1.6×". The app shows the first letter in uppercase. -->
     <string name="listening_stats.saved_at">saved at %s</string>
     <!-- Listening stats: big number on the small tile for the days in a row with listening. A line like "in a row, your longest streak" follows below. -->
     <plurals name="listening_stats.streak.days">

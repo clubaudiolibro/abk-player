@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -78,42 +77,36 @@ internal fun BarSelectionTile(
   selection: BarSelectionViewState,
   onBookClick: (BookId) -> Unit,
 ) {
-  Surface(
-    shape = MaterialTheme.shapes.extraLargeIncreased,
-    color = MaterialTheme.colorScheme.surfaceContainerHigh,
-    modifier = Modifier.fillMaxWidth(),
-  ) {
-    Column(Modifier.padding(vertical = 20.dp)) {
-      Row(Modifier.padding(horizontal = 24.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(
-          text =
-            if (selection.wholeMonth) {
-              monthText(selection.start)
-            } else {
-              calendarDayText(selection.start)
-            },
-          style = MaterialTheme.typography.titleMedium,
-          modifier = Modifier.weight(1F).semantics { heading() },
-        )
-        Spacer(Modifier.width(16.dp))
-        Text(
-          text = listenedText(selection.listened),
-          style = MaterialTheme.typography.titleMedium,
-          color = MaterialTheme.colorScheme.primary,
-        )
-      }
-      if (selection.books.isNotEmpty()) {
-        Spacer(Modifier.height(8.dp))
-        selection.books.forEach { DayBook(it, onBookClick) }
-      } else if (!selection.wholeMonth) {
-        Spacer(Modifier.height(8.dp))
-        Text(
-          text = stringResource(StringsR.string.listening_stats_calendar_empty),
-          style = MaterialTheme.typography.bodyMedium,
-          color = MaterialTheme.colorScheme.onSurfaceVariant,
-          modifier = Modifier.padding(horizontal = 24.dp),
-        )
-      }
+  Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+    Row(Modifier.padding(horizontal = 18.dp), verticalAlignment = Alignment.CenterVertically) {
+      Text(
+        text =
+          if (selection.wholeMonth) {
+            monthText(selection.start)
+          } else {
+            calendarDayText(selection.start)
+          },
+        style = MaterialTheme.typography.titleSmall,
+        modifier = Modifier.weight(1F).semantics { heading() },
+      )
+      Spacer(Modifier.width(16.dp))
+      Text(
+        text = listenedText(selection.listened),
+        style = MaterialTheme.typography.titleSmall,
+        color = MaterialTheme.colorScheme.primary,
+      )
+    }
+    if (selection.books.isNotEmpty()) {
+      Spacer(Modifier.height(4.dp))
+      selection.books.forEach { DayBook(it, onBookClick) }
+    } else if (!selection.wholeMonth) {
+      Spacer(Modifier.height(4.dp))
+      Text(
+        text = stringResource(StringsR.string.listening_stats_calendar_empty),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(horizontal = 18.dp),
+      )
     }
   }
 }
@@ -133,14 +126,14 @@ private fun DayBook(
           Modifier
         },
       )
-      .padding(horizontal = 24.dp, vertical = 8.dp),
+      .padding(horizontal = 18.dp, vertical = 5.dp),
     verticalAlignment = Alignment.CenterVertically,
   ) {
-    BookCover(book, Modifier.size(48.dp))
-    Spacer(Modifier.width(16.dp))
+    BookCover(book, Modifier.size(32.dp))
+    Spacer(Modifier.width(12.dp))
     Text(
       text = book.name,
-      style = MaterialTheme.typography.titleSmall.bookText(),
+      style = MaterialTheme.typography.bodyMedium.bookText(),
       maxLines = 2,
       overflow = TextOverflow.Ellipsis,
       modifier = Modifier.weight(1F),
@@ -149,7 +142,7 @@ private fun DayBook(
     Text(
       text = listenedText(item.listened),
       style = MaterialTheme.typography.labelLarge,
-      color = MaterialTheme.colorScheme.primary,
+      color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
   }
 }

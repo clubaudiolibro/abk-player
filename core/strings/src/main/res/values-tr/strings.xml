@@ -402,6 +402,9 @@
     <string name="listening_stats.part.evening">Akşam</string>
     <string name="listening_stats.part.morning">Sabah</string>
     <string name="listening_stats.part.night">Gece</string>
+    <string name="listening_stats.row_longest_day">En uzun gün</string>
+    <string name="listening_stats.row_longest_month">En uzun ay</string>
+    <string name="listening_stats.row_streak">Seri</string>
     <string name="listening_stats.saved_at">%s hızıyla kazanıldı</string>
     <plurals name="listening_stats.streak.days">
         <item quantity="one">%d gün</item>

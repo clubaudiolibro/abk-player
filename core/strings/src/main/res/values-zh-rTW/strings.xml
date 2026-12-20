@@ -377,6 +377,9 @@
     <string name="listening_stats.part.evening">晚上</string>
     <string name="listening_stats.part.morning">上午</string>
     <string name="listening_stats.part.night">深夜</string>
+    <string name="listening_stats.row_longest_day">最長的一天</string>
+    <string name="listening_stats.row_longest_month">最長的一個月</string>
+    <string name="listening_stats.row_streak">連續天數</string>
     <string name="listening_stats.saved_at">以 %s 省下</string>
     <plurals name="listening_stats.streak.days">
         <item quantity="other">%d 天</item>

@@ -402,6 +402,9 @@
     <string name="listening_stats.part.evening">Este</string>
     <string name="listening_stats.part.morning">Délelőtt</string>
     <string name="listening_stats.part.night">Éjszaka</string>
+    <string name="listening_stats.row_longest_day">Leghosszabb nap</string>
+    <string name="listening_stats.row_longest_month">Leghosszabb hónap</string>
+    <string name="listening_stats.row_streak">Sorozat</string>
     <string name="listening_stats.saved_at">megtakarítás %s sebességgel</string>
     <plurals name="listening_stats.streak.days">
         <item quantity="one">%d nap</item>

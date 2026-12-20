@@ -402,6 +402,9 @@
     <string name="listening_stats.part.evening">Βράδυ</string>
     <string name="listening_stats.part.morning">Πρωί</string>
     <string name="listening_stats.part.night">Νύχτα</string>
+    <string name="listening_stats.row_longest_day">Μεγαλύτερη μέρα</string>
+    <string name="listening_stats.row_longest_month">Μεγαλύτερος μήνας</string>
+    <string name="listening_stats.row_streak">Σερί</string>
     <string name="listening_stats.saved_at">εξοικονόμηση στο %s</string>
     <plurals name="listening_stats.streak.days">
         <item quantity="one">%d ημέρα</item>

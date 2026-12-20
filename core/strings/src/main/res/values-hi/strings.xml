@@ -402,6 +402,9 @@
     <string name="listening_stats.part.evening">शाम</string>
     <string name="listening_stats.part.morning">सुबह</string>
     <string name="listening_stats.part.night">रात</string>
+    <string name="listening_stats.row_longest_day">सबसे लंबा दिन</string>
+    <string name="listening_stats.row_longest_month">सबसे लंबा महीना</string>
+    <string name="listening_stats.row_streak">लगातार दिन</string>
     <string name="listening_stats.saved_at">%s पर बचा समय</string>
     <plurals name="listening_stats.streak.days">
         <item quantity="one">%d दिन</item>

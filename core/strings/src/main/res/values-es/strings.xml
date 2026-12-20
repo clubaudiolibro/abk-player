@@ -427,6 +427,9 @@
     <string name="listening_stats.part.evening">Noche</string>
     <string name="listening_stats.part.morning">Mañana</string>
     <string name="listening_stats.part.night">Madrugada</string>
+    <string name="listening_stats.row_longest_day">Día más largo</string>
+    <string name="listening_stats.row_longest_month">Mes más largo</string>
+    <string name="listening_stats.row_streak">Racha</string>
     <string name="listening_stats.saved_at">de ahorro a %s</string>
     <plurals name="listening_stats.streak.days">
         <item quantity="one">%d día</item>

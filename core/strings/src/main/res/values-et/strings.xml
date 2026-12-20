@@ -402,6 +402,9 @@
     <string name="listening_stats.part.evening">Õhtu</string>
     <string name="listening_stats.part.morning">Hommik</string>
     <string name="listening_stats.part.night">Öö</string>
+    <string name="listening_stats.row_longest_day">Pikim päev</string>
+    <string name="listening_stats.row_longest_month">Pikim kuu</string>
+    <string name="listening_stats.row_streak">Seeria</string>
     <string name="listening_stats.saved_at">säästetud kiirusel %s</string>
     <plurals name="listening_stats.streak.days">
         <item quantity="one">%d päev</item>

@@ -2,20 +2,17 @@ package voice.features.bookOverview.stats
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -54,20 +51,15 @@ internal fun CalendarTile(
   calendar: CalendarViewState,
   onDayClick: (LocalDate) -> Unit,
 ) {
-  Surface(
-    shape = MaterialTheme.shapes.extraLargeIncreased,
-    color = MaterialTheme.colorScheme.surfaceContainerHigh,
-    modifier = Modifier.fillMaxWidth(),
-  ) {
-    Column(Modifier.padding(vertical = 20.dp)) {
-      Text(
-        text = stringResource(StringsR.string.listening_stats_calendar),
-        style = MaterialTheme.typography.titleLargeEmphasized,
-        modifier = Modifier.padding(horizontal = 24.dp).semantics { heading() },
-      )
-      Spacer(Modifier.height(16.dp))
-      MonthGrid(calendar, onDayClick, Modifier.padding(horizontal = 16.dp))
-    }
+  Column(Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
+    Text(
+      text = stringResource(StringsR.string.listening_stats_calendar),
+      style = MaterialTheme.typography.bodyLarge,
+      color = MaterialTheme.colorScheme.onSurfaceVariant,
+      modifier = Modifier.semantics { heading() },
+    )
+    Spacer(Modifier.height(8.dp))
+    MonthGrid(calendar, onDayClick)
   }
 }
 
@@ -85,7 +77,7 @@ private fun MonthGrid(
       cells.chunked(7).map { week -> week + List(7 - week.size) { null } }
     }
   val max = calendar.days.maxOrNull()?.coerceAtLeast(1.minutes) ?: 1.minutes
-  Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+  Column(modifier) {
     Row(Modifier.clearAndSetSemantics {}) {
       weekdayLabels(calendar.weekStart).forEach { label ->
         Text(
@@ -100,7 +92,7 @@ private fun MonthGrid(
     weeks.forEach { week ->
       Row {
         week.forEach { day ->
-          Box(Modifier.weight(1F).aspectRatio(1F).padding(2.dp)) {
+          Box(Modifier.weight(1F).height(40.dp), contentAlignment = Alignment.Center) {
             if (day != null) {
               val listened = calendar.days[day.dayOfMonth - 1]
               CalendarDay(
@@ -146,7 +138,7 @@ private fun CalendarDay(
     }
   val description = "${calendarDayText(day)}, ${listenedText(listened)}"
   Box(
-    Modifier.fillMaxSize()
+    Modifier.size(36.dp)
       .clip(CircleShape)
       .background(background)
       .then(if (selected) Modifier.border(2.dp, colors.onSurface, CircleShape) else Modifier)
@@ -161,7 +153,7 @@ private fun CalendarDay(
   ) {
     Text(
       text = dayNumberText(day),
-      style = MaterialTheme.typography.bodyMedium,
+      style = MaterialTheme.typography.bodySmall,
       fontWeight = if (today) FontWeight.Bold else null,
       color = content,
       modifier = Modifier.clearAndSetSemantics {},

@@ -402,6 +402,9 @@
     <string name="listening_stats.part.evening">Ilta</string>
     <string name="listening_stats.part.morning">Aamu</string>
     <string name="listening_stats.part.night">Yö</string>
+    <string name="listening_stats.row_longest_day">Pisin päivä</string>
+    <string name="listening_stats.row_longest_month">Pisin kuukausi</string>
+    <string name="listening_stats.row_streak">Putki</string>
     <string name="listening_stats.saved_at">säästetty nopeudella %s</string>
     <plurals name="listening_stats.streak.days">
         <item quantity="one">%d päivä</item>
