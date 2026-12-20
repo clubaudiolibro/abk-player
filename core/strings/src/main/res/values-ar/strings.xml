@@ -647,13 +647,7 @@
     <string name="settings.analytics_consent.title">التحليلات</string>
     <string name="settings.appearance.color_scheme.title">نظام الألوان</string>
     <string name="settings.appearance.color_scheme.dynamic">ألوان ديناميكية</string>
-    <string name="settings.appearance.color_scheme.dynamic.summary">يستخدم ألوان خلفية الشاشة ومظهر النظام.</string>
     <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
-    <string name="settings.appearance.color_scheme.lagoon">بحيرة</string>
-    <string name="settings.appearance.color_scheme.forest">غابة</string>
-    <string name="settings.appearance.color_scheme.sunset">غروب</string>
-    <string name="settings.appearance.color_scheme.berry">توت</string>
-    <string name="settings.appearance.color_scheme.lavender">خزامى</string>
     <string name="settings.appearance.ambient_cover_colors.summary">تأخذ الشاشة الجمالية ألوان غلاف الكتاب. عند الإيقاف تستخدم ألوان التطبيق.</string>
     <string name="settings.appearance.ambient_cover_colors.title">ألوان الغلاف في الشاشة الجمالية</string>
     <string name="settings.appearance.ambient_style.title">نمط الشاشة الجمالية</string>
@@ -661,8 +655,6 @@
     <string name="settings.appearance.ambient_style.nebula">سديم</string>
     <string name="settings.appearance.cover_colors.summary">تأخذ شاشة التشغيل والأدوات المصغّرة ألوان غلاف الكتاب.</string>
     <string name="settings.appearance.cover_colors.title">ألوان الغلاف</string>
-    <string name="settings.appearance.pure_black.summary">يوفّر البطارية على شاشات OLED في الوضع الداكن.</string>
-    <string name="settings.appearance.pure_black.title">أسود خالص</string>
     <string name="settings.appearance.theme.dark">داكن</string>
     <string name="settings.appearance.theme.follow_system">حسب النظام</string>
     <string name="settings.appearance.theme.light">فاتح</string>
@@ -676,6 +668,7 @@
     <string name="settings.library.folders.summary">إدارة المجلدات التي يُبحث فيها عن كتب صوتية</string>
     <string name="settings.library.layout.grid">شبكة</string>
     <string name="settings.library.layout.list">قائمة</string>
+    <string name="settings.library.layout.title">طريقة العرض</string>
     <string name="settings.library.title">المكتبة</string>
     <string name="settings.listening.title">الاستماع</string>
     <string name="settings.playback.auto_rewind.off">إيقاف</string>

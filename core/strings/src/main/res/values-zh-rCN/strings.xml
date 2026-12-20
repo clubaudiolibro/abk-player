@@ -492,12 +492,7 @@
     <string name="settings.analytics_consent.title">数据分析</string>
     <string name="settings.appearance.color_scheme.title">配色方案</string>
     <string name="settings.appearance.color_scheme.dynamic">动态配色</string>
-    <string name="settings.appearance.color_scheme.dynamic.summary">使用壁纸和系统主题中的颜色。</string>
     <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
-    <string name="settings.appearance.color_scheme.berry">莓果</string>
-    <string name="settings.appearance.color_scheme.forest">森林</string>
-    <string name="settings.appearance.color_scheme.lagoon">泻湖</string>
-    <string name="settings.appearance.color_scheme.lavender">薰衣草</string>
     <string name="settings.appearance.ambient_cover_colors.summary">氛围屏幕采用书籍封面的颜色。关闭后使用应用的配色。</string>
     <string name="settings.appearance.ambient_cover_colors.title">氛围屏幕使用封面配色</string>
     <string name="settings.appearance.ambient_style.title">氛围屏幕样式</string>
@@ -505,13 +500,10 @@
     <string name="settings.appearance.ambient_style.nebula">星云</string>
     <string name="settings.appearance.cover_colors.summary">播放器和小部件会采用书籍封面的颜色。</string>
     <string name="settings.appearance.cover_colors.title">封面配色</string>
-    <string name="settings.appearance.pure_black.summary">在深色主题下为 OLED 屏幕节省电量。</string>
-    <string name="settings.appearance.pure_black.title">纯黑</string>
     <string name="settings.appearance.theme.dark">深色</string>
     <string name="settings.appearance.theme.follow_system">跟随系统</string>
     <string name="settings.appearance.theme.light">浅色</string>
     <string name="settings.appearance.theme.title">主题</string>
-    <string name="settings.appearance.color_scheme.sunset">日落</string>
     <string name="settings.appearance.title">外观</string>
     <string name="settings.auto_sleep_timer.end.label">设置结束时间</string>
     <string name="settings.auto_sleep_timer.start.label">设置开始时间</string>
@@ -521,6 +513,7 @@
     <string name="settings.library.folders.summary">管理用于扫描有声书的文件夹</string>
     <string name="settings.library.layout.grid">网格</string>
     <string name="settings.library.layout.list">列表</string>
+    <string name="settings.library.layout.title">布局</string>
     <string name="settings.library.title">书库</string>
     <string name="settings.listening.title">收听</string>
     <string name="settings.playback.auto_rewind.off">关闭</string>

@@ -490,10 +490,6 @@
     <string name="settings.action.open">設定</string>
     <string name="settings.analytics_consent.description">アプリ改善のため、匿名の利用状況データの収集を許可する</string>
     <string name="settings.analytics_consent.title">分析</string>
-    <string name="settings.appearance.color_scheme.berry">ベリー</string>
-    <string name="settings.appearance.color_scheme.forest">フォレスト</string>
-    <string name="settings.appearance.color_scheme.lagoon">ラグーン</string>
-    <string name="settings.appearance.color_scheme.lavender">ラベンダー</string>
     <string name="settings.appearance.ambient_cover_colors.summary">アンビエント画面が本のカバーの色になります。オフにするとアプリの配色を使います。</string>
     <string name="settings.appearance.ambient_cover_colors.title">アンビエント画面でカバーの色を使う</string>
     <string name="settings.appearance.ambient_style.title">アンビエント画面のスタイル</string>
@@ -501,13 +497,9 @@
     <string name="settings.appearance.ambient_style.nebula">星雲</string>
     <string name="settings.appearance.cover_colors.summary">プレーヤーとウィジェットが本のカバーの色になります。</string>
     <string name="settings.appearance.cover_colors.title">カバーの色</string>
-    <string name="settings.appearance.color_scheme.sunset">サンセット</string>
     <string name="settings.appearance.color_scheme.title">カラースキーム</string>
     <string name="settings.appearance.color_scheme.dynamic">ダイナミックカラー</string>
-    <string name="settings.appearance.color_scheme.dynamic.summary">壁紙とシステムテーマの色を使用します。</string>
     <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
-    <string name="settings.appearance.pure_black.summary">ダークテーマで OLED 画面のバッテリーを節約します。</string>
-    <string name="settings.appearance.pure_black.title">ピュアブラック</string>
     <string name="settings.appearance.theme.dark">ダーク</string>
     <string name="settings.appearance.theme.follow_system">システムに合わせる</string>
     <string name="settings.appearance.theme.light">ライト</string>
@@ -521,6 +513,7 @@
     <string name="settings.library.folders.summary">オーディオブックをスキャンするフォルダーを管理</string>
     <string name="settings.library.layout.grid">グリッド</string>
     <string name="settings.library.layout.list">リスト</string>
+    <string name="settings.library.layout.title">表示</string>
     <string name="settings.library.title">ライブラリ</string>
     <string name="settings.listening.title">再生</string>
     <string name="settings.playback.auto_rewind.off">オフ</string>

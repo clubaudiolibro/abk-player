@@ -2,195 +2,73 @@
 
 package voice.features.settings.views
 
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
-import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.Icon
-import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.MaterialShapes
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.scale
-import androidx.compose.ui.graphics.drawscope.translate
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.unit.dp
-import androidx.graphics.shapes.Morph
 import voice.core.strings.R as StringsR
 import voice.core.ui.AmbientStyle
-import voice.core.ui.MorphShape
-import voice.core.ui.R as UiR
-import voice.core.ui.ShapedIcon
 import voice.core.ui.ThemeColorScheme
 import voice.core.ui.ThemeMode
-import voice.core.ui.rememberThemeColorScheme
 
 @Composable
 internal fun AppearanceSection(
   themeMode: ThemeMode,
   themeColorScheme: ThemeColorScheme,
-  pureBlack: Boolean,
   coverColors: Boolean,
   ambientCoverColors: Boolean,
   ambientStyle: AmbientStyle,
   dynamicColorAvailable: Boolean,
   onThemeModeSelect: (ThemeMode) -> Unit,
   onThemeColorSchemeSelect: (ThemeColorScheme) -> Unit,
-  onPureBlackToggle: () -> Unit,
   onCoverColorsToggle: () -> Unit,
   onAmbientCoverColorsToggle: () -> Unit,
   onAmbientStyleSelect: (AmbientStyle) -> Unit,
   modifier: Modifier = Modifier,
 ) {
-  // a stored dynamic scheme falls back to Voice blue where it's not supported, so that's what shows
-  // as selected
-  val selectedColorScheme =
-    if (themeColorScheme == ThemeColorScheme.Dynamic && !dynamicColorAvailable) {
-      ThemeColorScheme.VoiceBlue
-    } else {
-      themeColorScheme
-    }
   SettingsIsland(
     modifier = modifier,
     title = stringResource(StringsR.string.settings_appearance_title),
-    containerColor = MaterialTheme.colorScheme.primaryContainer,
   ) {
-    Column {
-      SectionLabel(stringResource(StringsR.string.settings_appearance_theme_title))
-      IslandChoices(
-        options = ThemeMode.entries.map { it.label() },
-        selectedIndex = ThemeMode.entries.indexOf(themeMode),
-        onSelect = { onThemeModeSelect(ThemeMode.entries[it]) },
-        checkedContainerColor = MaterialTheme.colorScheme.primary,
-        checkedContentColor = MaterialTheme.colorScheme.onPrimary,
-      )
-      // it only changes the dark theme
-      AnimatedVisibility(visible = themeMode != ThemeMode.Light) {
-        IslandSwitchRow(
-          modifier = Modifier.padding(top = 4.dp),
-          title = stringResource(StringsR.string.settings_appearance_pure_black_title),
-          checked = pureBlack,
-          onCheckedChange = { onPureBlackToggle() },
-          leading = {
-            ShapedIcon(
-              icon = UiR.drawable.ic_contrast,
-              shape = MaterialShapes.Cookie12Sided,
-              containerColor = MaterialTheme.colorScheme.primary,
-              contentColor = MaterialTheme.colorScheme.onPrimary,
-              size = IslandIconSize,
-            )
-          },
-          summary = {
-            Text(stringResource(StringsR.string.settings_appearance_pure_black_summary))
-          },
-        )
-      }
-      Spacer(Modifier.height(12.dp))
-      SectionLabel(stringResource(StringsR.string.settings_appearance_color_scheme_title))
-      FlowRow(
-        modifier = Modifier.selectableGroup().padding(horizontal = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-      ) {
-        ThemeColorScheme.entries
-          .filter { it != ThemeColorScheme.Dynamic || dynamicColorAvailable }
-          .forEach { scheme ->
-            PaletteSwatch(
-              themeColorScheme = scheme,
-              selected = scheme == selectedColorScheme,
-              onClick = { onThemeColorSchemeSelect(scheme) },
-            )
-          }
-      }
-      Spacer(Modifier.height(8.dp))
-      SelectedColorScheme(selectedColorScheme)
-      IslandSwitchRow(
-        modifier = Modifier.padding(top = 4.dp),
-        title = stringResource(StringsR.string.settings_appearance_cover_colors_title),
-        checked = coverColors,
-        onCheckedChange = { onCoverColorsToggle() },
-        leading = {
-          ShapedIcon(
-            icon = UiR.drawable.ic_palette,
-            shape = MaterialShapes.Flower,
-            containerColor = MaterialTheme.colorScheme.primary,
-            contentColor = MaterialTheme.colorScheme.onPrimary,
-            size = IslandIconSize,
-          )
-        },
-        summary = {
-          Text(stringResource(StringsR.string.settings_appearance_cover_colors_summary))
-        },
-      )
-      IslandSwitchRow(
-        modifier = Modifier.padding(top = 4.dp),
-        title = stringResource(StringsR.string.settings_appearance_ambient_cover_colors_title),
-        checked = ambientCoverColors,
-        onCheckedChange = { onAmbientCoverColorsToggle() },
-        leading = {
-          ShapedIcon(
-            icon = UiR.drawable.ic_wallpaper,
-            shape = MaterialShapes.Flower,
-            containerColor = MaterialTheme.colorScheme.primary,
-            contentColor = MaterialTheme.colorScheme.onPrimary,
-            size = IslandIconSize,
-          )
-        },
-        summary = {
-          Text(stringResource(StringsR.string.settings_appearance_ambient_cover_colors_summary))
-        },
-      )
-      Spacer(Modifier.height(12.dp))
-      SectionLabel(stringResource(StringsR.string.settings_appearance_ambient_style_title))
-      IslandChoices(
-        options = AmbientStyle.entries.map { it.label() },
-        selectedIndex = AmbientStyle.entries.indexOf(ambientStyle),
-        onSelect = { onAmbientStyleSelect(AmbientStyle.entries[it]) },
-        checkedContainerColor = MaterialTheme.colorScheme.primary,
-        checkedContentColor = MaterialTheme.colorScheme.onPrimary,
+    IslandDropdownRow(
+      title = stringResource(StringsR.string.settings_appearance_theme_title),
+      options = ThemeMode.entries.map { it.label() },
+      selectedIndex = ThemeMode.entries.indexOf(themeMode),
+      onSelect = { onThemeModeSelect(ThemeMode.entries[it]) },
+    )
+    if (dynamicColorAvailable) {
+      val schemes = listOf(ThemeColorScheme.VoiceBlue, ThemeColorScheme.Dynamic)
+      IslandDropdownRow(
+        title = stringResource(StringsR.string.settings_appearance_color_scheme_title),
+        options = schemes.map { it.label() },
+        selectedIndex = schemes.indexOf(themeColorScheme).coerceAtLeast(0),
+        onSelect = { onThemeColorSchemeSelect(schemes[it]) },
       )
     }
+    IslandSwitchRow(
+      title = stringResource(StringsR.string.settings_appearance_cover_colors_title),
+      checked = coverColors,
+      onCheckedChange = { onCoverColorsToggle() },
+      summary = {
+        Text(stringResource(StringsR.string.settings_appearance_cover_colors_summary))
+      },
+    )
+    IslandSwitchRow(
+      title = stringResource(StringsR.string.settings_appearance_ambient_cover_colors_title),
+      checked = ambientCoverColors,
+      onCheckedChange = { onAmbientCoverColorsToggle() },
+      summary = {
+        Text(stringResource(StringsR.string.settings_appearance_ambient_cover_colors_summary))
+      },
+    )
+    IslandDropdownRow(
+      title = stringResource(StringsR.string.settings_appearance_ambient_style_title),
+      options = AmbientStyle.entries.map { it.label() },
+      selectedIndex = AmbientStyle.entries.indexOf(ambientStyle),
+      onSelect = { onAmbientStyleSelect(AmbientStyle.entries[it]) },
+    )
   }
 }
 
@@ -202,183 +80,6 @@ private fun AmbientStyle.label(): String =
       AmbientStyle.Nebula -> StringsR.string.settings_appearance_ambient_style_nebula
     },
   )
-
-@Composable
-private fun SectionLabel(text: String) {
-  IslandLabel(
-    modifier = Modifier.padding(bottom = 8.dp),
-    text = text,
-  )
-}
-
-private fun DrawScope.drawMiniScreen(
-  colors: ColorScheme,
-  playPath: Path,
-  playIconPath: Path,
-) {
-  drawRect(colors.surface)
-  val coverSize = size.width * 0.5F
-  val coverTop = size.height * 0.1F
-  drawRoundRect(
-    color = colors.primaryContainer,
-    topLeft = Offset((size.width - coverSize) / 2, coverTop),
-    size = Size(coverSize, coverSize),
-    cornerRadius = CornerRadius(coverSize * 0.18F),
-  )
-  val lineHeight = size.height * 0.035F
-  val titleTop = coverTop + coverSize + size.height * 0.05F
-  drawRoundRect(
-    color = colors.onSurface,
-    topLeft = Offset(size.width * 0.24F, titleTop),
-    size = Size(size.width * 0.52F, lineHeight),
-    cornerRadius = CornerRadius(lineHeight / 2),
-  )
-  drawRoundRect(
-    color = colors.onSurfaceVariant,
-    alpha = 0.6F,
-    topLeft = Offset(size.width * 0.32F, titleTop + lineHeight * 1.8F),
-    size = Size(size.width * 0.36F, lineHeight),
-    cornerRadius = CornerRadius(lineHeight / 2),
-  )
-  val progressTop = titleTop + lineHeight * 3.6F
-  drawRoundRect(
-    color = colors.secondaryContainer,
-    topLeft = Offset(size.width * 0.14F, progressTop),
-    size = Size(size.width * 0.72F, lineHeight),
-    cornerRadius = CornerRadius(lineHeight / 2),
-  )
-  drawRoundRect(
-    color = colors.primary,
-    topLeft = Offset(size.width * 0.14F, progressTop),
-    size = Size(size.width * 0.4F, lineHeight),
-    cornerRadius = CornerRadius(lineHeight / 2),
-  )
-  val playSize = size.width * 0.24F
-  val playTop = progressTop + lineHeight * 2.2F
-  translate(left = (size.width - playSize) / 2, top = playTop) {
-    scale(scaleX = playSize, scaleY = playSize, pivot = Offset.Zero) {
-      drawPath(path = playPath, color = colors.primary)
-      drawPath(path = playIconPath, color = colors.onPrimary)
-    }
-  }
-}
-
-/** A play triangle in a 1x1 box. */
-private fun playIconPath(): Path =
-  Path().apply {
-    moveTo(0.4F, 0.32F)
-    lineTo(0.7F, 0.5F)
-    lineTo(0.4F, 0.68F)
-    close()
-  }
-
-@Composable
-private fun PaletteSwatch(
-  themeColorScheme: ThemeColorScheme,
-  selected: Boolean,
-  onClick: () -> Unit,
-) {
-  val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5F
-  val colors = rememberThemeColorScheme(themeColorScheme, dark)
-  val morph = remember { Morph(MaterialShapes.Circle, MaterialShapes.Cookie9Sided) }
-  val progress by
-    animateFloatAsState(
-      targetValue = if (selected) 1F else 0F,
-      animationSpec = spring(dampingRatio = 0.5F, stiffness = Spring.StiffnessMediumLow),
-      label = "swatchMorph",
-    )
-  val label = themeColorScheme.label()
-  Box(
-    modifier =
-      Modifier.size(44.dp)
-        .clip(CircleShape)
-        .selectable(
-          selected = selected,
-          onClick = onClick,
-          role = Role.RadioButton,
-        )
-        // with semantics children, Compose moves the name to a made-up child node
-        .clearAndSetSemantics { contentDescription = label },
-    contentAlignment = Alignment.Center,
-  ) {
-    Canvas(
-      Modifier.fillMaxSize()
-        .graphicsLayer {
-          rotationZ = progress * 40F
-          // the cookie's bumps stick out, so it shrinks a little to keep the same visual size
-          scaleX = 1F - progress * 0.04F
-          scaleY = 1F - progress * 0.04F
-        }
-        .clip(MorphShape(morph, progress)),
-    ) {
-      drawRect(colors.primary, size = Size(size.width, size.height / 2))
-      // the muted secondary and tertiary look grey at the tones of primary, lighter tones show
-      // their hue
-      drawRect(
-        colors.secondaryFixedDim,
-        topLeft = Offset(0F, size.height / 2),
-        size = Size(size.width / 2, size.height / 2),
-      )
-      drawRect(
-        colors.tertiaryFixedDim,
-        topLeft = Offset(size.width / 2, size.height / 2),
-        size = Size(size.width / 2, size.height / 2),
-      )
-    }
-    if (themeColorScheme == ThemeColorScheme.Dynamic && !selected) {
-      Icon(
-        painter = painterResource(UiR.drawable.ic_auto_awesome),
-        contentDescription = null,
-        tint = colors.onPrimary,
-        modifier = Modifier.size(20.dp),
-      )
-    }
-    AnimatedVisibility(
-      visible = selected,
-      enter = scaleIn(spring(dampingRatio = 0.4F, stiffness = Spring.StiffnessMedium)) + fadeIn(),
-      exit = scaleOut() + fadeOut(),
-    ) {
-      Box(
-        modifier = Modifier.size(24.dp).background(colors.primaryContainer, CircleShape),
-        contentAlignment = Alignment.Center,
-      ) {
-        Icon(
-          painter = painterResource(UiR.drawable.ic_check),
-          contentDescription = null,
-          tint = colors.onPrimaryContainer,
-          modifier = Modifier.size(16.dp),
-        )
-      }
-    }
-  }
-}
-
-@Composable
-private fun SelectedColorScheme(themeColorScheme: ThemeColorScheme) {
-  AnimatedContent(
-    modifier = Modifier.padding(horizontal = IslandContentPadding),
-    targetState = themeColorScheme,
-    transitionSpec = {
-      (slideInVertically { it / 2 } + fadeIn()) togetherWith
-        (slideOutVertically { -it / 2 } + fadeOut())
-    },
-    label = "selectedColorScheme",
-  ) { scheme ->
-    Column {
-      Text(
-        text = scheme.label(),
-        style = MaterialTheme.typography.titleMedium,
-      )
-      if (scheme == ThemeColorScheme.Dynamic) {
-        Text(
-          text = stringResource(StringsR.string.settings_appearance_color_scheme_dynamic_summary),
-          style = MaterialTheme.typography.bodyMedium,
-          color = LocalContentColor.current.copy(alpha = 0.8F),
-        )
-      }
-    }
-  }
-}
 
 @Composable
 private fun ThemeMode.label(): String {
@@ -394,13 +95,8 @@ private fun ThemeMode.label(): String {
 private fun ThemeColorScheme.label(): String {
   return stringResource(
     when (this) {
-      ThemeColorScheme.VoiceBlue -> StringsR.string.settings_appearance_color_scheme_voice_blue
       ThemeColorScheme.Dynamic -> StringsR.string.settings_appearance_color_scheme_dynamic
-      ThemeColorScheme.Lagoon -> StringsR.string.settings_appearance_color_scheme_lagoon
-      ThemeColorScheme.Forest -> StringsR.string.settings_appearance_color_scheme_forest
-      ThemeColorScheme.Sunset -> StringsR.string.settings_appearance_color_scheme_sunset
-      ThemeColorScheme.Berry -> StringsR.string.settings_appearance_color_scheme_berry
-      ThemeColorScheme.Lavender -> StringsR.string.settings_appearance_color_scheme_lavender
+      else -> StringsR.string.settings_appearance_color_scheme_voice_blue
     },
   )
 }

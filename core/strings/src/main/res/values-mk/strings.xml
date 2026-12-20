@@ -523,13 +523,7 @@
     <string name="settings.analytics_consent.title">Аналитика</string>
     <string name="settings.appearance.color_scheme.title">Шема на бои</string>
     <string name="settings.appearance.color_scheme.dynamic">Динамична боја</string>
-    <string name="settings.appearance.color_scheme.dynamic.summary">Користи бои од вашата позадина и системска тема.</string>
     <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
-    <string name="settings.appearance.color_scheme.lagoon">Лагуна</string>
-    <string name="settings.appearance.color_scheme.forest">Шума</string>
-    <string name="settings.appearance.color_scheme.sunset">Зајдисонце</string>
-    <string name="settings.appearance.color_scheme.berry">Бобинка</string>
-    <string name="settings.appearance.color_scheme.lavender">Лаванда</string>
     <string name="settings.appearance.ambient_cover_colors.summary">Естетскиот екран ги зема боите од корицата. Кога е исклучено, ги користи боите на апликацијата.</string>
     <string name="settings.appearance.ambient_cover_colors.title">Бои од корицата на естетскиот екран</string>
     <string name="settings.appearance.ambient_style.title">Стил на естетскиот екран</string>
@@ -537,8 +531,6 @@
     <string name="settings.appearance.ambient_style.nebula">Маглина</string>
     <string name="settings.appearance.cover_colors.summary">Плеерот и виџетите ги добиваат боите од корицата на книгата.</string>
     <string name="settings.appearance.cover_colors.title">Бои од корицата</string>
-    <string name="settings.appearance.pure_black.summary">Штеди батерија на OLED екрани во темната тема.</string>
-    <string name="settings.appearance.pure_black.title">Целосно црна</string>
     <string name="settings.appearance.theme.dark">Темна</string>
     <string name="settings.appearance.theme.follow_system">Следи систем</string>
     <string name="settings.appearance.theme.light">Светла</string>
@@ -552,6 +544,7 @@
     <string name="settings.library.folders.summary">Управувајте со фолдерите што се скенираат за аудио книги</string>
     <string name="settings.library.layout.grid">Мрежа</string>
     <string name="settings.library.layout.list">Листа</string>
+    <string name="settings.library.layout.title">Приказ</string>
     <string name="settings.library.title">Библиотека</string>
     <string name="settings.listening.title">Слушање</string>
     <string name="settings.playback.auto_rewind.off">Исклучено</string>

@@ -523,12 +523,7 @@
     <string name="settings.analytics_consent.title">Analitika</string>
     <string name="settings.appearance.color_scheme.title">Színséma</string>
     <string name="settings.appearance.color_scheme.dynamic">Dinamikus színek</string>
-    <string name="settings.appearance.color_scheme.dynamic.summary">A háttérkép és a rendszertéma színeit használja.</string>
     <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
-    <string name="settings.appearance.color_scheme.berry">Bogyó</string>
-    <string name="settings.appearance.color_scheme.forest">Erdő</string>
-    <string name="settings.appearance.color_scheme.lagoon">Lagúna</string>
-    <string name="settings.appearance.color_scheme.lavender">Levendula</string>
     <string name="settings.appearance.ambient_cover_colors.summary">A hangulatképernyő a könyv borítójának színeit veszi át. Kikapcsolva az alkalmazás színeit használja.</string>
     <string name="settings.appearance.ambient_cover_colors.title">Borító színei a hangulatképernyőn</string>
     <string name="settings.appearance.ambient_style.title">Hangulatképernyő stílusa</string>
@@ -536,13 +531,10 @@
     <string name="settings.appearance.ambient_style.nebula">Köd</string>
     <string name="settings.appearance.cover_colors.summary">A lejátszó és a widgetek átveszik a könyv borítójának színeit.</string>
     <string name="settings.appearance.cover_colors.title">Borító színei</string>
-    <string name="settings.appearance.pure_black.summary">Kíméli az akkumulátort OLED-kijelzőkön sötét témában.</string>
-    <string name="settings.appearance.pure_black.title">Tiszta fekete</string>
     <string name="settings.appearance.theme.dark">Sötét</string>
     <string name="settings.appearance.theme.follow_system">Rendszer szerint</string>
     <string name="settings.appearance.theme.light">Világos</string>
     <string name="settings.appearance.theme.title">Téma</string>
-    <string name="settings.appearance.color_scheme.sunset">Naplemente</string>
     <string name="settings.appearance.title">Megjelenés</string>
     <string name="settings.auto_sleep_timer.end.label">Befejezési idő beállítása</string>
     <string name="settings.auto_sleep_timer.start.label">Kezdési idő beállítása</string>
@@ -552,6 +544,7 @@
     <string name="settings.library.folders.summary">A hangoskönyvek keresésére használt mappák kezelése</string>
     <string name="settings.library.layout.grid">Rács</string>
     <string name="settings.library.layout.list">Lista</string>
+    <string name="settings.library.layout.title">Nézet</string>
     <string name="settings.library.title">Könyvtár</string>
     <string name="settings.listening.title">Hallgatás</string>
     <string name="settings.playback.auto_rewind.off">Ki</string>

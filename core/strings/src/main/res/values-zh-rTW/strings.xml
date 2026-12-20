@@ -492,13 +492,7 @@
     <string name="settings.analytics_consent.title">分析</string>
     <string name="settings.appearance.color_scheme.title">配色</string>
     <string name="settings.appearance.color_scheme.dynamic">動態色彩</string>
-    <string name="settings.appearance.color_scheme.dynamic.summary">使用桌布和系統主題的顏色。</string>
     <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
-    <string name="settings.appearance.color_scheme.lagoon">潟湖</string>
-    <string name="settings.appearance.color_scheme.forest">森林</string>
-    <string name="settings.appearance.color_scheme.sunset">夕陽</string>
-    <string name="settings.appearance.color_scheme.berry">莓果</string>
-    <string name="settings.appearance.color_scheme.lavender">薰衣草</string>
     <string name="settings.appearance.ambient_cover_colors.summary">氛圍螢幕採用書籍封面的色彩。關閉後使用應用程式的配色。</string>
     <string name="settings.appearance.ambient_cover_colors.title">氛圍螢幕使用封面色彩</string>
     <string name="settings.appearance.ambient_style.title">氛圍螢幕樣式</string>
@@ -506,8 +500,6 @@
     <string name="settings.appearance.ambient_style.nebula">星雲</string>
     <string name="settings.appearance.cover_colors.summary">播放器和小工具會套用書籍封面的顏色。</string>
     <string name="settings.appearance.cover_colors.title">封面色彩</string>
-    <string name="settings.appearance.pure_black.summary">在深色主題中為 OLED 螢幕省電。</string>
-    <string name="settings.appearance.pure_black.title">純黑</string>
     <string name="settings.appearance.theme.dark">深色</string>
     <string name="settings.appearance.theme.follow_system">系統預設</string>
     <string name="settings.appearance.theme.light">淺色</string>
@@ -521,6 +513,7 @@
     <string name="settings.library.folders.summary">管理要掃描有聲書的資料夾</string>
     <string name="settings.library.layout.grid">格狀</string>
     <string name="settings.library.layout.list">清單</string>
+    <string name="settings.library.layout.title">版面</string>
     <string name="settings.library.title">書庫</string>
     <string name="settings.listening.title">收聽</string>
     <string name="settings.playback.auto_rewind.off">關閉</string>

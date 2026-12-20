@@ -521,10 +521,6 @@
     <string name="settings.action.open">Innstillinger</string>
     <string name="settings.analytics_consent.description">Tillat anonym innsamling av bruksdata for å bidra til å forbedre appen</string>
     <string name="settings.analytics_consent.title">Analyse</string>
-    <string name="settings.appearance.color_scheme.berry">Bær</string>
-    <string name="settings.appearance.color_scheme.forest">Skog</string>
-    <string name="settings.appearance.color_scheme.lagoon">Lagune</string>
-    <string name="settings.appearance.color_scheme.lavender">Lavendel</string>
     <string name="settings.appearance.ambient_cover_colors.summary">Stemningsskjermen bruker fargene fra bokomslaget. Av: den bruker appens farger.</string>
     <string name="settings.appearance.ambient_cover_colors.title">Omslagsfarger på stemningsskjermen</string>
     <string name="settings.appearance.ambient_style.title">Stemningsskjermens stil</string>
@@ -532,13 +528,9 @@
     <string name="settings.appearance.ambient_style.nebula">Stjernetåke</string>
     <string name="settings.appearance.cover_colors.summary">Avspilleren og modulene får fargene fra bokomslaget.</string>
     <string name="settings.appearance.cover_colors.title">Omslagsfarger</string>
-    <string name="settings.appearance.color_scheme.sunset">Solnedgang</string>
     <string name="settings.appearance.color_scheme.title">Fargeoppsett</string>
     <string name="settings.appearance.color_scheme.dynamic">Dynamisk farge</string>
-    <string name="settings.appearance.color_scheme.dynamic.summary">Bruker farger fra bakgrunnen og systemdrakten din.</string>
     <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
-    <string name="settings.appearance.pure_black.summary">Sparer batteri på OLED-skjermer i mørk drakt.</string>
-    <string name="settings.appearance.pure_black.title">Helsvart</string>
     <string name="settings.appearance.theme.dark">Mørk</string>
     <string name="settings.appearance.theme.follow_system">Følg systemet</string>
     <string name="settings.appearance.theme.light">Lys</string>
@@ -552,6 +544,7 @@
     <string name="settings.library.folders.summary">Administrer mappene ABK Player ser etter lydbøker i</string>
     <string name="settings.library.layout.grid">Rutenett</string>
     <string name="settings.library.layout.list">Liste</string>
+    <string name="settings.library.layout.title">Visning</string>
     <string name="settings.library.title">Bibliotek</string>
     <string name="settings.listening.title">Lytting</string>
     <string name="settings.playback.auto_rewind.off">Av</string>

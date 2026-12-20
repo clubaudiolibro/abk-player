@@ -28,7 +28,6 @@ import voice.core.sleeptimer.SleepTimerPreferenceStore
 import voice.core.ui.CoverColorsStore
 import voice.core.ui.GridMode
 import voice.core.ui.GridModeStore
-import voice.core.ui.PureBlackStore
 import voice.core.ui.ThemeColorScheme
 import voice.core.ui.ThemeColorSchemeStore
 import voice.core.ui.ThemeMode
@@ -39,13 +38,11 @@ class SettingsUserPropertiesTest {
 
   private val scope = TestScope()
   private val analytics = mockk<Analytics>(relaxUnitFun = true)
-  private val pureBlackStore = MemoryDataStore(false)
   private val autoRewindAmountStore = MemoryDataStore(2.seconds)
   private val sleepTimerPreferenceStore = MemoryDataStore(SleepTimerPreference.Default)
 
   private fun TestScope.startTheApp(
     themeMode: DataStore<ThemeMode> = MemoryDataStore(ThemeMode.FollowSystem),
-    pureBlack: DataStore<Boolean> = pureBlackStore,
     themeColorScheme: DataStore<ThemeColorScheme> = MemoryDataStore(ThemeColorScheme.VoiceBlue),
     coverColors: DataStore<Boolean> = MemoryDataStore(true),
     seekTime: DataStore<Duration> = MemoryDataStore(20.seconds),
@@ -58,7 +55,6 @@ class SettingsUserPropertiesTest {
         analytics = analytics,
         scope = backgroundScope,
         themeModeStore = ThemeModeStore(themeMode),
-        pureBlackStore = PureBlackStore(pureBlack),
         themeColorSchemeStore = ThemeColorSchemeStore(themeColorScheme),
         coverColorsStore = CoverColorsStore(coverColors),
         seekTimeStore = SeekTimeStore(seekTime),
@@ -83,7 +79,6 @@ class SettingsUserPropertiesTest {
 
       startTheApp(
         themeMode = defaultOf(ThemeModeStore(factory, application, sharedPreferences)),
-        pureBlack = defaultOf(PureBlackStore(factory)),
         themeColorScheme = defaultOf(ThemeColorSchemeStore(factory)),
         coverColors = defaultOf(CoverColorsStore(factory)),
         seekTime = defaultOf(SeekTimeStore(factory, sharedPreferences)),
@@ -95,7 +90,6 @@ class SettingsUserPropertiesTest {
 
       verify(exactly = 1) {
         analytics.setUserProperty("theme", "follow_system")
-        analytics.setUserProperty("pure_black", "off")
         analytics.setUserProperty("color_scheme", "voice_blue")
         analytics.setUserProperty("cover_colors", "on")
         analytics.setUserProperty("skip_amount", "20")
@@ -104,18 +98,8 @@ class SettingsUserPropertiesTest {
         analytics.setUserProperty("auto_sleep_timer", "off")
         analytics.setUserProperty("library_layout", "follow_device")
       }
-      verify(exactly = 9) { analytics.setUserProperty(any(), any()) }
+      verify(exactly = 8) { analytics.setUserProperty(any(), any()) }
     }
-
-  @Test
-  fun `settings, turn on pure black, pure black reported as on`() = scope.runTest {
-    startTheApp()
-
-    pureBlackStore.updateData { true }
-    runCurrent()
-
-    verify(exactly = 1) { analytics.setUserProperty("pure_black", "on") }
-  }
 
   @Test
   fun `settings, change auto rewind to off, auto rewind reported as off`() = scope.runTest {
@@ -166,25 +150,17 @@ class SettingsUserPropertiesTest {
   }
 
   @Test
-  fun `the color scheme reports each scheme`() = scope.runTest {
+  fun `the color scheme, a removed palette reports as the ABK Player colors`() = scope.runTest {
     val themeColorScheme = MemoryDataStore(ThemeColorScheme.VoiceBlue)
     startTheApp(themeColorScheme = themeColorScheme)
 
-    listOf(
-        ThemeColorScheme.Dynamic,
-        ThemeColorScheme.Berry,
-        ThemeColorScheme.Forest,
-        ThemeColorScheme.Lagoon,
-        ThemeColorScheme.Lavender,
-        ThemeColorScheme.Sunset,
-      )
-      .forEach { scheme ->
-        themeColorScheme.updateData { scheme }
-        runCurrent()
-      }
+    listOf(ThemeColorScheme.Dynamic, ThemeColorScheme.Berry).forEach { scheme ->
+      themeColorScheme.updateData { scheme }
+      runCurrent()
+    }
 
     assertEquals(
-      expected = listOf("voice_blue", "dynamic", "berry", "forest", "lagoon", "lavender", "sunset"),
+      expected = listOf("voice_blue", "dynamic", "voice_blue"),
       actual = reported("color_scheme"),
     )
   }
@@ -206,19 +182,18 @@ class SettingsUserPropertiesTest {
   }
 
   @Test
-  fun `pure black, cover colors, lock screen slider and automatic sleep timer report off and on`() =
+  fun `cover colors, lock screen slider and automatic sleep timer report off and on`() =
     scope.runTest {
       val coverColors = MemoryDataStore(false)
       val lockScreenSlider = MemoryDataStore(false)
       startTheApp(coverColors = coverColors, lockScreenSlider = lockScreenSlider)
 
-      pureBlackStore.updateData { true }
       coverColors.updateData { true }
       lockScreenSlider.updateData { true }
       sleepTimerPreferenceStore.updateData { it.copy(autoSleepTimerEnabled = true) }
       runCurrent()
 
-      listOf("pure_black", "cover_colors", "lock_screen_slider", "auto_sleep_timer").forEach {
+      listOf("cover_colors", "lock_screen_slider", "auto_sleep_timer").forEach {
         assertEquals(expected = listOf("off", "on"), actual = reported(it))
       }
     }

@@ -521,10 +521,6 @@
     <string name="settings.action.open">Inställningar</string>
     <string name="settings.analytics_consent.description">Tillåt anonym insamling av användningsdata för att förbättra appen</string>
     <string name="settings.analytics_consent.title">Analys</string>
-    <string name="settings.appearance.color_scheme.berry">Bär</string>
-    <string name="settings.appearance.color_scheme.forest">Skog</string>
-    <string name="settings.appearance.color_scheme.lagoon">Lagun</string>
-    <string name="settings.appearance.color_scheme.lavender">Lavendel</string>
     <string name="settings.appearance.ambient_cover_colors.summary">Stämningsskärmen tar färgerna från bokens omslag. Av: den använder appens färger.</string>
     <string name="settings.appearance.ambient_cover_colors.title">Omslagsfärger på stämningsskärmen</string>
     <string name="settings.appearance.ambient_style.title">Stämningsskärmens stil</string>
@@ -532,13 +528,9 @@
     <string name="settings.appearance.ambient_style.nebula">Nebulosa</string>
     <string name="settings.appearance.cover_colors.summary">Spelaren och widgetarna får färgerna från bokens omslag.</string>
     <string name="settings.appearance.cover_colors.title">Omslagsfärger</string>
-    <string name="settings.appearance.color_scheme.sunset">Solnedgång</string>
     <string name="settings.appearance.color_scheme.title">Färgschema</string>
     <string name="settings.appearance.color_scheme.dynamic">Dynamisk färg</string>
-    <string name="settings.appearance.color_scheme.dynamic.summary">Använder färger från bakgrundsbilden och systemets tema.</string>
     <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
-    <string name="settings.appearance.pure_black.summary">Sparar batteri på OLED-skärmar i mörkt tema.</string>
-    <string name="settings.appearance.pure_black.title">Helsvart</string>
     <string name="settings.appearance.theme.dark">Mörkt</string>
     <string name="settings.appearance.theme.follow_system">Följ systemet</string>
     <string name="settings.appearance.theme.light">Ljust</string>
@@ -552,6 +544,7 @@
     <string name="settings.library.folders.summary">Hantera mappar som genomsöks efter ljudböcker</string>
     <string name="settings.library.layout.grid">Rutnät</string>
     <string name="settings.library.layout.list">Lista</string>
+    <string name="settings.library.layout.title">Vy</string>
     <string name="settings.library.title">Bibliotek</string>
     <string name="settings.listening.title">Lyssning</string>
     <string name="settings.playback.auto_rewind.off">Av</string>

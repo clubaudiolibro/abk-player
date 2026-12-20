@@ -95,7 +95,6 @@ internal fun HelpSection(
   SettingsIsland(
     modifier = modifier,
     title = stringResource(StringsR.string.settings_support_title),
-    containerColor = colors.surfaceContainerHigh,
   ) {
     if (LocalDensity.current.fontScale >= 1.5F) {
       listOf(faq, getHelp, report, suggest).forEach { tile ->

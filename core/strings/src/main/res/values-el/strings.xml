@@ -523,13 +523,7 @@
     <string name="settings.analytics_consent.title">Στατιστικά χρήσης</string>
     <string name="settings.appearance.color_scheme.title">Συνδυασμός χρωμάτων</string>
     <string name="settings.appearance.color_scheme.dynamic">Δυναμικό χρώμα</string>
-    <string name="settings.appearance.color_scheme.dynamic.summary">Χρησιμοποιεί τα χρώματα της ταπετσαρίας και του θέματος του συστήματος.</string>
     <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
-    <string name="settings.appearance.color_scheme.lagoon">Λιμνοθάλασσα</string>
-    <string name="settings.appearance.color_scheme.forest">Δάσος</string>
-    <string name="settings.appearance.color_scheme.sunset">Ηλιοβασίλεμα</string>
-    <string name="settings.appearance.color_scheme.berry">Μούρο</string>
-    <string name="settings.appearance.color_scheme.lavender">Λεβάντα</string>
     <string name="settings.appearance.ambient_cover_colors.summary">Η αισθητική οθόνη παίρνει τα χρώματα του εξωφύλλου. Όταν είναι ανενεργό, χρησιμοποιεί τα χρώματα της εφαρμογής.</string>
     <string name="settings.appearance.ambient_cover_colors.title">Χρώματα εξωφύλλου στην αισθητική οθόνη</string>
     <string name="settings.appearance.ambient_style.title">Στιλ αισθητικής οθόνης</string>
@@ -537,8 +531,6 @@
     <string name="settings.appearance.ambient_style.nebula">Νεφέλωμα</string>
     <string name="settings.appearance.cover_colors.summary">Η οθόνη αναπαραγωγής και τα γραφικά στοιχεία παίρνουν τα χρώματα του εξωφύλλου.</string>
     <string name="settings.appearance.cover_colors.title">Χρώματα εξωφύλλου</string>
-    <string name="settings.appearance.pure_black.summary">Εξοικονομεί μπαταρία σε οθόνες OLED με το σκούρο θέμα.</string>
-    <string name="settings.appearance.pure_black.title">Απόλυτο μαύρο</string>
     <string name="settings.appearance.theme.dark">Σκούρο</string>
     <string name="settings.appearance.theme.follow_system">Προεπιλογή συστήματος</string>
     <string name="settings.appearance.theme.light">Ανοιχτό</string>
@@ -552,6 +544,7 @@
     <string name="settings.library.folders.summary">Διαχείριση των φακέλων με τα ηχητικά σας βιβλία</string>
     <string name="settings.library.layout.grid">Πλέγμα</string>
     <string name="settings.library.layout.list">Λίστα</string>
+    <string name="settings.library.layout.title">Προβολή</string>
     <string name="settings.library.title">Βιβλιοθήκη</string>
     <string name="settings.listening.title">Ακρόαση</string>
     <string name="settings.playback.auto_rewind.off">Ανενεργό</string>

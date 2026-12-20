@@ -521,10 +521,6 @@
     <string name="settings.action.open">Seaded</string>
     <string name="settings.analytics_consent.description">Luba anonüümsete kasutusandmete kogumine, et aidata rakendust paremaks muuta</string>
     <string name="settings.analytics_consent.title">Analüütika</string>
-    <string name="settings.appearance.color_scheme.berry">Mari</string>
-    <string name="settings.appearance.color_scheme.forest">Mets</string>
-    <string name="settings.appearance.color_scheme.lagoon">Laguun</string>
-    <string name="settings.appearance.color_scheme.lavender">Lavendel</string>
     <string name="settings.appearance.ambient_cover_colors.summary">Meeleoluekraan võtab raamatu kaane värvid. Välja lülitatuna kasutab rakenduse värve.</string>
     <string name="settings.appearance.ambient_cover_colors.title">Kaanepildi värvid meeleoluekraanil</string>
     <string name="settings.appearance.ambient_style.title">Meeleoluekraani stiil</string>
@@ -532,13 +528,9 @@
     <string name="settings.appearance.ambient_style.nebula">Udukogu</string>
     <string name="settings.appearance.cover_colors.summary">Mängija ja vidinad võtavad üle raamatu kaanepildi värvid.</string>
     <string name="settings.appearance.cover_colors.title">Kaanepildi värvid</string>
-    <string name="settings.appearance.color_scheme.sunset">Päikeseloojang</string>
     <string name="settings.appearance.color_scheme.title">Värviskeem</string>
     <string name="settings.appearance.color_scheme.dynamic">Dünaamiline värv</string>
-    <string name="settings.appearance.color_scheme.dynamic.summary">Kasutab sinu taustapildi ja süsteemiteema värve.</string>
     <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
-    <string name="settings.appearance.pure_black.summary">Säästab tumedas kujunduses OLED-ekraanidel akut.</string>
-    <string name="settings.appearance.pure_black.title">Puhas must</string>
     <string name="settings.appearance.theme.dark">Tume</string>
     <string name="settings.appearance.theme.follow_system">Järgi süsteemi</string>
     <string name="settings.appearance.theme.light">Hele</string>
@@ -552,6 +544,7 @@
     <string name="settings.library.folders.summary">Halda kaustu, kust otsitakse heliraamatuid</string>
     <string name="settings.library.layout.grid">Ruudustik</string>
     <string name="settings.library.layout.list">Loend</string>
+    <string name="settings.library.layout.title">Vaade</string>
     <string name="settings.library.title">Raamatukogu</string>
     <string name="settings.listening.title">Kuulamine</string>
     <string name="settings.playback.auto_rewind.off">Väljas</string>

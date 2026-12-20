@@ -1,15 +1,12 @@
 package voice.features.settings.views
 
-import android.view.View
-import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.onNodeWithContentDescription
-import androidx.core.view.ViewCompat
-import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import kotlin.test.Test
 import kotlin.test.assertEquals
 import org.junit.Rule
+import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import voice.core.ui.AmbientStyle
@@ -24,22 +21,19 @@ class AppearanceSectionTest {
   @get:Rule val compose = createComposeRule()
 
   @Test
-  fun `TalkBack on a palette says its name, radio button and if it is selected`() {
-    lateinit var view: View
+  fun `the color scheme row, tap it, pick dynamic color, dynamic color is chosen`() {
+    var chosen: ThemeColorScheme? = null
     compose.setContent {
-      view = LocalView.current
       VoiceTheme {
         AppearanceSection(
           themeMode = ThemeMode.FollowSystem,
           themeColorScheme = ThemeColorScheme.VoiceBlue,
-          pureBlack = false,
           coverColors = false,
           ambientCoverColors = true,
           ambientStyle = AmbientStyle.Wave,
           dynamicColorAvailable = true,
           onThemeModeSelect = {},
-          onThemeColorSchemeSelect = {},
-          onPureBlackToggle = {},
+          onThemeColorSchemeSelect = { chosen = it },
           onCoverColorsToggle = {},
           onAmbientCoverColorsToggle = {},
           onAmbientStyleSelect = {},
@@ -47,18 +41,9 @@ class AppearanceSectionTest {
       }
     }
 
-    fun palette(name: String): AccessibilityNodeInfoCompat {
-      val id = compose.onNodeWithContentDescription(name).fetchSemanticsNode().id
-      return ViewCompat.getAccessibilityDelegate(view)!!.getAccessibilityNodeProvider(view)!!
-        .createAccessibilityNodeInfo(id)!!
-    }
+    compose.onNodeWithText("ABK Player").performClick()
+    compose.onNodeWithText("Dynamic color").performClick()
 
-    val dynamic = palette("Dynamic color")
-    assertEquals("Dynamic color", dynamic.contentDescription)
-    assertEquals("android.widget.RadioButton", dynamic.className)
-    assertEquals(AccessibilityNodeInfoCompat.CHECKED_STATE_FALSE, dynamic.checked)
-    val selected = palette("ABK Player")
-    assertEquals("ABK Player", selected.contentDescription)
-    assertEquals(AccessibilityNodeInfoCompat.CHECKED_STATE_TRUE, selected.checked)
+    assertEquals(expected = ThemeColorScheme.Dynamic, actual = chosen)
   }
 }

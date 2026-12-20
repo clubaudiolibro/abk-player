@@ -523,13 +523,7 @@
     <string name="settings.analytics_consent.title">एनालिटिक्स</string>
     <string name="settings.appearance.color_scheme.title">कलर स्कीम</string>
     <string name="settings.appearance.color_scheme.dynamic">डाइनैमिक कलर</string>
-    <string name="settings.appearance.color_scheme.dynamic.summary">आपके वॉलपेपर और सिस्टम थीम के रंगों का इस्तेमाल करता है।</string>
     <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
-    <string name="settings.appearance.color_scheme.lagoon">लैगून</string>
-    <string name="settings.appearance.color_scheme.forest">जंगल</string>
-    <string name="settings.appearance.color_scheme.sunset">सूर्यास्त</string>
-    <string name="settings.appearance.color_scheme.berry">बेरी</string>
-    <string name="settings.appearance.color_scheme.lavender">लैवेंडर</string>
     <string name="settings.appearance.ambient_cover_colors.summary">सौंदर्य स्क्रीन किताब के कवर के रंग लेती है। बंद होने पर ऐप के रंग इस्तेमाल होते हैं।</string>
     <string name="settings.appearance.ambient_cover_colors.title">सौंदर्य स्क्रीन पर कवर के रंग</string>
     <string name="settings.appearance.ambient_style.title">सौंदर्य स्क्रीन की शैली</string>
@@ -537,8 +531,6 @@
     <string name="settings.appearance.ambient_style.nebula">नीहारिका</string>
     <string name="settings.appearance.cover_colors.summary">प्लेयर और विजेट पुस्तक के कवर के रंग अपना लेते हैं।</string>
     <string name="settings.appearance.cover_colors.title">कवर के रंग</string>
-    <string name="settings.appearance.pure_black.summary">डार्क थीम में OLED स्क्रीन पर बैटरी बचाता है।</string>
-    <string name="settings.appearance.pure_black.title">गहरा काला</string>
     <string name="settings.appearance.theme.dark">डार्क</string>
     <string name="settings.appearance.theme.follow_system">सिस्टम के हिसाब से</string>
     <string name="settings.appearance.theme.light">लाइट</string>
@@ -552,6 +544,7 @@
     <string name="settings.library.folders.summary">ऑडियोबुक के लिए स्कैन किए गए फ़ोल्डर मैनेज करें</string>
     <string name="settings.library.layout.grid">ग्रिड</string>
     <string name="settings.library.layout.list">सूची</string>
+    <string name="settings.library.layout.title">दृश्य</string>
     <string name="settings.library.title">लाइब्रेरी</string>
     <string name="settings.listening.title">सुनना</string>
     <string name="settings.playback.auto_rewind.off">बंद</string>

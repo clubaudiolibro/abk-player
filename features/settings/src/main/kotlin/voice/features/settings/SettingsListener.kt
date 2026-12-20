@@ -14,8 +14,6 @@ interface SettingsListener {
 
   fun setThemeColorScheme(themeColorScheme: ThemeColorScheme)
 
-  fun togglePureBlack()
-
   fun toggleCoverColors()
 
   fun toggleAmbientCoverColors()
@@ -74,8 +72,6 @@ interface SettingsListener {
         override fun setThemeMode(themeMode: ThemeMode) {}
 
         override fun setThemeColorScheme(themeColorScheme: ThemeColorScheme) {}
-
-        override fun togglePureBlack() {}
 
         override fun toggleCoverColors() {}
 

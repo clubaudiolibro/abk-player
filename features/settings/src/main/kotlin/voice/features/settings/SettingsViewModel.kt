@@ -50,7 +50,6 @@ import voice.core.ui.DynamicColorAvailability
 import voice.core.ui.GridCount
 import voice.core.ui.GridMode
 import voice.core.ui.GridModeStore
-import voice.core.ui.PureBlackStore
 import voice.core.ui.ThemeColorScheme
 import voice.core.ui.ThemeColorSchemeStore
 import voice.core.ui.ThemeMode
@@ -63,7 +62,6 @@ import voice.navigation.Origin
 class SettingsViewModel(
   private val themeModeStore: ThemeModeStore,
   private val themeColorSchemeStore: ThemeColorSchemeStore,
-  private val pureBlackStore: PureBlackStore,
   private val coverColorsStore: CoverColorsStore,
   private val ambientCoverColorsStore: AmbientCoverColorsStore,
   private val ambientStyleStore: AmbientStyleStore,
@@ -109,7 +107,6 @@ class SettingsViewModel(
     }
       .collectAsState(initial = null)
       .value
-    val pureBlack = remember { pureBlackStore.data }.collectAsState(initial = null).value
     val coverColors = remember { coverColorsStore.data }.collectAsState(initial = null).value
     val ambientCoverColors = remember {
       ambientCoverColorsStore.data
@@ -192,7 +189,6 @@ class SettingsViewModel(
     if (
       themeMode == null ||
         themeColorScheme == null ||
-        pureBlack == null ||
         coverColors == null ||
         ambientCoverColors == null ||
         ambientStyle == null ||
@@ -218,7 +214,6 @@ class SettingsViewModel(
     return SettingsViewState(
       themeMode = themeMode,
       themeColorScheme = themeColorScheme,
-      pureBlack = pureBlack,
       coverColors = coverColors,
       ambientCoverColors = ambientCoverColors,
       ambientStyle = ambientStyle,
@@ -296,12 +291,6 @@ class SettingsViewModel(
   override fun setThemeColorScheme(themeColorScheme: ThemeColorScheme) {
     mainScope.launch {
       themeColorSchemeStore.updateData { themeColorScheme }
-    }
-  }
-
-  override fun togglePureBlack() {
-    mainScope.launch {
-      pureBlackStore.updateData { !it }
     }
   }
 

@@ -523,13 +523,7 @@
     <string name="settings.analytics_consent.title">Analysedata</string>
     <string name="settings.appearance.color_scheme.title">Farveskema</string>
     <string name="settings.appearance.color_scheme.dynamic">Dynamiske farver</string>
-    <string name="settings.appearance.color_scheme.dynamic.summary">Bruger farver fra din baggrund og dit systemtema.</string>
     <string name="settings.appearance.color_scheme.voice_blue">ABK Player</string>
-    <string name="settings.appearance.color_scheme.lagoon">Lagune</string>
-    <string name="settings.appearance.color_scheme.forest">Skov</string>
-    <string name="settings.appearance.color_scheme.sunset">Solnedgang</string>
-    <string name="settings.appearance.color_scheme.berry">Bær</string>
-    <string name="settings.appearance.color_scheme.lavender">Lavendel</string>
     <string name="settings.appearance.ambient_cover_colors.summary">Stemningsskærmen bruger farverne fra bogens cover. Slået fra bruger den appens farver.</string>
     <string name="settings.appearance.ambient_cover_colors.title">Coverfarver på stemningsskærmen</string>
     <string name="settings.appearance.ambient_style.title">Stemningsskærmens stil</string>
@@ -537,8 +531,6 @@
     <string name="settings.appearance.ambient_style.nebula">Stjernetåge</string>
     <string name="settings.appearance.cover_colors.summary">Afspilleren og widgets får farverne fra bogens cover.</string>
     <string name="settings.appearance.cover_colors.title">Coverfarver</string>
-    <string name="settings.appearance.pure_black.summary">Sparer batteri på OLED-skærme i mørkt tema.</string>
-    <string name="settings.appearance.pure_black.title">Helt sort</string>
     <string name="settings.appearance.theme.dark">Mørkt</string>
     <string name="settings.appearance.theme.follow_system">Følg systemet</string>
     <string name="settings.appearance.theme.light">Lyst</string>
@@ -552,6 +544,7 @@
     <string name="settings.library.folders.summary">Administrer mapper, der søges efter lydbøger i</string>
     <string name="settings.library.layout.grid">Gitter</string>
     <string name="settings.library.layout.list">Liste</string>
+    <string name="settings.library.layout.title">Visning</string>
     <string name="settings.library.title">Bibliotek</string>
     <string name="settings.listening.title">Lytning</string>
     <string name="settings.playback.auto_rewind.off">Fra</string>

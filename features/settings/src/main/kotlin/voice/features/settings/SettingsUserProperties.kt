@@ -18,7 +18,6 @@ import voice.core.sleeptimer.SleepTimerPreferenceStore
 import voice.core.ui.CoverColorsStore
 import voice.core.ui.GridMode
 import voice.core.ui.GridModeStore
-import voice.core.ui.PureBlackStore
 import voice.core.ui.ThemeColorScheme
 import voice.core.ui.ThemeColorSchemeStore
 import voice.core.ui.ThemeMode
@@ -30,7 +29,6 @@ class SettingsUserProperties(
   private val analytics: Analytics,
   private val scope: CoroutineScope,
   private val themeModeStore: ThemeModeStore,
-  private val pureBlackStore: PureBlackStore,
   private val themeColorSchemeStore: ThemeColorSchemeStore,
   private val coverColorsStore: CoverColorsStore,
   private val seekTimeStore: SeekTimeStore,
@@ -48,7 +46,6 @@ class SettingsUserProperties(
         ThemeMode.Dark -> "dark"
       }
     }
-    report("pure_black", pureBlackStore) { it.onOff() }
     report("color_scheme", themeColorSchemeStore) {
       when (it) {
         ThemeColorScheme.VoiceBlue -> "voice_blue"
