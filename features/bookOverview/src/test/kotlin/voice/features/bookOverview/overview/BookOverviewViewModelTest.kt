@@ -177,7 +177,6 @@ class BookOverviewViewModelTest {
         emptyLibraryTracker = emptyLibraryTracker,
         survey = survey(),
         showHiddenBooksStore = ShowHiddenBooksStore(MemoryDataStore(false)),
-        libraryGroupingStore = LibraryGroupingStore(MemoryDataStore(LibraryGrouping.Series)),
         showNotDownloadedBooksStore = ShowNotDownloadedBooksStore(MemoryDataStore(true)),
         hiddenSourcesStore = HiddenSourcesStore(MemoryDataStore(emptySet())),
         bookHider = BookHider(mockk()),
@@ -293,7 +292,6 @@ class BookOverviewViewModelTest {
         emptyLibraryTracker = emptyLibraryTracker,
         survey = survey(),
         showHiddenBooksStore = ShowHiddenBooksStore(MemoryDataStore(false)),
-        libraryGroupingStore = LibraryGroupingStore(MemoryDataStore(LibraryGrouping.Series)),
         showNotDownloadedBooksStore = ShowNotDownloadedBooksStore(MemoryDataStore(true)),
         hiddenSourcesStore = HiddenSourcesStore(MemoryDataStore(emptySet())),
         bookHider = BookHider(mockk()),
@@ -734,75 +732,6 @@ class BookOverviewViewModelTest {
       navigator.goTo(Destination.Series("Saga"))
     }
   }
-
-  @Test
-  fun `grouped by author, each author is one entry below current`() = runTest {
-    val started = book(author = "Lena Morgan", time = 1_000)
-    val notStarted = book(author = "Lena Morgan", time = 0)
-    val finished = book(author = "Lena Morgan", time = 20_000)
-    val noAuthor = book(author = null, time = 0)
-    val store = MemoryDataStore(LibraryGrouping.Series)
-    val viewModel =
-      viewModel(
-        books = listOf(started, notStarted, finished, noAuthor),
-        libraryGroupingStore = store,
-      )
-
-    backgroundScope
-      .launchStartedMolecule {
-        viewModel.state()
-      }
-      .test {
-        assertEquals(expected = BookOverviewViewState.Loading, actual = awaitItem())
-        assertEquals(
-          expected = listOf(notStarted.id.value, noAuthor.id.value).sorted(),
-          actual = awaitItem().keys(BookCategory.NOT_STARTED).sorted(),
-        )
-
-        viewModel.onGroupingChange(LibraryGrouping.Author)
-
-        val state = awaitItem()
-        assertEquals(expected = LibraryGrouping.Author, actual = state.grouping)
-        assertEquals(expected = LibraryGrouping.Author, actual = store.data.first())
-        assertEquals(
-          expected = listOf(started.id.value),
-          actual = state.keys(BookCategory.CURRENT),
-        )
-        assertEquals(
-          expected = listOf("author:NOT_STARTED:lenamorgan", "author:NOT_STARTED:"),
-          actual = state.keys(BookCategory.NOT_STARTED),
-        )
-        assertEquals(
-          expected = listOf("author:FINISHED:lenamorgan"),
-          actual = state.keys(BookCategory.FINISHED),
-        )
-      }
-  }
-
-  @Test
-  fun `grouped by author, the book on the continue listening card is in no author entry`() =
-    runTest {
-      val current = book(author = "Lena Morgan", time = 0)
-      val other = book(author = "Nora Whitfield", time = 0)
-      val viewModel =
-        viewModel(
-          books = listOf(current, other),
-          currentBookId = current.id,
-          libraryGroupingStore = MemoryDataStore(LibraryGrouping.Author),
-        )
-
-      backgroundScope
-        .launchStartedMolecule {
-          viewModel.state()
-        }
-        .test {
-          assertEquals(expected = BookOverviewViewState.Loading, actual = awaitItem())
-          assertEquals(
-            expected = listOf("author:NOT_STARTED:norawhitfield"),
-            actual = awaitItem().keys(BookCategory.NOT_STARTED),
-          )
-        }
-    }
 
   @Test
   fun `an author opens their screen`() = runTest {
@@ -1959,7 +1888,6 @@ class BookOverviewViewModelTest {
     scanning: Flow<Boolean> = MutableStateFlow(false),
     survey: Survey = survey(),
     showHiddenBooksStore: DataStore<Boolean> = MemoryDataStore(false),
-    libraryGroupingStore: DataStore<LibraryGrouping> = MemoryDataStore(LibraryGrouping.Series),
     showNotDownloadedBooksStore: DataStore<Boolean> = MemoryDataStore(true),
     downloadStates: Flow<Map<BookId, BookDownloadState>> = flowOf(emptyMap()),
     hiddenSourcesStore: DataStore<Set<LibrarySource>> = MemoryDataStore(emptySet()),
@@ -2001,7 +1929,6 @@ class BookOverviewViewModelTest {
       emptyLibraryTracker = emptyLibraryTracker,
       survey = survey,
       showHiddenBooksStore = ShowHiddenBooksStore(showHiddenBooksStore),
-      libraryGroupingStore = LibraryGroupingStore(libraryGroupingStore),
       showNotDownloadedBooksStore = ShowNotDownloadedBooksStore(showNotDownloadedBooksStore),
       hiddenSourcesStore = HiddenSourcesStore(hiddenSourcesStore),
       bookHider = BookHider(repo),

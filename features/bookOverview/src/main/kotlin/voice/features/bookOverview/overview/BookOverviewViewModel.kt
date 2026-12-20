@@ -94,7 +94,6 @@ class BookOverviewViewModel(
   private val emptyLibraryTracker: EmptyLibraryTracker,
   private val survey: Survey,
   private val showHiddenBooksStore: ShowHiddenBooksStore,
-  private val libraryGroupingStore: LibraryGroupingStore,
   private val showNotDownloadedBooksStore: ShowNotDownloadedBooksStore,
   private val hiddenSourcesStore: HiddenSourcesStore,
   private val bookHider: BookHider,
@@ -179,7 +178,6 @@ class BookOverviewViewModel(
     }
       .collectAsState(initial = null)
       .value
-    val grouping = remember { libraryGroupingStore.data }.collectAsState(initial = null).value
     // not loaded yet shows like no time, so the library doesn't wait for it
     val listenedThisWeek = remember {
       weekListening.listened()
@@ -195,7 +193,6 @@ class BookOverviewViewModel(
         supportCardOffer == null ||
         showHiddenBooks == null ||
         showNotDownloadedBooks == null ||
-        grouping == null ||
         // server books would pop in and out of the library while their downloads load
         (downloadStates == null && library.books.any { it.id.isRemote })
     ) {
@@ -317,23 +314,18 @@ class BookOverviewViewModel(
           entries.filterNot { it is LibraryEntry.Single && it.book.id == heroBook?.id }
         }
       }
-    val authors =
-      remember(entries, grouping) {
-        if (grouping == LibraryGrouping.Author) entries.groupedByAuthor() else emptyMap()
-      }
     val inProgressCount = remember(books) { books.count { it.category == BookCategory.CURRENT } }
     return BookOverviewViewState(
       layoutMode = layoutMode,
       sections =
         entries
           .mapValues { (category, entries) ->
-            authors[category]?.map { LibraryItem.Author(it.toEntryViewState(category)) }
-              ?: entries.map { entry ->
-                when (entry) {
-                  is LibraryEntry.Single -> LibraryItem.Book(entry.book.id, entry.book.itemState())
-                  is LibraryEntry.Stack -> LibraryItem.Series(entry.series.toStackViewState())
-                }
+            entries.map { entry ->
+              when (entry) {
+                is LibraryEntry.Single -> LibraryItem.Book(entry.book.id, entry.book.itemState())
+                is LibraryEntry.Stack -> LibraryItem.Series(entry.series.toStackViewState())
               }
+            }
           }
           .filterValues { it.isNotEmpty() },
       hero = heroBook?.itemState(),
@@ -349,7 +341,12 @@ class BookOverviewViewModel(
           .takeIf { heroBook != null },
       showEmptyLibrary = showEmptyLibrary,
       showSearchIcon = library.books.isNotEmpty(),
-      showFilterIcon = library.books.isNotEmpty(),
+      // with nothing to filter, the sheet would be empty
+      showFilterIcon =
+        hiddenBookCount > 0 ||
+          showHiddenBooks ||
+          notDownloadedBookCount > 0 ||
+          library.sources.isNotEmpty(),
       isLoading = scannerActive,
       showStoragePermissionBugCard = hasStoragePermissionBug,
       showSurveyCard = showSurveyCard,
@@ -359,7 +356,6 @@ class BookOverviewViewModel(
       notDownloadedBookCount = notDownloadedBookCount,
       showNotDownloadedBooks = showNotDownloadedBooks,
       sources = library.sources,
-      grouping = grouping,
       selection =
         selected?.let { ids ->
           SelectionViewState(
@@ -469,12 +465,6 @@ class BookOverviewViewModel(
 
   fun onAuthorLongClick(author: AuthorEntryViewState) {
     navigator.goTo(Destination.AuthorActions(author.name, author.bookIds))
-  }
-
-  fun onGroupingChange(grouping: LibraryGrouping) {
-    scope.launch {
-      libraryGroupingStore.updateData { grouping }
-    }
   }
 
   fun onShowHiddenBooksChange(show: Boolean) {

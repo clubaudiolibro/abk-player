@@ -27,7 +27,6 @@ data class BookOverviewViewState(
   val notDownloadedBookCount: Int = 0,
   val showNotDownloadedBooks: Boolean = true,
   val sources: List<LibrarySourceViewState> = emptyList(),
-  val grouping: LibraryGrouping = LibraryGrouping.Series,
   val showFilterIcon: Boolean = false,
   val selection: SelectionViewState? = null,
   val selectionEdit: SelectionEditViewState? = null,

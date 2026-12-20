@@ -27,15 +27,12 @@ import dev.zacsweers.metro.BindingContainer
 import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.IntoSet
 import dev.zacsweers.metro.Provides
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import voice.core.common.rootGraphAs
 import voice.core.data.BookId
 import voice.core.ui.CoverTheme
 import voice.features.bookOverview.bottomSheet.BookActionsContent
 import voice.features.bookOverview.bottomSheet.BottomSheetItem
-import voice.features.bookOverview.bottomSheet.markAsItem
 import voice.features.bookOverview.deleteBook.DeleteBookSheet
 import voice.features.bookOverview.di.BookActionsGraph
 import voice.features.bookOverview.editBook.EditBookSheet
@@ -167,7 +164,6 @@ private fun BookActions(
           initialValue = Hidden,
           enabledValues = setOf(Hidden, Expanded),
         )
-      var pendingStatusChange by remember { mutableStateOf<Job?>(null) }
       // the first choice wins, so taps while the sheet slides away can't add a second action
       var closing by remember { mutableStateOf(false) }
       fun hideThen(item: BottomSheetItem) {
@@ -187,7 +183,6 @@ private fun BookActions(
         sheetState = sheetState,
         onDismissRequest = {
           if (!closing) {
-            pendingStatusChange?.cancel()
             showMenu = false
             closeIfDone()
           }
@@ -198,7 +193,6 @@ private fun BookActions(
           source = state.source,
           download = state.download,
           bookSize = state.bookSize,
-          category = state.category,
           items = state.items,
           onItemClick = { item ->
             if (!closing) {
@@ -215,17 +209,6 @@ private fun BookActions(
                 bottomSheetViewModel.onAskedForNotifications()
               }
               hideThen(item)
-            }
-          },
-          onStatusChange = { category ->
-            pendingStatusChange?.cancel()
-            // picking the book's own status again only cancels the change
-            if (category != state.category) {
-              pendingStatusChange = scope.launch {
-                // a moment to see the new status take shape before the sheet goes
-                delay(450)
-                hideThen(category.markAsItem())
-              }
             }
           },
         )

@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -32,9 +31,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -43,14 +40,12 @@ import voice.core.strings.R as StringsR
 import voice.core.ui.R as UiR
 import voice.core.ui.VoiceTheme
 import voice.features.bookOverview.overview.BookOverviewViewState
-import voice.features.bookOverview.overview.LibraryGrouping
 import voice.features.bookOverview.overview.LibrarySource
 import voice.features.bookOverview.overview.LibrarySourceViewState
 
 @Composable
 internal fun LibraryFilterSheet(
   viewState: BookOverviewViewState,
-  onGroupingChange: (LibraryGrouping) -> Unit,
   onShowHiddenBooksChange: (Boolean) -> Unit,
   onShowNotDownloadedBooksChange: (Boolean) -> Unit,
   onSourceChange: (LibrarySource, Boolean) -> Unit,
@@ -69,7 +64,6 @@ internal fun LibraryFilterSheet(
   ) {
     LibraryFilterContent(
       viewState = viewState,
-      onGroupingChange = onGroupingChange,
       showHiddenBooksSwitch = showHiddenBooksSwitch,
       showNotDownloadedBooksSwitch = showNotDownloadedBooksSwitch,
       onShowHiddenBooksChange = onShowHiddenBooksChange,
@@ -82,7 +76,6 @@ internal fun LibraryFilterSheet(
 @Composable
 private fun LibraryFilterContent(
   viewState: BookOverviewViewState,
-  onGroupingChange: (LibraryGrouping) -> Unit,
   showHiddenBooksSwitch: Boolean,
   showNotDownloadedBooksSwitch: Boolean,
   onShowHiddenBooksChange: (Boolean) -> Unit,
@@ -99,34 +92,7 @@ private fun LibraryFilterContent(
         .padding(horizontal = 12.dp)
         .padding(bottom = 24.dp),
   ) {
-    SectionTitle(StringsR.string.library_filter_group_by)
-    Spacer(Modifier.height(8.dp))
-    FlowRow(
-      modifier = Modifier.padding(horizontal = 12.dp).selectableGroup(),
-      horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-      LibraryGrouping.entries.forEach { option ->
-        LibraryChip(
-          selected = viewState.grouping == option,
-          onClick = { onGroupingChange(option) },
-          icon =
-            when (option) {
-              LibraryGrouping.Series -> UiR.drawable.ic_collections_bookmark
-              LibraryGrouping.Author -> UiR.drawable.ic_person
-            },
-          label =
-            stringResource(
-              when (option) {
-                LibraryGrouping.Series -> StringsR.string.library_filter_group_by_series
-                LibraryGrouping.Author -> StringsR.string.library_filter_group_by_author
-              },
-            ),
-          modifier = Modifier.semantics { role = Role.RadioButton },
-        )
-      }
-    }
     if (showHiddenBooksSwitch || showNotDownloadedBooksSwitch || viewState.sources.isNotEmpty()) {
-      Spacer(Modifier.height(24.dp))
       SectionTitle(StringsR.string.library_filter_show)
       Spacer(Modifier.height(8.dp))
       FlowRow(
@@ -210,7 +176,6 @@ private fun LibraryFilterContentPreview() {
       LibraryFilterContent(
         viewState =
           BookOverviewViewState.Loading.copy(hiddenBookCount = 12, notDownloadedBookCount = 30),
-        onGroupingChange = {},
         showHiddenBooksSwitch = true,
         showNotDownloadedBooksSwitch = true,
         onShowHiddenBooksChange = {},
@@ -276,7 +241,6 @@ private fun SourcesPreview(
                 )
               },
           ),
-        onGroupingChange = {},
         showHiddenBooksSwitch = hiddenBookCount > 0,
         showNotDownloadedBooksSwitch = false,
         onShowHiddenBooksChange = {},
