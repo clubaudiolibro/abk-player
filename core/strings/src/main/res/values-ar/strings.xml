@@ -498,10 +498,6 @@
     <string name="listening_stats.pace_finish">الانتهاء المتوقع في %s</string>
     <string name="listening_stats.pace_save_failed">تعذّر حفظ الرسم البياني</string>
     <string name="listening_stats.pace_saved">تم حفظ الرسم البياني في صورك</string>
-    <string name="listening_stats.part.afternoon">بعد الظهر</string>
-    <string name="listening_stats.part.evening">المساء</string>
-    <string name="listening_stats.part.morning">الصباح</string>
-    <string name="listening_stats.part.night">الليل</string>
     <string name="listening_stats.row_longest_day">أطول يوم</string>
     <string name="listening_stats.row_longest_month">أطول شهر</string>
     <string name="listening_stats.row_streak">سلسلة الأيام</string>
@@ -530,7 +526,6 @@
     <string name="listening_stats.this_year">هذا العام</string>
     <string name="listening_stats.title">استماعك</string>
     <string name="listening_stats.week">أسبوع</string>
-    <string name="listening_stats.when">أوقات استماعك</string>
     <string name="listening_stats.year">سنة</string>
     <string name="media_session.library.recent">الحديثة</string>
     <string name="media_session.library.root">كل الكتب الصوتية</string>

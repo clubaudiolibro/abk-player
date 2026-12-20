@@ -263,17 +263,6 @@ class ListeningStatsScreenTest {
   }
 
   @Test
-  fun `a week with 3 h in the evening and 1 h in the morning, When you listen shows, evening 75 percent, morning 25 percent`() {
-    val hours = List(24) { if (it in 18..20) 1.hours else if (it == 8) 1.hours else Duration.ZERO }
-    setContent(week.copy(wideFacts = listOf(WideFact.WhenYouListen(hours))))
-
-    compose.onNodeWithText("When you listen").performScrollTo().assertIsDisplayed()
-    compose.onNode(hasText("75%") and hasText("Evening")).performScrollTo().assertIsDisplayed()
-    compose.onNode(hasText("25%") and hasText("Morning")).assertIsDisplayed()
-    compose.onNode(hasText("0%") and hasText("Night")).assertIsDisplayed()
-  }
-
-  @Test
   fun `a week with 3 h of book A and 1 h of book B, Most listened shows, book A with 3h`() {
     setContent(
       week.copy(listened = 4.hours, wideFacts = listOf(WideFact.MostListened(dune, 3.hours))),

@@ -448,10 +448,6 @@
     <string name="listening_stats.pace_finish">Ожидаемое окончание: %s</string>
     <string name="listening_stats.pace_save_failed">Не удалось сохранить график</string>
     <string name="listening_stats.pace_saved">График сохранён в изображения</string>
-    <string name="listening_stats.part.afternoon">День</string>
-    <string name="listening_stats.part.evening">Вечер</string>
-    <string name="listening_stats.part.morning">Утро</string>
-    <string name="listening_stats.part.night">Ночь</string>
     <string name="listening_stats.row_longest_day">Самый долгий день</string>
     <string name="listening_stats.row_longest_month">Самый долгий месяц</string>
     <string name="listening_stats.row_streak">Серия</string>
@@ -476,7 +472,6 @@
     <string name="listening_stats.this_year">Этот год</string>
     <string name="listening_stats.title">Ваше прослушивание</string>
     <string name="listening_stats.week">Неделя</string>
-    <string name="listening_stats.when">Когда вы слушаете</string>
     <string name="listening_stats.year">Год</string>
     <string name="media_session.library.recent">Недавние</string>
     <string name="media_session.library.root">Все аудиокниги</string>

@@ -22,8 +22,11 @@ import voice.core.data.repo.BookContentRepo
 import voice.core.data.repo.BookRepository
 import voice.core.data.repo.ListeningArchive
 import voice.core.data.repo.ListeningStatsRepo
+import voice.core.data.store.DiarioStore
 import voice.core.data.supporter.SupporterBadge
 import voice.core.data.supporter.SupporterStatusStore
+import voice.features.bookOverview.stats.diario.DiarioViewState
+import voice.features.bookOverview.stats.diario.diarioStats
 import voice.navigation.Destination
 import voice.navigation.Navigator
 
@@ -38,9 +41,10 @@ class ListeningStatsViewModel(
   private val navigator: Navigator,
   private val analytics: Analytics,
   private val archive: ListeningArchive,
+  private val diarioStore: DiarioStore,
 ) {
 
-  private var kind by mutableStateOf(PeriodKind.Week)
+  private var kind by mutableStateOf(PeriodKind.AllTime)
   private var back by mutableIntStateOf(0)
   private var selectedBar by mutableStateOf<Int?>(null)
 
@@ -56,13 +60,15 @@ class ListeningStatsViewModel(
     val supporter = remember { supporterStatusStore.data }.collectAsState(initial = null).value
     val today = remember { weekListening.days() }.collectAsState(initial = null).value
     val kept = remember { archive.books() }.collectAsState(initial = null).value
+    val diario = remember { diarioStore.data }.collectAsState(initial = null).value
     if (
       sessions == null ||
         contents == null ||
         books == null ||
         supporter == null ||
         today == null ||
-        kept == null
+        kept == null ||
+        diario == null
     ) {
       return null
     }
@@ -106,7 +112,6 @@ class ListeningStatsViewModel(
       wideFacts =
         if (listening) {
           listOfNotNull(
-            stats.whenYouListen(),
             stats.mostListened(::book),
             if (current && kind != PeriodKind.AllTime) {
               forecast(sessions, books, firstDay, today)
@@ -161,6 +166,18 @@ class ListeningStatsViewModel(
             weekStart = weekStart,
             today = today,
             selected = selectedBar?.let { period.start.plusDays(it.toLong()) },
+          )
+        } else {
+          null
+        },
+      diario =
+        if (kind == PeriodKind.AllTime) {
+          DiarioViewState(
+            stats =
+              remember(diario.rows, today) {
+                diario.rows.takeIf { it.isNotEmpty() }?.let { diarioStats(it, today) }
+              },
+            copiedAt = diario.syncedAt,
           )
         } else {
           null
@@ -235,6 +252,7 @@ internal data class ListeningStatsViewState(
   val selectedBar: Int? = null,
   val selection: BarSelectionViewState? = null,
   val calendar: CalendarViewState? = null,
+  val diario: DiarioViewState? = null,
 ) {
   val empty: Boolean
     get() = listened.inWholeMinutes == 0L && finished.isEmpty()

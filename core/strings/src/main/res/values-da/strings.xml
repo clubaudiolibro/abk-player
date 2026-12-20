@@ -398,10 +398,6 @@
     <string name="listening_stats.pace_finish">Forventet færdig: %s</string>
     <string name="listening_stats.pace_save_failed">Kunne ikke gemme diagrammet</string>
     <string name="listening_stats.pace_saved">Diagram gemt i dine billeder</string>
-    <string name="listening_stats.part.afternoon">Eftermiddag</string>
-    <string name="listening_stats.part.evening">Aften</string>
-    <string name="listening_stats.part.morning">Morgen</string>
-    <string name="listening_stats.part.night">Nat</string>
     <string name="listening_stats.row_longest_day">Længste dag</string>
     <string name="listening_stats.row_longest_month">Længste måned</string>
     <string name="listening_stats.row_streak">Stime</string>
@@ -422,7 +418,6 @@
     <string name="listening_stats.this_year">I år</string>
     <string name="listening_stats.title">Din lytning</string>
     <string name="listening_stats.week">Uge</string>
-    <string name="listening_stats.when">Hvornår du lytter</string>
     <string name="listening_stats.year">År</string>
     <string name="media_session.library.recent">Seneste</string>
     <string name="media_session.library.root">Alle lydbøger</string>

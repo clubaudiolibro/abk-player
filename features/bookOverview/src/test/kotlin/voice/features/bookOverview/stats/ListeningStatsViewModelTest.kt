@@ -40,6 +40,8 @@ import voice.core.data.repo.BookContentRepo
 import voice.core.data.repo.BookRepository
 import voice.core.data.repo.ListeningArchive
 import voice.core.data.repo.ListeningStatsRepo
+import voice.core.data.store.Diario
+import voice.core.data.store.DiarioStore
 import voice.core.data.supporter.SupporterBadge
 import voice.core.data.supporter.SupporterStatus
 import voice.core.data.supporter.SupporterStatusStore
@@ -64,6 +66,10 @@ class ListeningStatsViewModelTest {
   private val supporterStatus = MemoryDataStore(SupporterStatus())
   private val navigator = mockk<Navigator>(relaxUnitFun = true)
   private val analytics = mockk<Analytics>(relaxUnitFun = true)
+  private val diario = MemoryDataStore(Diario())
+
+  // most tests look at a week, the screen itself opens on all time
+  private var opensOnWeek = true
 
   private val viewModel by lazy {
     val statsRepo =
@@ -71,44 +77,46 @@ class ListeningStatsViewModelTest {
         every { sessions() } returns sessions
       }
     ListeningStatsViewModel(
-      statsRepo = statsRepo,
-      bookRepo =
-        mockk<BookRepository> {
-          every { flow() } returns books
-        },
-      contentRepo =
-        mockk<BookContentRepo> {
-          every { flow() } returns contents
-        },
-      supporterStatusStore = SupporterStatusStore(supporterStatus),
-      weekListening =
-        WeekListening(
-          repo = statsRepo,
-          clock =
-            object : Clock {
-              override fun now() = now
-            },
-          zone = { ZoneOffset.UTC },
-          firstDayOfWeek = { DayOfWeek.MONDAY },
-        ),
-      zone = { ZoneOffset.UTC },
-      navigator = navigator,
-      analytics = analytics,
-      archive =
-        mockk<ListeningArchive>(relaxed = true) {
-          every { books() } returns kept
-        },
-    )
+        statsRepo = statsRepo,
+        bookRepo =
+          mockk<BookRepository> {
+            every { flow() } returns books
+          },
+        contentRepo =
+          mockk<BookContentRepo> {
+            every { flow() } returns contents
+          },
+        supporterStatusStore = SupporterStatusStore(supporterStatus),
+        weekListening =
+          WeekListening(
+            repo = statsRepo,
+            clock =
+              object : Clock {
+                override fun now() = now
+              },
+            zone = { ZoneOffset.UTC },
+            firstDayOfWeek = { DayOfWeek.MONDAY },
+          ),
+        zone = { ZoneOffset.UTC },
+        navigator = navigator,
+        analytics = analytics,
+        archive =
+          mockk<ListeningArchive>(relaxed = true) {
+            every { books() } returns kept
+          },
+        diarioStore = DiarioStore(diario),
+      )
+      .also { if (opensOnWeek) it.onKindClick(PeriodKind.Week) }
   }
 
   @Test
-  fun `library, tap the line, the screen opens on this week`() = runTest {
+  fun `library, tap the line, the screen opens on all time`() = runTest {
+    opensOnWeek = false
     sessions.value = listOf(session(today.atHour(8), 1.hours))
 
     val state = state()
 
-    assertEquals(expected = PeriodKind.Week, actual = state.period.kind)
-    assertEquals(expected = monday, actual = state.period.start)
+    assertEquals(expected = PeriodKind.AllTime, actual = state.period.kind)
     assertTrue(state.current)
   }
 
@@ -621,6 +629,7 @@ class ListeningStatsViewModelTest {
   @Test
   fun `the screen, open it, with analytics on, the screen and the kind of period are reported, no numbers, no books`() =
     runTest {
+      opensOnWeek = false
       sessions.value = listOf(session(today.atHour(8), 1.hours))
 
       states {
@@ -630,7 +639,7 @@ class ListeningStatsViewModelTest {
       }
 
       verify(exactly = 1) {
-        analytics.event("listening_stats_period", mapOf("period" to "week"))
+        analytics.event("listening_stats_period", mapOf("period" to "all_time"))
         analytics.event("listening_stats_period", mapOf("period" to "year"))
       }
       verify(exactly = 2) { analytics.event(any(), any()) }
@@ -672,7 +681,7 @@ class ListeningStatsViewModelTest {
       val tomorrow = stateTomorrow()
 
       assertEquals(
-        expected = listOf(WideFact.WhenYouListen::class, WideFact.MostListened::class),
+        expected = listOf(WideFact.MostListened::class),
         actual = today.wideFacts.map { it::class },
       )
       assertEquals(
@@ -1120,32 +1129,17 @@ class ListeningStatsViewModelTest {
   }
 
   @Test
-  fun `a stretch from 23_30 to 0_30, When you listen shows, half of it counts at 23_00 and half at 0_00, and all of it on the first day`() =
-    runTest {
-      // 23:30 in Berlin in winter is 22:30 in UTC
-      sessions.value =
-        listening(monday, 11, 90.minutes) +
-          session(Instant.parse("2026-11-17T22:30:00Z"), 1.hours, utcOffset = 1.hours)
+  fun `a stretch from 23_30 to 0_30, all of it counts on the first day`() = runTest {
+    // 23:30 in Berlin in winter is 22:30 in UTC
+    sessions.value =
+      listening(monday, 11, 90.minutes) +
+        session(Instant.parse("2026-11-17T22:30:00Z"), 1.hours, utcOffset = 1.hours)
 
-      val state = state()
+    val state = state()
 
-      val hours = assertNotNull(state.wide<WideFact.WhenYouListen>()).hours
-      assertEquals(expected = 30.minutes, actual = hours[23])
-      assertEquals(expected = 30.minutes, actual = hours[0])
-      assertEquals(expected = 1.hours, actual = state.bars[1])
-      assertEquals(expected = Duration.ZERO, actual = state.bars[2])
-    }
-
-  @Test
-  fun `a week with 3 h in the evening and 1 h in the morning, When you listen shows, evening 75 percent, morning 25 percent, and the evening stands out`() =
-    runTest {
-      sessions.value = listening(monday, 18, 3.hours) + listening(monday.plusDays(1), 8, 1.hours)
-
-      val fact = assertNotNull(state().wide<WideFact.WhenYouListen>())
-      assertEquals(expected = 75, actual = fact.percent(DayPart.Evening))
-      assertEquals(expected = 25, actual = fact.percent(DayPart.Morning))
-      assertEquals(expected = DayPart.Evening, actual = fact.top)
-    }
+    assertEquals(expected = 1.hours, actual = state.bars[1])
+    assertEquals(expected = Duration.ZERO, actual = state.bars[2])
+  }
 
   @Test
   fun `a week with a stretch of 2 h 15 min, the longest stretch shows, 2h 15m, in one go`() =

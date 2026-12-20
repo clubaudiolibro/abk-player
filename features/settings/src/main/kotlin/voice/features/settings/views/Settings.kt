@@ -64,6 +64,7 @@ import voice.features.settings.SettingsViewModel
 import voice.features.settings.SettingsViewState
 import voice.features.settings.backup.AutoBackups
 import voice.features.settings.backup.StatsBackup
+import voice.features.settings.diario.DiarioSync
 import voice.features.settings.views.sleeptimer.AutoSleepTimerSection
 import voice.navigation.Destination
 import voice.navigation.NavEntryProvider
@@ -87,6 +88,7 @@ private fun Settings(
   snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
   statsBackup: StatsBackup? = null,
   autoBackups: AutoBackups? = null,
+  diarioSync: DiarioSync? = null,
 ) {
   val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
   val clock = rememberAnimationClock(running = true)
@@ -128,6 +130,7 @@ private fun Settings(
             entrance,
             statsBackup,
             autoBackups,
+            diarioSync,
             snackbarHostState,
           )
         }
@@ -143,6 +146,7 @@ private fun LazyListScope.sections(
   entrance: EntranceState,
   statsBackup: StatsBackup?,
   autoBackups: AutoBackups?,
+  diarioSync: DiarioSync?,
   snackbarHostState: SnackbarHostState,
 ) {
   var index = 0
@@ -241,6 +245,11 @@ private fun LazyListScope.sections(
       )
     }
   }
+  if (diarioSync != null) {
+    section("diario") { modifier ->
+      DiarioSection(sync = diarioSync, snackbarHostState = snackbarHostState, modifier = modifier)
+    }
+  }
   if (FeedbackLinks.showHelp)
     section("help") { modifier ->
       HelpSection(
@@ -306,6 +315,7 @@ interface SettingsGraph {
   val settingsViewModel: SettingsViewModel
   val statsBackup: StatsBackup
   val autoBackups: AutoBackups
+  val diarioSync: DiarioSync
 }
 
 @BindingContainer
@@ -341,5 +351,6 @@ fun Settings() {
   }
   val statsBackup = retain { rootGraphAs<SettingsGraph>().statsBackup }
   val autoBackups = retain { rootGraphAs<SettingsGraph>().autoBackups }
-  Settings(viewState, viewModel, confetti, snackbarHostState, statsBackup, autoBackups)
+  val diarioSync = retain { rootGraphAs<SettingsGraph>().diarioSync }
+  Settings(viewState, viewModel, confetti, snackbarHostState, statsBackup, autoBackups, diarioSync)
 }

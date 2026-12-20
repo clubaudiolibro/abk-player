@@ -115,6 +115,7 @@ import voice.core.ui.VoiceTheme
 import voice.core.ui.animationsEnabled
 import voice.core.ui.label
 import voice.core.ui.rememberCoverThumbnailRequest
+import voice.features.bookOverview.stats.diario.DiarioArchive
 import voice.features.bookOverview.views.CoverShape
 import voice.navigation.Destination
 import voice.navigation.NavEntryProvider
@@ -209,27 +210,25 @@ internal fun ListeningStatsScreen(
               SmallFactRow(it, viewState.period.kind, viewState.current)
               StatDivider()
             }
-            viewState.wideFacts.filterIsInstance<WideFact.WhenYouListen>().forEach {
-              WideFactRow(it, onBookClick)
-              StatDivider()
-            }
           }
           viewState.pace?.let {
             ReadingPaceTile(it, onBookClick)
             StatDivider()
           }
           if (!viewState.empty) {
-            viewState.wideFacts
-              .filterNot { it is WideFact.WhenYouListen }
-              .forEach {
-                WideFactRow(it, onBookClick)
-                StatDivider()
-              }
-            FinishedRow(viewState.finished, viewState.period.kind, onBookClick)
-            if (FeedbackLinks.showSupport) {
-              Spacer(Modifier.height(8.dp))
-              SupportLine(viewState.supporterBadge, onSupportClick)
+            viewState.wideFacts.forEach {
+              WideFactRow(it, onBookClick)
+              StatDivider()
             }
+            FinishedRow(viewState.finished, viewState.period.kind, onBookClick)
+          }
+          viewState.diario?.let {
+            Spacer(Modifier.height(24.dp))
+            DiarioArchive(it)
+          }
+          if (!viewState.empty && FeedbackLinks.showSupport) {
+            Spacer(Modifier.height(8.dp))
+            SupportLine(viewState.supporterBadge, onSupportClick)
           }
           Spacer(Modifier.height(16.dp))
         }
@@ -405,7 +404,7 @@ private fun ListenedTime(
   )
 }
 
-private val TooltipHeight = 28.dp
+internal val TooltipHeight = 28.dp
 
 @Composable
 internal fun Bars(
@@ -494,11 +493,12 @@ internal fun Bars(
 }
 
 @Composable
-private fun Modifier.barInput(
+internal fun Modifier.barInput(
   count: Int,
   selected: Int?,
   onSelect: (Int?) -> Unit,
   onScrub: (Int?) -> Unit,
+  scrub: Boolean = true,
 ): Modifier {
   val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
   val haptics = LocalHapticFeedback.current
@@ -511,7 +511,9 @@ private fun Modifier.barInput(
         currentOnSelect(index.takeIf { it != currentSelected })
       }
     }
-    .pointerInput(count, rtl) {
+    .pointerInput(count, rtl, scrub) {
+      // in a chart that scrolls sideways, the drag scrolls
+      if (!scrub) return@pointerInput
       var scrubbed: Int? = null
       fun scrubTo(x: Float) {
         val index = barAt(x, size.width, count, rtl)
@@ -550,7 +552,7 @@ private fun barAt(
 }
 
 @Composable
-private fun BarTooltip(
+internal fun BarTooltip(
   text: String,
   index: Int,
   count: Int,
@@ -706,17 +708,6 @@ private val previewWeek =
     countsSince = null,
     wideFacts =
       listOf(
-        WideFact.WhenYouListen(
-          List(24) { hour ->
-            when (hour) {
-              in 22..23 -> 70.minutes
-              0 -> 55.minutes
-              7 -> 35.minutes
-              in 17..19 -> 40.minutes
-              else -> Duration.ZERO
-            }
-          },
-        ),
         WideFact.Forecast(
           StatsBookViewState(BookId("1"), "Long Way North", null, inLibrary = true),
           left = 9.hours,

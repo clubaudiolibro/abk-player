@@ -64,6 +64,7 @@ import voice.core.ui.VoiceTheme
 import voice.features.bookOverview.stats.FinishedBookChartPrompt
 import voice.features.review.ReviewFeature
 import voice.features.settings.backup.DriveBackups
+import voice.features.settings.diario.DiarioSync
 import voice.navigation.Destination
 import voice.navigation.NavigationCommand
 import voice.navigation.Navigator
@@ -98,6 +99,8 @@ class MainActivity : AppCompatActivity() {
   @Inject private lateinit var keepScreenOnStore: KeepScreenOnStore
 
   @Inject private lateinit var driveBackups: DriveBackups
+
+  @Inject private lateinit var diarioSync: DiarioSync
 
   private val splashScreenHolds = SplashScreenHolds()
   private var contentComposed = false
@@ -276,6 +279,7 @@ class MainActivity : AppCompatActivity() {
   override fun onStart() {
     super.onStart()
     lifecycleScope.launch { driveBackups.onAppOpened() }
+    lifecycleScope.launch { diarioSync.onAppOpened() }
   }
 
   /**

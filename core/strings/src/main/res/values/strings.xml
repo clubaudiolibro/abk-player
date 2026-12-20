@@ -678,14 +678,6 @@
     <string name="listening_stats.pace_save_failed">Couldn\'t save the chart</string>
     <!-- Listening stats: short message after the chart was saved as an image in the phone's pictures. -->
     <string name="listening_stats.pace_saved">Chart saved to your pictures</string>
-    <!-- Listening stats: part of the day, below its share of the listening time. A short label, four of them stand side by side. -->
-    <string name="listening_stats.part.afternoon">Afternoon</string>
-    <!-- Listening stats: part of the day, below its share of the listening time. A short label, four of them stand side by side. -->
-    <string name="listening_stats.part.evening">Evening</string>
-    <!-- Listening stats: part of the day, below its share of the listening time. A short label, four of them stand side by side. -->
-    <string name="listening_stats.part.morning">Morning</string>
-    <!-- Listening stats: part of the day, below its share of the listening time. A short label, four of them stand side by side. -->
-    <string name="listening_stats.part.night">Night</string>
     <!-- Listening stats: name of a row. On its right is the most time listened on one day, like "2h". Below it is the day. -->
     <string name="listening_stats.row_longest_day">Longest day</string>
     <!-- Listening stats: name of a row. On its right is the most time listened in one month, like "21h". Below it is the month. -->
@@ -720,8 +712,6 @@
     <string name="listening_stats.title">Your listening</string>
     <!-- Listening stats: chip for calendar weeks. -->
     <string name="listening_stats.week">Week</string>
-    <!-- Listening stats: title of the tile with a bar for each hour of the day, and the shares of the morning, afternoon, evening and night. -->
-    <string name="listening_stats.when">When you listen</string>
     <!-- Listening stats: chip for calendar years. -->
     <string name="listening_stats.year">Year</string>
     <!-- Media browser title for recently played audiobooks. -->

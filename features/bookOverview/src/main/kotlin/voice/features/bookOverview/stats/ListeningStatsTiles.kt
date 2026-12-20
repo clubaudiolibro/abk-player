@@ -2,15 +2,11 @@ package voice.features.bookOverview.stats
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -112,7 +108,6 @@ internal fun WideFactRow(
   onBookClick: (BookId) -> Unit,
 ) {
   when (fact) {
-    is WideFact.WhenYouListen -> WhenYouListenRow(fact)
     is WideFact.MostListened ->
       BookRow(
         book = fact.book,
@@ -130,60 +125,6 @@ internal fun WideFactRow(
         value = null,
         onBookClick = onBookClick,
       )
-  }
-}
-
-private const val FIRST_HOUR = 5
-
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun WhenYouListenRow(fact: WideFact.WhenYouListen) {
-  val hours = List(24) { (it + FIRST_HOUR) % 24 }
-  val top = fact.top
-  Column(Modifier.fillMaxWidth().padding(vertical = 10.dp)) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-      Text(
-        text = stringResource(StringsR.string.listening_stats_when),
-        style = MaterialTheme.typography.bodyLarge,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.weight(1F).semantics { heading() },
-      )
-      Text(
-        text = "${top.label()} ${percentText(fact.percent(top))}",
-        style = MaterialTheme.typography.titleMedium,
-        modifier = Modifier.clearAndSetSemantics {},
-      )
-    }
-    Spacer(Modifier.height(8.dp))
-    Bars(
-      bars = hours.map { fact.hours[it] },
-      labels = hourLabels(hours),
-      color = {
-        if (hours[it] in top.hours) {
-          MaterialTheme.colorScheme.primary
-        } else {
-          MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3F)
-        }
-      },
-      modifier = Modifier.height(40.dp),
-    )
-    Spacer(Modifier.height(4.dp))
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-      DayPart.entries.forEach { part ->
-        val color =
-          if (part == top) MaterialTheme.colorScheme.primary
-          else MaterialTheme.colorScheme.onSurfaceVariant
-        Row(Modifier.semantics(mergeDescendants = true) {}) {
-          Text(text = part.label(), style = MaterialTheme.typography.labelMedium, color = color)
-          Spacer(Modifier.width(4.dp))
-          Text(
-            text = percentText(fact.percent(part)),
-            style = MaterialTheme.typography.labelMedium,
-            color = color,
-          )
-        }
-      }
-    }
   }
 }
 

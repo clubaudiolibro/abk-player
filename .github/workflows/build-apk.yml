@@ -37,7 +37,7 @@ jobs:
           SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
         run: |
           ./gradlew :app:assembleFossRelease \
-            -Pvoice.versionName="1.0.${{ github.run_number }}" \
+            -Pvoice.versionName="2.0.${{ github.run_number }}" \
             -Pvoice.versionCode="$((1000 + ${{ github.run_number }}))" \
             -Pandroid.injected.signing.store.file="$RUNNER_TEMP/abk-player.p12" \
             -Pandroid.injected.signing.store.password="$SIGNING_PASSWORD" \
@@ -51,8 +51,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           git log -1 --pretty=%B > notes.md
-          gh release create "v1.0.${{ github.run_number }}" \
+          gh release create "v2.0.${{ github.run_number }}" \
             artifacts/abk-player.apk \
-            --title "ABK Player 1.0.${{ github.run_number }}" \
+            --title "ABK Player 2.0.${{ github.run_number }}" \
             --notes-file notes.md \
             --target "$GITHUB_SHA"

@@ -398,10 +398,6 @@
     <string name="listening_stats.pace_finish">Klar runt %s</string>
     <string name="listening_stats.pace_save_failed">Det gick inte att spara diagrammet</string>
     <string name="listening_stats.pace_saved">Diagrammet sparades i dina bilder</string>
-    <string name="listening_stats.part.afternoon">Eftermiddag</string>
-    <string name="listening_stats.part.evening">Kväll</string>
-    <string name="listening_stats.part.morning">Morgon</string>
-    <string name="listening_stats.part.night">Natt</string>
     <string name="listening_stats.row_longest_day">Längsta dagen</string>
     <string name="listening_stats.row_longest_month">Längsta månaden</string>
     <string name="listening_stats.row_streak">Svit</string>
@@ -422,7 +418,6 @@
     <string name="listening_stats.this_year">I år</string>
     <string name="listening_stats.title">Ditt lyssnande</string>
     <string name="listening_stats.week">Vecka</string>
-    <string name="listening_stats.when">När du lyssnar</string>
     <string name="listening_stats.year">År</string>
     <string name="media_session.library.recent">Senast spelade</string>
     <string name="media_session.library.root">Alla ljudböcker</string>

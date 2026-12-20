@@ -398,10 +398,6 @@
     <string name="listening_stats.pace_finish">Várható befejezés: %s</string>
     <string name="listening_stats.pace_save_failed">Nem sikerült menteni a diagramot</string>
     <string name="listening_stats.pace_saved">A diagram a képeid közé mentve</string>
-    <string name="listening_stats.part.afternoon">Délután</string>
-    <string name="listening_stats.part.evening">Este</string>
-    <string name="listening_stats.part.morning">Délelőtt</string>
-    <string name="listening_stats.part.night">Éjszaka</string>
     <string name="listening_stats.row_longest_day">Leghosszabb nap</string>
     <string name="listening_stats.row_longest_month">Leghosszabb hónap</string>
     <string name="listening_stats.row_streak">Sorozat</string>
@@ -422,7 +418,6 @@
     <string name="listening_stats.this_year">Idén</string>
     <string name="listening_stats.title">Amit meghallgatott</string>
     <string name="listening_stats.week">Hét</string>
-    <string name="listening_stats.when">Mikor hallgat</string>
     <string name="listening_stats.year">Év</string>
     <string name="media_session.library.recent">Legutóbbiak</string>
     <string name="media_session.library.root">Összes hangoskönyv</string>

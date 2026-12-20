@@ -373,10 +373,6 @@
     <string name="listening_stats.pace_finish">预计完成：%s</string>
     <string name="listening_stats.pace_save_failed">无法保存图表</string>
     <string name="listening_stats.pace_saved">图表已保存到图片</string>
-    <string name="listening_stats.part.afternoon">下午</string>
-    <string name="listening_stats.part.evening">晚上</string>
-    <string name="listening_stats.part.morning">上午</string>
-    <string name="listening_stats.part.night">深夜</string>
     <string name="listening_stats.row_longest_day">最长的一天</string>
     <string name="listening_stats.row_longest_month">最长的一个月</string>
     <string name="listening_stats.row_streak">连续天数</string>
@@ -395,7 +391,6 @@
     <string name="listening_stats.this_year">今年</string>
     <string name="listening_stats.title">收听统计</string>
     <string name="listening_stats.week">周</string>
-    <string name="listening_stats.when">收听时段</string>
     <string name="listening_stats.year">年</string>
     <string name="media_session.library.recent">最近</string>
     <string name="media_session.library.root">所有有声书</string>

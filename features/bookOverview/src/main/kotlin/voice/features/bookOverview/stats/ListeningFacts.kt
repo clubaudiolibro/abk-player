@@ -5,7 +5,6 @@ import java.time.LocalDate
 import java.time.Month
 import java.time.temporal.ChronoUnit
 import kotlin.math.ceil
-import kotlin.math.roundToInt
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.milliseconds
@@ -27,30 +26,8 @@ internal data class StatsBookViewState(
 
 internal fun Book.toStatsBook() = StatsBookViewState(id, name, coverUrl, inLibrary = true)
 
-internal enum class DayPart(val hours: List<Int>) {
-  Morning((5..11).toList()),
-  Afternoon((12..16).toList()),
-  Evening((17..21).toList()),
-  Night(listOf(22, 23, 0, 1, 2, 3, 4)),
-}
-
-internal fun List<Duration>.share(hours: Iterable<Int>): Double {
-  val all = fold(Duration.ZERO, Duration::plus)
-  if (all == Duration.ZERO) return 0.0
-  return hours.fold(Duration.ZERO) { sum, hour -> sum + this[hour] } / all
-}
-
-internal fun Double.percent(): Int = (this * 100).roundToInt()
-
 @Immutable
 internal sealed interface WideFact {
-  data class WhenYouListen(val hours: List<Duration>) : WideFact {
-    val top: DayPart
-      get() = DayPart.entries.maxBy { hours.share(it.hours) }
-
-    fun percent(part: DayPart): Int = hours.share(part.hours).percent()
-  }
-
   data class MostListened(
     val book: StatsBookViewState,
     val listened: Duration,
@@ -90,9 +67,6 @@ internal sealed interface SmallFact {
     val longest: Int,
   ) : SmallFact
 }
-
-internal fun PeriodStats.whenYouListen(): WideFact.WhenYouListen? =
-  WideFact.WhenYouListen(hours).takeIf { listened >= 2.hours }
 
 internal fun PeriodStats.mostListened(
   book: (BookId) -> StatsBookViewState?,

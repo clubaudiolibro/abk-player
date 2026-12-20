@@ -10,7 +10,6 @@ import android.text.format.DateFormat
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import java.text.DecimalFormat
@@ -138,27 +137,6 @@ private fun speedText(speed: Float): String {
     DecimalFormat("0.0#", DecimalFormatSymbols.getInstance(locale)).format(speed) + "×"
   }
 }
-
-@Composable
-internal fun hourLabels(hours: List<Int>): List<String> {
-  val locale = locale()
-  val step = if (LocalDensity.current.fontScale >= 1.5F) 12 else 6
-  return remember(hours, locale, step) {
-    val format = bestPattern(locale, "j")
-    hours.map { if (it % step == 0) LocalTime.of(it, 0).format(format) else "" }
-  }
-}
-
-@Composable
-internal fun DayPart.label(): String =
-  stringResource(
-    when (this) {
-      DayPart.Morning -> StringsR.string.listening_stats_part_morning
-      DayPart.Afternoon -> StringsR.string.listening_stats_part_afternoon
-      DayPart.Evening -> StringsR.string.listening_stats_part_evening
-      DayPart.Night -> StringsR.string.listening_stats_part_night
-    },
-  )
 
 @Composable
 internal fun WideFact.Forecast.dayText(): String =
