@@ -127,7 +127,7 @@ class SettingsUserPropertiesTest {
       runCurrent()
 
       verify(exactly = 1) { analytics.setUserProperty("auto_sleep_timer", "on") }
-      verify(exactly = 10) { analytics.setUserProperty(any(), any()) }
+      verify(exactly = 9) { analytics.setUserProperty(any(), any()) }
     }
 
   private fun reported(name: String): List<String> {
