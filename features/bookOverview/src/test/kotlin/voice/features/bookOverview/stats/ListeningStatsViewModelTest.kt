@@ -1282,9 +1282,10 @@ class ListeningStatsViewModelTest {
 
       assertTrue(state.wideFacts.isNotEmpty() && state.smallFacts.isNotEmpty())
       verify(exactly = 1) {
+        analytics.event("listening_stats_period", mapOf("period" to "all_time"))
         analytics.event("listening_stats_period", mapOf("period" to "week"))
       }
-      verify(exactly = 1) { analytics.event(any(), any()) }
+      verify(exactly = 2) { analytics.event(any(), any()) }
     }
 
   private inline fun <reified T : WideFact> ListeningStatsViewState.wide(): T? =
