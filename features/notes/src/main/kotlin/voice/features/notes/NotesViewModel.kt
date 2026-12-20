@@ -6,6 +6,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -47,6 +48,10 @@ class NotesViewModel(
   private val scope = MainScope(dispatcherProvider)
 
   private var textFieldState by mutableStateOf<TextFieldState?>(null)
+
+  private val deletedQuotes = mutableStateListOf<Quote>()
+
+  internal val canRestoreQuote: Boolean get() = deletedQuotes.isNotEmpty()
 
   init {
     scope.launch { textFieldState = TextFieldState(notesStore.data.first()) }
@@ -117,11 +122,17 @@ class NotesViewModel(
     }
   }
 
-  internal fun deleteQuote(id: Long) {
-    scope.launch { quotesStore.updateData { quotes -> quotes.filter { it.id != id } } }
+  internal fun deleteQuote(quote: Quote) {
+    deletedQuotes += quote
+    scope.launch { quotesStore.updateData { quotes -> quotes.filter { it.id != quote.id } } }
+  }
+
+  internal fun restoreLastDeletedQuote() {
+    deletedQuotes.lastOrNull()?.let(::restoreQuote)
   }
 
   internal fun restoreQuote(quote: Quote) {
+    deletedQuotes.remove(quote)
     scope.launch {
       quotesStore.updateData { quotes ->
         if (quotes.any { it.id == quote.id }) quotes else quotes + quote

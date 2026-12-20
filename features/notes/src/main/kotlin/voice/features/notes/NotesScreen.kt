@@ -75,6 +75,8 @@ fun NotesScreen() {
     state = state,
     onCloseClick = viewModel::onCloseClick,
     snackbarHostState = snackbarHostState,
+    onRestoreQuoteClick =
+      if (viewModel.canRestoreQuote) viewModel::restoreLastDeletedQuote else null,
     quotes = { padding ->
       QuotesList(
         quotes = quotes,
@@ -82,7 +84,7 @@ fun NotesScreen() {
         onToggle = viewModel::toggleQuote,
         onEdit = viewModel::editQuote,
         onDelete = { quote ->
-          viewModel.deleteQuote(quote.id)
+          viewModel.deleteQuote(quote)
           scope.launch {
             snackbarHostState.currentSnackbarData?.dismiss()
             val result =
@@ -115,6 +117,7 @@ private fun NotesScreen(
   snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
   quotes: @Composable (PaddingValues) -> Unit = {},
   initiallyShowQuotes: Boolean = false,
+  onRestoreQuoteClick: (() -> Unit)? = null,
 ) {
   var showQuotes by rememberSaveable { mutableStateOf(initiallyShowQuotes) }
   Scaffold(
@@ -130,8 +133,14 @@ private fun NotesScreen(
             )
           },
           actions = {
-            if (!showQuotes && state.undoState.canUndo) {
-              IconButton(onClick = { state.undoState.undo() }) {
+            val onUndoClick =
+              if (showQuotes) {
+                onRestoreQuoteClick
+              } else {
+                state.undoState.takeIf { it.canUndo }?.let { it::undo }
+              }
+            if (onUndoClick != null) {
+              IconButton(onClick = onUndoClick) {
                 Icon(
                   painterResource(UiR.drawable.ic_undo),
                   contentDescription = stringResource(StringsR.string.common_action_undo),
