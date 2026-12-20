@@ -25,11 +25,11 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FloatingToolbarDefaults
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -70,7 +70,6 @@ import voice.features.bookOverview.overview.AuthorEntryViewState
 import voice.features.bookOverview.overview.BookOverviewItemViewState
 import voice.features.bookOverview.overview.BookOverviewLayoutMode
 import voice.features.bookOverview.overview.BookOverviewViewState
-import voice.features.bookOverview.overview.LibraryGrouping
 import voice.features.bookOverview.overview.LibraryItem
 import voice.features.bookOverview.overview.LibrarySource
 import voice.features.bookOverview.overview.SeriesStackViewState
@@ -190,7 +189,6 @@ fun BookOverviewScreen(modifier: Modifier = Modifier) {
     onSupportCardDismiss = bookOverviewViewModel::onSupportCardDismiss,
     onShowFoldersClick = bookOverviewViewModel::onShowFoldersClick,
     onShowHiddenBooksChange = bookOverviewViewModel::onShowHiddenBooksChange,
-    onGroupingChange = bookOverviewViewModel::onGroupingChange,
     onShowNotDownloadedBooksChange = bookOverviewViewModel::onShowNotDownloadedBooksChange,
     onSourceChange = bookOverviewViewModel::onSourceChange,
     onSelectionToggle = bookOverviewViewModel::onSelectionToggle,
@@ -232,7 +230,6 @@ internal fun BookOverview(
   onSupportCardDismiss: () -> Unit,
   onShowFoldersClick: () -> Unit,
   onShowHiddenBooksChange: (Boolean) -> Unit,
-  onGroupingChange: (LibraryGrouping) -> Unit,
   onShowNotDownloadedBooksChange: (Boolean) -> Unit,
   onSourceChange: (LibrarySource, Boolean) -> Unit,
   onSelectionToggle: (List<BookId>) -> Unit,
@@ -245,7 +242,7 @@ internal fun BookOverview(
   snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
   BackHandler(enabled = viewState.selection != null, onBack = onSelectionClose)
-  val scrollBehavior = SearchBarDefaults.enterAlwaysSearchBarScrollBehavior()
+  val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
   val gridState = rememberLazyGridState()
   var showFilterSheet by rememberSaveable { mutableStateOf(false) }
   LaunchedEffect(scrollBehavior, gridState) {
@@ -253,7 +250,7 @@ internal fun BookOverview(
     // above the visible ones change, which kept the bar tinted with the library at the top.
     snapshotFlow { gridState.canScrollBackward }
       .collect { scrolled ->
-        if (!scrolled) scrollBehavior.scrollState.contentOffset = 0F
+        if (!scrolled) scrollBehavior.state.contentOffset = 0F
       }
   }
   Scaffold(
@@ -369,7 +366,6 @@ internal fun BookOverview(
   if (showFilterSheet) {
     LibraryFilterSheet(
       viewState = viewState,
-      onGroupingChange = onGroupingChange,
       onShowHiddenBooksChange = onShowHiddenBooksChange,
       onShowNotDownloadedBooksChange = onShowNotDownloadedBooksChange,
       onSourceChange = onSourceChange,
@@ -420,7 +416,6 @@ fun BookOverviewPreview(
       onSupportCardDismiss = {},
       onShowFoldersClick = {},
       onShowHiddenBooksChange = {},
-      onGroupingChange = {},
       onShowNotDownloadedBooksChange = {},
       onSourceChange = { _, _ -> },
       onSelectionToggle = {},
@@ -495,7 +490,6 @@ internal class BookOverviewPreviewParameterProvider :
 
   private val authors =
     library.copy(
-      grouping = LibraryGrouping.Author,
       hero = null,
       sections =
         mapOf(

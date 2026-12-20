@@ -458,11 +458,11 @@
     <!-- Read out by screen readers for the button in the library's top bar that opens how the library groups its books and which ones it shows. -->
     <string name="library.filter">Filter</string>
     <!-- Heading in the library filter sheet, above two buttons, Series and Author, that pick how the books below Current are grouped. -->
-    <string name="library.filter.group_by">Group by</string>
+    <string name="library.filter.group_by" tools:ignore="UnusedResources">Group by</string>
     <!-- Button in the library filter sheet, below Group by. Each author becomes one entry that holds their books and series. Keep it short, it shares a row with Series. -->
-    <string name="library.filter.group_by.author">Author</string>
+    <string name="library.filter.group_by.author" tools:ignore="UnusedResources">Author</string>
     <!-- Button in the library filter sheet, below Group by. The books of a series become one stack, like the library always was. Keep it short, it shares a row with Author. -->
-    <string name="library.filter.group_by.series">Series</string>
+    <string name="library.filter.group_by.series" tools:ignore="UnusedResources">Series</string>
     <!-- Switch in the library filter sheet that shows the hidden books in the library again, with a "Hidden" label. Below it is how many books are hidden, like "12 books". -->
     <string name="library.filter.hidden_books">Hidden books</string>
     <!-- Switch in the library filter sheet that shows the server books that aren't downloaded. Turned off, the library only shows books that play without a connection. Below it is how many books aren't downloaded, like "12 books". -->

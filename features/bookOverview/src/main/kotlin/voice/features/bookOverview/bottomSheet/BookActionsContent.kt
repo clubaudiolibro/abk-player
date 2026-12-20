@@ -3,22 +3,16 @@
 package voice.features.bookOverview.bottomSheet
 
 import android.text.format.Formatter
-import androidx.annotation.DrawableRes
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
-import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -26,8 +20,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -39,50 +31,34 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.painter.ColorPainter
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.Hyphens
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.graphics.shapes.Morph
 import androidx.graphics.shapes.RoundedPolygon
 import coil3.compose.AsyncImage
 import java.text.NumberFormat
-import kotlinx.coroutines.launch
 import voice.core.audiobookshelf.download.BookDownloadState
 import voice.core.audiobookshelf.download.WaitingFor
-import voice.core.data.BookCategory
 import voice.core.strings.R as StringsR
-import voice.core.ui.MorphShape
 import voice.core.ui.R as UiR
 import voice.core.ui.ShapedIcon
 import voice.core.ui.bookText
-import voice.core.ui.drawConfetti
 import voice.core.ui.entrance
-import voice.core.ui.rememberConfettiState
 import voice.core.ui.rememberCoverThumbnailRequest
 import voice.core.ui.rememberEntranceState
 import voice.core.ui.segmentedShape
 import voice.features.bookOverview.overview.BookOverviewItemViewState
-import voice.features.bookOverview.overview.nameRes
 import voice.features.bookOverview.views.CoverShape
 
 private val EditItems =
@@ -95,16 +71,7 @@ private val EditItems =
     BottomSheetItem.Edit,
     BottomSheetItem.InternetCover,
     BottomSheetItem.FileCover,
-    BottomSheetItem.Hide,
     BottomSheetItem.Show,
-  )
-
-/** The order a book moves through, so the picker reads like a timeline. */
-private val StatusOrder =
-  listOf(
-    BookCategory.NOT_STARTED,
-    BookCategory.CURRENT,
-    BookCategory.FINISHED,
   )
 
 @Composable
@@ -113,10 +80,8 @@ internal fun BookActionsContent(
   source: BookSource?,
   download: BookDownloadState?,
   bookSize: Long,
-  category: BookCategory,
   items: List<BottomSheetItem>,
   onItemClick: (BottomSheetItem) -> Unit,
-  onStatusChange: (BookCategory) -> Unit,
   modifier: Modifier = Modifier,
 ) {
   val entrance = rememberEntranceState()
@@ -133,12 +98,6 @@ internal fun BookActionsContent(
       source = source,
       modifier = Modifier.entrance(entrance, 0).padding(horizontal = 8.dp),
     )
-    Spacer(Modifier.height(24.dp))
-    StatusPicker(
-      current = category,
-      onSelect = onStatusChange,
-      modifier = Modifier.entrance(entrance, 1),
-    )
     val edits = EditItems.filter { it in items }
     if (edits.isNotEmpty()) {
       Spacer(Modifier.height(20.dp))
@@ -149,7 +108,7 @@ internal fun BookActionsContent(
             style = item.style(),
             shape = segmentedShape(index, edits.size),
             onClick = { onItemClick(item) },
-            modifier = Modifier.entrance(entrance, 2 + index),
+            modifier = Modifier.entrance(entrance, 1 + index),
             supportingText = item.supportingText(download, bookSize),
             progress =
               (download as? BookDownloadState.Downloading)?.progress?.takeIf {
@@ -166,7 +125,7 @@ internal fun BookActionsContent(
         style = BottomSheetItem.DeleteBook.style(),
         shape = MaterialTheme.shapes.largeIncreased,
         onClick = { onItemClick(BottomSheetItem.DeleteBook) },
-        modifier = Modifier.entrance(entrance, 2 + edits.size),
+        modifier = Modifier.entrance(entrance, 1 + edits.size),
         titleColor = MaterialTheme.colorScheme.error,
       )
     }
@@ -279,185 +238,6 @@ private fun SourceLine(source: BookSource) {
       color = MaterialTheme.colorScheme.onSurfaceVariant,
       maxLines = 1,
       overflow = TextOverflow.Ellipsis,
-    )
-  }
-}
-
-private class StatusStyle(
-  @DrawableRes val icon: Int,
-  val shape: RoundedPolygon,
-  val tile: Color,
-  val blob: Color,
-  val onBlob: Color,
-)
-
-@Composable
-private fun BookCategory.style(): StatusStyle {
-  val colors = MaterialTheme.colorScheme
-  return when (this) {
-    BookCategory.NOT_STARTED ->
-      StatusStyle(
-        icon = UiR.drawable.ic_hourglass_empty,
-        shape = MaterialShapes.Cookie6Sided,
-        tile = colors.secondaryContainer,
-        blob = colors.secondary,
-        onBlob = colors.onSecondary,
-      )
-    BookCategory.CURRENT ->
-      StatusStyle(
-        icon = UiR.drawable.ic_headphones,
-        shape = MaterialShapes.Sunny,
-        tile = colors.primaryContainer,
-        blob = colors.primary,
-        onBlob = colors.onPrimary,
-      )
-    BookCategory.FINISHED ->
-      StatusStyle(
-        icon = UiR.drawable.ic_check,
-        shape = MaterialShapes.SoftBurst,
-        tile = colors.tertiaryContainer,
-        blob = colors.tertiary,
-        onBlob = colors.onTertiary,
-      )
-  }
-}
-
-@Composable
-private fun StatusPicker(
-  current: BookCategory,
-  onSelect: (BookCategory) -> Unit,
-  modifier: Modifier = Modifier,
-) {
-  var selected by remember(current) { mutableStateOf(current) }
-  val haptics = LocalHapticFeedback.current
-  Row(
-    modifier = modifier.fillMaxWidth().height(IntrinsicSize.Min).selectableGroup(),
-    horizontalArrangement = Arrangement.spacedBy(8.dp),
-  ) {
-    StatusOrder.forEach { category ->
-      StatusTile(
-        category = category,
-        selected = category == selected,
-        onClick = {
-          if (category != selected) {
-            selected = category
-            haptics.performHapticFeedback(HapticFeedbackType.Confirm)
-            onSelect(category)
-          }
-        },
-        modifier = Modifier.weight(1F).fillMaxHeight(),
-      )
-    }
-  }
-}
-
-@Composable
-private fun StatusTile(
-  category: BookCategory,
-  selected: Boolean,
-  onClick: () -> Unit,
-  modifier: Modifier = Modifier,
-) {
-  val colors = MaterialTheme.colorScheme
-  val style = category.style()
-  val morph = remember(style.shape) { Morph(MaterialShapes.Circle, style.shape) }
-  val progress by
-    animateFloatAsState(
-      targetValue = if (selected) 1F else 0F,
-      animationSpec = spring(dampingRatio = 0.5F, stiffness = Spring.StiffnessMediumLow),
-      label = "statusMorph",
-    )
-  val tileColor by
-    animateColorAsState(
-      if (selected) style.tile else colors.surfaceContainerHigh,
-      label = "statusTile",
-    )
-  val blobColor by
-    animateColorAsState(
-      if (selected) style.blob else colors.surfaceContainerHighest,
-      label = "statusBlob",
-    )
-  val iconColor by
-    animateColorAsState(
-      if (selected) style.onBlob else colors.onSurfaceVariant,
-      label = "statusIcon",
-    )
-  val confetti = rememberConfettiState()
-  val confettiColors =
-    listOf(colors.primary, colors.secondary, colors.tertiary, colors.tertiaryContainer)
-  val squish = remember { Animatable(1F) }
-  val scope = rememberCoroutineScope()
-  val interactionSource = remember { MutableInteractionSource() }
-  val pressed by interactionSource.collectIsPressedAsState()
-  val pressScale by
-    animateFloatAsState(
-      targetValue = if (pressed) 0.94F else 1F,
-      animationSpec = spring(dampingRatio = 0.5F, stiffness = Spring.StiffnessMedium),
-      label = "statusPress",
-    )
-  Column(
-    modifier =
-      modifier
-        .graphicsLayer {
-          scaleX = pressScale * squish.value
-          scaleY = pressScale * squish.value
-        }
-        .background(tileColor, MaterialTheme.shapes.largeIncreased)
-        // unclipped, so the confetti of a finished book can fly beyond the tile. The squish is the
-        // feedback.
-        .selectable(
-          selected = selected,
-          interactionSource = interactionSource,
-          indication = null,
-          role = Role.RadioButton,
-          onClick = {
-            onClick()
-            if (category == BookCategory.FINISHED) confetti.burst()
-            scope.launch {
-              squish.snapTo(0.9F)
-              squish.animateTo(1F, spring(dampingRatio = 0.3F, stiffness = Spring.StiffnessMedium))
-            }
-          },
-        )
-        .padding(horizontal = 8.dp, vertical = 14.dp),
-    horizontalAlignment = Alignment.CenterHorizontally,
-  ) {
-    Box(
-      modifier =
-        Modifier.size(52.dp).drawWithContent {
-          drawContent()
-          drawConfetti(
-            state = confetti,
-            center = center,
-            radius = size.minDimension / 2,
-            colors = confettiColors,
-          )
-        },
-      contentAlignment = Alignment.Center,
-    ) {
-      Box(
-        Modifier.matchParentSize()
-          .graphicsLayer { rotationZ = progress * 30F }
-          .background(blobColor, MorphShape(morph, progress)),
-      )
-      Icon(
-        painter = painterResource(style.icon),
-        contentDescription = null,
-        tint = iconColor,
-        modifier = Modifier.size(24.dp),
-      )
-    }
-    Spacer(Modifier.height(8.dp))
-    Text(
-      text = stringResource(category.nameRes),
-      style =
-        if (selected) MaterialTheme.typography.labelLargeEmphasized
-        else MaterialTheme.typography.labelLarge,
-      color = if (selected) colors.onSurface else colors.onSurfaceVariant,
-      textAlign = TextAlign.Center,
-      maxLines = 2,
-      overflow = TextOverflow.Ellipsis,
-      modifier = Modifier.fillMaxWidth(),
     )
   }
 }
