@@ -138,7 +138,7 @@ private fun List<DiarioBook>.groupsOf(values: (DiarioBook) -> List<String>): Lis
   forEach { book ->
     values(book).forEach { value ->
       val key = groupKey(value)
-      labels.getOrPut(key) { value }
+      if (key !in labels) labels[key] = value
       books.getOrPut(key) { mutableListOf() } += book
     }
   }

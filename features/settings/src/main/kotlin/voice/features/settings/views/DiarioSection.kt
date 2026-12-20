@@ -5,8 +5,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -23,7 +25,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import voice.core.strings.R as StringsR
@@ -125,7 +126,7 @@ private fun SignInDialog(
 ) {
   val scope = rememberCoroutineScope()
   var address by rememberSaveable { mutableStateOf(email) }
-  var password by remember { mutableStateOf("") }
+  val password = rememberTextFieldState()
   var working by remember { mutableStateOf(false) }
   var result by remember { mutableStateOf<DiarioSignIn?>(null) }
   AlertDialog(
@@ -141,13 +142,9 @@ private fun SignInDialog(
           keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
         )
         Spacer(Modifier.height(8.dp))
-        OutlinedTextField(
-          value = password,
-          onValueChange = { password = it },
+        OutlinedSecureTextField(
+          state = password,
           label = { Text(stringResource(R.string.diario_password)) },
-          singleLine = true,
-          visualTransformation = PasswordVisualTransformation(),
-          keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
         )
         val error =
           when (result) {
@@ -168,11 +165,11 @@ private fun SignInDialog(
     },
     confirmButton = {
       TextButton(
-        enabled = !working && address.isNotBlank() && password.isNotEmpty(),
+        enabled = !working && address.isNotBlank() && password.text.isNotEmpty(),
         onClick = {
           working = true
           scope.launch {
-            val signIn = onSignIn(address, password)
+            val signIn = onSignIn(address, password.text.toString())
             working = false
             if (signIn == DiarioSignIn.Done) onDone() else result = signIn
           }
