@@ -1,10 +1,12 @@
 package voice.core.datastore
 
+import androidx.datastore.core.CorruptionException
 import androidx.datastore.core.Serializer
 import java.io.InputStream
 import java.io.OutputStream
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.KSerializer
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.decodeFromStream
 import kotlinx.serialization.json.encodeToStream
@@ -16,7 +18,12 @@ internal class KotlinxDataStoreSerializer<T>(
 ) : Serializer<T> {
 
   @OptIn(ExperimentalSerializationApi::class)
-  override suspend fun readFrom(input: InputStream): T = json.decodeFromStream(serializer, input)
+  override suspend fun readFrom(input: InputStream): T =
+    try {
+      json.decodeFromStream(serializer, input)
+    } catch (e: SerializationException) {
+      throw CorruptionException("The stored file is damaged", e)
+    }
 
   @OptIn(ExperimentalSerializationApi::class)
   override suspend fun writeTo(

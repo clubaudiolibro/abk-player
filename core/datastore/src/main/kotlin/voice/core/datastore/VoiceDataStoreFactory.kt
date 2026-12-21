@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.datastore.core.DataMigration
 import androidx.datastore.core.DataStore
 import androidx.datastore.core.DataStoreFactory
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import dev.zacsweers.metro.Inject
 import java.io.File
 import kotlinx.serialization.KSerializer
@@ -16,13 +17,20 @@ class VoiceDataStoreFactory(
   private val context: Application,
 ) {
 
+  /**
+   * With [resetIfDamaged], a file that can't be read starts over from [defaultValue]. Without it,
+   * reading fails and the file stays, so nothing the listener wrote is lost.
+   */
   fun <T> create(
     serializer: KSerializer<T>,
     defaultValue: T,
     fileName: String,
     migrations: List<DataMigration<T>> = emptyList(),
+    resetIfDamaged: Boolean = false,
   ): DataStore<T> {
     return DataStoreFactory.create(
+      corruptionHandler =
+        if (resetIfDamaged) ReplaceFileCorruptionHandler { defaultValue } else null,
       migrations = migrations,
       serializer =
         KotlinxDataStoreSerializer(

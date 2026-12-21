@@ -52,21 +52,27 @@ class FinishedBookChart(
   @Composable
   internal fun viewState(): FinishedChartViewState? {
     val seen = remember { store.data }.collectAsState(initial = null).value ?: return null
-    val sessions = remember { statsRepo.sessions() }.collectAsState(initial = null).value
-    val contents = remember { contentRepo.flow() }.collectAsState(initial = null).value
-    val books = remember { bookRepo.flow() }.collectAsState(initial = null).value
-    val kept = remember { archive.books() }.collectAsState(initial = null).value
-    if (sessions == null || contents == null || books == null || kept == null) return null
     val seenUntil = seen.seenUntilMillis
     // finishes from before this feature came are not news
     LaunchedEffect(seenUntil) {
       if (seenUntil == null) markSeen(clock.now().toEpochMilliseconds())
     }
     if (seenUntil == null) return null
+    val finished =
+      remember(seenUntil) { statsRepo.finishedSessions(seenUntil) }
+        .collectAsState(initial = null)
+        .value
+    val contents = remember { contentRepo.flow() }.collectAsState(initial = null).value
+    if (finished == null || contents == null) return null
     val finish =
-      remember(sessions, contents, seenUntil) {
-        latestFinish(sessions, contents, zone(), after = seenUntil)
+      remember(finished, contents, seenUntil) {
+        latestFinish(finished, contents, zone(), after = seenUntil)
       } ?: return null
+    // every listening save changes the sessions, so they only load once there is a chart to show
+    val sessions = remember { statsRepo.sessions() }.collectAsState(initial = null).value
+    val books = remember { bookRepo.flow() }.collectAsState(initial = null).value
+    val kept = remember { archive.books() }.collectAsState(initial = null).value
+    if (sessions == null || books == null || kept == null) return null
     // keeps the length of the book, so its chart stays after its files are gone
     LaunchedEffect(finish) { archive.keepBooks() }
     val pace =

@@ -14,6 +14,9 @@ public interface ListeningSessionDao {
 
   @Query("SELECT * FROM listening_session") public fun all(): Flow<List<ListeningSession>>
 
+  @Query("SELECT * FROM listening_session WHERE reachedEnd = 1 AND endedAtMillis > :afterMillis")
+  public fun finishedAfter(afterMillis: Long): Flow<List<ListeningSession>>
+
   // SUM of no rows is null
   @Query(
     """

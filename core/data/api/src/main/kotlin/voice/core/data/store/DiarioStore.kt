@@ -49,6 +49,7 @@ public class DiarioStore(store: DataStore<Diario>) : DataStore<Diario> by store 
       serializer = Diario.serializer(),
       fileName = "diario",
       defaultValue = Diario(),
+      resetIfDamaged = true,
     ),
   )
 }

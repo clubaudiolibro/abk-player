@@ -61,6 +61,25 @@ class ListeningStatsRepoImplTest {
   }
 
   @Test
+  fun `finished sessions leave out unfinished and earlier ones`() = runTest {
+    val seen = session("2026-10-05T10:00:00Z", listened = 10.minutes, reachedEnd = true)
+    insert(seen)
+    insert(session("2026-10-06T10:00:00Z", listened = 10.minutes))
+    insert(
+      session(
+        "2026-10-07T10:00:00Z",
+        listened = 10.minutes,
+        bookId = hyperion,
+        reachedEnd = true,
+      ),
+    )
+
+    val finished = repo.finishedSessions(afterMillis = seen.endedAtMillis).first()
+
+    assertEquals(expected = listOf(hyperion), actual = finished.map { it.bookId })
+  }
+
+  @Test
   fun `saving a session again updates it`() = runTest {
     val session = session("2026-10-07T10:00:00Z", listened = 10.minutes)
 

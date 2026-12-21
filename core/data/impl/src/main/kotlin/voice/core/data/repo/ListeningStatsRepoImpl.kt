@@ -7,6 +7,7 @@ import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Instant
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import voice.core.data.BookId
 import voice.core.data.ListeningSession
@@ -44,6 +45,9 @@ internal constructor(
   }
 
   override fun sessions(): Flow<List<ListeningSession>> = dao.all()
+
+  override fun finishedSessions(afterMillis: Long): Flow<List<ListeningSession>> =
+    dao.finishedAfter(afterMillis).distinctUntilChanged()
 
   override fun listened(
     from: LocalDate,

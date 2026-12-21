@@ -25,6 +25,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
@@ -40,6 +41,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.coroutines.executeAsync
+import voice.core.common.DispatcherProvider
 import voice.core.common.rootGraphAs
 import voice.core.data.store.Diario
 import voice.core.data.store.DiarioRow
@@ -64,17 +66,28 @@ class DiarioSync(
   private val application: Application,
   private val store: DiarioStore,
   private val okHttpClient: OkHttpClient,
+  private val dispatcherProvider: DispatcherProvider,
 ) {
 
   private val mutex = Mutex()
-  private val json = Json { ignoreUnknownKeys = true }
+  private val json = Json {
+    ignoreUnknownKeys = true
+    // an empty cell comes as null
+    coerceInputValues = true
+  }
 
   internal val state: Flow<Diario> = store.data
 
   internal suspend fun signIn(
     email: String,
     password: String,
-  ): DiarioSignIn = mutex.withLock {
+  ): DiarioSignIn =
+    withContext(dispatcherProvider.io) { mutex.withLock { signInLocked(email, password) } }
+
+  private suspend fun signInLocked(
+    email: String,
+    password: String,
+  ): DiarioSignIn {
     val address = email.trim()
     val body = buildJsonObject {
       put("email", address)
@@ -85,16 +98,17 @@ class DiarioSync(
         token("password", body)
       } catch (_: IOException) {
         return DiarioSignIn.Failed
-      } catch (_: SerializationException) {
+      } catch (_: IllegalArgumentException) {
         return DiarioSignIn.Failed
       } ?: return DiarioSignIn.WrongCredentials
     store.updateData {
       it.copy(email = address, refreshToken = session.refreshToken, signedOut = false)
     }
-    if (download(session.accessToken)) DiarioSignIn.Done else DiarioSignIn.Failed
+    return if (download(session.accessToken)) DiarioSignIn.Done else DiarioSignIn.Failed
   }
 
-  internal suspend fun updateNow(): Boolean = mutex.withLock { update(onlyIfChanged = false) }
+  internal suspend fun updateNow(): Boolean =
+    withContext(dispatcherProvider.io) { mutex.withLock { update(onlyIfChanged = false) } }
 
   internal suspend fun disconnect() {
     mutex.withLock { store.updateData { Diario() } }
@@ -145,7 +159,7 @@ class DiarioSync(
       }
     } catch (_: IOException) {
       false
-    } catch (_: SerializationException) {
+    } catch (_: IllegalArgumentException) {
       false
     }
   }
@@ -177,25 +191,26 @@ class DiarioSync(
 
   private suspend fun download(accessToken: String): Boolean {
     val all = mutableListOf<JsonObject>()
-    try {
-      while (true) {
-        val page =
-          rows(accessToken, select = "*", order = "pos.asc", limit = PAGE_SIZE, offset = all.size)
-        all += page
-        if (page.size < PAGE_SIZE) break
+    val books =
+      try {
+        while (true) {
+          val page =
+            rows(accessToken, select = "*", order = "pos.asc", limit = PAGE_SIZE, offset = all.size)
+          all += page
+          if (page.size < PAGE_SIZE) break
+        }
+        all.map { json.decodeFromJsonElement(DiarioRow.serializer(), it) }
+      } catch (_: IOException) {
+        return false
+      } catch (_: IllegalArgumentException) {
+        return false
       }
-    } catch (_: IOException) {
-      return false
-    } catch (_: SerializationException) {
-      return false
-    }
     // an empty table means a broken nightly copy: keep the books from before
-    if (all.isEmpty()) return false
-    val rows = all.map { json.decodeFromJsonElement(DiarioRow.serializer(), it) }
+    if (books.isEmpty()) return false
     val now = System.currentTimeMillis()
     store.updateData {
       it.copy(
-        rows = rows,
+        rows = books,
         syncedAt = all.mapNotNull { row -> row.syncedAt() }.maxOrNull(),
         fetchedAtMillis = now,
         checkedAtMillis = now,

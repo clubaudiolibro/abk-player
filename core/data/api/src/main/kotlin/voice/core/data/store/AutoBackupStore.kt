@@ -30,6 +30,7 @@ public class AutoBackupStore(store: DataStore<AutoBackup>) : DataStore<AutoBacku
       serializer = AutoBackup.serializer(),
       fileName = "autoBackup",
       defaultValue = AutoBackup(),
+      resetIfDamaged = true,
     ),
   )
 }
