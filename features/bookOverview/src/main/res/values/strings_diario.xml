@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="diario_archive">Journal archive</string>
     <string name="diario_copied">Journal copy of %s</string>
     <string name="diario_connect">Connect the audiobook journal in the settings to see your whole archive here.</string>
     <string name="diario_listened_books">Audiobooks listened</string>
@@ -38,4 +37,7 @@
         <item quantity="one">%s book</item>
         <item quantity="other">%s books</item>
     </plurals>
+    <string name="diario_tab">Journal</string>
+    <string name="diario_panel_year">Listened in %d</string>
+    <string name="diario_panel_rating">Rating %s</string>
 </resources>

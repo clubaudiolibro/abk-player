@@ -33,8 +33,10 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -116,8 +118,11 @@ import voice.core.ui.VoiceTheme
 import voice.core.ui.animationsEnabled
 import voice.core.ui.label
 import voice.core.ui.rememberCoverThumbnailRequest
+import voice.features.bookOverview.R
+import voice.features.bookOverview.stats.diario.DiarioPanelSheet
 import voice.features.bookOverview.stats.diario.DiarioZoom
 import voice.features.bookOverview.stats.diario.diarioArchive
+import voice.features.bookOverview.stats.diario.diarioPanel
 import voice.features.bookOverview.stats.diario.rememberDiarioArchiveState
 import voice.features.bookOverview.views.CoverShape
 import voice.navigation.Destination
@@ -153,6 +158,7 @@ fun ListeningStatsScreen() {
     onSupportClick = viewModel::onSupportClick,
     onDayClick = viewModel::onDayClick,
     onBarClick = viewModel::onBarClick,
+    onJournalClick = viewModel::onJournalClick,
   )
 }
 
@@ -167,7 +173,9 @@ internal fun ListeningStatsScreen(
   onSupportClick: () -> Unit,
   onDayClick: (LocalDate) -> Unit,
   onBarClick: (Int?) -> Unit,
+  onJournalClick: () -> Unit = {},
 ) {
+  val archive = rememberDiarioArchiveState()
   Box(Modifier.fillMaxSize()) {
     // the same colors as the other screens, held still: here the numbers matter, not motion
     AuroraBackground(clock = { 0F }, showStars = false, modifier = Modifier.fillMaxSize())
@@ -188,53 +196,38 @@ internal fun ListeningStatsScreen(
         )
       },
     ) { padding ->
-      val archive = rememberDiarioArchiveState()
       CenteredContent(Modifier.padding(padding)) { horizontalPadding ->
         LazyColumn(
           modifier = Modifier.fillMaxSize(),
           contentPadding =
             PaddingValues(start = horizontalPadding, end = horizontalPadding, bottom = 16.dp),
         ) {
-          item(key = "period") {
-            Column(Modifier.fillMaxWidth()) {
-              PeriodTabs(viewState.period.kind, onKindClick)
-              Spacer(Modifier.height(12.dp))
-              Hero(viewState, onEarlierClick, onLaterClick, onBarClick)
-              if (!viewState.empty) {
-                viewState.selection?.let {
-                  Spacer(Modifier.height(8.dp))
-                  BarSelectionTile(it, onBookClick)
-                }
-                viewState.calendar?.let {
-                  Spacer(Modifier.height(8.dp))
-                  StatDivider()
-                  CalendarTile(it, onDayClick)
-                }
-                Spacer(Modifier.height(8.dp))
-                viewState.smallFacts.forEach {
-                  SmallFactRow(it, viewState.period.kind, viewState.current)
-                  StatDivider()
-                }
-              }
-              viewState.pace?.let {
-                ReadingPaceTile(it, onBookClick)
-                StatDivider()
-              }
-              if (!viewState.empty) {
-                viewState.wideFacts.forEach {
-                  WideFactRow(it, onBookClick)
-                  StatDivider()
-                }
-                FinishedRow(viewState.finished, viewState.period.kind, onBookClick)
-              }
-            }
+          item(key = "tabs") {
+            PeriodTabs(
+              journal = viewState.diario != null,
+              selected = viewState.period.kind,
+              onJournalClick = onJournalClick,
+              onKindClick = onKindClick,
+            )
           }
-          viewState.diario?.let { diarioArchive(it, archive) }
-          if (!viewState.empty && FeedbackLinks.showSupport) {
-            item(key = "support") {
-              Column {
-                Spacer(Modifier.height(8.dp))
-                SupportLine(viewState.supporterBadge, onSupportClick)
+          val diario = viewState.diario
+          if (diario != null) {
+            diarioArchive(diario, archive)
+          } else {
+            playerStats(
+              viewState,
+              onEarlierClick,
+              onLaterClick,
+              onBarClick,
+              onBookClick,
+              onDayClick,
+            )
+            if (!viewState.empty && FeedbackLinks.showSupport) {
+              item(key = "support") {
+                Column {
+                  Spacer(Modifier.height(8.dp))
+                  SupportLine(viewState.supporterBadge, onSupportClick)
+                }
               }
             }
           }
@@ -243,12 +236,64 @@ internal fun ListeningStatsScreen(
       }
       viewState.diario?.let { DiarioZoom(it, archive) }
     }
+    viewState.diario?.stats?.let { stats ->
+      DiarioPanelSheet(
+        panel = diarioPanel(stats, archive),
+        onClose = archive::clearPick,
+        modifier = Modifier.align(Alignment.BottomCenter).widthIn(max = 640.dp),
+      )
+    }
+  }
+}
+
+private fun LazyListScope.playerStats(
+  viewState: ListeningStatsViewState,
+  onEarlierClick: () -> Unit,
+  onLaterClick: () -> Unit,
+  onBarClick: (Int?) -> Unit,
+  onBookClick: (BookId) -> Unit,
+  onDayClick: (LocalDate) -> Unit,
+) {
+  item(key = "period") {
+    Column(Modifier.fillMaxWidth()) {
+      Spacer(Modifier.height(12.dp))
+      Hero(viewState, onEarlierClick, onLaterClick, onBarClick)
+      if (!viewState.empty) {
+        viewState.selection?.let {
+          Spacer(Modifier.height(8.dp))
+          BarSelectionTile(it, onBookClick)
+        }
+        viewState.calendar?.let {
+          Spacer(Modifier.height(8.dp))
+          StatDivider()
+          CalendarTile(it, onDayClick)
+        }
+        Spacer(Modifier.height(8.dp))
+        viewState.smallFacts.forEach {
+          SmallFactRow(it, viewState.period.kind, viewState.current)
+          StatDivider()
+        }
+      }
+      viewState.pace?.let {
+        ReadingPaceTile(it, onBookClick)
+        StatDivider()
+      }
+      if (!viewState.empty) {
+        viewState.wideFacts.forEach {
+          WideFactRow(it, onBookClick)
+          StatDivider()
+        }
+        FinishedRow(viewState.finished, viewState.period.kind, onBookClick)
+      }
+    }
   }
 }
 
 @Composable
 private fun PeriodTabs(
+  journal: Boolean,
   selected: PeriodKind,
+  onJournalClick: () -> Unit,
   onKindClick: (PeriodKind) -> Unit,
 ) {
   val colors = MaterialTheme.colorScheme
@@ -256,33 +301,55 @@ private fun PeriodTabs(
     Modifier.horizontalScroll(rememberScrollState()).selectableGroup(),
     horizontalArrangement = Arrangement.spacedBy(20.dp),
   ) {
+    // the Journal tab keeps the theme color, so the Diario archive reads apart from the player's
+    // own numbers
+    PeriodTab(
+      label = stringResource(R.string.diario_tab),
+      on = journal,
+      color = colors.primary,
+      onClick = onJournalClick,
+    )
     PeriodKind.entries.forEach { kind ->
-      val on = kind == selected
-      Box(
-        Modifier.heightIn(min = 40.dp).selectable(selected = on, role = Role.Tab) {
-          onKindClick(kind)
-        },
-        contentAlignment = Alignment.Center,
-      ) {
-        Text(
-          text = kind.label(),
-          style = MaterialTheme.typography.titleSmall,
-          color = if (on) colors.onSurface else colors.onSurfaceVariant.copy(alpha = 0.7F),
-          modifier =
-            Modifier.drawBehind {
-                if (on) {
-                  val stroke = 2.dp.toPx()
-                  drawRect(
-                    color = colors.primary,
-                    topLeft = Offset(0F, size.height + 4.dp.toPx()),
-                    size = Size(size.width, stroke),
-                  )
-                }
-              }
-              .padding(vertical = 4.dp),
-        )
-      }
+      val on = !journal && kind == selected
+      PeriodTab(
+        label = kind.label(),
+        on = on,
+        color = if (on) colors.onSurface else colors.onSurfaceVariant.copy(alpha = 0.7F),
+        onClick = { onKindClick(kind) },
+      )
     }
+  }
+}
+
+@Composable
+private fun PeriodTab(
+  label: String,
+  on: Boolean,
+  color: Color,
+  onClick: () -> Unit,
+) {
+  val indicator = MaterialTheme.colorScheme.primary
+  Box(
+    Modifier.heightIn(min = 40.dp).selectable(selected = on, role = Role.Tab, onClick = onClick),
+    contentAlignment = Alignment.Center,
+  ) {
+    Text(
+      text = label,
+      style = MaterialTheme.typography.titleSmall,
+      color = color,
+      modifier =
+        Modifier.drawBehind {
+            if (on) {
+              val stroke = 2.dp.toPx()
+              drawRect(
+                color = indicator,
+                topLeft = Offset(0F, size.height + 4.dp.toPx()),
+                size = Size(size.width, stroke),
+              )
+            }
+          }
+          .padding(vertical = 4.dp),
+    )
   }
 }
 
