@@ -30,7 +30,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -67,7 +68,8 @@ private fun PanelCard(
   onClose: () -> Unit,
 ) {
   val currentOnClose by rememberUpdatedState(onClose)
-  val maxHeight = (LocalConfiguration.current.screenHeightDp * 0.45F).dp
+  val maxHeight =
+    with(LocalDensity.current) { (LocalWindowInfo.current.containerSize.height * 0.45F).toDp() }
   Surface(
     shape = MaterialTheme.shapes.extraLarge,
     color = MaterialTheme.colorScheme.surfaceContainerLow,
