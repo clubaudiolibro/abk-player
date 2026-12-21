@@ -54,6 +54,9 @@ class ListeningStatsViewModel(
   private var back by mutableIntStateOf(0)
   private var selectedBar by mutableStateOf<Int?>(null)
 
+  // null until the listener picks a tab: then Journal opens first when the Diario is connected
+  private var journal by mutableStateOf<Boolean?>(null)
+
   init {
     reportPeriod()
   }
@@ -178,7 +181,7 @@ class ListeningStatsViewModel(
           null
         },
       diario =
-        if (kind == PeriodKind.AllTime) {
+        if (journal ?: diario.connected) {
           DiarioViewState(
             stats = diarioStats,
             loading = diarioStats == null && diario.rows.isNotEmpty(),
@@ -190,7 +193,14 @@ class ListeningStatsViewModel(
     )
   }
 
+  internal fun onJournalClick() {
+    if (journal == true) return
+    journal = true
+    analytics.event("listening_stats_period", mapOf("period" to "journal"))
+  }
+
   internal fun onKindClick(kind: PeriodKind) {
+    journal = false
     if (kind == this.kind) return
     this.kind = kind
     back = 0

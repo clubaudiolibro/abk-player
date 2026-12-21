@@ -36,7 +36,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -60,7 +59,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import java.time.Month
 import kotlin.math.atan2
 import kotlin.math.roundToInt
 import voice.core.ui.bookText
@@ -71,7 +69,6 @@ import voice.features.bookOverview.stats.barInput
 import voice.features.bookOverview.stats.percentText
 
 private const val TOP = 10
-private const val LIST_CAP = 30
 private val MinSlot = 26.dp
 private val ScrollSlot = 40.dp
 private val ShortLabelSlot = 38.dp
@@ -219,8 +216,9 @@ internal fun YearsChart(
   years: List<DiarioYear>,
   metric: DiarioMetric,
   expanded: Boolean,
+  selected: Int?,
+  onSelect: (Int?) -> Unit,
 ) {
-  var selected by rememberSaveable(metric) { mutableStateOf<Int?>(null) }
   val values = years.map { it.group.value(metric) }
   val tooltips = years.map { metricText(it.group, metric) }
   SlotChart(
@@ -228,20 +226,20 @@ internal fun YearsChart(
     labels = { short -> yearLabels(years.map { it.year }, short) },
     tooltips = tooltips,
     selected = selected,
-    onSelect = { selected = it },
+    onSelect = onSelect,
     plotHeight = if (expanded) 260.dp else 120.dp,
   ) { shown, gap ->
     BarsPlot(values, shown, gap)
   }
-  SelectedBooks(selected?.let { years.getOrNull(it)?.group }, expanded)
 }
 
 @Composable
 internal fun RatingsChart(
   bins: List<DiarioRatingBin>,
   expanded: Boolean,
+  selected: Int?,
+  onSelect: (Int?) -> Unit,
 ) {
-  var selected by rememberSaveable { mutableStateOf<Int?>(null) }
   val total = bins.sumOf { it.group.count }.coerceAtLeast(1)
   val labels = bins.map { numberText(it.rating) }
   val tooltips = bins.map {
@@ -252,20 +250,20 @@ internal fun RatingsChart(
     labels = { labels },
     tooltips = tooltips,
     selected = selected,
-    onSelect = { selected = it },
+    onSelect = onSelect,
     plotHeight = if (expanded) 260.dp else 120.dp,
   ) { shown, gap ->
     BarsPlot(bins.map { it.group.count.toDouble() }, shown, gap)
   }
-  SelectedBooks(selected?.let { bins.getOrNull(it)?.group }, expanded)
 }
 
 @Composable
 internal fun RatingYearsChart(
   years: List<DiarioYear>,
   expanded: Boolean,
+  selected: Int?,
+  onSelect: (Int?) -> Unit,
 ) {
-  var selected by rememberSaveable { mutableStateOf<Int?>(null) }
   val notGiven = stringResource(R.string.diario_not_given)
   val tooltips = years.map { year ->
     val average = year.group.average
@@ -280,12 +278,11 @@ internal fun RatingYearsChart(
     labels = { short -> yearLabels(years.map { it.year }, short) },
     tooltips = tooltips,
     selected = selected,
-    onSelect = { selected = it },
+    onSelect = onSelect,
     plotHeight = if (expanded) 260.dp else 140.dp,
   ) { shown, gap ->
     LinePlot(years.map { it.group.average }, shown, gap)
   }
-  SelectedBooks(selected?.let { years.getOrNull(it)?.group }, expanded)
 }
 
 @Composable
@@ -344,9 +341,10 @@ internal fun RankChart(
   metric: DiarioMetric,
   expanded: Boolean,
   onMore: () -> Unit,
+  selected: Int?,
+  onSelect: (Int?) -> Unit,
 ) {
   val ranked = remember(groups, metric) { groups.ranked(metric) }
-  var selected by rememberSaveable(metric) { mutableStateOf<Int?>(null) }
   val shown = if (expanded) ranked else ranked.take(TOP)
   val max =
     if (metric == DiarioMetric.Rating) MAX_RATING
@@ -357,7 +355,7 @@ internal fun RankChart(
         label = group.label.orEmpty(),
         faded = selected != null && selected != index,
         detail = if (selected == index) groupText(group) else null,
-        onClick = { selected = index.takeIf { it != selected } },
+        onClick = { onSelect(index.takeIf { it != selected }) },
       ) {
         Box(
           Modifier.fillMaxWidth((group.value(metric) / max).toFloat().coerceIn(0.02F, 1F))
@@ -368,7 +366,6 @@ internal fun RankChart(
       }
     }
     if (!expanded && ranked.size > TOP) MoreLine(ranked.size - TOP, onMore)
-    SelectedBooks(selected?.let { shown.getOrNull(it) }, expanded, showHeader = false)
   }
 }
 
@@ -392,8 +389,9 @@ internal fun SourcesChart(
   sources: List<DiarioGroup>,
   expanded: Boolean,
   onMore: () -> Unit,
+  selected: Int?,
+  onSelect: (Int?) -> Unit,
 ) {
-  var selected by rememberSaveable { mutableStateOf<Int?>(null) }
   val shown = if (expanded) sources else sources.take(TOP)
   val max = shown.maxOfOrNull { it.count }?.coerceAtLeast(1) ?: 1
   val colors = sourceStatuses.map { statusColor(it) }
@@ -423,7 +421,7 @@ internal fun SourcesChart(
         label = group.label.orEmpty(),
         faded = selected != null && selected != index,
         detail = detail,
-        onClick = { selected = index.takeIf { it != selected } },
+        onClick = { onSelect(index.takeIf { it != selected }) },
       ) {
         Row(
           Modifier.fillMaxWidth(group.count.toFloat() / max)
@@ -443,7 +441,6 @@ internal fun SourcesChart(
     FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
       DiarioStatus.entries.forEachIndexed { at, status -> Legend(colors[at], statusLabel(status)) }
     }
-    SelectedBooks(selected?.let { shown.getOrNull(it) }, expanded, showHeader = false)
   }
 }
 
@@ -465,11 +462,13 @@ internal fun DonutChart(
   colors: List<Color>,
   labels: List<String>,
   expanded: Boolean,
+  selected: Int?,
+  onSelect: (Int?) -> Unit,
 ) {
-  var selected by rememberSaveable { mutableStateOf<Int?>(null) }
   val total = groups.sumOf { it.count }.coerceAtLeast(1)
   val currentGroups by rememberUpdatedState(groups)
   val currentSelected by rememberUpdatedState(selected)
+  val currentOnSelect by rememberUpdatedState(onSelect)
   fun percent(group: DiarioGroup) = (group.count * 100F / total).roundToInt()
   Column(Modifier.fillMaxWidth().animateContentSize()) {
     Box(
@@ -486,7 +485,7 @@ internal fun DonutChart(
               start += 360.0 * it.count / total
               angle < start
             }
-            selected = index.takeIf { it >= 0 && it != currentSelected }
+            currentOnSelect(index.takeIf { it >= 0 && it != currentSelected })
           }
         },
       contentAlignment = Alignment.Center,
@@ -544,7 +543,7 @@ internal fun DonutChart(
       val alpha = fade(selected != null && selected != index)
       Row(
         Modifier.fillMaxWidth()
-          .clickable(role = Role.Button) { selected = index.takeIf { it != selected } }
+          .clickable(role = Role.Button) { onSelect(index.takeIf { it != selected }) }
           .graphicsLayer { this.alpha = alpha }
           .padding(vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -565,7 +564,6 @@ internal fun DonutChart(
         )
       }
     }
-    SelectedBooks(selected?.let { groups.getOrNull(it) }, expanded, showHeader = false)
   }
 }
 
@@ -574,8 +572,9 @@ internal fun HeatChart(
   heat: List<DiarioHeatYear>,
   metric: DiarioMetric,
   expanded: Boolean,
+  selected: Int?,
+  onSelect: (Int?) -> Unit,
 ) {
-  var selected by rememberSaveable(metric) { mutableStateOf<Pair<Int, Int>?>(null) }
   val max = heat.maxOf { year -> year.months.maxOf { it.value(metric) } }.takeIf { it > 0 } ?: 1.0
   val colors = MaterialTheme.colorScheme
   val months = monthLabels()
@@ -609,7 +608,8 @@ internal fun HeatChart(
         year.months.forEachIndexed { month, group ->
           val value = group.value(metric)
           val share = (value / max).toFloat()
-          val on = selected == year.year to month
+          val key = heatKey(year.year, month)
+          val on = selected == key
           Box(
             Modifier.weight(1F)
               .aspectRatio(1F)
@@ -624,7 +624,7 @@ internal fun HeatChart(
                 else Modifier,
               )
               .clickable(role = Role.Button) {
-                selected = (year.year to month).takeIf { it != selected }
+                onSelect(key.takeIf { it != selected })
               },
             contentAlignment = Alignment.Center,
           ) {
@@ -649,21 +649,13 @@ internal fun HeatChart(
         )
       }
     }
-    val cell = selected?.let { (year, month) ->
-      heat.firstOrNull { it.year == year }?.let { it to month }
-    }
-    if (cell != null) {
-      val (year, month) = cell
-      val group = year.months[month]
-      Spacer(Modifier.height(10.dp))
-      Text(
-        text = monthYearText(Month.of(month + 1), year.year),
-        style = MaterialTheme.typography.titleSmall,
-      )
-      SelectedBooks(group, expanded)
-    }
   }
 }
+
+internal fun heatKey(
+  year: Int,
+  month: Int,
+): Int = year * 12 + month
 
 @Composable
 private fun heatText(
@@ -673,39 +665,7 @@ private fun heatText(
   if (metric == DiarioMetric.Hours && value < 10) numberText(value) else numberText(value, "0")
 
 @Composable
-private fun SelectedBooks(
-  group: DiarioGroup?,
-  expanded: Boolean,
-  showHeader: Boolean = true,
-) {
-  if (group == null || group.books.isEmpty()) return
-  Column(Modifier.fillMaxWidth().padding(top = 8.dp)) {
-    if (showHeader) {
-      Text(
-        text = groupText(group),
-        style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.colorScheme.primary,
-      )
-      Spacer(Modifier.height(4.dp))
-    }
-    val shown = if (expanded) group.books else group.books.take(LIST_CAP)
-    shown.forEach { DiarioBookRow(it) }
-    if (group.books.size > shown.size) {
-      Text(
-        text =
-          (group.books.size - shown.size).let {
-            pluralStringResource(R.plurals.diario_more, it, it)
-          },
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(vertical = 4.dp),
-      )
-    }
-  }
-}
-
-@Composable
-private fun DiarioBookRow(book: DiarioBook) {
+internal fun DiarioBookRow(book: DiarioBook) {
   Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
     Text(
       text = book.title,
@@ -714,7 +674,8 @@ private fun DiarioBookRow(book: DiarioBook) {
       overflow = TextOverflow.Ellipsis,
     )
     val rating = book.rating?.let { "★ " + numberText(it) }
-    val line = listOfNotNull(book.authors.joinToString(", ").ifEmpty { null }, rating)
+    val month = book.month?.let { month -> book.year?.let { monthYearText(month, it) } }
+    val line = listOfNotNull(book.authors.joinToString(", ").ifEmpty { null }, rating, month)
     if (line.isNotEmpty()) {
       Text(
         text = line.joinToString(" · "),

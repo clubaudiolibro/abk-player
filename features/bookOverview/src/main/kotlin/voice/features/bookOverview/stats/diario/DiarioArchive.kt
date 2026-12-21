@@ -1,6 +1,7 @@
 package voice.features.bookOverview.stats.diario
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -41,6 +42,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import java.time.Month
 import voice.core.strings.R as StringsR
 import voice.core.ui.R as UiR
 import voice.features.bookOverview.R
@@ -89,7 +91,28 @@ private fun DiarioChart.hasData(stats: DiarioStats): Boolean =
 internal class DiarioArchiveState(
   private val zoomedChart: MutableState<DiarioChart?>,
   private val chosenMetrics: MutableState<Map<DiarioChart, DiarioMetric>>,
+  private val pickedChart: MutableState<DiarioChart?>,
+  private val pickedKey: MutableState<Int?>,
 ) {
+  // one pick for all charts: its books show in the shared panel
+  val picked: DiarioChart?
+    get() = pickedChart.value
+
+  fun pickIn(chart: DiarioChart): Int? = if (pickedChart.value == chart) pickedKey.value else null
+
+  fun pick(
+    chart: DiarioChart,
+    key: Int?,
+  ) {
+    pickedChart.value = chart.takeIf { key != null }
+    pickedKey.value = key
+  }
+
+  fun clearPick() {
+    pickedChart.value = null
+    pickedKey.value = null
+  }
+
   var zoomed: DiarioChart?
     get() = zoomedChart.value
     set(value) {
@@ -103,6 +126,7 @@ internal class DiarioArchiveState(
     metric: DiarioMetric,
   ) {
     chosenMetrics.value += chart to metric
+    if (pickedChart.value == chart) clearPick()
   }
 }
 
@@ -110,7 +134,11 @@ internal class DiarioArchiveState(
 internal fun rememberDiarioArchiveState(): DiarioArchiveState {
   val zoomed = rememberSaveable { mutableStateOf<DiarioChart?>(null) }
   val metrics = rememberSaveable { mutableStateOf(mapOf<DiarioChart, DiarioMetric>()) }
-  return remember(zoomed, metrics) { DiarioArchiveState(zoomed, metrics) }
+  val pickedChart = rememberSaveable { mutableStateOf<DiarioChart?>(null) }
+  val pickedKey = rememberSaveable { mutableStateOf<Int?>(null) }
+  return remember(zoomed, metrics, pickedChart, pickedKey) {
+    DiarioArchiveState(zoomed, metrics, pickedChart, pickedKey)
+  }
 }
 
 // one list item per chart, so a chart is only drawn once it scrolls into view
@@ -125,19 +153,14 @@ internal fun LazyListScope.diarioArchive(
         text = stringResource(R.string.diario_connect),
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(top = 24.dp, bottom = 8.dp),
+        modifier = Modifier.padding(top = 16.dp, bottom = 8.dp),
       )
     }
     return
   }
   item(key = "diario_head") {
     Column(Modifier.fillMaxWidth()) {
-      Spacer(Modifier.height(24.dp))
-      Text(
-        text = stringResource(R.string.diario_archive),
-        style = MaterialTheme.typography.titleMedium,
-        modifier = Modifier.semantics { heading() },
-      )
+      Spacer(Modifier.height(8.dp))
       state.copiedAt
         ?.let { copiedText(it) }
         ?.let {
@@ -171,13 +194,7 @@ internal fun LazyListScope.diarioArchive(
         onMetric = { archive.setMetric(chart, it) },
         onZoom = { archive.zoomed = chart },
       ) {
-        ChartContent(
-          chart,
-          stats,
-          archive.metricOf(chart),
-          expanded = false,
-          onMore = { archive.zoomed = chart },
-        )
+        ChartContent(chart, stats, archive, expanded = false, onMore = { archive.zoomed = chart })
       }
       Spacer(Modifier.height(8.dp))
     }
@@ -196,8 +213,9 @@ internal fun DiarioZoom(
     metric = archive.metricOf(chart),
     onMetric = { archive.setMetric(chart, it) },
     onDismiss = { archive.zoomed = null },
+    panel = { DiarioPanelSheet(diarioPanel(stats, archive), onClose = archive::clearPick) },
   ) {
-    ChartContent(chart, stats, archive.metricOf(chart), expanded = true, onMore = {})
+    ChartContent(chart, stats, archive, expanded = true, onMore = {})
   }
 }
 
@@ -205,17 +223,21 @@ internal fun DiarioZoom(
 private fun ChartContent(
   chart: DiarioChart,
   stats: DiarioStats,
-  metric: DiarioMetric,
+  archive: DiarioArchiveState,
   expanded: Boolean,
   onMore: () -> Unit,
 ) {
+  val metric = archive.metricOf(chart)
+  val selected = archive.pickIn(chart)
+  val onSelect: (Int?) -> Unit = { archive.pick(chart, it) }
   when (chart) {
-    DiarioChart.Years -> YearsChart(stats.years, metric, expanded)
-    DiarioChart.Genres -> RankChart(stats.genres, metric, expanded, onMore)
-    DiarioChart.Authors -> RankChart(stats.authors, metric, expanded, onMore)
-    DiarioChart.Narrators -> RankChart(stats.narrators, metric, expanded, onMore)
-    DiarioChart.Ratings -> RatingsChart(stats.ratings, expanded)
-    DiarioChart.RatingYears -> RatingYearsChart(stats.ratingYears, expanded)
+    DiarioChart.Years -> YearsChart(stats.years, metric, expanded, selected, onSelect)
+    DiarioChart.Genres -> RankChart(stats.genres, metric, expanded, onMore, selected, onSelect)
+    DiarioChart.Authors -> RankChart(stats.authors, metric, expanded, onMore, selected, onSelect)
+    DiarioChart.Narrators ->
+      RankChart(stats.narrators, metric, expanded, onMore, selected, onSelect)
+    DiarioChart.Ratings -> RatingsChart(stats.ratings, expanded, selected, onSelect)
+    DiarioChart.RatingYears -> RatingYearsChart(stats.ratingYears, expanded, selected, onSelect)
     DiarioChart.Status ->
       DonutChart(
         groups = stats.status,
@@ -226,6 +248,8 @@ private fun ChartContent(
           },
         labels = stats.status.map { sliceLabel(it, R.string.diario_status_none) },
         expanded = expanded,
+        selected = selected,
+        onSelect = onSelect,
       )
     DiarioChart.Physical -> {
       val palette = physicalPalette()
@@ -239,11 +263,77 @@ private fun ChartContent(
           },
         labels = stats.physical.map { sliceLabel(it, R.string.diario_not_given) },
         expanded = expanded,
+        selected = selected,
+        onSelect = onSelect,
       )
     }
-    DiarioChart.Sources -> SourcesChart(stats.sources, expanded, onMore)
-    DiarioChart.Heat -> HeatChart(stats.heat, metric, expanded)
+    DiarioChart.Sources -> SourcesChart(stats.sources, expanded, onMore, selected, onSelect)
+    DiarioChart.Heat -> HeatChart(stats.heat, metric, expanded, selected, onSelect)
   }
+}
+
+@Immutable
+internal data class DiarioPanel(
+  val title: String,
+  val group: DiarioGroup,
+)
+
+// what the shared panel lists for the current pick, worked out from the same lists the charts draw
+@Composable
+internal fun diarioPanel(
+  stats: DiarioStats,
+  archive: DiarioArchiveState,
+): DiarioPanel? {
+  val chart = archive.picked ?: return null
+  val key = archive.pickIn(chart) ?: return null
+  val metric = archive.metricOf(chart)
+  val group: DiarioGroup?
+  val title: String?
+  when (chart) {
+    DiarioChart.Years,
+    DiarioChart.RatingYears -> {
+      val year = (if (chart == DiarioChart.Years) stats.years else stats.ratingYears).getOrNull(key)
+      group = year?.group
+      title = year?.let { stringResource(R.string.diario_panel_year, it.year) }
+    }
+    DiarioChart.Ratings -> {
+      val bin = stats.ratings.getOrNull(key)
+      group = bin?.group
+      title = bin?.let { stringResource(R.string.diario_panel_rating, numberText(it.rating)) }
+    }
+    DiarioChart.Genres,
+    DiarioChart.Authors,
+    DiarioChart.Narrators -> {
+      val groups =
+        when (chart) {
+          DiarioChart.Genres -> stats.genres
+          DiarioChart.Authors -> stats.authors
+          else -> stats.narrators
+        }
+      group = remember(groups, metric) { groups.ranked(metric) }.getOrNull(key)
+      title = group?.label
+    }
+    DiarioChart.Sources -> {
+      group = stats.sources.getOrNull(key)
+      title = group?.label
+    }
+    DiarioChart.Status -> {
+      group = stats.status.getOrNull(key)
+      title = group?.let { sliceLabel(it, R.string.diario_status_none) }
+    }
+    DiarioChart.Physical -> {
+      group = stats.physical.getOrNull(key)
+      title = group?.let { sliceLabel(it, R.string.diario_not_given) }
+    }
+    DiarioChart.Heat -> {
+      val year = key / 12
+      val month = key % 12
+      group = stats.heat.firstOrNull { it.year == year }?.months?.getOrNull(month)
+      title = group?.let { monthYearText(Month.of(month + 1), year) }
+    }
+  }
+  if (group == null || title == null || group.books.isEmpty()) return null
+  return DiarioPanel(title, group)
 }
 
 @Composable
@@ -328,6 +418,7 @@ private fun ZoomDialog(
   metric: DiarioMetric,
   onMetric: (DiarioMetric) -> Unit,
   onDismiss: () -> Unit,
+  panel: @Composable () -> Unit,
   content: @Composable () -> Unit,
 ) {
   Dialog(
@@ -335,28 +426,31 @@ private fun ZoomDialog(
     properties = DialogProperties(usePlatformDefaultWidth = false),
   ) {
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
-      Column(Modifier.fillMaxSize().padding(horizontal = 20.dp)) {
-        Row(Modifier.heightIn(min = 56.dp), verticalAlignment = Alignment.CenterVertically) {
-          Text(
-            text = stringResource(chart.title),
-            style = MaterialTheme.typography.titleLarge,
-            modifier = Modifier.weight(1F).semantics { heading() },
-          )
-          IconButton(onClick = onDismiss) {
-            Icon(
-              painterResource(UiR.drawable.ic_close),
-              contentDescription = stringResource(StringsR.string.common_action_close),
+      Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
+        Column(Modifier.fillMaxSize().padding(horizontal = 20.dp)) {
+          Row(Modifier.heightIn(min = 56.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+              text = stringResource(chart.title),
+              style = MaterialTheme.typography.titleLarge,
+              modifier = Modifier.weight(1F).semantics { heading() },
             )
+            IconButton(onClick = onDismiss) {
+              Icon(
+                painterResource(UiR.drawable.ic_close),
+                contentDescription = stringResource(StringsR.string.common_action_close),
+              )
+            }
+          }
+          if (chart.metrics.isNotEmpty()) {
+            MetricTabs(chart.metrics, metric, onMetric)
+            Spacer(Modifier.height(12.dp))
+          }
+          Column(Modifier.weight(1F).verticalScroll(rememberScrollState())) {
+            content()
+            Spacer(Modifier.height(24.dp))
           }
         }
-        if (chart.metrics.isNotEmpty()) {
-          MetricTabs(chart.metrics, metric, onMetric)
-          Spacer(Modifier.height(12.dp))
-        }
-        Column(Modifier.weight(1F).verticalScroll(rememberScrollState())) {
-          content()
-          Spacer(Modifier.height(24.dp))
-        }
+        panel()
       }
     }
   }
