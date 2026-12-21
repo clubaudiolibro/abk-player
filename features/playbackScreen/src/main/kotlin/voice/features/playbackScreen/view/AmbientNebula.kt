@@ -40,6 +40,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -262,6 +263,7 @@ private fun Orbit(
   glow: List<Color>,
   modifier: Modifier = Modifier,
 ) {
+  val brushes = remember(accent, glow) { NebulaBrushes(accent, glow) }
   BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
     val ring = min(maxWidth.value, maxHeight.value) * 0.42F
     val disc = (ring * 0.76F * 2).dp
@@ -270,21 +272,15 @@ private fun Orbit(
         val t = clock()
         val center = this.center
         val ringPx = ring.dp.toPx()
-        drawNebula(t, center, ringPx, glow, accent)
+        drawNebula(t, center, ringPx, brushes)
         // the disc's shadow
-        drawCircle(
-          brush =
-            Brush.radialGradient(
-              0.7F to Color.Black.copy(alpha = 0.8F),
-              1F to Color.Transparent,
-              center = center + Offset(0F, 12.dp.toPx()),
-              radius = ringPx * 0.76F + 30.dp.toPx(),
-            ),
-          radius = ringPx * 0.76F + 30.dp.toPx(),
+        drawGlow(
+          brush = brushes.discShadow,
           center = center + Offset(0F, 12.dp.toPx()),
+          radius = ringPx * 0.76F + 30.dp.toPx(),
         )
         drawBookRing(viewState.bookProgress, center, ringPx * 1.14F)
-        drawChapterRing(viewState, t, center, ringPx, accent)
+        drawChapterRing(viewState, t, center, ringPx, accent, brushes.trailHead)
       },
     )
     AsyncImage(
@@ -303,40 +299,52 @@ private fun Orbit(
   }
 }
 
+// built once and moved around per frame, as every new gradient allocates a shader
+private class NebulaBrushes(
+  accent: Color,
+  glow: List<Color>,
+) {
+  val firstCloud = glowBrush(0F to glow[0].copy(alpha = 0.75F))
+  val secondCloud = glowBrush(0F to glow[1].copy(alpha = 0.22F))
+  val accentCloud = glowBrush(0F to accent.copy(alpha = 0.1F))
+  val discShadow = glowBrush(0.7F to Color.Black.copy(alpha = 0.8F))
+  val trailHead = glowBrush(0F to accent.copy(alpha = 0.55F))
+}
+
+private fun glowBrush(from: Pair<Float, Color>): Brush =
+  Brush.radialGradient(from, 1F to Color.Transparent, center = Offset.Zero, radius = 1F)
+
+private fun DrawScope.drawGlow(
+  brush: Brush,
+  center: Offset,
+  radius: Float,
+) {
+  withTransform({
+    translate(left = center.x, top = center.y)
+    scale(scaleX = radius, scaleY = radius, pivot = Offset.Zero)
+  }) {
+    drawCircle(brush = brush, radius = 1F, center = Offset.Zero)
+  }
+}
+
 private fun DrawScope.drawNebula(
   t: Float,
   center: Offset,
   ring: Float,
-  glow: List<Color>,
-  accent: Color,
+  brushes: NebulaBrushes,
 ) {
-  fun cloud(
-    at: Offset,
-    radius: Float,
-    color: Color,
-    alpha: Float,
-  ) {
-    drawCircle(
-      brush =
-        Brush.radialGradient(listOf(color.copy(alpha = alpha), Color.Transparent), at, radius),
-      radius = radius,
-      center = at,
-    )
-  }
   val drift = ring * 0.25F
-  cloud(
-    center + Offset(drift * cos(t * 0.21F), -drift * 0.7F + drift * 0.5F * sin(t * 0.17F)),
-    ring * 1.9F,
-    glow[0],
-    0.75F,
+  drawGlow(
+    brush = brushes.firstCloud,
+    center = center + Offset(drift * cos(t * 0.21F), -drift * 0.7F + drift * 0.5F * sin(t * 0.17F)),
+    radius = ring * 1.9F,
   )
-  cloud(
-    center + Offset(-drift * 1.4F + drift * 0.8F * sin(t * 0.13F), drift * 2.2F),
-    ring * 1.4F,
-    glow[1],
-    0.22F,
+  drawGlow(
+    brush = brushes.secondCloud,
+    center = center + Offset(-drift * 1.4F + drift * 0.8F * sin(t * 0.13F), drift * 2.2F),
+    radius = ring * 1.4F,
   )
-  cloud(center, ring * 1.25F, accent, 0.1F)
+  drawGlow(brush = brushes.accentCloud, center = center, radius = ring * 1.25F)
 }
 
 private fun DrawScope.drawBookRing(
@@ -357,6 +365,7 @@ private fun DrawScope.drawChapterRing(
   center: Offset,
   radius: Float,
   accent: Color,
+  headGlow: Brush,
 ) {
   val count = viewState.chapterCount.coerceAtLeast(1)
   val current = (viewState.chapterNumber - 1).coerceIn(0, count - 1)
@@ -404,16 +413,7 @@ private fun DrawScope.drawChapterRing(
   val head = angle(start + sweep)
   val at = center + Offset(cos(head), sin(head)) * radius
   val pulse = 0.5F + 0.5F * sin(t * 2.2F)
-  drawCircle(
-    brush =
-      Brush.radialGradient(
-        listOf(accent.copy(alpha = 0.55F), Color.Transparent),
-        at,
-        (14 + 8 * pulse).dp.toPx(),
-      ),
-    radius = (14 + 8 * pulse).dp.toPx(),
-    center = at,
-  )
+  drawGlow(brush = headGlow, center = at, radius = (14 + 8 * pulse).dp.toPx())
   drawCircle(Color.White, (3 + 0.8F * pulse).dp.toPx(), at)
 }
 

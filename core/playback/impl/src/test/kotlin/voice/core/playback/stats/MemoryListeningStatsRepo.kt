@@ -29,6 +29,8 @@ class MemoryListeningStatsRepo : ListeningStatsRepo {
 
   override fun sessions(): Flow<List<ListeningSession>> = error("Not used")
 
+  override fun finishedSessions(afterMillis: Long): Flow<List<ListeningSession>> = error("Not used")
+
   override fun listened(
     from: LocalDate,
     to: LocalDate,

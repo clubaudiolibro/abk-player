@@ -22,6 +22,9 @@ public interface ListeningStatsRepo {
 
   public fun sessions(): Flow<List<ListeningSession>>
 
+  /** Only the sessions that reached the end of their book after [afterMillis]. */
+  public fun finishedSessions(afterMillis: Long): Flow<List<ListeningSession>>
+
   // on the local days from [from] until [to], or null while Voice never counted any listening
   public fun listened(
     from: LocalDate,

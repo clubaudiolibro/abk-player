@@ -55,21 +55,22 @@ class StatsBackup(
     }
   }
 
-  internal suspend fun encode(): ByteArray {
-    archive.keepBooks()
-    val sessions = statsRepo.sessions().first()
-    val bookIds = sessions.mapTo(mutableSetOf()) { it.bookId }
-    val file =
-      StatsBackupFile(
-        sessions = sessions.map { it.toEntry() },
-        tallies = archive.tallies().map { it.toEntry() },
-        books = archive.books().first().filter { it.bookId in bookIds }.map { it.toEntry() },
-        notes = notesStore.data.first().ifBlank { null },
-        quotes = quotesStore.data.first().ifEmpty { null },
-        library = folderSync.backup(),
-      )
-    return json.encodeToString(file).toByteArray()
-  }
+  internal suspend fun encode(): ByteArray =
+    withContext(dispatcherProvider.default) {
+      archive.keepBooks()
+      val sessions = statsRepo.sessions().first()
+      val bookIds = sessions.mapTo(mutableSetOf()) { it.bookId }
+      val file =
+        StatsBackupFile(
+          sessions = sessions.map { it.toEntry() },
+          tallies = archive.tallies().map { it.toEntry() },
+          books = archive.books().first().filter { it.bookId in bookIds }.map { it.toEntry() },
+          notes = notesStore.data.first().ifBlank { null },
+          quotes = quotesStore.data.first().ifEmpty { null },
+          library = folderSync.backup(),
+        )
+      json.encodeToString(file).toByteArray()
+    }
 
   // null when the file is no stats backup
   internal suspend fun import(uri: Uri): Int? {
@@ -91,6 +92,10 @@ class StatsBackup(
           null
         }
       } ?: return null
+    return withContext(dispatcherProvider.default) { merge(file) }
+  }
+
+  private suspend fun merge(file: StatsBackupFile): Int? {
     val _ = file.library?.let { folderSync.restore(it) }
     file.notes?.let { imported ->
       notesStore.updateData { current -> mergeNotes(current, imported) }
