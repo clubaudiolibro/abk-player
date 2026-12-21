@@ -525,7 +525,7 @@ internal fun DonutChart(
       if (shown != null) {
         Column(Modifier.width(96.dp), horizontalAlignment = Alignment.CenterHorizontally) {
           Text(
-            text = labels[selected!!],
+            text = labels[selected],
             style = MaterialTheme.typography.labelMedium,
             textAlign = TextAlign.Center,
             maxLines = 2,
