@@ -175,6 +175,7 @@ internal fun ListeningStatsScreen(
   onBarClick: (Int?) -> Unit,
   onJournalClick: () -> Unit = {},
 ) {
+  val archive = rememberDiarioArchiveState()
   Box(Modifier.fillMaxSize()) {
     // the same colors as the other screens, held still: here the numbers matter, not motion
     AuroraBackground(clock = { 0F }, showStars = false, modifier = Modifier.fillMaxSize())
@@ -195,7 +196,6 @@ internal fun ListeningStatsScreen(
         )
       },
     ) { padding ->
-      val archive = rememberDiarioArchiveState()
       CenteredContent(Modifier.padding(padding)) { horizontalPadding ->
         LazyColumn(
           modifier = Modifier.fillMaxSize(),
