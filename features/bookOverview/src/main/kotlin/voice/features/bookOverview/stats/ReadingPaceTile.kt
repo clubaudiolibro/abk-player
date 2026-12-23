@@ -358,7 +358,13 @@ private fun PaceChart(
             Offset(axis.fraction(at.atMillis) * size.width, size.height * (1F - at.progress))
           // dots on each day help count the days, until they crowd
           val dots = !axis.hours && size.width / axis.days.size >= 6.dp.toPx()
-          clipRect(right = size.width * reveal.value + 8.dp.toPx()) {
+          val overhang = 8.dp.toPx()
+          clipRect(
+            left = -overhang,
+            top = -overhang,
+            right = size.width * reveal.value + overhang,
+            bottom = size.height + overhang,
+          ) {
             val lines =
               pace.books.map { line ->
                 Path().apply {
@@ -457,17 +463,15 @@ private fun PaceChart(
       Spacer(Modifier.width(yWidth))
       if (axis.hours) {
         AxisLabels(
-          texts = axis.hourLabels.map { timeText(it.toLocalTime()) },
-          fractions = List(4) { it / 3F },
+          count = axis.hourLabels.size,
+          text = { timeText(axis.hourLabels[it].toLocalTime()) },
           color = quiet,
           modifier = Modifier.weight(1F),
         )
       } else {
-        val gaps = axis.days.lastIndex.coerceAtLeast(1)
-        val shown = labelledDays(axis.days.size)
         AxisLabels(
-          texts = shown.map { shortDayText(axis.days[it]) },
-          fractions = shown.map { it.toFloat() / gaps },
+          count = axis.days.size,
+          text = { shortDayText(axis.days[it]) },
           color = quiet,
           modifier = Modifier.weight(1F),
         )
@@ -513,16 +517,18 @@ private fun PaceTooltip(
 
 @Composable
 private fun AxisLabels(
-  texts: List<String>,
-  fractions: List<Float>,
+  count: Int,
+  text: @Composable (Int) -> String,
   color: Color,
   modifier: Modifier = Modifier,
 ) {
+  val candidates = remember(count) { labelCandidates(count) }
+  val indices = remember(candidates) { candidates.flatten().distinct() }
   Layout(
     content = {
-      texts.forEach {
+      indices.forEach {
         Text(
-          text = it,
+          text = text(it),
           style = MaterialTheme.typography.labelSmall,
           color = color,
           maxLines = 1,
@@ -533,15 +539,11 @@ private fun AxisLabels(
     modifier = modifier.padding(top = 6.dp),
   ) { measurables, constraints ->
     val width = constraints.maxWidth
-    val labels = measurables.map { it.measure(Constraints()) }
-    layout(width, labels.maxOfOrNull { it.height } ?: 0) {
-      labels.forEachIndexed { index, label ->
-        val left =
-          (fractions[index] * width - label.width / 2F)
-            .coerceIn(0F, (width - label.width).toFloat().coerceAtLeast(0F))
-            .roundToInt()
-        label.place(left, 0)
-      }
+    val labels = indices.zip(measurables.map { it.measure(Constraints()) }).toMap()
+    val starts =
+      labelStarts(candidates, count, width, gap = 8.dp.roundToPx()) { labels.getValue(it).width }
+    layout(width, labels.values.maxOfOrNull { it.height } ?: 0) {
+      starts.forEach { (index, start) -> labels.getValue(index).place(start, 0) }
     }
   }
 }

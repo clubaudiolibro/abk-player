@@ -158,6 +158,31 @@ class ReadingPaceTest {
   }
 
   @Test
+  fun `5 days, 4 labels would touch, the first, the middle and the last day have one`() {
+    assertEquals(expected = mapOf(0 to 0, 2 to 255, 4 to 509), actual = starts(count = 5))
+  }
+
+  @Test
+  fun `4 days, all labels fit, every day has one`() {
+    assertEquals(expected = setOf(0, 1, 2, 3), actual = starts(count = 4).keys)
+  }
+
+  @Test
+  fun `5 days on a narrow axis, only the first and the last day have a label`() {
+    assertEquals(expected = setOf(0, 4), actual = starts(count = 5, width = 300).keys)
+  }
+
+  @Test
+  fun `1 day, one label at the start`() {
+    assertEquals(expected = mapOf(0 to 0), actual = starts(count = 1))
+  }
+
+  private fun starts(
+    count: Int,
+    width: Int = 626,
+  ): Map<Int, Int> = labelStarts(labelCandidates(count), count, width, gap = 26) { 117 }
+
+  @Test
   fun `5 days, touch the middle, the third day`() {
     val days = List(5) { today.plusDays(it.toLong()) }
     val axis = PaceAxis(0, 1, hours = false, days = days)

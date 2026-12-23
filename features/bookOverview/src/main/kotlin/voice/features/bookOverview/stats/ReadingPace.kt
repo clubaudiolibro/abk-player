@@ -207,3 +207,30 @@ internal fun labelledDays(
   } else {
     List(labels) { (it * (days - 1).toFloat() / (labels - 1)).roundToInt() }.distinct()
   }
+
+internal fun labelCandidates(count: Int): List<List<Int>> =
+  listOf(4, 3, 2).map { labelledDays(count, labels = it) }.distinct()
+
+/** The start of each label, by index, for the first of [candidates] whose labels don't touch. */
+internal fun labelStarts(
+  candidates: List<List<Int>>,
+  count: Int,
+  width: Int,
+  gap: Int,
+  labelWidth: (Int) -> Int,
+): Map<Int, Int> {
+  val steps = (count - 1).coerceAtLeast(1)
+  val placed = candidates.map { indices ->
+    indices.associateWith { index ->
+      val label = labelWidth(index)
+      (width * index.toFloat() / steps - label / 2F)
+        .roundToInt()
+        .coerceIn(0, (width - label).coerceAtLeast(0))
+    }
+  }
+  return placed.firstOrNull { starts ->
+    starts.entries.zipWithNext().all { (left, right) ->
+      left.value + labelWidth(left.key) + gap <= right.value
+    }
+  } ?: placed.last()
+}
