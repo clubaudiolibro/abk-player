@@ -220,15 +220,14 @@ internal fun labelStarts(
   labelWidth: (Int) -> Int,
 ): Map<Int, Int> {
   val steps = (count - 1).coerceAtLeast(1)
-  val placed =
-    candidates.map { indices ->
-      indices.associateWith { index ->
-        val label = labelWidth(index)
-        (width * index.toFloat() / steps - label / 2F)
-          .roundToInt()
-          .coerceIn(0, (width - label).coerceAtLeast(0))
-      }
+  val placed = candidates.map { indices ->
+    indices.associateWith { index ->
+      val label = labelWidth(index)
+      (width * index.toFloat() / steps - label / 2F)
+        .roundToInt()
+        .coerceIn(0, (width - label).coerceAtLeast(0))
     }
+  }
   return placed.firstOrNull { starts ->
     starts.entries.zipWithNext().all { (left, right) ->
       left.value + labelWidth(left.key) + gap <= right.value
