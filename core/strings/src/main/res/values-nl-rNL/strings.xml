@@ -640,7 +640,6 @@
     <string name="widget.no_book.action">Bibliotheek openen</string>
     <string name="widget.no_book.message">Kies waar je naar wilt luisteren</string>
     <string name="widget.no_book.title">Kies een boek</string>
-    <string name="widget.notes.description">Open je notities met één tik</string>
     <string name="widget.now_playing.description">Afspelen, pauzeren en zien hoe ver je bent</string>
     <string name="widget.now_playing.label">Speelt nu</string>
     <string name="widget.shelf.description">Duik terug in de boeken waar je naar luistert</string>

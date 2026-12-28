@@ -1,6 +1,5 @@
 package voice.features.widget
 
-import android.content.Intent
 import androidx.glance.action.Action
 import androidx.glance.appwidget.action.actionSendBroadcast
 import androidx.glance.appwidget.action.actionStartActivity
@@ -31,5 +30,5 @@ class WidgetActions(
   internal fun openLibrary(): Action =
     actionStartActivity(mainActivityIntentProvider.libraryIntent())
 
-  internal fun notesIntent(): Intent = mainActivityIntentProvider.notesIntent()
+  internal fun openNotes(): Action = actionStartActivity(mainActivityIntentProvider.notesIntent())
 }

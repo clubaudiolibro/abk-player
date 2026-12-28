@@ -9,6 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.coerceIn
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
@@ -41,6 +42,7 @@ import androidx.glance.layout.width
 import androidx.glance.semantics.contentDescription
 import androidx.glance.semantics.semantics
 import androidx.glance.unit.ColorProvider
+import kotlin.math.floor
 import kotlinx.coroutines.flow.first
 import voice.core.strings.R as StringsR
 import voice.core.ui.R as UiR
@@ -71,7 +73,7 @@ class NowPlayingWidget : GlanceAppWidget() {
     val initial = states.first()
     provideContent {
       val state by states.collectAsState(initial)
-      ProvideNovaSize {
+      ProvideLauncherSize {
         NowPlayingContent(state, graph.widgetImages, graph.widgetActions)
       }
     }
@@ -192,7 +194,6 @@ private fun StripLayout(
   images: WidgetImages,
   actions: WidgetActions,
 ) {
-  val size = LocalSize.current
   Row(
     modifier =
       GlanceModifier.fillMaxSize()
@@ -214,11 +215,11 @@ private fun StripLayout(
     Spacer(GlanceModifier.width(STRIP_COVER_GAP))
     Column(modifier = GlanceModifier.defaultWeight()) {
       if (sizes.title) {
-        TitleText(text = book.title, fontSize = 15.sp)
-        Subtitle(book, compact = false)
+        TitleText(text = book.title, fontSize = if (sizes.dense) 14.sp else 15.sp)
+        Subtitle(book, compact = false, fontSize = if (sizes.dense) 12.sp else 13.sp)
       }
-      if (size.height >= 72.dp && sizes.middleWidth >= 40.dp) {
-        if (sizes.title) {
+      if (sizes.progress) {
+        if (sizes.title && !sizes.dense) {
           Spacer(GlanceModifier.height(4.dp))
         }
         ProgressWave(
@@ -233,11 +234,15 @@ private fun StripLayout(
     Controls(
       book,
       buttonSize = sizes.button,
-      skips = sizes.skips,
+      skips = if (sizes.rewind) 1 else 0,
       images = images,
       actions = actions,
       gap = STRIP_CONTROLS_GAP,
     )
+    if (sizes.notes) {
+      Spacer(GlanceModifier.width(STRIP_CONTROLS_GAP))
+      NotesButton(size = sizes.button * SKIP_BUTTON_SCALE, images = images, actions = actions)
+    }
     Spacer(GlanceModifier.width(STRIP_END_GAP))
   }
 }
@@ -246,8 +251,11 @@ internal data class StripSizes(
   val cover: Dp,
   val button: Dp,
   val title: Boolean,
-  val skips: Int,
+  val rewind: Boolean,
+  val notes: Boolean,
   val middleWidth: Dp,
+  val progress: Boolean,
+  val dense: Boolean,
 )
 
 /** Null if even the cover and the play button don't fit next to each other. */
@@ -255,8 +263,10 @@ internal fun stripSizes(
   size: DpSize,
   fontScale: Float = 1F,
 ): StripSizes? {
-  val cover = (size.height - STRIP_PADDING * 2).coerceIn(36.dp, 72.dp)
-  val button = (size.height - 24.dp).coerceIn(36.dp, 52.dp)
+  // whole dps, as launchers round every element up and the progress would get cut off
+  val innerHeight = floor((size.height - STRIP_PADDING * 2).value).dp
+  val cover = innerHeight.coerceIn(36.dp, 72.dp)
+  val button = innerHeight.coerceIn(36.dp, 52.dp)
   val middle =
     size.width -
       STRIP_PADDING * 2 -
@@ -270,13 +280,21 @@ internal fun stripSizes(
   // the cover stays before the title: sighted listeners recognize their book faster by it, and it
   // needs less room
   val title = middle >= minTitle
-  val skips = if (title) skipButtons(room = middle - minTitle, button, STRIP_CONTROLS_GAP) else 0
+  val extraButtons =
+    if (title) skipButtons(room = middle - minTitle, button, STRIP_CONTROLS_GAP) else 0
+  val middleWidth = middle - skipButtonWidth(button, STRIP_CONTROLS_GAP) * extraButtons
+  val dense = size.height < STRIP_ROOMY_HEIGHT
+  val denseHeight =
+    STRIP_PADDING * 2 + PROGRESS_HEIGHT + if (title) STRIP_DENSE_TEXT_HEIGHT * fontScale else 0.dp
   return StripSizes(
     cover = cover,
     button = button,
     title = title,
-    skips = skips,
-    middleWidth = middle - skipButtonWidth(button, STRIP_CONTROLS_GAP) * skips,
+    rewind = extraButtons >= 1,
+    notes = extraButtons == 2,
+    middleWidth = middleWidth,
+    progress = middleWidth >= 40.dp && (!dense || size.height >= denseHeight),
+    dense = dense,
   )
 }
 
@@ -305,6 +323,9 @@ private val STRIP_CONTROLS_START_GAP = 8.dp
 private val STRIP_CONTROLS_GAP = 4.dp
 private val STRIP_END_GAP = 4.dp
 private val STRIP_MIN_TITLE_WIDTH = 80.dp
+private val STRIP_ROOMY_HEIGHT = 72.dp
+private val STRIP_DENSE_TEXT_HEIGHT = 35.dp
+private val STRIP_MESSAGE_NOTES_WIDTH = 340.dp
 private const val SKIP_BUTTON_SCALE = 0.8F
 
 @Composable
@@ -554,6 +575,7 @@ private fun Subtitle(
   book: NowPlayingBook,
   compact: Boolean,
   maxLines: Int = 1,
+  fontSize: TextUnit = 13.sp,
 ) {
   val context = LocalContext.current
   val sleepTimerEnd = book.sleepTimerEnd
@@ -572,11 +594,12 @@ private fun Subtitle(
             SleepTimerEnd.EndOfChapter ->
               context.getString(StringsR.string.sleep_timer_end_of_chapter)
           },
+        fontSize = fontSize,
       )
     compact || book.chapterName == null ->
       TimeLeftText(
         timeLeft = book.timeLeft,
-        fontSize = 13.sp,
+        fontSize = fontSize,
         color = GlanceTheme.colors.onSurfaceVariant,
       )
     else ->
@@ -584,6 +607,7 @@ private fun Subtitle(
         text =
           context.getString(StringsR.string.widget_chapter, book.chapterNumber, book.chapterName),
         maxLines = maxLines,
+        fontSize = fontSize,
       )
   }
 }
@@ -677,6 +701,7 @@ private fun Finished(
             onClick = actions.startOver(),
             icon = UiR.drawable.ic_replay,
           )
+          MessageNotesButton(images, actions)
           Spacer(GlanceModifier.width(4.dp))
         }
       }
@@ -723,6 +748,21 @@ private fun Finished(
         }
       }
   }
+}
+
+@Composable
+private fun MessageNotesButton(
+  images: WidgetImages,
+  actions: WidgetActions,
+) {
+  val size = LocalSize.current
+  if (size.width < STRIP_MESSAGE_NOTES_WIDTH) return
+  Spacer(GlanceModifier.width(STRIP_CONTROLS_GAP))
+  NotesButton(
+    size = (size.height - STRIP_PADDING * 2).coerceIn(36.dp, 52.dp) * SKIP_BUTTON_SCALE,
+    images = images,
+    actions = actions,
+  )
 }
 
 @Composable
@@ -823,6 +863,7 @@ private fun NowPlayingEmpty(
         if (layout == NowPlayingLayout.Strip) {
           Spacer(GlanceModifier.width(8.dp))
           PillButton(text = action, onClick = actions.openLibrary())
+          MessageNotesButton(images, actions)
           Spacer(GlanceModifier.width(4.dp))
         }
       }

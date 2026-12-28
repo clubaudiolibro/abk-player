@@ -640,7 +640,6 @@
     <string name="widget.no_book.action">باز کردن کتابخانه</string>
     <string name="widget.no_book.message">انتخاب کنید به چه گوش بدهید</string>
     <string name="widget.no_book.title">یک کتاب انتخاب کنید</string>
-    <string name="widget.notes.description">یادداشت‌هایتان را با یک لمس باز کنید</string>
     <string name="widget.now_playing.description">پخش، توقف و دیدن میزان پیشرفت</string>
     <string name="widget.now_playing.label">در حال پخش</string>
     <string name="widget.shelf.description">به کتاب‌هایی که گوش می‌دهید برگردید</string>

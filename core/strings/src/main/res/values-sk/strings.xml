@@ -702,7 +702,6 @@
     <string name="widget.no_book.action">Do knižnice</string>
     <string name="widget.no_book.message">Vyberte, čo chcete počúvať</string>
     <string name="widget.no_book.title">Vyberte knihu</string>
-    <string name="widget.notes.description">Otvorte svoje poznámky jedným ťuknutím</string>
     <string name="widget.now_playing.description">Prehrávajte, pozastavujte a sledujte svoj postup</string>
     <string name="widget.now_playing.label">Práve hrá</string>
     <string name="widget.shelf.description">Vráťte sa ku knihám, ktoré počúvate</string>

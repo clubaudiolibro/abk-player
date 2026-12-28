@@ -1134,8 +1134,6 @@
     <string name="widget.no_book.message">Choose what to listen to</string>
     <!-- Title on the home screen widget when there are books but none was picked yet. -->
     <string name="widget.no_book.title">Pick a book</string>
-    <!-- Description of the My notes widget in the system widget picker. Tapping the widget opens the notepad. -->
-    <string name="widget.notes.description">Open your notes with one tap</string>
     <!-- Description of the Now playing widget in the system widget picker. -->
     <string name="widget.now_playing.description">Play, pause and see how far along you are</string>
     <!-- Name of the Now playing widget in the system widget picker. -->

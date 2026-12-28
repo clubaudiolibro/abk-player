@@ -85,6 +85,27 @@ internal fun SkipButton(
 }
 
 @Composable
+internal fun NotesButton(
+  size: Dp,
+  images: WidgetImages,
+  actions: WidgetActions,
+  modifier: GlanceModifier = GlanceModifier,
+) {
+  ShapeButton(
+    shape = WidgetShape.Circle,
+    size = size,
+    icon = R.drawable.widget_notes_icon,
+    contentDescription = LocalContext.current.getString(StringsR.string.notes_title),
+    images = images,
+    onClick = actions.openNotes(),
+    modifier = modifier,
+    container = NotesGreen,
+    content = White,
+    iconFraction = 0.55F,
+  )
+}
+
+@Composable
 internal fun ShapeButton(
   shape: WidgetShape,
   size: Dp,
@@ -297,11 +318,12 @@ internal fun IconSubtitle(
   @DrawableRes icon: Int,
   text: String,
   modifier: GlanceModifier = GlanceModifier,
+  fontSize: TextUnit = 13.sp,
   color: ColorProvider = GlanceTheme.colors.onSurfaceVariant,
 ) {
   Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
     WidgetIcon(icon = icon, size = 14.dp, color = color)
     Spacer(GlanceModifier.width(4.dp))
-    SubtitleText(text = text, color = color)
+    SubtitleText(text = text, fontSize = fontSize, color = color)
   }
 }

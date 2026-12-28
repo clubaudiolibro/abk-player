@@ -640,7 +640,6 @@
     <string name="widget.no_book.action">लाइब्रेरी खोलें</string>
     <string name="widget.no_book.message">चुनें कि क्या सुनना है</string>
     <string name="widget.no_book.title">कोई पुस्तक चुनें</string>
-    <string name="widget.notes.description">एक टैप में अपने नोट्स खोलें</string>
     <string name="widget.now_playing.description">चलाएँ, रोकें और अपनी प्रगति देखें</string>
     <string name="widget.now_playing.label">अभी चल रहा है</string>
     <string name="widget.shelf.description">अपनी जारी पुस्तकों पर तुरंत लौटें</string>

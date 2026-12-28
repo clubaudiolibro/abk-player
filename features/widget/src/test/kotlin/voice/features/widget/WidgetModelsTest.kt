@@ -206,28 +206,46 @@ class WidgetModelsTest {
   }
 
   @Test
-  fun `as the strip gets narrower, it keeps play, then the cover, then the title, then rewind, then fast forward`() {
+  fun `as the strip gets narrower, it keeps play, then the cover, then the title, then rewind, then notes`() {
     // a 4x1 widget on a Pixel 9 with 4 columns
     val wide = stripSizes(DpSize(374.dp, 96.dp))!!
     assertTrue(wide.title)
-    assertEquals(2, wide.skips)
+    assertTrue(wide.rewind)
+    assertTrue(wide.notes)
 
     // and with 5 columns
     val narrow = stripSizes(DpSize(296.dp, 96.dp))!!
     assertTrue(narrow.title)
-    assertEquals(1, narrow.skips)
+    assertTrue(narrow.rewind)
+    assertFalse(narrow.notes)
     assertTrue(narrow.middleWidth >= 80.dp)
 
     // a 3x1 widget with 5 columns
     val narrower = stripSizes(DpSize(220.dp, 96.dp))!!
     assertFalse(narrower.title)
-    assertEquals(0, narrower.skips)
+    assertFalse(narrower.rewind)
+    assertFalse(narrower.notes)
 
     assertNull(stripSizes(DpSize(150.dp, 96.dp)))
   }
 
   @Test
   fun `a larger font keeps more room for the title`() {
-    assertEquals(1, stripSizes(DpSize(374.dp, 96.dp), fontScale = 2F)!!.skips)
+    val sizes = stripSizes(DpSize(374.dp, 96.dp), fontScale = 2F)!!
+    assertTrue(sizes.rewind)
+    assertFalse(sizes.notes)
+  }
+
+  @Test
+  fun `a low strip keeps the progress only while it fits below the text`() {
+    val low = stripSizes(DpSize(374.dp, 65.dp))!!
+    assertTrue(low.dense)
+    assertTrue(low.progress)
+    assertEquals(49.dp, low.cover)
+    assertEquals(49.dp, low.button)
+
+    assertFalse(stripSizes(DpSize(374.dp, 56.dp))!!.progress)
+    assertFalse(stripSizes(DpSize(374.dp, 65.dp), fontScale = 1.5F)!!.progress)
+    assertFalse(stripSizes(DpSize(374.dp, 72.dp))!!.dense)
   }
 }

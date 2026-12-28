@@ -671,7 +671,6 @@
     <string name="widget.no_book.action">Obre la biblioteca</string>
     <string name="widget.no_book.message">Trieu què voleu escoltar</string>
     <string name="widget.no_book.title">Trieu un llibre</string>
-    <string name="widget.notes.description">Obriu les vostres notes amb un toc</string>
     <string name="widget.now_playing.description">Reproduïu, poseu en pausa i vegeu per on aneu</string>
     <string name="widget.now_playing.label">Ara sona</string>
     <string name="widget.shelf.description">Torneu als llibres que esteu escoltant</string>

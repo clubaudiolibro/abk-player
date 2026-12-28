@@ -58,7 +58,7 @@ class ShelfWidget : GlanceAppWidget() {
     val initial = states.first()
     provideContent {
       val state by states.collectAsState(initial)
-      ProvideNovaSize {
+      ProvideLauncherSize {
         ShelfContent(state, graph.widgetImages, graph.widgetActions)
       }
     }

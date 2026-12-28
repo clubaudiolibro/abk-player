@@ -73,3 +73,4 @@ internal fun GlanceModifier.pillBackground(color: ColorProvider): GlanceModifier
 }
 
 internal val White = ColorProvider(Color.White)
+internal val NotesGreen = ColorProvider(Color(0xFF009786))

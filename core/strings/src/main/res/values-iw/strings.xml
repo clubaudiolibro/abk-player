@@ -671,7 +671,6 @@
     <string name="widget.no_book.action">פתיחת הספרייה</string>
     <string name="widget.no_book.message">בחרו מה לשמוע</string>
     <string name="widget.no_book.title">בחרו ספר</string>
-    <string name="widget.notes.description">פתיחת ההערות בהקשה אחת</string>
     <string name="widget.now_playing.description">הפעלה, השהיה ומעקב אחר ההתקדמות</string>
     <string name="widget.now_playing.label">מתנגן עכשיו</string>
     <string name="widget.shelf.description">חזרה לספרים שאתם מאזינים להם</string>

@@ -671,7 +671,6 @@
     <string name="widget.no_book.action">Abrir biblioteca</string>
     <string name="widget.no_book.message">Escolha o que ouvir</string>
     <string name="widget.no_book.title">Escolha um livro</string>
-    <string name="widget.notes.description">Abra suas anotações com um toque</string>
     <string name="widget.now_playing.description">Reproduza, pause e veja quanto já ouviu</string>
     <string name="widget.now_playing.label">Tocando agora</string>
     <string name="widget.shelf.description">Volte aos livros que você está ouvindo</string>
