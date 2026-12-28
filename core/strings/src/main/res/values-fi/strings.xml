@@ -640,7 +640,6 @@
     <string name="widget.no_book.action">Avaa kirjasto</string>
     <string name="widget.no_book.message">Valitse, mitä haluat kuunnella</string>
     <string name="widget.no_book.title">Valitse kirja</string>
-    <string name="widget.notes.description">Avaa muistiinpanosi yhdellä napautuksella</string>
     <string name="widget.now_playing.description">Toista, keskeytä ja näe, kuinka pitkällä olet</string>
     <string name="widget.now_playing.label">Nyt soi</string>
     <string name="widget.shelf.description">Palaa kirjoihin, joita kuuntelet</string>

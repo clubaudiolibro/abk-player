@@ -609,7 +609,6 @@
     <string name="widget.no_book.action">開啟書庫</string>
     <string name="widget.no_book.message">選擇要聽的書</string>
     <string name="widget.no_book.title">選一本書</string>
-    <string name="widget.notes.description">輕觸一下即可開啟筆記</string>
     <string name="widget.now_playing.description">播放、暫停，進度一目了然</string>
     <string name="widget.now_playing.label">正在播放</string>
     <string name="widget.shelf.description">快速回到你正在聽的書</string>

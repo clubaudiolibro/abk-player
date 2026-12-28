@@ -640,7 +640,6 @@
     <string name="widget.no_book.action">Bibliothek öffnen</string>
     <string name="widget.no_book.message">Wähle, was Du hören möchtest</string>
     <string name="widget.no_book.title">Wähle ein Buch</string>
-    <string name="widget.notes.description">Öffne Deine Notizen mit einem Tipp</string>
     <string name="widget.now_playing.description">Abspielen, pausieren und sehen, wie weit Du bist</string>
     <string name="widget.now_playing.label">Läuft gerade</string>
     <string name="widget.shelf.description">Steig wieder in die Bücher ein, die Du gerade hörst</string>

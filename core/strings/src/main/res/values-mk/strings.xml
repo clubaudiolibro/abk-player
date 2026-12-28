@@ -640,7 +640,6 @@
     <string name="widget.no_book.action">Отвори библиотека</string>
     <string name="widget.no_book.message">Изберете што ќе слушате</string>
     <string name="widget.no_book.title">Изберете книга</string>
-    <string name="widget.notes.description">Отворете ги вашите белешки со еден допир</string>
     <string name="widget.now_playing.description">Пуштете, паузирајте и видете докаде сте стигнале</string>
     <string name="widget.now_playing.label">Сега се пушта</string>
     <string name="widget.shelf.description">Вратете се на книгите што ги слушате</string>

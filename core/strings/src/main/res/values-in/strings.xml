@@ -609,7 +609,6 @@
     <string name="widget.no_book.action">Buka pustaka</string>
     <string name="widget.no_book.message">Pilih yang ingin didengarkan</string>
     <string name="widget.no_book.title">Pilih buku</string>
-    <string name="widget.notes.description">Buka catatan Anda dengan sekali ketuk</string>
     <string name="widget.now_playing.description">Putar, jeda, dan lihat sejauh mana Anda mendengarkan</string>
     <string name="widget.now_playing.label">Sedang diputar</string>
     <string name="widget.shelf.description">Kembali ke buku yang sedang Anda dengarkan</string>

@@ -640,7 +640,6 @@
     <string name="widget.no_book.action">Aberi sa biblioteca</string>
     <string name="widget.no_book.message">Issèbera ite ascurtare</string>
     <string name="widget.no_book.title">Issèbera unu libru</string>
-    <string name="widget.notes.description">Aberi sos apuntos tuos cun unu tocu</string>
     <string name="widget.now_playing.description">Reprodue, pone in pàusa e bide in ue ses</string>
     <string name="widget.now_playing.label">In riprodutzione</string>
     <string name="widget.shelf.description">Torra a sos libros chi ses ascurtende</string>

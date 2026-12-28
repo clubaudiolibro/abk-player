@@ -764,7 +764,6 @@
     <string name="widget.no_book.action">فتح المكتبة</string>
     <string name="widget.no_book.message">ما الذي سنستمع إليه؟</string>
     <string name="widget.no_book.title">اختيار كتاب</string>
-    <string name="widget.notes.description">فتح ملاحظاتك بلمسة واحدة</string>
     <string name="widget.now_playing.description">التشغيل والإيقاف المؤقت ومتابعة تقدّمك</string>
     <string name="widget.now_playing.label">قيد التشغيل الآن</string>
     <string name="widget.shelf.description">العودة سريعًا إلى الكتب قيد الاستماع</string>

@@ -702,7 +702,6 @@
     <string name="widget.no_book.action">До бібліотеки</string>
     <string name="widget.no_book.message">Виберіть, що послухати</string>
     <string name="widget.no_book.title">Виберіть книгу</string>
-    <string name="widget.notes.description">Відкривайте нотатки одним дотиком</string>
     <string name="widget.now_playing.description">Відтворюйте, призупиняйте та стежте за прогресом</string>
     <string name="widget.now_playing.label">Зараз грає</string>
     <string name="widget.shelf.description">Повертайтеся до книг, які ви слухаєте</string>

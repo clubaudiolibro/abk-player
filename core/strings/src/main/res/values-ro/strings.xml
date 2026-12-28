@@ -671,7 +671,6 @@
     <string name="widget.no_book.action">Deschide biblioteca</string>
     <string name="widget.no_book.message">Alege ce vrei să asculți</string>
     <string name="widget.no_book.title">Alege o carte</string>
-    <string name="widget.notes.description">Deschide-ți notițele cu o atingere</string>
     <string name="widget.now_playing.description">Redă, pune pauză și vezi cât ai ascultat</string>
     <string name="widget.now_playing.label">Se redă acum</string>
     <string name="widget.shelf.description">Revino la cărțile pe care le asculți</string>

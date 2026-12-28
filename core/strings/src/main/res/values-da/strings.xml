@@ -640,7 +640,6 @@
     <string name="widget.no_book.action">Åbn biblioteket</string>
     <string name="widget.no_book.message">Vælg, hvad du vil lytte til</string>
     <string name="widget.no_book.title">Vælg en bog</string>
-    <string name="widget.notes.description">Åbn dine noter med ét tryk</string>
     <string name="widget.now_playing.description">Afspil, sæt på pause og se, hvor langt du er nået</string>
     <string name="widget.now_playing.label">Afspilles nu</string>
     <string name="widget.shelf.description">Hop direkte ind i de bøger, du er i gang med</string>

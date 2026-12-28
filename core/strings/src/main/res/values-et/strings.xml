@@ -640,7 +640,6 @@
     <string name="widget.no_book.action">Ava raamatukogu</string>
     <string name="widget.no_book.message">Vali, mida kuulata</string>
     <string name="widget.no_book.title">Vali raamat</string>
-    <string name="widget.notes.description">Ava oma märkmed ühe puudutusega</string>
     <string name="widget.now_playing.description">Esita, peata ja vaata, kui kaugel oled</string>
     <string name="widget.now_playing.label">Praegu mängib</string>
     <string name="widget.shelf.description">Jätka raamatuid, mida praegu kuulad</string>
