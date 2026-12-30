@@ -20,6 +20,9 @@ import java.time.OffsetDateTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.time.format.DateTimeParseException
+import java.time.temporal.ChronoUnit
+import java.util.UUID
+import kotlin.math.roundToInt
 import kotlin.time.Duration.Companion.hours
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -30,11 +33,15 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.add
+import kotlinx.serialization.json.addJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.put
+import kotlinx.serialization.json.putJsonArray
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -43,9 +50,12 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.coroutines.executeAsync
 import voice.core.common.DispatcherProvider
 import voice.core.common.rootGraphAs
+import voice.core.data.repo.FinishedCurve
+import voice.core.data.repo.FinishedCurves
 import voice.core.data.store.Diario
 import voice.core.data.store.DiarioRow
 import voice.core.data.store.DiarioStore
+import voice.core.logging.api.Logger
 
 internal enum class DiarioSignIn {
   Done,
@@ -66,6 +76,7 @@ class DiarioSync(
   private val application: Application,
   private val store: DiarioStore,
   private val okHttpClient: OkHttpClient,
+  private val finishedCurves: FinishedCurves,
   private val dispatcherProvider: DispatcherProvider,
 ) {
 
@@ -104,7 +115,9 @@ class DiarioSync(
     store.updateData {
       it.copy(email = address, refreshToken = session.refreshToken, signedOut = false)
     }
-    return if (download(session.accessToken)) DiarioSignIn.Done else DiarioSignIn.Failed
+    val downloaded = download(session.accessToken)
+    sendCurves(session.accessToken)
+    return if (downloaded) DiarioSignIn.Done else DiarioSignIn.Failed
   }
 
   internal suspend fun updateNow(): Boolean =
@@ -148,6 +161,7 @@ class DiarioSync(
         return false
       }
       store.updateData { it.copy(refreshToken = session.refreshToken) }
+      sendCurves(session.accessToken)
       if (
         onlyIfChanged &&
           diario.syncedAt != null &&
@@ -219,6 +233,37 @@ class DiarioSync(
     return true
   }
 
+  // the charts of the finished books, for the Toolbox to draw them. Only new and changed ones go
+  // out, and what fails goes with the next check.
+  private suspend fun sendCurves(accessToken: String) {
+    val sent = store.data.first().sentCurves
+    val rows = finishedCurves.all().associate { it.bookId.value to it.toRow() }
+    val hashes = rows.mapValues { (_, row) -> row.toString().hashCode() }
+    val changed = rows.filter { (id, _) -> hashes[id] != sent[id] }.values
+    if (changed.isEmpty()) return
+    val now = JsonPrimitive(Instant.now().toString())
+    val body = JsonArray(changed.map { JsonObject(it + ("aggiornato_il" to now)) })
+    val request =
+      Request.Builder()
+        .url("$SUPABASE_URL/rest/v1/andamento_letture?on_conflict=user_id,libro")
+        .header("apikey", SUPABASE_KEY)
+        .header("Authorization", "Bearer $accessToken")
+        .header("Prefer", "resolution=merge-duplicates,return=minimal")
+        .post(body.toString().toRequestBody(jsonType))
+        .build()
+    try {
+      okHttpClient.newCall(request).executeAsync().use { response ->
+        if (response.isSuccessful) {
+          val _ = store.updateData { it.copy(sentCurves = hashes) }
+        } else {
+          Logger.w("Could not send ${changed.size} reading charts: HTTP ${response.code}")
+        }
+      }
+    } catch (e: IOException) {
+      Logger.w(e, "Could not send ${changed.size} reading charts")
+    }
+  }
+
   private suspend fun rows(
     accessToken: String,
     select: String,
@@ -253,6 +298,23 @@ class DiarioSync(
 
   private companion object {
     val jsonType = "application/json; charset=UTF-8".toMediaType()
+  }
+}
+
+internal fun FinishedCurve.toRow(): JsonObject = buildJsonObject {
+  // the id of a book holds the path of its folder, which stays on the phone
+  put("libro", UUID.nameUUIDFromBytes(bookId.value.toByteArray()).toString())
+  put("titolo", name)
+  put("durata_min", (durationMillis / 60_000F).roundToInt())
+  put("fine", finishDay.toString())
+  put("a_ore", hours)
+  putJsonArray("punti") {
+    points.forEach { point ->
+      addJsonArray {
+        add(point.at.truncatedTo(ChronoUnit.MINUTES).toString())
+        add((point.progress * 1000).roundToInt() / 10.0)
+      }
+    }
   }
 }
 

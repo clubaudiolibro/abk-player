@@ -17,6 +17,8 @@ public data class Diario(
   val syncedAt: String? = null,
   val fetchedAtMillis: Long? = null,
   val checkedAtMillis: Long? = null,
+  // what the Toolbox already has: the hash of the last chart sent, by book
+  val sentCurves: Map<String, Int> = emptyMap(),
 ) {
   val connected: Boolean
     get() = refreshToken != null
