@@ -193,7 +193,7 @@ private fun Run.sessionLine(): BookPaceViewState {
 
 private fun LocalDate.noon(): Long = toEpochDay() * DAY_MILLIS + DAY_MILLIS / 2
 
-private fun Long.localDateTime(): LocalDateTime =
+internal fun Long.localDateTime(): LocalDateTime =
   LocalDateTime.ofEpochSecond(Math.floorDiv(this, 1000L), 0, ZoneOffset.UTC)
 
 // from the last day, so that it always has its label
